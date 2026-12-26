@@ -565,6 +565,11 @@ export class SelectScene extends Phaser.Scene {
     });
     if (!armies.some((a) => a.officers.length)) return;
 
+    // the fewer there are, the larger they can be
+    const most = Math.max(...armies.map((a) => a.officers.length));
+    const k = Phaser.Math.Clamp(CHAIN.rows / most, 1, 1.4);
+    const rowH = CHAIN.row * k;
+    const px = (size: number) => Math.round(size * k);
     const rows = this.add.container(0, 0);
     layer.add(rows);
     const fill = (top: number) => {
@@ -572,19 +577,19 @@ export class SelectScene extends Phaser.Scene {
       armies.forEach((army, n) => {
         const left = x + n * (w + gap);
         army.officers.slice(top, top + CHAIN.rows).forEach((o, i) => {
-          const at = CHAIN.y + i * CHAIN.row + CHAIN.row / 2;
-          const there = this.add.text(left + w, at, o.where, { ...lettering(12, 'bold'), color: PRESENCE[o.presence] }).setOrigin(1, 0.5);
-          const from = left + o.depth * 12;
+          const at = CHAIN.y + i * rowH + rowH / 2;
+          const there = this.add.text(left + w, at, o.where, { ...lettering(px(12), 'bold'), color: PRESENCE[o.presence] }).setOrigin(1, 0.5);
+          const from = left + o.depth * px(12);
           const faint = o.presence === 'offsite';
           // the face, faded if they are not here
-          rows.add(makePortrait(this, o.person, from + 13, at, 33).setAlpha(faint ? 0.55 : 1));
-          const start = from + 32;
+          rows.add(makePortrait(this, o.person, from + px(13), at, px(33)).setAlpha(faint ? 0.55 : 1));
+          const start = from + px(32);
           const room = left + w - there.width - 8 - start;
-          const name = this.add.text(start, at - 8, o.name, { ...lettering(14, 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);
+          const name = this.add.text(start, at - px(8), o.name, { ...lettering(px(14), 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);
           name.setScale(Math.min(1, room / name.width));
-          const stars = this.add.text(start, at + 9, '★'.repeat(o.stars), { ...lettering(10), color: '#b07d12' }).setOrigin(0, 0.5);
+          const stars = this.add.text(start, at + px(9), '★'.repeat(o.stars), { ...lettering(px(10)), color: '#b07d12' }).setOrigin(0, 0.5);
           const skip = o.stars ? stars.width + 5 : 0;
-          const post = this.add.text(start + skip, at + 8, o.post, { ...lettering(12), color: faint ? '#8a8069' : '#6b5d42' }).setOrigin(0, 0.5);
+          const post = this.add.text(start + skip, at + px(8), o.post, { ...lettering(px(12)), color: faint ? '#8a8069' : '#6b5d42' }).setOrigin(0, 0.5);
           post.setScale(Math.min(1, (room - skip) / post.width), 1);
           rows.add([name, stars, post, there]);
           const who = everyone().find((p) => p.character.id === o.person.id);
@@ -595,7 +600,7 @@ export class SelectScene extends Phaser.Scene {
     fill(0);
     layer.add(
       makeScrollbar(this, DETAIL.right - 26, CHAIN.y, CHAIN.rows * CHAIN.row, {
-        total: Math.max(...armies.map((a) => a.officers.length)),
+        total: most,
         visible: CHAIN.rows,
         slim: true,
         drag: DETAIL.right - DETAIL.x - 30,

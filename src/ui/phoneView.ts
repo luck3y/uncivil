@@ -14,6 +14,7 @@ import type { Moment } from '../engine/clock';
 import type { GameState } from '../engine/types';
 import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { bestCorner, type Needed } from './cardPlace';
+import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { inWords } from './touch';
@@ -152,6 +153,8 @@ export class PhoneView {
   /** Where the map begins: under the bar, and the banner when there is one. */
   private top = BAR;
   private goal: { x: number; y: number } | null = null;
+  /** The objectives that the bar has now, and the room they had. */
+  private goalSaid = '';
   /** What the map is moving to show, and for how many more frames that may still change where it goes. What a lesson points at comes before the player's own view. */
   private seek: { box: Box; frames: number; lesson: boolean; whole?: boolean } | null = null;
   private saved: { x: number; y: number } | null = null;
@@ -317,6 +320,7 @@ export class PhoneView {
     const h = BAR - 12;
     const from = this.left + 10;
     this.title = scene.add.text(0, 6, '', { ...lettering(25, 'bold'), color: '#efe3c2' });
+    this.goalSaid = '';
     this.aim = scene.add.text(0, 41, '', { ...lettering(21), color: '#cdbf98' });
     this.dial = new TimeDial(scene, 0, 4).setScale(DIAL_ZOOM);
     this.weather = new WeatherTile(scene, 0, 5, true).setScale(DIAL_ZOOM);
@@ -484,8 +488,11 @@ export class PhoneView {
     if (state.sky) x += this.weather.width * DIAL_ZOOM + 12;
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);
-    if (this.aim.text !== goal) this.aim.setText(goal);
     const room = W - this.right - 14 - x;
+    if (this.goalSaid !== `${goal} ${room}`) {
+      this.goalSaid = `${goal} ${room}`;
+      if (this.aim.setText(goal).width > room) this.aim.setText(shortGoal(goal));
+    }
     for (const t of [this.title, this.aim]) t.setX(x).setScale(Math.min(1, room / Math.max(1, t.width)));
 
     this.setDock(!!talk);

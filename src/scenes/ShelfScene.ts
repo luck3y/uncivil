@@ -188,12 +188,14 @@ class ShelfScene extends Phaser.Scene {
     // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
     const glass = phone ? 78 : 52;
     const bar = phone ? { x: phone.left + 172, y: 7, w: phone.w - 172 - 180 - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
-    const labels = TABS.map(([tab, name]) => `${name} (${tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
+    let labels = TABS.map(([tab, name]) => `${name} (${tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
     // All in letters of one size, the largest that lets every label fit, and each tab as wide as its words need.
     const ruler = this.add.text(0, 0, '').setVisible(false);
     let size = phone ? 21 : 15;
     let tabs: { label: string; x: number; w: number }[] = [];
     for (; ; size--) {
+      // where the numbers would make the names too small to read on a phone, they go
+      if (phone && size < 17 && labels[0] !== TABS[0][1]) [labels, size] = [TABS.map(([, name]) => name), 21];
       const words = labels.map((l) => ruler.setStyle(lettering(size, 'bold')).setText(l).width);
       const spare = (bar.w - words.reduce((a, b) => a + b, 0)) / TABS.length;
       let x = bar.x;
