@@ -101,6 +101,8 @@ here changes, change it here in the same commit.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - With a unit chosen that fires at a distance, the enemies in range that cover keeps it from hitting say **blocked**, and the cover has a dashed
   box. Pointing at one, or tapping it, draws the line as far as what is in the way.
+- As the turn comes, each unit that was hit shows what it lost until an order is given. The **Lost** mark of one that is gone fades away in
+  8 seconds, since an enemy may stand there now.
 - A place that a battle is fought over until dark (Malvern Hill's crest) is marked on the map like an objective: a box, and a pole with its
   holder's flag and letter. While nobody holds it the box is gold, the pole bare, and a star stands for the letter. The letter has a gold rim
   and is drawn over the units: they crowd round such a place until the rest of the marker is hidden.
@@ -170,7 +172,8 @@ here changes, change it here in the same commit.
   about it goes in the corner where it hides least (`src/ui/cardPlace.ts`). The menu of orders on a computer opens on the
   unit's right, and elsewhere only when it would hide a target or a place to work on.
 - The menu of orders has one order for every kind of unit (`src/ui/orderMenu.ts`): an enemy to attack or a place to capture first, then
-  Wait, Guard, what only some units can do such as Dismount or Dig in, Go via here, and Cancel. A new order gets its place there.
+  Wait, Guard, what only some units can do such as Dismount or Dig in, Go via here, and Cancel. A new order gets its place there. On a phone
+  Wait and Guard, with Cancel and Go via here under them, are always the two rows at the bottom, and the rest is above.
 - The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
 - What a click will do is shown before the click: the way, the tile, the forecast. A mouse and a finger give orders in the same way, and what
   one has the other gets too.

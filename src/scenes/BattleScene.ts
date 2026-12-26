@@ -1127,11 +1127,15 @@ export class BattleScene extends Phaser.Scene {
       }
       g.fillStyle(0x101c44, 1).fillRoundedRect(cx - w / 2 - 2, cy - 11, w + 4, 22, 5);
       g.fillStyle(0xb01c10, 1).fillRoundedRect(cx - w / 2, cy - 9, w, 18, 4);
-      this.tollMarks.add([g, words]);
+      const mark = this.add.container(0, 0, [g, words]);
+      this.tollMarks.add(mark);
+      // an enemy may stand where a unit was lost: seen at once, and then slowly gone
+      if (lost === null) this.tweens.add({ targets: mark, alpha: 0, delay: 1000, duration: 7000 });
     }
   }
 
   private clearToll() {
+    if (this.tollMarks) this.tweens.killTweensOf(this.tollMarks.list);
     this.tollMarks?.destroy();
     this.tollMarks = null;
   }
@@ -2219,6 +2223,7 @@ export class BattleScene extends Phaser.Scene {
       pressEnd: waiting,
       myTurn: () => mine() && this.mode !== 'busy' && this.mode !== 'over',
       army: () => armyTiles(this.state),
+      topBar: this.topBar,
       endTurn: () => this.tryEndTurn(),
       back: () => this.cancel(),
       threats: () => (this.lesson || this.player ? null : { on: this.threatsOn, go: () => this.toggleThreats() }),
@@ -3556,8 +3561,17 @@ export class BattleScene extends Phaser.Scene {
     t.setScale(Math.min(1, this.momentRoom / t.width));
   }
 
+  private topBar = new Set<Phaser.GameObjects.GameObject>();
+
   private buildTopBar() {
-    this.add.rectangle(0, 0, GAME_W, 44, 0x101c44).setOrigin(0);
+    const before = new Set(this.children.list);
+    this.fillTopBar();
+    this.topBar = new Set(this.children.list.filter((o) => !before.has(o)));
+  }
+
+  private fillTopBar() {
+    // the heads of the soldiers in the map's top row reach over it
+    this.children.moveBelow(this.add.rectangle(0, 0, GAME_W, 44, 0x101c44).setOrigin(0), this.unitLayer);
     this.tallyText = null;
     // from the left: the dial, the time and the date, both kept current by refreshPanel, the battle's name in the middle, and the weather
     this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1));

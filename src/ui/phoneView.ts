@@ -17,6 +17,7 @@ import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
+import { menuCells } from './orderMenu';
 import { mostOf } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
@@ -38,6 +39,8 @@ const TILE_CSS = 40;
 /** The buttons at the bottom right: their height, and the room between and around them. */
 const KEY = 80;
 const GAP = 12;
+/** How far the soldiers in the map's top row reach above it, with some room. */
+const HEAD = 16;
 /** How far the player has zoomed in, from the width of the map: kept from one battle to the next. */
 let lastZoom = 0;
 /** Small boxes over the whole screen that have room to be larger, by their depth: this view's menu, somebody's page from the People screen and the song over it, the question before leaving. */
@@ -100,6 +103,8 @@ export interface PhoneHost {
   myTurn(): boolean;
   /** Where the player's units stand. */
   army(): { x: number; y: number }[];
+  /** What a computer has over the map, which the phone's own bar replaces. */
+  topBar: Set<Phaser.GameObjects.GameObject>;
   endTurn(): void;
   back(): void;
   hurry(): void;
@@ -443,7 +448,7 @@ export class PhoneView {
       const d = o.depth;
       if (o === this.wings) o.cameraFilter = only(this.full);
       else if (o === (host.dialogLayer as unknown)) o.cameraFilter = only(main, this.talk);
-      else if (isTopBar(d)) o.cameraFilter = ALL;
+      else if (isTopBar(d) || host.topBar.has(o)) o.cameraFilter = ALL;
       else if (d >= OVERLAY) {
         o.cameraFilter = only(this.full);
         overlaid ||= o.visible;
@@ -646,7 +651,7 @@ export class PhoneView {
     const z = (this.zoom = Phaser.Math.Clamp(this.zoom, this.leastZoom(), MAX_ZOOM));
     const left = MAP_X - 8;
     const right = MAP_X + size.width * TILE + 8;
-    const top = MAP_Y - 8;
+    const top = MAP_Y - 8 - HEAD;
     const bottom = MAP_Y + size.height * TILE + 8;
     // no wider than the map, or the side panel would show beside it
     const w = Math.min(this.W, Math.floor((right - left) * z));
@@ -755,7 +760,7 @@ export class PhoneView {
     const { width, height } = this.host.size;
     const clamp = (v: number, max: number) => Phaser.Math.Clamp(v, 0, max);
     const [l, r, t, b] = [clamp(x0, width), clamp(x1, width), clamp(y0, height), clamp(y1, height)];
-    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE, w: (r - l) * TILE, h: (b - t) * TILE }, lesson);
+    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE - HEAD, w: (r - l) * TILE, h: (b - t) * TILE + HEAD }, lesson);
   }
 
   /** Whether a tile is under a card that is up or on its way, or off the screen: most of it, or with `any` a part. */
@@ -969,19 +974,14 @@ export class PhoneView {
         return b;
       };
       if (deeds) {
-        // two to a row, with Cancel at the bottom left, away from the rest. An odd one out is the first, right across
         const w = 232;
-        const cancel = deeds.find((d) => d.label === 'Cancel');
-        const rest = deeds.filter((d) => d !== cancel);
-        if (cancel) rest.splice(-1, 0, cancel);
-        const rows = Math.ceil(rest.length / 2);
-        const odd = rest.length % 2;
+        const cells = menuCells(deeds);
+        const rows = Math.max(...cells.map((c) => c.row)) + 1;
         const x0 = right - 2 * w - GAP;
         const y0 = foot - rows * (KEY + GAP) + GAP;
-        rest.forEach((d, i) => {
-          const at = i + (odd && i ? 1 : 0);
-          const first = i === 0 && ['Attack', 'Capture', 'March'].includes(d.label);
-          key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help, d.picture);
+        cells.forEach(({ item: d, row, col, wide }) => {
+          const first = d === deeds[0] && ['Attack', 'Capture', 'March'].includes(d.label);
+          key(x0 + col * (w + GAP), y0 + row * (KEY + GAP), wide ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help, d.picture);
         });
         const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#fffdf0' }).setOrigin(1, 1);
         this.dock.add(hint);
