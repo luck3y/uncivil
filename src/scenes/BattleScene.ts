@@ -2782,6 +2782,7 @@ export class BattleScene extends Phaser.Scene {
     this.targets = targets;
     this.aim = null;
     this.mode = 'targeting';
+    this.zoom.reveal([...(this.dest ? [this.dest] : []), ...targets]);
     this.drawOverlay();
     this.refreshInfo();
     // with only one enemy in range, the forecast comes up at once

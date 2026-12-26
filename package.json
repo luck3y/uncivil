@@ -2,7 +2,7 @@
   "name": "uncivil",
   "private": true,
   "license": "SEE LICENSE IN NOTICE",
-  "version": "0.16.26",
+  "version": "0.16.27",
   "type": "module",
   "scripts": {
     "dev": "vite",

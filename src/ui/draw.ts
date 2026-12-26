@@ -174,7 +174,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (volleys !== null && volleys < 2) {
-    // a cartridge on its right, over the strength: light on dark for the last one, and for none a bright box with it crossed out
+    // a cartridge on its right: light on dark for the last one, and for none a bright box with it crossed out
     const g = scene.add.graphics();
     g.fillStyle(0x1a1a1a, 1).fillRoundedRect(9, -9, 14, 15, 2);
     if (!volleys) g.fillStyle(0xffd23c, 1).fillRect(11, -7, 10, 11);
@@ -183,8 +183,8 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (stars) {
-    // between the side's letter and the strength
-    const g = scene.add.graphics();
+    // along the bottom, or over the strength if that is there: on a counter over its symbol too
+    const g = scene.add.graphics({ y: displayHp(u) === 10 ? 0 : getUnitStyle() === 'traditional' ? -35 : -18 });
     const w = stars * 6 + 3;
     g.fillStyle(0x1a1a1a, 0.9).fillRoundedRect(-w / 2, 15, w, 8, 2);
     g.fillStyle(0xffd23c, 1);
@@ -348,8 +348,8 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean)
   const hp = displayHp(u);
   if (hp < 10) {
     const t = scene.add
-      .text(20, 21, String(hp), { ...lettering(14, 'bold'), color: '#ffffff' })
-      .setOrigin(1, 1)
+      .text(0, 22, String(hp), { ...lettering(14, 'bold'), color: '#ffffff' })
+      .setOrigin(0.5, 1)
       .setStroke('#000000', 3);
     c.add(t);
   }
@@ -357,7 +357,7 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean)
   return c;
 }
 
-/** Every style but the counters: a figure on the ground, strength badge in the corner. One that has acted stands still. */
+/** Every style but the counters: a figure on the ground, and its strength at the middle of the bottom, the one place that no ! of a neighbor reaches. One that has acted stands still. */
 function makeModernUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   const gray = u.acted && grayIfActed;
@@ -367,12 +367,12 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Pha
   const hp = displayHp(u);
   if (hp < 10) {
     const b = scene.add.graphics();
-    b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(8, 6, 13, 15, 3);
-    b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(8, 6, 13, 15, 3);
+    b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(-6.5, 7, 13, 15, 3);
+    b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(-6.5, 7, 13, 15, 3);
     c.add(b);
     c.add(
       scene.add
-        .text(14.5, 13.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
+        .text(0, 14.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
         .setOrigin(0.5),
     );
   }

@@ -83,7 +83,7 @@ function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
     g.clear();
     flags.forEach((f, i) => {
       const x = poleX(f);
-      const y = Math.max(MAP_Y + 4, tileY(f.y) - 12);
+      const y = Math.max(MAP_Y + 4, tileY(f.y) - 23);
       const own = f.owner ? labelColor(f.owner, 'side', SIDE_COLORS[f.owner].dark) : 0xffd21f;
       for (const [r, color] of [[11, 0x101c44], [9.5, 0xffd21f], [7, own]]) {
         g.fillStyle(color, 1);
