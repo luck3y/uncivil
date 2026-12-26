@@ -169,6 +169,7 @@ import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
+import { makeFog, type Fog } from '../ui/fog';
 import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
@@ -406,8 +407,8 @@ export class BattleScene extends Phaser.Scene {
   /** The weather over the map, each seen only while it lasts. */
   private rain?: Phaser.GameObjects.TileSprite;
   private torrent?: Phaser.GameObjects.TileSprite;
-  private snowfall?: Phaser.GameObjects.TileSprite;
-  private fogBank?: Phaser.GameObjects.Rectangle;
+  private snowfall?: Phaser.GameObjects.TileSprite[];
+  private fog?: Fog;
   private weatherTile: WeatherTile | null = null;
   /** What is said of the weather at the start of this turn, if it changed. */
   private skyNews = '';
@@ -559,7 +560,7 @@ export class BattleScene extends Phaser.Scene {
     this.rain = undefined;
     this.torrent = undefined;
     this.snowfall = undefined;
-    this.fogBank = undefined;
+    this.fog = undefined;
     this.weatherTile = null;
     this.skyNews = '';
     this.lessonG = null;
@@ -683,7 +684,7 @@ export class BattleScene extends Phaser.Scene {
     // the board does not scroll, so a larger map would have its last rows and columns off the screen
     if (import.meta.env.DEV && (MAP_X + scenario.width * TILE > PANEL_X || MAP_Y + scenario.height * TILE > GAME_H)) throw new Error(`${scenario.title}: the map is ${scenario.width} by ${scenario.height} tiles and does not fit on the board (22 by 15)`);
     this.mapLayer = drawTerrain(this, this.state);
-    if (scenario.storm || scenario.climate) this.makeWeather();
+    if (scenario.storm || scenario.climate || scenario.dark?.fog) this.makeWeather();
     this.nightDepth = null;
     if (scenario.dark || scenario.storm || scenario.nights || scenario.climate) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
     this.drawWayOff();
@@ -1662,11 +1663,18 @@ export class BattleScene extends Phaser.Scene {
       g.generateTexture('rain', 128, 128);
       g.destroy();
     }
-    if (!this.textures.exists('snowfall')) {
+    // flakes far off, small and slow, and near ones, larger and faster
+    for (const [key, n, least, seed] of [['snow far', 60, 2, 7], ['snow near', 22, 4, 31]] as const) {
+      if (this.textures.exists(key)) continue;
       const g = this.make.graphics({}, false);
-      g.fillStyle(0xffffff, 0.85);
-      for (const [x, y, n] of [[12, 8, 4], [58, 22, 3], [98, 6, 4], [34, 50, 3], [80, 64, 4], [116, 46, 3], [8, 92, 3], [52, 104, 4], [100, 110, 3]]) g.fillRect(x, y, n, n);
-      g.generateTexture('snowfall', 128, 128);
+      for (let i = 0; i < n; i++) {
+        // strewn evenly, but in no rows (the R2 sequence)
+        const x = Math.floor((((i + seed) * 0.7549) % 1) * 250);
+        const y = Math.floor((((i + seed) * 0.5698) % 1) * 250);
+        const size = least + (i % 3 ? 0 : 1);
+        g.fillStyle(0xffffff, 0.95).fillRect(x, y, size, size);
+      }
+      g.generateTexture(key, 256, 256);
       g.destroy();
     }
     const over = (key: string, fall: { x: number; y: number }, duration: number) => {
@@ -1676,8 +1684,9 @@ export class BattleScene extends Phaser.Scene {
     };
     this.rain = over('rain', { x: 128, y: -256 }, 620);
     this.torrent = over('rain', { x: 256, y: -384 }, 560); // over the other, when it pours
-    this.snowfall = over('snowfall', { x: 128, y: -256 }, 7000);
-    this.fogBank = this.add.rectangle(MAP_X, MAP_Y, width * TILE, height * TILE, 0xb8c0c8).setOrigin(0).setAlpha(0);
+    this.snowfall = [over('snow far', { x: 256, y: -512 }, 16000), over('snow near', { x: 256, y: -768 }, 13000)];
+    // where the battle begins in a fog of its own, the veil over it is already drawn (darken)
+    this.fog = makeFog(this, MAP_X, MAP_Y, width * TILE, height * TILE, this.state.scenario.dark?.fog ? 0 : 0.3);
   }
 
   /** The sky grows a little lighter and dark again, slowly, since real lightning would hurt some people's eyes. The thunder comes after it. */
@@ -3952,17 +3961,12 @@ export class BattleScene extends Phaser.Scene {
     if (dark && turn <= dark.until) this.darken(0.28 + 0.27 * (dark.dusk ? (turn - 1) / dark.until : 1 - (turn - 1) / dark.until));
     else if (isNight(this.state)) this.darken(0.5);
     else if (storm) this.darken(weatherNow(this.state) === 'rain' ? 0.24 : 0.32);
-    else this.darken(isNight(this.state, turn + 1) ? 0.16 : weatherNow(this.state) === 'cloudy' ? 0.1 : 0); // evening, or clouds
+    else this.darken(isNight(this.state, turn + 1) ? 0.16 : weatherNow(this.state) === 'snow' ? 0.14 : weatherNow(this.state) === 'cloudy' ? 0.1 : 0); // evening, or clouds
     const now = weatherNow(this.state);
     this.rain?.setVisible(storm);
     this.torrent?.setVisible(now === 'downpour');
-    this.snowfall?.setVisible(now === 'snow');
-    const foggy = now === 'fog' && !(dark?.fog && turn <= dark.until);
-    if (this.fogBank && this.fogBank.getData('on') !== foggy) {
-      this.fogBank.setData('on', foggy);
-      this.tweens.killTweensOf(this.fogBank);
-      this.tweens.add({ targets: this.fogBank, alpha: foggy ? 0.42 : 0, duration: 900 });
-    }
+    this.snowfall?.forEach((s) => s.setVisible(now === 'snow'));
+    this.fog?.show(now === 'fog' || (!!dark?.fog && turn <= dark.until));
     this.weatherTile?.show(this.state);
     this.tellTime();
     this.updateEvalBar?.();
@@ -5114,6 +5118,7 @@ export class BattleScene extends Phaser.Scene {
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
     this.followHeld();
+    this.fog?.drift(delta, this.state.sky);
     if (this.playBar?.setVisible(!this.phone.active).visible) this.playBar.refresh();
     const undo = this.canUndo();
     if (undo !== this.undoOn) this.undoBtn?.setEnabled((this.undoOn = undo));

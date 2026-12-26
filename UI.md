@@ -127,6 +127,7 @@ here changes, change it here in the same commit.
 - **Units still to move stand out twice:** a gold ! on the upper left corner of the tile of each one that waits for orders, in the same place for every kind of unit, on the player's own turn only, and gray for
   those that have acted. Letters and strength keep their colors. The chosen unit has no pin.
 - The names of places on the map are larger on a tablet, and larger still on a phone. They keep clear of the soldiers and of each other (`src/ui/mapNames.ts`).
+- Fog is a pale veil and banks that drift slowly with the battle's wind (`src/ui/fog.ts`). The thick ones lie under the units, and only a faint layer passes over them, so that figures, numbers and marks stay easy to read.
 - **A unit's strength is at the middle of the bottom of its tile,** the one place that no neighbor's ! reaches, with its veteran stars over it. An objective's badge stands higher than the ! of a unit there.
 - Choosing Attack on a map that is zoomed in brings every target into view.
 - Once a battle is over, the panel and a phone's bar say who won, and no unit has a pin.

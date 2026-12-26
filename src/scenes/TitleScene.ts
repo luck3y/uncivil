@@ -14,6 +14,7 @@ import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadBalloon } from '../ui/balloon';
 import { loadTimeDial } from '../ui/timeDial';
 import { loadEffects } from '../ui/effects';
+import { loadFog } from '../ui/fog';
 import { loadFlags } from '../ui/flags';
 import { loadSilhouettes } from '../ui/silhouettes';
 import { loadAttributes } from '../ui/unitTable';
@@ -73,6 +74,7 @@ export class TitleScene extends Phaser.Scene {
     loadSoldiers(this);
     loadTrains(this);
     loadEffects(this);
+    loadFog(this);
     loadFlags(this);
     loadSilhouettes(this);
     loadAttributes(this);

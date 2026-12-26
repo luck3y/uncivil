@@ -218,6 +218,8 @@ their edges. It needs Python with Pillow.
 `standards.txt`. `draw_standards.py` draws those with a known pattern on the cloth of `standard-blank.png` (`DESIGNS` there), and puts the emblems
 made with PixelLab on some of them (`EMBLEMS`). Run it first.
 
+`fog-1.png` and `fog-2.png` are banks of fog. `build_fog.py` lays copies of them over one sheet that repeats on every side, `src/assets/effects/fog.png`.
+
 ## The sets of Army style
 
 [`sets`](sets/sets.txt) has the sources of the eleven sets that can be chosen instead of the original figures; `build_sets.py`
