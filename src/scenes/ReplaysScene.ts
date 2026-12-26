@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { ADVANCED_RULES, LOOSE_RULES, shareLeft, VIEW_RULES } from '../engine/rules';
+import { shareLeft } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { endOf, type Replay } from '../replay';
 import { dropReplay, fileName, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
@@ -19,7 +19,7 @@ import { makeButton, makeScrollbar, panel } from '../ui/widgets';
 import { watchReplay } from './resume';
 import { onAction, type Heard } from '../ui/controls';
 import { Finder } from '../ui/finder';
-import { findReplays, outcome, played, titleOf, whenOf } from '../ui/replayWords';
+import { findReplays, foughtUnder, outcome, played, titleOf, whenOf } from '../ui/replayWords';
 
 const LIST = { x: 30, y: 80, w: 380, h: 560 };
 const BOX = { x: 424, y: 80, w: 826, h: 560 };
@@ -289,10 +289,9 @@ export class ReplaysScene extends Phaser.Scene {
       tx += sc.width * TILE * k + 24;
     }
     const tw = x + w - 24 - tx;
-    let ty = top;
+    const words: { t: Phaser.GameObjects.Text; size: number; space: number }[] = [];
     const text = (s: string, size: number, color = INK, style = '', space = 10) => {
-      const t = this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
-      ty += t.height + space;
+      words.push({ t: this.add.text(tx, top, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw), size, space });
     };
     const [large, plain, small] = phone ? [28, 21, 19] : [26, 17, 15];
     text(outcome(r), large, r.result ? SIDE_COLORS[r.result.winner].css : FAINT, 'bold', 4);
@@ -301,13 +300,20 @@ export class ReplaysScene extends Phaser.Scene {
       const left = (s: Side) => `${SIDE_COLORS[s].name}: ${Math.round(100 * shareLeft(end, s))}% still standing`;
       text(`${left('union')}\n${left('confederate')}`, plain);
     }
-    text(`${played(r)}.${r.campaign ? `\nCampaign: ${r.campaign}` : ''}`, plain);
-    const rules: string[] = ADVANCED_RULES.filter((a) => r.advanced.includes(a.id) && !VIEW_RULES.includes(a.id) && !LOOSE_RULES.includes(a.id)).map((a) => a.name);
-    if (r.annihilation) rules.unshift('Annihilation');
-    if (r.crab) rules.push('A giant crab');
-    if (rules.length) text(`With: ${rules.join(', ')}`, small, FAINT);
+    text(`${played(r)}.`, plain);
+    text(foughtUnder(r).join('\n'), small);
     if (sc?.oldMap) text('Fought on an older version of the map.', small, FAINT);
     if (!end) text('This version of the game cannot show it.', small, '#8f2a1c');
+    // a little smaller where there is much to say
+    const bottom = by - (this.says ? 32 : 8);
+    for (const less of [0, 1, 2, 3, 4]) {
+      let ty = top;
+      for (const { t, size, space } of words) {
+        t.setFontSize(lettering(size - less).fontSize).setY(ty);
+        ty += t.height + space - less;
+      }
+      if (ty <= bottom) break;
+    }
     note(by - 6);
 
     // a phone is too slow at making videos, and shows the battle in another way

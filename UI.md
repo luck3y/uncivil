@@ -131,6 +131,7 @@ here changes, change it here in the same commit.
 
 ## Replays
 
+- Beside the list each says whether it was part of a campaign, which bonus unit was there, and which advanced rules were in use, also when there were none.
 - A bar along the foot of the map shows how far it has come, with a mark for each turn. Point, click or drag to go anywhere. Pause, speed and dialog are beside it.
 - Units can be clicked and looked at, as in a battle.
 
