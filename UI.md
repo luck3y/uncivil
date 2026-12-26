@@ -105,6 +105,7 @@ here changes, change it here in the same commit.
 - A unit that is capturing keeps at it next turn unless it gets new orders. An order for several tiles, such as digging, can be dragged with the mouse.
 - Any unit can be looked at while the computer plays.
 - The marks of the units (letter, strength, flag, stars) are drawn above all the figures, so that a tall one never hides those of the unit behind it.
+- An enemy that can be struck has a red frame over all the figures, and stands in front of its neighbors while it does. The yellow frame of the unit pointed at is over the figures too.
 - In a set of Army style everything has one scale: every man the same height, build and outline, and horses, wagons, guns and boats to fit them. Both sides have the same figures. A set that moves does so gently, and a unit that has acted stands still. The Confederates have the First National flag.
 - **Undo** takes back the last order. End Turn warns of units that could still act.
 - The battle is saved after every order and every turn. There is no Save button.

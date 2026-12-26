@@ -315,6 +315,8 @@ export class BattleScene extends Phaser.Scene {
   private controllers!: Record<Side, Controller>;
 
   private overlay!: Phaser.GameObjects.Graphics;
+  /** The corners around what can be struck and what is pointed at: over all figures, or the tall ones on the next tiles would hide them. */
+  private aimLayer!: Phaser.GameObjects.Graphics;
   private showFlags!: (flags: ShownFlag[]) => void;
   private unitLayer!: Phaser.GameObjects.Container;
   /** The letters, strengths and flags of the units, above all of their figures. */
@@ -684,6 +686,7 @@ export class BattleScene extends Phaser.Scene {
     this.overlay = this.add.graphics();
     this.marchLabels = this.add.container(0, 0);
     this.unitLayer = this.add.container(0, 0);
+    this.aimLayer = this.add.graphics();
     this.markLayer = this.add.container(0, 0);
     this.followMarks = [];
     const moveMarks = () => this.followMarks.forEach((follow) => follow());
@@ -2692,6 +2695,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
+    this.aimLayer.clear();
     this.planArrows.clear();
     this.refreshBack();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
@@ -3130,6 +3134,8 @@ export class BattleScene extends Phaser.Scene {
     this.showChain();
     const g = this.overlay;
     g.clear();
+    this.aimLayer.clear();
+    this.unitLayer.sort('y');
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
 
     // danger is striped as well as red, so it can't be mistaken for a move
@@ -3176,7 +3182,7 @@ export class BattleScene extends Phaser.Scene {
       g.lineStyle(3, 0xff5a3c, 0.9);
       if (at.size) for (const n of this.reach.values()) if (at.has(key(n.x, n.y))) g.lineBetween(tileX(n.x) + TILE - 6, tileY(n.y) + 6, tileX(n.x) + 6, tileY(n.y) + TILE - 6);
       // the enemies that a click would strike
-      if (!this.lesson) for (const id of this.strikeSpots().keys()) this.boxEnemy(g, getUnit(this.state, id)!);
+      if (!this.lesson) for (const id of this.strikeSpots().keys()) this.boxEnemy(getUnit(this.state, id)!);
       // guns that haven't moved show their firing range
       const u = this.selected;
       if (UNIT_STATS[u.type].indirect && !u.moved) {
@@ -3189,7 +3195,10 @@ export class BattleScene extends Phaser.Scene {
       }
     }
     if (this.mode === 'targeting') {
-      for (const t of this.targets) danger(t.x, t.y);
+      for (const t of this.targets) {
+        danger(t.x, t.y);
+        this.boxEnemy(t);
+      }
       // where the engineers can work, boxed in the brown of fresh earth
       for (const p of (!this.drawing && this.working?.tiles) || []) {
         g.fillStyle(0xc89a4a, 0.3).fillRect(tileX(p.x) + 1, tileY(p.y) + 1, TILE - 2, TILE - 2);
@@ -3203,18 +3212,25 @@ export class BattleScene extends Phaser.Scene {
       // a unit under the pointer is boxed in yellow; an empty tile gets a thin white edge
       if (unitAt(this.state, x, y)) {
         g.fillStyle(0xffd23c, 0.22).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
-        g.lineStyle(3, 0xffd23c, 1).strokeRect(tileX(x) + 1.5, tileY(y) + 1.5, TILE - 3, TILE - 3);
+        this.aimLayer.lineStyle(5, 0x2b2419, 1).strokeRect(tileX(x) + 1.5, tileY(y) + 1.5, TILE - 3, TILE - 3);
+        this.aimLayer.lineStyle(3, 0xffd23c, 1).strokeRect(tileX(x) + 1.5, tileY(y) + 1.5, TILE - 3, TILE - 3);
       } else g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
     }
   }
 
   /** The corners of a box round an enemy within reach. */
-  private boxEnemy(g: Phaser.GameObjects.Graphics, { x, y }: Point) {
-    const [l, t, r, b, n] = [tileX(x) + 1, tileY(y) + 1, tileX(x) + TILE - 1, tileY(y) + TILE - 1, 12];
-    for (const [w, color] of [[6, 0x2b0a06], [3.5, 0xff5a3c]]) {
-      g.lineStyle(w, color, 1);
-      for (const [cx, dx] of [[l, n], [r, -n]]) for (const [cy, dy] of [[t, n], [b, -n]]) g.lineBetween(cx, cy, cx + dx, cy).lineBetween(cx, cy, cx, cy + dy);
+  private boxEnemy(u: Unit) {
+    const g = this.aimLayer;
+    const [x, y] = [tileX(u.x) + 1, tileY(u.y) + 1];
+    const [s, n] = [TILE - 2, 13];
+    g.fillStyle(0xff2a10, 0.12).fillRect(x, y, s, s);
+    for (const [w, color] of [[6, 0x2b0a06], [3, 0xff5a3c]]) {
+      g.lineStyle(w, color, 1).strokeRect(x, y, s, s).lineStyle(w + 2, color, 1);
+      for (const [cx, dx] of [[x, n], [x + s, -n]]) for (const [cy, dy] of [[y, n], [y + s, -n]]) g.lineBetween(cx, cy, cx + dx, cy).lineBetween(cx, cy, cx, cy + dy);
     }
+    // the whole of it can be seen, not only what the units on the next tiles leave of it
+    const view = this.views.get(u.id);
+    if (view) this.unitLayer.bringToTop(view);
   }
 
   /** Historical mode: mark where this unit really went and say what it was doing. */
