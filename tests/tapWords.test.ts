@@ -8,6 +8,7 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 describe('instructions on a touch screen', () => {
   it('speak of tapping, and leave out the keys', () => {
     expect(tapWords('Click a unit. Point at a tile, then click it.')).toBe('Tap a unit. Tap a tile, then tap it.');
+    expect(tapWords('Union must hold all (point to find)')).toBe('Union must hold all (tap to find)');
     expect(tapWords('Press End Turn (or the {endTurn} key).')).toBe('Press End Turn.');
     expect(tapWords('End Turn ({endTurn})')).toBe('End Turn');
   });

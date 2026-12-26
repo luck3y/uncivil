@@ -32,7 +32,8 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     const w = 1180;
     // a phone has the two battles on a page each, in larger letters
     const phone = button && wanted();
-    const h = phone ? 500 : 650;
+    const h = phone ? Phaser.Math.Clamp(Math.floor(((w + 24) * scene.scale.height) / scene.scale.width) - 94, 500, 780) : 650;
+    const tall = h >= 700; // a tablet has room for both on one page
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2 + 12;
     layer.setData(ROOM, { w: w + 24, h: h + 70 });
@@ -141,8 +142,8 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     if (!button) battlePage(layer);
     else {
       makeTabs(scene, layer, x + 20, y, [
-        { label: phone ? 'This one' : 'Battle', picture: 'sabers', page: (page) => battlePage(page, phone ? 'game' : 'both') },
-        ...(phone ? [{ label: 'Real one', picture: 'quill' as const, page: (page: Phaser.GameObjects.Container) => battlePage(page, 'real') }] : []),
+        { label: phone && !tall ? 'This one' : 'Battle', picture: 'sabers', page: (page) => battlePage(page, phone && !tall ? 'game' : 'both') },
+        ...(phone && !tall ? [{ label: 'Real one', picture: 'quill' as const, page: (page: Phaser.GameObjects.Container) => battlePage(page, 'real') }] : []),
         { label: 'Units', picture: 'kepi', page: (page) => drawUnits(scene, page, state, x + 28, y + 44, w - 56, h - 118, (p) => popPerson(scene, p, 301), popupOpen, veterans) },
       ]);
     }

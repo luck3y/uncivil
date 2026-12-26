@@ -3788,7 +3788,7 @@ export class BattleScene extends Phaser.Scene {
 
     const lessons = this.state.scenario.tutorial?.steps.length;
     const all = this.state.scenario.needsAll?.[0];
-    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : all ? `${SIDE_COLORS[all].name} must hold all (point to find)` : 'Objectives (point at one to find it)';
+    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : all ? `${SIDE_COLORS[all].name} must hold all ${inWords('(point to find)')}` : inWords('Objectives (point at one to find it)');
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
     const until = sc.clock ? `until turn ${sc.turnLimit} is over` : `until night after turn ${sc.turnLimit}`;
@@ -4967,7 +4967,7 @@ export class BattleScene extends Phaser.Scene {
       // a phone has it in larger letters, and so with less on it at once
       const phone = this.phone.active ? this.phone.room(1.22) : null;
       const w = Math.min(tutorial ? 760 : 1000, phone ? phone.w - 24 : Infinity);
-      const h = Math.min(tutorial ? 500 : 580, phone ? phone.h - (tutorial ? 40 : 66) : Infinity);
+      const h = Math.min(tutorial ? 500 : phone ? 760 : 580, phone ? phone.h - (tutorial ? 40 : 66) : Infinity);
       const x = (GAME_W - w) / 2;
       const y = (GAME_H - h) / 2 + (tutorial ? 0 : 20); // the tabs stand on top of it
       if (phone) layer.setData(ROOM, phone);

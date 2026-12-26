@@ -80,9 +80,9 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
         list.add(makePortrait(scene, row.person, start + px(15), mid, px(34)));
         const entry = corps.find((e) => e.command === row.command);
         const flag = entry && makeCorpsFlag(scene, end, mid, entry, 'right');
-        if (flag) list.add(flag);
+        if (flag) list.add(flag.setScale(g));
         const tx = start + px(36);
-        const most = end - tx - (flag ? flag.width + 6 : 0);
+        const most = end - tx - (flag ? flag.width * g + 6 : 0);
         const name = words(tx, mid - px(8), row.name, 15, INK, most, 'bold');
         link(name, row.person.id, 0, row.name.length);
         const stars = row.stars ? words(tx, mid + px(9), '★'.repeat(row.stars), 11, '#b07d12', most) : null;

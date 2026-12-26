@@ -4,6 +4,7 @@ const WORDS: [RegExp, string][] = [
   [/\bScroll or use\b/g, 'Pinch or use'],
   [/\b(?:Hover over|Point at|Click)\b/g, 'Tap'],
   [/\b(?:hover over|point at|click)\b/g, 'tap'],
+  [/\(point to find\)/g, '(tap to find)'],
   [/ or \{next\}/g, ''],
   [/\(\{voices\} to change\)/g, '(tap to change)'],
   [/ \((?:or the )?\{(?:back|endTurn)\}(?: key)?\)/g, ''],
