@@ -2,6 +2,7 @@
 // top holds the way back and the options, and everything to tap is about as large as a fingertip. The desktop and
 // tablets never come here.
 
+import { enlargement } from './screenSize';
 import * as Phaser from 'phaser';
 import { deskScale, phoneSize, wanted, type PhoneSize } from './phoneSize';
 import { onPhoneLayout } from './settings';
@@ -129,6 +130,6 @@ export const ROOM = 'room';
 export function fitPhone(scene: Phaser.Scene, box: Phaser.GameObjects.Container) {
   const room = box.getData(ROOM) as { w: number; h: number } | undefined;
   if (!wanted() || scene.scene.key === 'battle') return;
-  const k = room ? Math.min((scene.scale.width - 20) / room.w, (PHONE_H - 16) / room.h, 1.7) : deskScale(PHONE_H);
+  const k = room ? enlargement({ w: scene.scale.width, h: PHONE_H }, room) : deskScale(PHONE_H);
   box.setScale(k).setPosition((GAME_W / 2) * (1 - k), PHONE_H / 2 - (GAME_H / 2) * k);
 }

@@ -37,3 +37,9 @@ export function mapHeight(room: number, battles: number, zoom: number): number {
   const names = Math.ceil(battles / 2) * 78 + 20;
   return Math.round(Math.max(384, Math.min(560, (room - names) / zoom)));
 }
+
+/** How much something `w` by `h` can be enlarged on a phone's or tablet's screen, no more than 1.7 times. */
+export const enlargement = (screen: { w: number; h: number }, room: { w: number; h: number }): number => Math.min((screen.w - 20) / room.w, (screen.h - 16) / room.h, 1.7);
+
+/** Of several ways to lay something out, the one that can be drawn largest on this screen. */
+export const largest = <T extends { w: number; h: number }>(screen: { w: number; h: number }, ways: T[]): T => ways.reduce((a, b) => (enlargement(screen, b) > enlargement(screen, a) ? b : a));

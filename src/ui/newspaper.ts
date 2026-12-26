@@ -17,6 +17,7 @@ import { popPage } from './personPopup';
 import { onTap } from './touch';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneSize';
+import { largest } from './screenSize';
 import { onAction } from './controls';
 
 // spelled out one by one so that the build finds and bundles each file
@@ -153,9 +154,11 @@ const PAD = 30;
 const INK = '#26211a';
 const FAINT = '#5d5341';
 const MIDDLE = { x: GAME_W / 2, y: 324 };
-/** On a phone the buttons are beside the page, and so it can be larger. */
+/** On a phone the buttons are beside the page, and so it can be larger. On a tablet it is larger with a row of them under it. */
 const BESIDE = { w: 300, gap: 24 };
-const PHONE_MIDDLE = { x: (GAME_W - BESIDE.w - BESIDE.gap) / 2, y: GAME_H / 2 };
+const UNDER = { w: 960, h: 70, gap: 18 };
+/** The room that a note about one of the buttons takes under them. */
+const NOTE = 44;
 
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
 
@@ -308,9 +311,14 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fr
     const layer = scene.add.container(0, 0).setDepth(200);
     // a phone's screen is wider than the page; in a battle its own view darkens the sides
     const phone = onPhone();
-    const at = phone ? PHONE_MIDDLE : MIDDLE;
+    const under = UNDER.gap + UNDER.h + (extra ? NOTE : 0);
+    const way = largest({ w: scene.scale.width, h: scene.scale.height }, [
+      { w: W + BESIDE.gap + BESIDE.w + 10, h: H + 10, row: false, x: (GAME_W - BESIDE.w - BESIDE.gap) / 2, y: GAME_H / 2 },
+      { w: UNDER.w + 10, h: H + under + 10, row: true, x: GAME_W / 2, y: (GAME_H - under) / 2 },
+    ]);
+    const at = phone ? { x: way.x, y: way.y } : MIDDLE;
     if (phone) {
-      layer.setData(ROOM, { w: W + BESIDE.gap + BESIDE.w + 10, h: H + 10 });
+      layer.setData(ROOM, { w: way.w, h: way.h });
       fitPhone(scene, layer);
     }
     const wide = phone ? 400 : 0;
@@ -338,6 +346,13 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fr
       const look = (label: string) => (label === (leave ?? page.next) ? 'gold' : undefined);
       deaf = onAction(scene, 'next', onward);
       onTap(shade, onward);
+      if (phone && way.row) {
+        const each = (UNDER.w + 12) / buttons.length - 12;
+        const y = at.y + H / 2 + UNDER.gap;
+        buttons.forEach(([label, go], i) => layer.add(makeButton(scene, (GAME_W - UNDER.w) / 2 + i * (each + 12), y, each, UNDER.h, label, go, { fontSize: 19, look: look(label) })));
+        if (extra) layer.add(scene.add.text(GAME_W / 2, y + UNDER.h + NOTE / 2 + 4, extra.note, { ...lettering(16), color: '#fff8e0' }).setOrigin(0.5));
+        return;
+      }
       if (phone) {
         // from the bottom up, the one that goes on under the thumb
         const x = at.x + W / 2 + BESIDE.gap;

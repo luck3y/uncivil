@@ -79,6 +79,7 @@ here changes, change it here in the same commit.
   The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
   Closing it goes back to the same line of the same text (`linkNames`). A name that may be two people or two places stays plain. A place or a formation is a link only the first time a text names it, so that the text is not all links.
   A formation is the one of that battle and of the side that speaks. Where that doesn't settle it, numbers after the name are the links, "First Corps ([1] or [2])": lay out `withChoices(text, battle)` before `linkNames` (`src/scenario/formationNames.ts`).
+- On a phone the buttons of a newspaper are beside it, and on a tablet in a row under it: whichever lets the page be larger.
 - A newspaper comes in the first time like in an old film, in one of four ways at random (`src/ui/paperEntrances.ts`), in a second or two, with **Read more on Wikipedia** and the button onward under it. Pages come back without it.
 - Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes slowly and evenly, and lightning
   is only a sky that grows lighter. What should catch the eye uses `breathe` (`src/ui/breathe.ts`), which never goes fully dark.

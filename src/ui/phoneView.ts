@@ -14,6 +14,7 @@ import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
 import type { GameState, Side } from '../engine/types';
 import { makeCorpsFlag } from './corps';
+import { enlargement } from './screenSize';
 import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
@@ -468,7 +469,7 @@ export class PhoneView {
       o.cameraFilter = talk?.hidden.has(o) ? ALL : talk?.onMap.has(o) ? only(main) : only(this.talk);
     }
     this.overlaid = overlaid;
-    this.full.setVisible(overlaid).setZoom(sized ? Math.min((W - 20) / sized.w, (H - 16) / sized.h, 1.7) : (ENLARGED[top] ?? 1) * deskScale(H));
+    this.full.setVisible(overlaid).setZoom(sized ? enlargement({ w: W, h: H }, sized) : (ENLARGED[top] ?? 1) * deskScale(H));
     this.wings.setVisible(shaded);
     // nothing beneath takes taps meant for it
     for (const c of [main, this.chrome, this.strip, this.talk, ...Object.values(this.cards).map((k) => k.camera)]) c.inputEnabled = !overlaid;
