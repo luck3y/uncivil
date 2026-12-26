@@ -44,12 +44,14 @@ const FLEET = /\b(Squadron|Fleet|Flotilla|Navy|Monitors|Timberclads|Cottonclads|
 const SHIPS: UnitSpec['type'][] = ['gunboat', 'ironclad'];
 const REGIMENT = /\b(Regiment|Cavalry|Infantry|Zouaves|Heavy Artillery|Highlanders|Roundheads)\b/;
 
+const levelOfName = (name: string): Level | null => (/ Corps\b/.test(name) && !/Division|Army/.test(name) ? 'Corps' : /\bDivision$|\bDivision,/.test(name) ? 'Divisions' : null);
+
 function levelOfCommand(c: Command): Level {
   if (FLEET.test(c.name)) return 'Fleets and ships';
-  if (c.name.startsWith('Army of')) return 'Armies';
+  if (c.name.startsWith('Army of') || c.name === 'Cavalry, Department of the Missouri') return 'Armies';
   if (/^\S+ Brigade\b/.test(c.name)) return 'Brigades';
-  if (/ Corps\b/.test(c.name) && !/Division|Army/.test(c.name)) return 'Corps';
-  if (/\bDivision$|\bDivision,/.test(c.name) && c.stars < 4) return 'Divisions';
+  const named = levelOfName(c.name);
+  if (named && (c.stars < 4 || named === 'Corps' || c.name === 'Cavalry Division')) return named;
   if (/\bBrigade$/.test(c.name)) return 'Brigades';
   return (['Brigades', 'Divisions', 'Corps', 'Armies'] as const)[c.stars - 1];
 }
@@ -113,13 +115,48 @@ const NAMESAKES: Record<string, string[][]> = {
   'confederate:Guns of the Land Face': [['fort-fisher-1865']],
   'confederate:Guns of the Sea Face': [['fort-fisher-1865']],
 };
+/** Commands that a battle lists under another army or another name than their own, by "side:army:name", and where they belong. */
+const BELONGS: Record<string, { army: string; name: string; under?: string }> = {
+  'union:Cavalry Corps:Cavalry Corps': { army: 'Army of the Potomac', name: 'Cavalry Corps' }, // Brandy Station has no army over it
+  // Merritt's divisions came from the Valley with Sheridan in 1865, and Crook's was what the Army of the Potomac had kept
+  'union:Pursuit of Lee:Cavalry Corps': { army: 'Army of the Shenandoah', name: 'Cavalry Corps' },
+  'union:Pursuit of Lee:3rd Cavalry Division': { army: 'Army of the Shenandoah', under: 'Cavalry Corps', name: '3rd Division' },
+  'union:Army of the Shenandoah:2nd Cavalry Division': { army: 'Army of the Potomac', name: '2nd Cavalry Division' },
+  'union:Pursuit of Lee:2nd Cavalry Division': { army: 'Army of the Potomac', name: '2nd Cavalry Division' },
+  // Wilson's, at Franklin and at Nashville
+  "union:Thomas's army:Cavalry Corps": { army: 'Army of the Ohio', name: 'Cavalry Corps' },
+  'union:X and XVIII Corps:X and XVIII Corps': { army: 'Army of the James', name: 'X and XVIII Corps' }, // the Crater has no army over it
+  // Stuart's: a division until the fall of 1863, whatever it had grown to
+  'confederate:Cavalry Division:Cavalry Division': { army: 'Army of Northern Virginia', name: 'Cavalry Division' },
+  'confederate:Army of Northern Virginia:Cavalry': { army: 'Army of Northern Virginia', name: 'Cavalry Division' },
+  // the corps had no numbers yet at Antietam, and Longstreet took his own to Chickamauga
+  "confederate:Army of Northern Virginia:Longstreet's Corps": { army: 'Army of Northern Virginia', name: 'First Corps' },
+  "confederate:Army of Tennessee:Longstreet's Corps": { army: 'Army of Northern Virginia', name: 'First Corps' },
+  "confederate:Army of Northern Virginia:Jackson's Corps": { army: 'Army of Northern Virginia', name: 'Second Corps' },
+  "confederate:Army of Tennessee:Hood's old Corps": { army: 'Army of Tennessee', name: "Hood's Corps" },
+  // what was left of the Army of Tennessee, at Bentonville
+  "confederate:Army of the South:Stewart's Corps": { army: 'Army of Tennessee', name: "Stewart's Corps" },
+  "confederate:Army of the South:Lee's Corps": { army: 'Army of Tennessee', name: "Lee's Corps" },
+  "confederate:Army of the South:Cheatham's Corps": { army: 'Army of Tennessee', name: "Cheatham's Corps" },
+};
+
+/** Pieces of several armies that a battle puts under one general: what is in them stands in its own army, or in this one. */
+const LOOSE: Record<string, string> = { 'Pursuit of Lee': 'Army of the Potomac' };
+/** The name of an army that a battle only describes, or calls by another. */
+const CALLED: Record<string, string> = {
+  'the army at Nashville': "Thomas's army",
+  'XIV Corps': 'Army of the Cumberland', // officially the whole army was the XIV Corps until 1863
+  'Petersburg Defenses': 'Army of Northern Virginia',
+  'First Corps, Trans-Mississippi Army': 'Trans-Mississippi Army',
+};
+
 /** "#1" and so on for the others of a name, and nothing for the first. */
 const which = (name: string, battle: string): string => {
   const i = NAMESAKES[name]?.findIndex((l) => l.includes(battle)) ?? -1;
   return i < 0 ? '' : `#${i + 1}`;
 };
 /** The same unit under a longer name in one battle. */
-const ALSO: Record<string, string> = { "Barlow's Irish Brigade": 'Irish Brigade' };
+const ALSO: Record<string, string> = { "Barlow's Irish Brigade": 'Irish Brigade', "Miles's Irish Brigade": 'Irish Brigade', 'Black Hat Brigade': 'Iron Brigade', 'The Orphan Brigade': 'Orphan Brigade', 'USS Pittsburgh': 'USS Pittsburg', 'Harriet Lane': 'USS Harriet Lane' };
 /** "Couch's 1st Brigade", "Couch's Guns": known by its division, which may be another one under the same general later. */
 const OF_DIVISION = /'s (\d+(st|nd|rd|th) Brigade|Guns|Artillery)$/;
 
@@ -129,18 +166,23 @@ let all: Formation[] | null = null;
 export function formations(): Formation[] {
   if (all) return all;
   const byKey = new Map<string, Formation>();
-  const add = (parent: Formation | null, side: Side, level: Level, spelled: string, id: string, army: string, outing: Outing, unit: UnitSpec | null) => {
-    const name = (level === 'Corps' && corpsName(spelled, side)) || spelled;
+  const add = (parent: Formation | null, side: Side, level: Level, spelled: string, id: string, within: string, outing: Outing, unit: UnitSpec | null, command = false) => {
+    const own = !command ? undefined : BELONGS[`${side}:${within}:${spelled}`];
+    const army = own?.army ?? within;
+    const name = own?.name ?? ((level === 'Corps' && corpsName(spelled, side)) || spelled);
+    if (own) level = levelOfName(own.name) ?? level;
     // a corps or a named brigade is itself in whatever it serves; a "1st Division" only under its own corps
-    const key = (COMMON.test(bare(name)) || OF_DIVISION.test(name)) && parent ? `${parent.key} > ${id}` : level === 'Corps' ? `${side}:${corpsId(id, side, army)}` : `${side}:${id}${which(`${side}:${id}`, outing.battle.id)}`;
+    const numbered = own && level === 'Corps' && corpsName(own.name, side);
+    const key = own && !numbered && COMMON.test(name) ? `${side}:${[army, own.under, name].filter(Boolean).join(' > ')}` : own ? `${side}:${army}:${name}` : (COMMON.test(bare(name)) || OF_DIVISION.test(name)) && parent ? `${parent.key} > ${id}` : level === 'Corps' ? `${side}:${corpsId(id, side, army)}` : `${side}:${id}${which(`${side}:${id}`, outing.battle.id)}`;
     let f = byKey.get(key);
     // a division in one battle can be a single unit in another
     if (f && !unit) f.unit = null;
     if (!f) {
-      const full = COMMON.test(bare(name)) && parent ? `${name}, ${parent.level === 'Armies' || !COMMON.test(parent.name) ? parent.name : parent.full}` : name;
+      const full = own && COMMON.test(name) ? [name, own.under, army].filter(Boolean).join(', ') : COMMON.test(bare(name)) && parent ? `${name}, ${parent.level === 'Armies' || !COMMON.test(parent.name) ? parent.name : parent.full}` : name;
       byKey.set(key, (f = { key, side, level, name, full, army, outings: [], under: [], unit }));
     }
-    if (parent && parent !== f && !parent.under.includes(f)) parent.under.push(f);
+    const home = own && byKey.get(`${side}:${[army, own.under].filter(Boolean).join(' > ')}`);
+    for (const over of [parent, home]) if (over && over !== f && !over.under.includes(f)) over.under.push(f);
     const same = f.outings.find((o) => o.battle === outing.battle);
     if (!same) f.outings.push(outing);
     // two halves of one division, or a battle with two of one name
@@ -164,14 +206,33 @@ export function formations(): Formation[] {
       for (const c of list) {
         const units = everyUnit(c).flatMap((id) => specs.get(id) ?? []);
         if (!units.length) continue;
-        const within = parent ? army : c.name;
+        const called = (!parent && !army && CALLED[c.name]) || c.name;
+        const within = army || called;
+        const side = units[0].side;
+        const instead = parent ? undefined : LOOSE[c.name];
+        if (instead) {
+          const home = byKey.get(`${side}:${instead}`)!;
+          for (const id of c.units) if (specs.has(id)) addUnit(home, specs.get(id)!, instead);
+          for (const u of c.under) {
+            if (levelOfCommand(u) === 'Armies') walk([u], null, '');
+            else if (BELONGS[`${side}:${c.name}:${u.name}`]) walk([u], null, c.name);
+            else walk([u], home, instead);
+          }
+          continue;
+        }
         // a regiment by itself needs no command of the same name over it
         const own = units.length === 1 && !c.under.length && units[0].name === c.name;
         if (own) {
           addUnit(parent, units[0], within);
           continue;
         }
-        const f = add(parent, units[0].side, levelOfCommand(c), c.name, c.name, within, { battle, leader: c.leader, units }, null);
+        // "Second Corps, 1st Division": a division that is a single unit in this battle is not in itself
+        const whole = units.length === 1 && !c.under.length && levelOfCommand(c) === 'Divisions' && levelOfUnit(units[0]) === 'Divisions';
+        const f = add(parent, side, called === c.name ? levelOfCommand(c) : 'Armies', called, called, within, { battle, leader: c.leader, units }, whole ? units[0] : null, true);
+        if (whole) {
+          left.delete(units[0].id);
+          continue;
+        }
         for (const id of c.units) if (specs.has(id)) addUnit(f, specs.get(id)!, within);
         walk(c.under, f, within);
       }

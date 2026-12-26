@@ -32,6 +32,16 @@ describe('every formation of the game', () => {
     for (const f of formations()) walk(f, []);
   });
 
+  it('puts everything under an army, or a fleet, and each corps under its own', () => {
+    const under = new Set(formations().flatMap(below));
+    expect(formations().filter((f) => !under.has(f) && f.level !== 'Armies' && f.level !== 'Fleets and ships').map((f) => f.key)).toEqual([]);
+    const cavalry = formations().filter((f) => f.side === 'union' && f.name === 'Cavalry Corps');
+    expect(cavalry.map((f) => f.army).sort()).toEqual(['Army of the Ohio', 'Army of the Potomac', 'Army of the Shenandoah']);
+    for (const f of cavalry) expect(below(the(f.army, 'union')), f.full).toContain(f);
+    expect(ofLevel('Armies', null).map((f) => f.name)).not.toContain('Pursuit of Lee');
+    expect(ofLevel('Armies', null).map((f) => f.name)).not.toContain('XIV Corps');
+  });
+
   it('gives each key, and each name in one army, once', () => {
     expect(new Set(formations().map((f) => f.key)).size).toBe(formations().length);
   });

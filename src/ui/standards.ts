@@ -79,7 +79,8 @@ export function makeStandard(scene: Phaser.Scene, f: Formation, x: number, y: nu
   if (b) {
     // a white badge needs a colored flag, as the second divisions had
     if (b.division === 2) image.setTint(0x6f8fd0);
-    const g = scene.add.graphics({ x: 68, y: 41 });
+    // the middle of the cloth, which is from 22 to 77 high there, so that the whole badge is on it
+    const g = scene.add.graphics({ x: 68, y: 49 }).setScale(0.88);
     drawBadge(g, b.badge, COLORS[b.division] ?? COLORS[0]);
     c.add(g);
   }

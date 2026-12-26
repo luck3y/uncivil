@@ -4,7 +4,7 @@ import { expect, test, type Game } from './game';
 const SCREENS: [scene: string, way: string[], shows: string | RegExp][] = [
   ['select', ['Play game', 'Select battle'], /Fort Sumter/],
   ['campaigns', ['Play game', 'Campaigns'], /Army of the Potomac I\b/],
-  ['formations', ['Intel', 'Units'], /^Corps \(\d+\)$/],
+  ['formations', ['Intel', 'Units'], /^Armies \(\d+\)$/],
   ['units', ['Intel', 'Unit types'], 'Infantry'],
   ['people', ['Intel', 'People'], /^Union \(\d+\)$/],
   ['places', ['Intel', 'Places'], 'Fort Sumter'],

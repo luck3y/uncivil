@@ -22,6 +22,7 @@ import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { sideBadge } from '../ui/warMap';
 import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui/widgets';
+import { cut, plainName, wrapName } from '../ui/wrapName';
 
 const FAINT = '#6b5d42';
 const HEAD = '#8f2a1c';
@@ -41,7 +42,7 @@ interface Line {
 export class FormationsScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   /** These are kept while the game is open, so the screen comes back where it was left. */
-  private level: Level = 'Corps';
+  private level: Level = 'Armies';
   private side: Side | null = null;
   /** What is chosen in each list, from the left. */
   private path: Formation[] = [];
@@ -51,6 +52,8 @@ export class FormationsScene extends Phaser.Scene {
   private tabs!: Phaser.GameObjects.Container;
   private shown: Phaser.GameObjects.Container | null = null;
   private menu: Phaser.GameObjects.Container | null = null;
+  /** How many rows each list has room for. */
+  private room: number[] = [];
   private bars: Scrollbar[] = [];
   private box = { x: 30, y: 76, w: 1220, h: 568 };
 
@@ -203,14 +206,11 @@ export class FormationsScene extends Phaser.Scene {
     if (!list.length) return;
     const at = this.path[n] ? list.indexOf(this.path[n]) + by : 0;
     const next = Phaser.Math.Clamp(at, 0, list.length - 1);
-    const visible = this.visible();
+    const visible = this.room[n] ?? 1;
     const top = this.tops[n] ?? 0;
     this.tops[n] = next < top ? next : next >= top + visible ? next - visible + 1 : top;
     this.choose(n, list[next]);
   }
-
-  private rowH = () => (this.phone ? 64 : 43);
-  private visible = () => Math.floor((this.box.h - 28 - 26) / this.rowH());
 
   private draw() {
     this.shown?.destroy();
@@ -218,8 +218,8 @@ export class FormationsScene extends Phaser.Scene {
     const c = (this.shown = this.add.container(0, 0));
     // a list for each step, and the one below the last choice if there is anything in it
     const lists = [this.first(), ...this.path.map(below)].filter((l, i) => !i || l.length);
-    // a phone has room for two
-    const from = this.phone ? Math.max(0, lists.length - 2) : 0;
+    // there is room for three, and on a phone for two: the first ones make way, and Back brings them again
+    const from = Math.max(0, lists.length - (this.phone ? 2 : 3));
     const n = lists.length - from;
     const { x, y, w, h } = this.box;
     const gap = 8;
@@ -228,13 +228,25 @@ export class FormationsScene extends Phaser.Scene {
     for (let i = from; i < lists.length; i++) this.drawList(c, i, lists[i], x + (i - from) * (each + gap), each);
     const left = x + n * (each + gap);
     c.add(panel(this, left, y, x + w - left, h));
-    this.drawDetails(c, left, x + w - left);
+    this.drawDetails(c, left, x + w - left, from > 0);
   }
 
+  /** A line that always has the size it is given: too long, it is cut short. */
   private words(c: Phaser.GameObjects.Container, x: number, y: number, s: string, size: number, color: string, most: number, style = '') {
-    const t = this.add.text(x, y, s, { ...lettering(size, style), color }).setOrigin(0, 0.5);
-    c.add(t.setScale(Math.min(1, most / Math.max(1, t.width))));
+    const t = this.add.text(x, y, cut(s, this.fits(size, most, style)), { ...lettering(size, style), color }).setOrigin(0, 0.5);
+    c.add(t);
     return t;
+  }
+
+  private ruler = document.createElement('canvas').getContext('2d')!;
+
+  /** Whether words of this size are no wider than `most`. */
+  private fits(size: number, most: number, style = '') {
+    const l = lettering(size, style);
+    return (s: string) => {
+      this.ruler.font = `${l.fontStyle} ${l.fontSize} ${l.fontFamily}`;
+      return this.ruler.measureText(s).width <= most;
+    };
   }
 
   private over(c: Phaser.GameObjects.Container, x: number, w: number) {
@@ -245,13 +257,33 @@ export class FormationsScene extends Phaser.Scene {
   private drawList(c: Phaser.GameObjects.Container, n: number, list: Formation[], x: number, w: number) {
     const { y, h } = this.box;
     const big = !!this.phone;
-    const rowH = this.rowH();
-    const visible = this.visible();
     c.add(panel(this, x, y, w, h));
+    // every first line has one size, and every line under it a smaller one. The rows of a list are as high as its longest name needs
+    const [size, small, sizeH, smallH] = big ? [21, 17, 26, 21] : [15, 12, 19, 15];
+    const pic = big ? 40 : 28;
+    const twins = new Map<string, number>();
+    if (!n) for (const f of list) twins.set(f.full, (twins.get(f.full) ?? 0) + 1);
+    const lay = (bar: number) => {
+      const most = w - 24 - bar - pic - 34; // up to the "›"
+      const [fits, fitsSmall] = [this.fits(size, most, 'bold'), this.fits(small, most)];
+      const names = list.map((f) => {
+        const name = wrapName(n ? f.name : f.full, fits, fitsSmall);
+        // three armies had a I Corps
+        return (twins.get(f.full) ?? 0) > 1 && f.army !== f.name && !name.more.length ? { ...name, more: wrapName(f.army, fitsSmall, fitsSmall, 1) } : name;
+      }).map(({ first, more }) => ({ first, more: Array.isArray(more) ? more : [more.first, ...more.more] }));
+      const lines = names.reduce((k, name) => Math.max(k, name.more.length), 0) + 1;
+      const rowH = sizeH + lines * smallH + (big ? 12 : 8);
+      return { most, names, rowH, visible: Math.floor((h - 54) / rowH) };
+    };
+    let laid = lay(0);
+    const width = list.length > laid.visible ? (big ? 52 : 40) : 0;
+    if (width) laid = lay(width);
+    const { most, names, rowH, visible } = laid;
+    const before = this.room[n] ?? visible;
+    this.room[n] = visible;
     const parent = n ? this.path[n - 1] : null;
     this.words(c, x + 16, y + 23, parent ? `In ${parent.name}` : `${this.level} (${list.length})`, big ? 19 : 15, HEAD, w - 32, 'bold');
     if (!list.length) this.words(c, x + 16, y + 60, 'Nothing fits that.', big ? 20 : 16, FAINT, w - 32);
-    const width = list.length > visible ? (big ? 52 : 40) : 0;
     const rows = this.add.container(0, 0);
     c.add(rows);
     const show = (top: number) => {
@@ -266,23 +298,31 @@ export class FormationsScene extends Phaser.Scene {
         onTap(back, () => this.choose(n, f));
         rows.add(back);
         const mid = ry + rowH / 2 - 1;
-        const pic = big ? 40 : 28;
         rows.add(f.unit ? makeUnitIcon(this, f.unit as Unit, x + 18 + pic / 2, mid, pic) : sideBadge(this, x + 18 + pic / 2, mid, f.side, big ? 28 : 20));
         const tx = x + 26 + pic;
         const deeper = below(f).length > 0;
-        const most = x + 12 + rw - tx - (deeper ? 20 : 6);
-        this.words(rows, tx, mid - (big ? 12 : 8), n ? f.name : f.full, big ? 21 : 15, INK, most, 'bold');
+        const { first, more } = names[top + i];
         const leaders = leadersOf(f);
-        // three armies had a I Corps
-        const twin = !n && f.army !== f.name && list.some((o) => o !== f && o.full === f.full);
-        this.words(rows, tx, mid + (big ? 13 : 9), twin ? `${f.army} · ${leaders[0].name}` : leaders.length > 1 ? `${leaders[0].name} and ${leaders.length - 1} more` : leaders[0].name, big ? 17 : 12, FAINT, most);
+        const leader = plainName(leaders[0].name) + (leaders.length > 1 ? ` and ${leaders.length - 1} more` : '');
+        let ly = mid - (sizeH + (more.length + 1) * smallH) / 2 + sizeH / 2;
+        this.words(rows, tx, ly, first, size, INK, most, 'bold');
+        ly += (sizeH + smallH) / 2;
+        for (const line of more) {
+          this.words(rows, tx, ly, line, small, INK, most);
+          ly += smallH;
+        }
+        this.words(rows, tx, ly, leader, small, FAINT, most);
         if (deeper) rows.add(this.add.text(x + 8 + rw, mid, '›', { ...lettering(big ? 28 : 20, 'bold'), color: FAINT }).setOrigin(1, 0.5));
       });
     };
     const bar = makeScrollbar(this, x + w - (big ? 48 : 42), y + 38, h - 52, { total: list.length, visible, drag: w, onScroll: show, paused: () => !!this.menu || popupOpen() || !this.over(c, x, w) });
     c.add(bar);
     this.bars.push(bar);
-    const top = Phaser.Math.Clamp(this.tops[n] ?? 0, 0, Math.max(0, list.length - visible));
+    // with less room than before, the chosen one must not drop out of sight
+    const at = this.path[n] ? list.indexOf(this.path[n]) : -1;
+    let top = this.tops[n] ?? 0;
+    if (at >= top + visible && at < top + before) top = at - visible + 1;
+    top = Phaser.Math.Clamp(top, 0, Math.max(0, list.length - visible));
     bar.scrollTo(top);
     show(top);
   }
@@ -324,7 +364,7 @@ export class FormationsScene extends Phaser.Scene {
     return out;
   }
 
-  private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number) {
+  private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number, hidden: boolean) {
     const { y, h } = this.box;
     const big = !!this.phone;
     const f = this.path.at(-1);
@@ -335,31 +375,38 @@ export class FormationsScene extends Phaser.Scene {
       return;
     }
     let top = y + 18;
-    // a phone shows only the last lists, so it needs a way to the others
-    if (big && this.path.length > 1) {
-      c.add(makeButton(this, x + w - 130, top, 110, 56, 'Back', () => this.later(() => this.goUp()), { fontSize: 21 }));
+    const backW = 110;
+    if (hidden) {
+      c.add(makeButton(this, big ? x + w - 20 - backW : 200, big ? top : GAME_H - 64, backW, big ? 56 : 46, 'Back', () => this.later(() => this.goUp()), { fontSize: big ? 21 : 18 }));
     }
     const flag = makeStandard(this, f, left - 4, top, 1);
     if (flag) c.add(flag);
     const tx = left + (flag ? STANDARD.w + 12 : 0);
-    const most = x + w - 20 - tx - (big && this.path.length > 1 ? 120 : 0);
-    const title = this.add.text(tx, top, f.full, { ...lettering(big ? 26 : 20, 'bold'), color: SIDE_COLORS[f.side].css }).setWordWrapWidth(most);
-    for (const size of [18, 16, 14, 12]) if (title.height > 56) title.setFontSize(lettering(size).fontSize);
-    c.add(title);
+    const most = x + w - 20 - tx - (hidden && big ? backW + 10 : 0);
+    // the same sizes for every name, as in the lists: large, and small for what is wrapped
+    const [large, less, largeH, lessH] = big ? [26, 19, 32, 24] : [20, 14, 25, 18];
+    const { first: named, more } = wrapName(f.full, this.fits(large, most, 'bold'), this.fits(less, most));
+    this.words(c, tx, top + largeH / 2, named, large, SIDE_COLORS[f.side].css, most, 'bold');
+    more.forEach((line, i) => this.words(c, tx, top + largeH + (i + 0.5) * lessH, line, less, SIDE_COLORS[f.side].css, most));
+    let under = top + largeH + more.length * lessH;
     const kind = f.unit ? UNIT_STATS[f.unit.type].label : f.level === 'Corps' ? 'Corps' : f.level === 'Armies' ? 'Army' : f.level === 'Fleets and ships' ? 'Fleet' : f.level.slice(0, -1);
-    this.words(c, tx, top + title.height + 12, `${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, big ? 18 : 13, FAINT, most);
+    const about = wrapName(`${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, this.fits(big ? 18 : 13, most), this.fits(big ? 18 : 13, most));
+    for (const line of [about.first, ...about.more]) {
+      this.words(c, tx, under + 9, line, big ? 18 : 13, FAINT, most);
+      under += big ? 22 : 17;
+    }
     // its commander's face, or the first of them
     const first = leadersOf(f)[0];
     const who = personNamed(first.battle, f.side, first.name);
     if (who) {
       const size = 44;
-      const py = top + title.height + 24 + size / 2;
+      const py = under + 5 + size / 2;
       const face = makePortrait(this, who.character, tx + size / 2, py, size);
       c.add(face);
       const name = this.words(c, tx + size + 8, py, who.character.name, big ? 20 : 15, INK, most - size - 8, 'bold');
-      linkWords(this, c, name, 0, who.character.name.length, `link to ${who.character.id}`, () => popPerson(this, who));
+      linkWords(this, c, name, 0, name.text.length, `link to ${who.character.id}`, () => popPerson(this, who));
     }
-    top += Math.max(STANDARD.h, title.height + 24 + (who ? 46 : 0)) + 10;
+    top += Math.max(STANDARD.h, under - top + (who ? 52 : 0)) + 10;
     c.add(this.add.rectangle(left, top - 4, w - 40, 1, 0x8b7d5a).setOrigin(0));
 
     // the rest in lines of one height, so that it can scroll
