@@ -3,7 +3,7 @@
 
 import { UNIT_STATS } from './data';
 import type { End } from './lookahead';
-import { armyLeft, hasFallen, canRout, comingArrivals, contestHolder, fights, inLine, manhattan, shareLeft, strength } from './rules';
+import { armyLeft, hasFallen, canRout, comingArrivals, contestHolder, fights, inLine, manhattan, shareLeft, strength, wholePercent } from './rules';
 import type { GameState, Side } from './types';
 
 const SIDES: Side[] = ['union', 'confederate'];
@@ -58,7 +58,7 @@ export function why(state: GameState, ends: readonly End[] | null): string[] {
   const out = [`${ends?.length ? played([...ends]) : 'So far this goes only by what is on the field.'}\n`];
   out.push(
     SIDES.map((s) => {
-      const left = Math.round(100 * shareLeft(state, s));
+      const left = wholePercent(shareLeft(state, s));
       return `${ARMY[s]} army: ${left}% left${sc.annihilation ? '' : `, breaks below ${Math.round(sc.routThreshold[s] * 100)}%`}.`;
     }).join('\n'),
   );

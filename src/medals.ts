@@ -4,6 +4,7 @@ import { own } from './profiles';
 import type { BattleRecord } from './campaign';
 import { campaignOf, campaigns, finishedAs, nextBattle, standing, type Campaign } from './campaign';
 import { battlesFor, PLANS } from './scenario/campaigns';
+import { wholePercent } from './engine/rules';
 import type { Side } from './engine/types';
 import { BATTLES, TUTORIAL } from './scenario/index';
 
@@ -98,7 +99,7 @@ export const goalsFor = (battle: string, side: Side, annihilation = false): [num
   battle === TUTORIAL.id ? null : annihilation ? ANNIHILATION_GOALS : GOALS[battle]?.[side] ?? [25, 35];
 
 /** Percent of the army still standing at the end. */
-const percentLeft = (r: BattleRecord, side: Side) => (r.left ? Math.floor(r.left[side] * 100 + 1e-6) : undefined);
+const percentLeft = (r: BattleRecord, side: Side) => (r.left ? wholePercent(r.left[side]) : undefined);
 
 function score(battle: string, side: Side, r: BattleRecord, annihilation: boolean): Win {
   const goals = goalsFor(battle, side, annihilation);

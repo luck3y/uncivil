@@ -1,6 +1,7 @@
 // What stands on the front pages, without drawing them: newspaper.ts prints them.
 
 import type { BattleRecord } from '../campaign';
+import { wholePercent } from '../engine/rules';
 import type { Scenario, Side } from '../engine/types';
 import { planOf } from '../scenario/campaigns';
 import { BATTLES, findBattle } from '../scenario/index';
@@ -48,7 +49,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
   const report = reason === 'lesson' ? undefined : papers.won?.[winner];
   if (report) {
     const name = SIDE_COLORS[loser].name;
-    const percent = (s: Side) => `${Math.round(100 * (left?.[s] ?? 0))}%`;
+    const percent = (s: Side) => `${wholePercent(left?.[s] ?? 0)}%`;
     const taken = r.detail?.endsWith(' has fallen.') ? r.detail.replace(' has fallen.', '') : 'the objective';
     const struck = sc.flagship && r.detail === sc.flagship.lost;
     const how = {

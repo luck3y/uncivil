@@ -167,6 +167,7 @@ here changes, change it here in the same commit.
 - On a card and in a list, the word that tells a name from the others is large, and what many have in common is small under it: "Mississippi" over "Army of the", "II Corps" over "1st Division" (`tellName`). The armies are in alphabetical order by that word. In running text and in the details the name is whole.
 - People, places and units lead to each other: a person's card to the units they led, a place's page to the armies at each of its battles, and a unit's text to its people and places. From a battle or a story their pages open as cards over it, without the way to the Units screen, which would leave it behind.
 - The words on a page (a person's, a place's, a formation's) are as large as they can be without a scrollbar, and only a long page gets the least size and scrolls.
+- The share of an army that is left is rounded down wherever it is shown (`wholePercent`), as the medals count it.
 - A number of men is never made up: "approx" for a count, "perhaps" for an estimate, a range where the sources differ, or "unknown". A flag is a formation's own only where its pattern is known.
 - Rows of one list have one letter size, never shrunk to fit. What is too long wraps, at its first comma if it has one, and all wrapped lines have one smaller size (`src/ui/wrapName.ts`).
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.

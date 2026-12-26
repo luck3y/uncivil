@@ -4,7 +4,7 @@ import { sfx } from '../audio/sfx';
 import { getAdvanced, watchRules } from '../ui/settings';
 import { battlesOf, calendarNote, campaignEdge, campaignOf, campaignRule, careersIn, endCampaign, getCampaign, inMarch, lastFought, lockedBy, marching, nextPlan, planSide, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, setCampaignRule, theaterOf, standing, veteransIn, victories, warSoFar, warStep, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName, STAR_GIVES } from '../engine/veterans';
-import { changesGame, OPEN_RULES } from '../engine/rules';
+import { changesGame, OPEN_RULES, wholePercent } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf, WAR, WAR_ORDER } from '../scenario/campaigns';
 import { comingSoon } from '../scenario/openPlans';
@@ -721,7 +721,7 @@ export class CampaignScene extends Phaser.Scene {
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], head, GREY, 'bold');
     if (c.side) this.text(starX, 184, 'Stars', head, GREY, 'bold').setOrigin(0.5);
     const rule = this.add.graphics().lineStyle(1.5, 0x8a97bd, 1);
-    const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
+    const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${wholePercent(v)}%`);
     // a row for each battle of the campaign, as far as there is room; fewer, and higher, for a finger
     const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 : 12);
     const right = battles.length > shown ? x + w - 56 : x + w - 24; // the scrollbar is beyond

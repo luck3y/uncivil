@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import { divide, HIT_SHARE, menFielded, menLost, REAL, realShare, sourcesOf, type RealLoss } from '../engine/casualties';
-import { armyLeft } from '../engine/rules';
+import { armyLeft, wholePercent } from '../engine/rules';
 import type { VeteranNews } from '../campaign';
 import type { GameState, Side } from '../engine/types';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
@@ -82,7 +82,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         top += Math.max(20, text(col(0), top, inTime(howItEnded(res, state.turn, SIDE_COLORS[res.winner].name)), 19, INK, w - 48 - names).height) + 7 * g;
       }
       // of the strength that came onto the field: what was lost, beside what is still standing
-      const share = (s: Side) => `${Math.round((100 * state.losses[s].hp) / Math.max(1, state.losses[s].hp + armyLeft(state, s).left))}%`;
+      const share = (s: Side) => `${100 - wholePercent(1 - state.losses[s].hp / Math.max(1, state.losses[s].hp + armyLeft(state, s).left))}%`;
       row('Health lost', { union: share('union'), confederate: share('confederate') });
       row('Units destroyed', { union: n(state.losses.union.units), confederate: n(state.losses.confederate.units) });
       const lost = (s: Side) => menLost(state, s);

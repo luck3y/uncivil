@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState, unpackState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom, wholePercent } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { guardTarget } from '../src/engine/targets';
@@ -837,5 +837,11 @@ describe('stunning by artillery', () => {
     expect(foe.shaken).toBeUndefined();
     expect([foe.moved, foe.acted]).toEqual([false, false]);
     expect(canCounter(s, foot, foot, foe)).toBe(true);
+  });
+});
+
+describe('the share of an army that is left, in percent', () => {
+  it('is rounded down, so that it never shows more than a medal counts', () => {
+    expect([0.7199, 0.72, 0.29, 0.1999, 1, 0].map(wholePercent)).toEqual([71, 72, 29, 19, 100, 0]);
   });
 });

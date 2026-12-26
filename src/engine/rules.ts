@@ -1041,6 +1041,9 @@ export function shareLeft(state: GameState, side: Side): number {
   return of ? left / of : 0;
 }
 
+/** That share in percent, as it is shown everywhere: always rounded down, so that nobody reads 72% and misses the star for 72%, or 20% with an army that has broken. */
+export const wholePercent = (share: number): number => Math.floor(share * 100 + 1e-6);
+
 /** Whose the contested place is: whoever stands on it, or failing that has more strength within 2 tiles of it. */
 export function contestHolder(state: GameState): Side | null {
   const c = state.scenario.contest;

@@ -71,6 +71,7 @@ import {
   awaitsOrders,
   holdOut,
   shareLeft,
+  wholePercent,
   targetsFrom,
   terrainAt,
   unitAt,
@@ -4097,7 +4098,7 @@ export class BattleScene extends Phaser.Scene {
         marks = true;
         for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
       }
-      lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
+      lines.push(`${SIDE_COLORS[side].name} ${wholePercent(frac)}%`);
     });
     this.barText.setText(lines.join('\n'));
     this.tellBreak?.();
@@ -5667,7 +5668,7 @@ export class BattleScene extends Phaser.Scene {
         .map((c) => surname(c.name));
     const who = beaten.map((side) => generals(side)[0] ?? `the ${SIDE_COLORS[side].name} army`);
     const armies = beaten.map((s) => `the ${SIDE_COLORS[s].name} army`).join(' or ');
-    const percent = (s: Side) => `${Math.round(100 * shareLeft(this.state, s))}%`;
+    const percent = (s: Side) => `${wholePercent(shareLeft(this.state, s))}%`;
     const papers = PAPERS[sc.id];
     await Promise.all([loadPicture(this, CRAB_PRINT), loadPictures(this, sc.id)]);
     const dateline = `${papers?.place ?? sc.title}, ${sc.date}`;
