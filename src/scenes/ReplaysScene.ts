@@ -280,7 +280,7 @@ export class ReplaysScene extends Phaser.Scene {
       };
       for (const u of end.units) mark(u.side, tx + (u.x + 0.5) * TILE * k, top + (u.y + 0.5) * TILE * k);
       const ky = top + sc.height * TILE * k + (phone ? 20 : 18);
-      const key = { ...lettering(phone ? 19 : 14), color: FAINT };
+      const key = { ...lettering(phone ? 19 : 16), color: FAINT };
       const a = this.add.text(tx, ky, 'At the end:', key).setOrigin(0, 0.5);
       mark('union', tx + a.width + 18, ky);
       const b = this.add.text(tx + a.width + 32, ky, 'Union', key).setOrigin(0, 0.5);
@@ -293,7 +293,7 @@ export class ReplaysScene extends Phaser.Scene {
     const text = (s: string, size: number, color = INK, style = '', space = 10) => {
       words.push({ t: this.add.text(tx, top, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw), size, space });
     };
-    const [large, plain, small] = phone ? [28, 21, 19] : [26, 17, 15];
+    const [large, plain, small] = phone ? [28, 21, 19] : [28, 20, 18];
     text(outcome(r), large, r.result ? SIDE_COLORS[r.result.winner].css : FAINT, 'bold', 4);
     text(r.result ? `${SIDE_COLORS[r.result.winner].name} victory on turn ${r.turn}. ${inTime(r.result.detail)}` : `It stopped on turn ${r.turn}.`, plain);
     if (end) {

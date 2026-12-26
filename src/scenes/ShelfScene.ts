@@ -41,7 +41,7 @@ interface Layout {
   /** Pictures of places in a row. */
   placeCols: number;
 }
-const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 182, left: 48, top: 88, k: 1, tuneW: 1140, tuneH: 68, tuneRows: 8, placeCols: 5 };
+const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 180, left: 48, top: 88, k: 1, tuneW: 1140, tuneH: 68, tuneRows: 8, placeCols: 5 };
 /** As many portraits to a row as the phone is wide enough for, a little larger. */
 function phoneLayout(phone: PhoneScreen): Layout {
   const w = phone.w - 100;
@@ -284,7 +284,7 @@ class ShelfScene extends Phaser.Scene {
     const { left, top, tuneW, tuneH, tuneRows } = this.at;
     const big = !!this.phone;
     const [bw, bh] = big ? [140, 76] : [96, 42]; // the Play button
-    const [y1, y2, s1, s2] = big ? [14, 54, 26, 19] : [8, 34, 20, 15];
+    const [y1, y2, s1, s2] = big ? [14, 54, 26, 19] : [7, 34, 21, 17];
     tunes.slice(this.tuneRow, this.tuneRow + tuneRows).forEach((t, n) => {
       const y = top + n * tuneH;
       const on = t.id === now;
@@ -294,10 +294,12 @@ class ShelfScene extends Phaser.Scene {
       }
       const seconds = Math.round(tuneLength(t));
       const where = t === CRAB_TUNE ? 'The giant crab' : t === BREVET_TUNE ? "Chamberlain's page" : (t.heard ?? WHERE[t.where ?? 'battle']) + (t.side ? `  ·  ${SIDE_COLORS[t.side].name}` : '');
+      const note = this.add.text(left + bw + 30, y + y2, t.note, { ...lettering(s2), color: FAINT });
+      note.setScale(Math.min(1, (tuneW - bw - 120) / note.width));
       grid.add([
         makeButton(this, left + 10, y + 9, bw, bh, on ? 'Stop' : 'Play', () => (on ? music.stop() : music.playChosen([...every.slice(every.indexOf(t)), ...every.slice(0, every.indexOf(t))])), { look: on ? 'gold' : 'cream', fontSize: big ? 24 : 17 }),
         this.add.text(left + bw + 30, y + y1, t.title, { ...lettering(s1, 'bold'), color: INK }),
-        this.add.text(left + bw + 30, y + y2, t.note, { ...lettering(s2), color: FAINT }),
+        note,
         this.add.text(left + tuneW - 20, y + y1, where, { ...lettering(big ? 21 : 17, 'bold'), color: INK }).setOrigin(1, 0),
         this.add.text(left + tuneW - 20, y + y2, `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, { ...lettering(s2), color: FAINT }).setOrigin(1, 0),
       ]);
@@ -333,7 +335,7 @@ class ShelfScene extends Phaser.Scene {
       const y = top + Math.floor(i / cols) * cellH;
       const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55 * k, y + 1, 110 * k, 138 * k).setVisible(false);
       const name = this.add
-        .text(x, y + 143 * k, p.character.name, { ...lettering(this.phone ? 17 : 13, 'bold'), color: INK, align: 'center' })
+        .text(x, y + 143 * k, p.character.name, { ...lettering(this.phone ? 17 : 15, 'bold'), color: INK, align: 'center' })
         .setOrigin(0.5, 0)
         .setWordWrapWidth(this.phone ? 0 : cellW - 6);
       if (this.phone) name.setScale(Math.min(1, (cellW - 8) / name.width));

@@ -162,6 +162,7 @@ import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { heldBy } from '../ui/goalLine';
+import { shownLines } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
 import { PhoneView, type Deed } from '../ui/phoneView';
 import { strikeTip } from '../ui/strikeTip';
@@ -3577,8 +3578,8 @@ export class BattleScene extends Phaser.Scene {
     this.unitHead = this.add.container(0, 0);
     this.headKey = '';
     this.lossLine = this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK });
-    this.buildLog(x + 16, MAP_Y + INFO_END + 26, w - 32);
+    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 4, '', { ...lettering(12), color: INK });
+    this.buildLog(x + 16, MAP_Y + INFO_END + 20, w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     this.endMark = this.add.graphics().setVisible(false);
     this.endMark.lineStyle(4, 0xffd84a, 1).strokeRect(x + 12, GAME_H - 72, w - 142, 50);
@@ -4511,7 +4512,7 @@ export class BattleScene extends Phaser.Scene {
   private logLines = () => this.logWrapped.flatMap((m) => m.lines);
 
   private drawLog() {
-    this.logText.setText(this.logLines().slice(this.logTop, this.logTop + this.logRoom).join('\n'));
+    this.logText.setText(shownLines(this.logWrapped.map((m) => m.lines), this.logTop, this.logRoom).join('\n'));
   }
 
   /** Take in what is new in the log. It shows the end, unless the player has scrolled back: then it stays there until the other side moves. */
