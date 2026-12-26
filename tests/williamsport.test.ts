@@ -115,9 +115,8 @@ it('a ferry takes one unit, not engineers, and has to come back; the computer bu
   expect([leavesMap(again, at('c')), leavesMap(again, at('eng'))]).toEqual([true, false]);
 });
 
-// set aside while the balance starts over (TODO.md): without the hidden correction of its strength the army gets away 8 times in 9
-it.skip('an army that leaves its trenches at once and runs for the ferry does not get away', () => {
-  // it loses about two in three (32 of 48 when measured, three in four before the computer chose its targets by targets.ts)
+it('an army that leaves its trenches at once and runs for the ferry mostly does not get away', () => {
+  // it gets away in 21 of 49 games, and in 35 of 49 if it holds the ridge
   const winners = Array.from({ length: 9 }, (_, i) => run(1200 + i).result?.winner);
   expect(winners.filter((w) => w === 'union').length).toBeGreaterThanOrEqual(5);
 }, 60000);
