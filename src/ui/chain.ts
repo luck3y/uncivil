@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import type { GameState, Point, Unit } from '../engine/types';
-import { barWidth, clearLine, marksFor, starsFrom, type NameAt } from './chainMarks';
+import { barWidth, bodyOf, clearLine, marksFor, starsFrom, type NameAt } from './chainMarks';
 import { tileX, tileY } from './draw';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
@@ -31,7 +31,7 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
 
   const right = MAP_X + state.scenario.width * TILE;
   const bottom = MAP_Y + state.scenario.height * TILE;
-  const taken: NameAt[] = [];
+  const taken: NameAt[] = bodyOf(middle(at).x, middle(at).y);
   const busy = [at, ...state.units.filter((u) => u.id !== unit.id)];
   for (const m of [...marks].sort((p, q) => q.stars - p.stars || Number(q.over) - Number(p.over))) {
     const { x, y } = middle(m);
@@ -67,9 +67,10 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
       .text(0, 0, m.names.join(', '), { ...lettering(13, 'bold'), color: SIDE_COLORS[unit.side].css })
       .setOrigin(0.5)
       .setStroke('#fff8e0', 4);
-    // above the stars, or wherever nearby is clear of the other names; under stars at the feet, never over the faces
+    // above the stars, or wherever nearby is clear of the other names and of the chosen unit; under stars at the feet, never over the faces;
+    // and at the commander's own feet if there is no such place
     const tx = Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 2, right - t.width / 2 - 2);
-    const spots = (from > 0 ? [sy + 16, y + 59, y + 73] : [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59]).filter((v) => v > MAP_Y + 8 && v < bottom - 6);
+    const spots = (from > 0 ? [sy + 16, y + 59, y + 73] : [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59, ...(m.onUnit ? [y + 10] : [])]).filter((v) => v > MAP_Y + 8 && v < bottom - 6);
     const ty = clearLine(tx, t.width, spots, taken);
     taken.push({ x: tx, y: ty, w: t.width });
     layer.add(t.setPosition(tx, ty));

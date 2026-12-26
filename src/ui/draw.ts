@@ -4,6 +4,7 @@ import * as Phaser from 'phaser';
 import { displayHp, type Arrival } from '../engine/rules';
 import type { GameState, Side, Unit } from '../engine/types';
 import { makeCorpsFlag } from './corps';
+import { barsOf } from './digits';
 import { turnGray } from './gray';
 import { addSideTag, counterImage, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
@@ -342,14 +343,12 @@ export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.Game
 /** A unit's strength on a dark plate at the middle of the bottom of its tile, the same in every style. */
 function addStrength(scene: Phaser.Scene, c: Phaser.GameObjects.Container, hp: number) {
   const b = scene.add.graphics();
-  b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(-6.5, 7, 13, 15, 3);
-  b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(-6.5, 7, 13, 15, 3);
+  const { bars, w } = barsOf(hp);
+  b.fillStyle(0x1a1a1a, 0.9).fillRoundedRect(-w / 2 - 3, 7, w + 6, 15, 3);
+  b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(-w / 2 - 3, 7, w + 6, 15, 3);
+  b.fillStyle(0xffffff, 1);
+  for (const [x, y, bw, bh] of bars) b.fillRect(x - w / 2, y + 9.5, bw, bh);
   c.add(b);
-  c.add(
-    scene.add
-      .text(0, 14.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
-      .setOrigin(0.5),
-  );
 }
 
 function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Phaser.GameObjects.Container {

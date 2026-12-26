@@ -128,6 +128,9 @@ export interface NameAt { x: number; y: number; w: number }
 /** From one line of names to the next. */
 const LINE = 14;
 
+/** The room that the chosen unit takes, with its middle at (x, y), from its hat to the star at its feet: no name goes over it. */
+export const bodyOf = (x: number, y: number): NameAt[] => [-16, -2, 12, 26].map((d) => ({ x, y: y + d, w: TILE - 4 }));
+
 /** The first of the heights `spots` at which a name of width `w`, with its middle at `x`, is clear of those there already, or the first of all if none is. */
 export const clearLine = (x: number, w: number, spots: number[], taken: NameAt[]): number =>
   spots.find((y) => !taken.some((n) => Math.abs(n.y - y) < LINE && Math.abs(n.x - x) < (n.w + w) / 2)) ?? spots[0];

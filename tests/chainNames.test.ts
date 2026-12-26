@@ -1,11 +1,18 @@
 import { expect, test } from 'vitest';
-import { clearLine, starsFrom } from '../src/ui/chainMarks';
+import { bodyOf, clearLine, starsFrom } from '../src/ui/chainMarks';
 
 test('the names of commanders side by side go on lines of their own', () => {
   const hooker = { x: 100, y: 31, w: 44 };
   expect(clearLine(56, 70, [31, 45, 59], [hooker])).toBe(45); // the very next line is clear
   expect(clearLine(56, 70, [31, 45, 59], [hooker, { x: 60, y: 45, w: 40 }])).toBe(59);
   expect(clearLine(20, 40, [31, 45, 59], [hooker])).toBe(31); // far enough to the side
+});
+
+test('no name goes over the chosen unit', () => {
+  const [x, y] = [100, 96]; // it stands right under its commander, who is at 52
+  const spots = [83, 97, 111, 62];
+  expect(clearLine(x, 44, spots, bodyOf(x, y))).toBe(62); // at the commander's own feet
+  expect(clearLine(x + 60, 44, spots, bodyOf(x, y))).toBe(83); // one tile over there is room
 });
 
 test('a name with nowhere clear to go stays by its commander', () => {

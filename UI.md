@@ -118,6 +118,7 @@ here changes, change it here in the same commit.
   box. Pointing at one, or tapping it, draws the line as far as what is in the way.
 - A click on an enemy that the chosen unit can't attack now says why over it, such as **Too close to fire at** (`src/ui/whyNot.ts`), and the unit
   stays chosen. It stands on a navy plate clear of the figure. Words over the map never run off its edge (`inSight` in `src/ui/mapView.ts`).
+- A commander's name never covers the chosen unit.
 - The commanders' stars and lines are shown while a unit is being looked at, and go away when its orders open.
 - As the turn comes, each unit that was hit shows what it lost until an order is given. The **Lost** mark of one that is gone fades away in
   8 seconds, since an enemy may stand there now.
@@ -143,7 +144,7 @@ here changes, change it here in the same commit.
   those that have acted. Letters and strength keep their colors. The chosen unit has no pin.
 - The names of places on the map are larger on a tablet, and larger still on a phone. They keep clear of the soldiers, of each other and of the arrows for those still to come (`src/ui/mapNames.ts`).
 - Fog is a pale veil and banks that drift slowly with the battle's wind (`src/ui/fog.ts`). The thick ones lie under the units, and only a faint layer passes over them, so that figures, numbers and marks stay easy to read.
-- **A unit's strength is at the middle of the bottom of its tile,** the one place that no neighbor's ! reaches, with its veteran stars over it. An objective's badge stands higher than the ! of a unit there.
+- **A unit's strength is at the middle of the bottom of its tile,** the one place that no neighbor's ! reaches, with its veteran stars over it. Its digits are drawn as bars (`src/ui/digits.ts`): in the pixel lettering an 8 looks like a 0 there. An objective's badge stands higher than the ! of a unit there.
 - What a unit loses or wins back stands over it for a second on a navy plate. The box that says what an attack would do goes away as soon as it is ordered. The two losses of an attack stand beside each other (`sideBySide` in `src/ui/mapView.ts`).
 - While dialog points out a place, only the name over its ring is shown, not the one on the map as well.
 - Choosing Attack on a map that is zoomed in brings every target into view.

@@ -2788,11 +2788,10 @@ export class BattleScene extends Phaser.Scene {
     help.raise();
     this.phone.reveal({ x: Math.min(tileX(d.x), mx - 34), y: my - 6, w: Math.max(tileX(d.x) + TILE, mx + w + 34) - Math.min(tileX(d.x), mx - 34), h: items.length * (h + 4) + 34 });
     if (UNIT_STATS[u.type].indirect && UNIT_STATS[u.type].maxRange && moved) {
-      this.menu.add(
-        this.add
-          .text(mx, my + items.length * (h + 4) + 2, `${UNIT_STATS[u.type].label} cannot move\nand fire in one turn`, { ...lettering(12), color: '#fffdf0' })
-          .setStroke('#000', 3),
-      );
+      const note = this.add.text(mx + w / 2, my + items.length * (h + 4) + 7, `${UNIT_STATS[u.type].label} cannot move\nand fire in one turn`, { ...lettering(12), color: INK, align: 'center' }).setOrigin(0.5, 0);
+      const plate = this.add.graphics().fillStyle(0xfffdf0, 1).lineStyle(2, 0x101c44, 1);
+      plate.fillRoundedRect(note.x - note.width / 2 - 9, note.y - 5, note.width + 18, note.height + 10, 6).strokeRoundedRect(note.x - note.width / 2 - 9, note.y - 5, note.width + 18, note.height + 10, 6);
+      this.menu.add([plate, note]);
     }
     this.refreshInfo(); // the panel is about the unit that gets the order
   }
