@@ -2,6 +2,40 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.16.24
+
+- Units no longer carry a U or a C. To have the letters back, use Colors and UI assistance in the options.
+
+## 0.16.23
+
+- On a computer, the mouse wheel zooms the map up to twice its size, and a drag moves it.
+
+## 0.16.18
+
+- A gold ! marks each unit that still waits for orders, and units that have acted turn gray.
+
+## 0.16.9
+
+- Dialog voices can be turned off. The dialog stays on the screen.
+- Every kind of unit has its orders in the same order.
+
+## 0.16.7
+
+- An enemy in range that a unit cannot hit says "blocked", and the cover in the way is marked.
+
+## 0.16.6
+
+- A place that a battle is fought over until dark is marked on the map with a box and a flag.
+- At Malvern Hill the Union sharpshooters start at full strength in the Crew house, and the Confederate guns go forward with the main attack.
+
+## 0.16.3
+
+- The way of a march, and how many turns it takes, is shown before you order it.
+
+## 0.16.0
+
+- A new main menu, with buttons and boxes to match on every screen.
+
 ## 0.15.0
 
 - Terrain style, in the options under Army style, has fourteen new looks for the battlefields: Realistic, Cartoon, Comic book, Calm, Board game, Handheld, Storybook, Newspaper, Haunted, Living room, Sea floor, Staff map, Bricks and Candy land. Cartoon is the default, and the original ground is still there.

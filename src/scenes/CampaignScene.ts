@@ -755,8 +755,8 @@ export class CampaignScene extends Phaser.Scene {
     this.text(GAME_W / 2, y + 18, this.phone ? notes.join(' ') : [notes.slice(0, 2).join(' '), notes.slice(2).join(' ')].join('\n'), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     if (this.phone || soFar) return; // they are in its top bar
     const after = goesOnWith(c);
-    if (inMarch(c.plan) || (after && after !== c.plan && !lockedBy(after))) makeButton(this, GAME_W / 2 - 230, GAME_H - 64, 360, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
+    if (inMarch(c.plan) || (after && after !== c.plan && !lockedBy(after))) makeButton(this, 562, GAME_H - 64, 294, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the real one ended', () => this.showEnding(), { fontSize: 17 });
-    this.startOverButton(GAME_W - 468);
+    this.startOverButton(GAME_W - 412, 130);
   }
 }

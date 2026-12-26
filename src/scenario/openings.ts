@@ -58,7 +58,7 @@ export const OPENINGS: Record<string, Shot[]> = {
   'potomac-2': [
     { place: 'road', text: 'After Second Bull Run the army walks back to Washington in the rain. President Lincoln gives it to General George McClellan again, because the men will still cheer for him.', columns: [foot('union', 1, 6, ['union-ambulance', null])], with: ['rain'] },
     { place: 'valley', text: 'In September 1862 General Lee\'s army crosses the Potomac into Maryland. The bands play "Maryland, My Maryland". Maryland mostly stays indoors.', columns: [foot('confederate', -1, 10)] },
-    { place: 'road', text: 'In a field near Frederick, three cigars will soon be lying in the grass. Wrapped around them are General Lee\'s orders for his whole army.', columns: [horse('confederate', -1, 3)] },
+    { place: 'road', text: 'Near Frederick, Maryland, a Union soldier finds three cigars in the grass, wrapped in a lost copy of General Lee\'s orders. They show that Lee has split up his army. If General McClellan is quick, he can beat it one piece at a time.', columns: [stand(60, 30, 'union-infantry', 'union-infantry'), horse('union', 1, 1)] },
   ],
   'tennessee-2': [
     { place: 'bluff', text: 'Only one stretch of the Mississippi is left to the Confederacy, and from high up on its bluffs Vicksburg looks down on all of it.', columns: [boats('union', -1, 'ironclad', 'ironclad')], with: ['guns'] },
