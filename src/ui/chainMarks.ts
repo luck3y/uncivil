@@ -134,9 +134,9 @@ export const clearLine = (x: number, w: number, spots: number[], taken: NameAt[]
 
 /**
  * How far from the middle of a unit's tile the bar with its commander's stars goes: on the hats, so that the faces can be seen; at the feet if another
- * unit stands in the tile above; and on its own top edge if there is one below as well.
+ * unit stands in the tile above, or in the top row, where they would be on the bar over the map; and on its own top edge if there is one below as well.
  */
 export function starsFrom(p: Point, busy: Point[], height: number): number {
   const free = (y: number) => !busy.some((u) => u.x === p.x && u.y === y);
-  return free(p.y - 1) ? -37 : p.y + 1 < height && free(p.y + 1) ? 27 : -23;
+  return p.y > 0 && free(p.y - 1) ? -37 : p.y + 1 < height && free(p.y + 1) ? 27 : -23;
 }

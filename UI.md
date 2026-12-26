@@ -110,7 +110,7 @@ here changes, change it here in the same commit.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.
 - While a unit's orders are up, the enemies it can attack from there stay marked, and a click or tap on one takes aim at it, as Attack does.
 - The chosen unit stands on a gold tile in a thick frame. Its commanders have thin ones, with their stars on their hats, or at
-  their feet where another unit stands behind them, and not over the faces.
+  their feet where another unit stands behind them or in the map's top row, and not over the faces or the top bar.
 - With a unit chosen that fires at a distance, the enemies in range that cover keeps it from hitting say **blocked**, and the cover has a dashed
   box. Pointing at one, or tapping it, draws the line as far as what is in the way.
 - A click on an enemy that the chosen unit can't attack now says why over it, such as **Too close to fire at** (`src/ui/whyNot.ts`), and the unit

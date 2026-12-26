@@ -19,4 +19,7 @@ test("a commander's stars go on the hats, at the feet where a unit stands behind
   expect(starsFrom(p, [p, above], 10)).toBe(27);
   expect(starsFrom(p, [p, above, below], 10)).toBe(-23);
   expect(starsFrom(p, [p, above], 6)).toBe(-23); // no room under the last row
+  const top = { x: p.x, y: 0 };
+  expect(starsFrom(top, [top], 10)).toBe(27); // not over the bar above the map
+  expect(starsFrom(top, [top, { x: p.x, y: 1 }], 10)).toBe(-23);
 });

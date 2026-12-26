@@ -45,7 +45,7 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
     // stars on a dark bar, clear of the faces if it can be
     const w = barWidth(m.stars);
     const from = m.onUnit ? starsFrom(m, busy, state.scenario.height) : 0;
-    const sy = m.onUnit ? Math.max(MAP_Y - 13, y + from) : Math.max(MAP_Y + 8, y);
+    const sy = m.onUnit ? Math.max(MAP_Y + 2, y + from) : Math.max(MAP_Y + 8, y);
     const bar = scene.add.graphics();
     if (m.off) {
       // not on the field: an arrowhead beside the stars, out over the edge of the map
@@ -67,9 +67,9 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
       .text(0, 0, m.names.join(', '), { ...lettering(13, 'bold'), color: SIDE_COLORS[unit.side].css })
       .setOrigin(0.5)
       .setStroke('#fff8e0', 4);
-    // above the stars, or wherever nearby is clear of the other names
+    // above the stars, or wherever nearby is clear of the other names; under stars at the feet, never over the faces
     const tx = Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 2, right - t.width / 2 - 2);
-    const spots = [from > 0 ? sy + 16 : sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59].filter((v) => v > MAP_Y + 8 && v < bottom - 6);
+    const spots = (from > 0 ? [sy + 16, y + 59, y + 73] : [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59]).filter((v) => v > MAP_Y + 8 && v < bottom - 6);
     const ty = clearLine(tx, t.width, spots, taken);
     taken.push({ x: tx, y: ty, w: t.width });
     layer.add(t.setPosition(tx, ty));
