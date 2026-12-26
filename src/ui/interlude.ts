@@ -244,7 +244,7 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     const below = up + h * grown + 10;
     const bw = phone ? 270 : 226;
     const sizes = phone ? [33, 31, 29, 27] : [21, 20, 19, 18, 17];
-    const words = scene.add.text(left + 26, below + (phone ? 10 : 14), '', { ...lettering(sizes[0]), color: INK, lineSpacing: phone ? -2 : 1 }).setWordWrapWidth(right - left - bw - (phone ? 220 : 78));
+    const words = scene.add.text(left + 26, below + (phone ? 10 : 14), '', { ...lettering(sizes[0]), color: INK, lineSpacing: phone ? -2 : 1 });
     const buttons = scene.add.container(0, 0);
     let links: Phaser.GameObjects.Container | null = null;
     layer.add([art, panel(scene, left, below, right - left, 112), words, buttons]);
@@ -265,14 +265,15 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
       update = made.update;
       update(0, 0);
       pictures.add(stage);
-      words.setText(withChoices(shots[shot].text, null)).setAlpha(0);
+      const end = shot === shots.length - 1;
+      // the last has no Skip beside its button, and room for larger words
+      words.setWordWrapWidth(right - left - bw - (phone && !end ? 220 : 78)).setText(withChoices(shots[shot].text, null)).setAlpha(0);
       for (const size of sizes) if (words.setFontSize(size).height <= 90) break;
       links?.destroy();
       layer.add((links = scene.add.container(0, 0).setAlpha(0)));
       linkNames(scene, links, words, null, openCard);
       scene.tweens.add({ targets: [words, links], alpha: 1, duration: 500 });
       buttons.removeAll(true);
-      const end = shot === shots.length - 1;
       if (phone) {
         buttons.add(makeButton(scene, right - bw - 16, below + 16, bw, 80, end ? last : 'Next', next, { look: 'gold', fontSize: 25 }));
         if (!end) buttons.add(makeButton(scene, right - bw - 146, below + 16, 120, 80, 'Skip', finish, { fontSize: 22 }));
