@@ -6,6 +6,7 @@ import { liveCrabs } from '../engine/crab';
 import { strength } from '../engine/rules';
 import type { GameState } from '../engine/types';
 import { CRAB_KEY, CRAB_POSE } from './crab';
+import { getSideLetters } from './settings';
 import { lettering, SIDE_COLORS } from './theme';
 
 /** Barnacles and seaweed: eight cells of 32 pixels, four of barnacles, two of hanging weed, then two of growing weed. */
@@ -105,7 +106,7 @@ export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: numb
     front.clear().fillStyle(0xffffff, 0.14).fillRect(0, 0, split, 4).fillStyle(0x000000, 0.22).fillRect(0, h - 5, w, 5);
     front.fillStyle(0xfff8e0, 0.9).fillRect(w / 2 - 1, -2, 2, 6).fillRect(w / 2 - 1, h - 4, 2, 6); // even
     front.fillStyle(0x101c44, 1).fillRect(split - 2, 0, 4, h);
-    letters.forEach((l, i) => l.setPosition(split + 46, h * (i ? 0.75 : 0.25)).setVisible(rest > 100).setScale(0.9));
+    letters.forEach((l, i) => l.setPosition(split + 46, h * (i ? 0.75 : 0.25)).setVisible(rest > 100 && getSideLetters()).setScale(0.9));
     crab?.setX(Phaser.Math.Clamp(split, 30, w - 30));
     const pct = Math.round(shown * 100);
     const n = liveCrabs(state()).length;

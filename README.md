@@ -267,10 +267,12 @@ You never need to tell colours apart to know whose unit is whose, in any style:
 
 | | Union | Confederate |
 | --- | --- | --- |
-| Letter tag | U | C |
+| Badge on flagpoles and the campaign map | Square | Round |
 | Figures | Face west | Face east |
 | Objective flag | Plain | Swallow-tailed |
 | Colour | Blue | Red |
+
+**Label units with Union(U) or Confederate(C)**, in the options under **Colors and UI assistance**, also puts a letter on every unit, flagpole and badge. It is off by default.
 
 Enemy ranges and attack targets are striped as well as red. The tiles you can move to are plain blue.
 
@@ -279,7 +281,7 @@ The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on th
 ## Options
 
 The **Options** button is on the main menu, and top right in battle. **Dialog**, **Historical** and
-**Colors** each open a submenu beside it (on a phone, the options are on pages instead).
+**Colors and UI assistance** each open a submenu beside it (on a phone, the options are on pages instead).
 
 At the top are separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
@@ -433,7 +435,7 @@ the network for the page first, so an installed game updates in the same way. Th
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait**, **Guard** or **Cancel** (a unit that captures goes on by itself at the end of each turn, until the place is taken or you give it another order. **Guard** keeps the unit there turn after turn, with a G on the map, and at the end of each turn it attacks an enemy in range, the one it hurts most; it is not counted among the units still to act until you give it another order. Engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). While these are up, the enemies in range stay marked: click one to take aim at it. Hover over the (i) beside a button to see what it does.
 - A gold **star** at a unit's head means that the objective is about it: it has to get away, or to be kept safe. Point at a line of the objective in the side panel to make its units, or the way out, glow on the map. The flag beside a place shows who holds it now, and the last line counts the turns: to **hold out** if you win when they are over, or the **time to win** if you don't.
-- Each objective has a box around it in the color of the side that holds it, blue or red, and a **flagpole** beside it with that side's flag and a letter on top: a square U for Union, a round C for Confederate. The flag slides down as the place is taken, and back up if it is saved; when it falls, the new owner's flag goes up.
+- Each objective has a box around it in the color of the side that holds it, blue or red, and a **flagpole** beside it with that side's flag and a badge on top: square for Union, round for Confederate, with a star, or with the side's letter if you turn the letters on. The flag slides down as the place is taken, and back up if it is saved; when it falls, the new owner's flag goes up.
 - A gold **!** stands on the upper left corner of each of your units that still waits for orders, and those that have acted turn gray until the turn is over. Pointing at any unit boxes it in yellow.
 - **Marching orders:** with a unit selected, point at a tile beyond its blue range. White boxes show how far it gets this turn, and dotted boxes show the rest of the way, each day numbered with the turn it should arrive. Click the tile and choose **March**: the unit goes as far as it can now, then marches on by itself each time you press End Turn, until it gets there. To choose the way yourself, click a place and then **Go via here**, as many times as you like, before clicking where the march ends; Esc takes back the last place. Infantry sent to an objective, or by way of one, stops to capture it and then marches on. Marching units don't hold up End Turn. Select one to see its route again; the side panel says how many turns it has left. Giving it any other order cancels the march. It halts, with a **Halt!** over it, as soon as enemy soldiers come within 3 tiles, or if the way is blocked or the enemy holds the ground ahead, and is then yours to command again.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
@@ -453,7 +455,7 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Click a unit** to see its corps and division in the side panel, with a small picture of what kind of unit it is. Stars on the map mark its commanders: one for a brigade, two for a division, three for a corps and four for an army. Gold lines run up the chain of command, and white ones lead to the other division commanders of the corps. Generals are shown with one of their own units, which is a guess. One who has no unit on the field is marked at the edge of the map behind the army, with an arrow pointing off it and a broken line.
 - **During dialog**, the speaker's units are outlined in gold and the listener's in white. Commanders with no units on the map get a small portrait with an arrow toward where they are, at the edge if they are beyond it. Places they mention glow in orange.
 - **Point at an objective** in the side panel to make it glow on the map.
-- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due. Click it to keep them there, then click a ghost to examine it like any other unit.
+- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape and color show the side (square for Union, round for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due. Click it to keep them there, then click a ghost to examine it like any other unit.
 
 - **The Camp Courier** comes in after each battle, spinning, off the press, out of the dark or through an iris, to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
 

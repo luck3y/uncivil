@@ -11,6 +11,7 @@ import { enlarge, phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScre
 import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
+import { sideBadge } from '../ui/warMap';
 import { makeButton, markButton, makeScrollbar, panel, plaque } from '../ui/widgets';
 import { startOrAsk } from '../ui/giveUp';
 import { onAction, type Heard } from '../ui/controls';
@@ -213,11 +214,11 @@ export class AchievementsScene extends Phaser.Scene {
       this.go({ plan: plan.id });
     });
     const line = (at: number, text: string, size: number, style = '') => this.add.text(x + 10, y + h * at, text, { ...lettering(size, style), color: style ? INK : FAINT }).setOrigin(0, 0.5);
-    // both sides have a Far West
-    const whose = this.side === 'all' && plan.side ? (plan.side === 'union' ? 'U · ' : 'C · ') : '';
-    const lines = [line(0.3, whose + plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id, this.side), this.side), phone ? 22 : 15)];
-    for (const l of lines) l.setScale(Math.min(1, (w - 16) / l.width));
-    return [box, ...lines];
+    // both sides have a Far West, and an army named for Tennessee
+    const badge = this.side === 'all' && plan.side ? [sideBadge(this, x + w - (phone ? 20 : 14), y + h * 0.3, plan.side, phone ? 22 : 14)] : [];
+    const lines = [line(0.3, plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id, this.side), this.side), phone ? 22 : 15)];
+    for (const l of lines) l.setScale(Math.min(1, (w - 16 - (badge.length ? (phone ? 28 : 20) : 0)) / l.width));
+    return [box, ...lines, ...badge];
   }
 
   /** The medals of the campaign picked, in rows that scroll when there are too many. */

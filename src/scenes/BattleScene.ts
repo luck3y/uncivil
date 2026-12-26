@@ -126,7 +126,7 @@ import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { shake } from '../ui/shake';
-import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, nextVoice, voiceChoices, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, unitLook, setDialogVoice } from '../ui/settings';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, nextVoice, voiceChoices, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSideLetters, getSkipDialog, getSkipNotes, getTypeDialog, unitLook, setDialogVoice } from '../ui/settings';
 import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, chargeOf, isLeaderless } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
@@ -2252,7 +2252,7 @@ export class BattleScene extends Phaser.Scene {
       headline: () => {
         const s = this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
-        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r, i) => heldBy(r.text.replace(FLAG_GAP, ' '), this.state.objectives[i].owner)), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
+        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r, i) => heldBy(r.text.replace(FLAG_GAP, ' '), this.state.objectives[i].owner, getSideLetters())), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
         return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
       },
       canEndTurn: () => this.canEndTurn(),

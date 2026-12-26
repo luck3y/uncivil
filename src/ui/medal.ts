@@ -5,6 +5,7 @@ import type { Side } from '../engine/types';
 import { WAR } from '../scenario/campaigns';
 import { TUTORIAL } from '../scenario/index';
 import { makeSideFlag } from './flags';
+import { getSideLetters } from './settings';
 import { lettering, SIDE_COLORS } from './theme';
 
 const SHEET = new URL('../assets/medals/medals.png', import.meta.url).href;
@@ -70,8 +71,9 @@ export function makeCampaignMedal(scene: Phaser.Scene, plan: string, side: Side,
   return c;
 }
 
-/** Marks a medal as won with a side: its flag, and under it the side's letter, in a square for the Union and a circle for the Confederacy. 30 wide, its top left corner at (x, y). */
+/** Marks a medal as won with a side: its flag, and if the letters are on, under it the side's letter, in a square for the Union and a circle for the Confederacy. 30 wide, its top left corner at (x, y). */
 export function makeSideMark(scene: Phaser.Scene, side: Side, x: number, y: number): Phaser.GameObjects.Container {
+  if (!getSideLetters()) return scene.add.container(Math.round(x), Math.round(y), [makeSideFlag(scene, side, 0, 0)]);
   const g = scene.add.graphics().fillStyle(SIDE_COLORS[side].main, 1).lineStyle(2, 0x1b1712, 1);
   if (side === 'union') g.fillRect(6, 28, 18, 18).strokeRect(6, 28, 18, 18);
   else g.fillCircle(15, 37, 10).strokeCircle(15, 37, 10);

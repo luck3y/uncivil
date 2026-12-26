@@ -188,7 +188,8 @@ test('the labels on units take the colors that the player gives them, in the mid
   await game.press('To battle');
   await game.ready();
   await game.press('Options');
-  await game.press('Colors');
+  await game.press('Colors and UI assistance');
+  await game.press(/^Label units with/);
   await game.press('Choose colors');
   const box = game.page.getByRole('dialog', { name: 'Unit label colors' });
   await box.getByLabel('Your units: Confederate: Scurry', { exact: true }).fill('#12ab34');
@@ -206,9 +207,29 @@ test('the labels on units take the colors that the player gives them, in the mid
   await expect.poll(() => colors(enemy)).toContain(0xfedcba);
 });
 
+test('the units have letters for their sides only while the option is on', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Confederacy');
+  await game.press('To battle');
+  await game.ready();
+  const letters = () => game.battle((b) => {
+    const { views } = b as unknown as { views: Map<string, Phaser.GameObjects.Container>};
+    const words = (o: Phaser.GameObjects.GameObject): string[] => [...((o as Phaser.GameObjects.Text).type === 'Text' ? [(o as Phaser.GameObjects.Text).text] : []), ...((o as Phaser.GameObjects.Container).list ?? []).flatMap(words)];
+    return [...views.values(), (b as unknown as { markLayer: Phaser.GameObjects.Container }).markLayer].flatMap(words).filter((t) => t === 'U' || t === 'C').length;
+  });
+  expect(await letters()).toBe(0);
+  await game.press('Options');
+  await game.press('Colors and UI assistance');
+  await game.press(/^Label units with/);
+  const units = await game.battle((b) => b.state.units.length);
+  await expect.poll(letters).toBe(units);
+  await game.press(/^Label units with/);
+  await expect.poll(letters).toBe(0);
+});
+
 test('a click on a window over the game does nothing in the game behind it', async ({ game }) => {
   await game.press('Options');
-  await game.press('Colors');
+  await game.press('Colors and UI assistance');
   for (const [button, name] of [['Choose colors', 'Unit label colors'], ['Choose keys', 'Controls']]) {
     const spot = await game.press(button);
     const box = game.page.getByRole('dialog', { name });

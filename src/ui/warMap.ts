@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
 import { BATTLE_PLACES } from '../scenario/where';
+import { getSideLetters } from './settings';
 import { lettering, INK } from './theme';
 import { makeButton } from './widgets';
 import { COUNTRY, REGIONS, type RegionId } from './regions';
@@ -57,12 +58,13 @@ const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union:
 const SEA = 0x5b8b9d;
 const EDGE = 0x101c44;
 
-/** Who won, by more than a color: a square with a U, or a circle with a C. */
+/** Who won, by more than a color: a square for the Union or a circle for the Confederacy, with a U or a C if the player has the letters on. */
 export function sideBadge(scene: Phaser.Scene, x: number, y: number, side: Side, size = 15): Phaser.GameObjects.Container {
   const g = scene.add.graphics().fillStyle(FILL[side], 1).lineStyle(1.5, 0xfff8e0, 1);
   const h = size / 2;
   if (side === 'union') g.fillRect(-h, -h, size, size).strokeRect(-h, -h, size, size);
   else g.fillCircle(0, 0, h + 0.5).strokeCircle(0, 0, h + 0.5);
+  if (!getSideLetters()) return scene.add.container(x, y, [g]);
   const letter = scene.add.text(0, 0, side === 'union' ? 'U' : 'C', { ...lettering(Math.max(10, size - 3), 'bold'), color: '#fff8e0' }).setOrigin(0.5);
   return scene.add.container(x, y, [g, letter]);
 }

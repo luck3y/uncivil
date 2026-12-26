@@ -5,6 +5,7 @@ import type { Side } from '../engine/types';
 import { drawObjectiveBox, drawObjectiveFlag, tileX, tileY } from './draw';
 import { inkOn, labelColor } from './labelColors';
 import { keepApart } from './sheets';
+import { getSideLetters } from './settings';
 import { MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 const SHEET = 'flags';
@@ -71,7 +72,8 @@ export interface ShownFlag {
 const BADGE_DEPTH = 5.2;
 
 /**
- * A square U or a round C on top of each pole, so that nobody needs to tell blue from red to see who holds a place, or a star if nobody does.
+ * A square on top of each pole for the Union or a circle for the Confederacy, so that nobody needs to tell blue from red to see who holds a place.
+ * It has a star, or the side's letter if the player has those on.
  * Its gold rim tells it from the letters of the units.
  */
 function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
@@ -89,7 +91,7 @@ function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
         else g.fillCircle(x, y, r + 0.5);
       }
       letters[i] ??= scene.add.text(0, 0, '', { fontFamily: 'Arial, sans-serif', fontSize: '12px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setDepth(BADGE_DEPTH);
-      letters[i].setText(!f.owner ? '★' : f.owner === 'union' ? 'U' : 'C').setColor(inkOn(own)).setPosition(x, y);
+      letters[i].setText(!f.owner || !getSideLetters() ? '★' : f.owner === 'union' ? 'U' : 'C').setColor(inkOn(own)).setPosition(x, y);
     });
   };
 }

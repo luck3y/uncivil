@@ -17,9 +17,11 @@ import {
   getSkipNotes,
   getBalanceTest,
   getScreenShake,
+  getSideLetters,
   getTurnSpeed,
   getTimeFormat,
   setScreenShake,
+  setSideLetters,
   setTurnSpeed,
   setTimeFormat,
   type TurnSpeed,
@@ -175,6 +177,7 @@ const TIME_CHOICES: [TimeFormat, string][] = [['24', '24H'], ['12', '12H']];
 const DIALOG_STYLES: [boolean, string][] = [[true, 'Typewriter'], [false, 'Instant']];
 
 /** What each option does, shown when the pointer is over its (i) icon. */
+const LETTERS = 'Label units with Union(U) or Confederate(C)';
 const HELP: Record<string, string> = {
   Music: 'Tick to play music (or press {music}), and slide to set how loud it plays.',
   Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press {sounds}), and slide to set how loud they are.',
@@ -191,7 +194,8 @@ const HELP: Record<string, string> = {
   'Phone layout': 'Shows the menus and battles in the way made for phones: large buttons, a map that fills the screen, to drag and pinch, and details that slide up from the bottom. Off shows everything as on a computer.',
   'Color filter': 'For colorblind players: changes the colors of the whole game so that they are easier to tell apart, the two sides above all. Try them out with the list open. If a filter is too much, lower its strength. Videos of replays are made without it.',
   Controls: 'Your own keys for everything that has one.',
-  'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
+  [LETTERS]: 'Puts a letter on every unit, flagpole and badge: U for the Union, C for the Confederacy. It helps if you find the two sides hard to tell apart.',
+  'Label colors': 'Your own colors for the labels that tell units apart: the badge of the side, and the flags of the corps, for your units and for the enemy.',
   Difficulty: 'How hard the units hit. Easy: the computer\'s do 5% less damage and yours 2% more. Normal: all do the same. Hard: the computer\'s do 3% more. On Normal and Hard the computer also has its units attack together, and thinks of what you could do next. It counts from the next hit, and not in the tutorial, with two players or when the computer plays itself.',
   'Computer turns': 'How fast the computer\'s units move and fight. Fast: three times as fast. Instant: at once and without a sound; the battle log tells what they did. What is said still waits for you, and the tutorial and replays are not changed.',
   'Time format': 'How times of day are shown, everywhere in the game. 24H: 17:30. 12H: 5:30 PM.',
@@ -394,7 +398,9 @@ function optionRows(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, he
   const right = x + w;
   const label = (cy: number, text: string) => {
     if (HELP[text]) help.info(x + INFO_X, cy, HELP[text], 'left', INFO_X + 10);
-    return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+    const t = scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+    if (t.width > INFO_X - 38) t.setFontSize(13).setWordWrapWidth(INFO_X - 38); // on two lines
+    return t;
   };
   const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
 
@@ -535,6 +541,10 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     };
   });
   const refresh = () => redraws.forEach((r) => r());
+  const letters = (on: boolean) => {
+    setSideLetters(on);
+    battle?.refresh();
+  };
 
   addSwitch(at.shake, 'Screen shake', getScreenShake, setScreenShake);
   if (phone) addSwitch(at.phone, 'Phone layout', phoneLayout, setPhoneLayout);
@@ -604,8 +614,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     rows.addSwitch(row(0), 'Historical mode', getHistorical, setHistorical);
     rows.addSwitch(row(1), 'Skip historical notes', getSkipNotes, setSkipNotes);
   });
-  submenu(at.colors, 'Colors', 2, (rows, row, sub, subX) => {
-    rows.buttonRow(row(1), 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
+  submenu(at.colors, 'Colors and UI assistance', 3, (rows, row, sub, subX) => {
+    rows.addSwitch(row(1), LETTERS, getSideLetters, letters);
+    rows.buttonRow(row(2), 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
     sub.add(rows.label(row(0), 'Color filter'));
     addColorChoice(scene, sub, subX + sliderX, row(0) - 13, w - sliderX - 28, 26); // its list lies over the rest
   });
@@ -727,6 +738,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   /** A name on the left of a row, with the (i) after it. */
   const label = (cy: number, name: string, text = HELP[name], from = left, max = 290, alpha = 1) => {
     const t = scene.add.text(from, cy, name, { ...lettering(23, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(alpha);
+    if (t.width > max * 1.4) t.setFontSize(20).setWordWrapWidth(max); // on two lines
     t.setScale(Math.min(1, max / t.width));
     page.add(t);
     if (!text) return;
@@ -815,7 +827,6 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         sampleSpeech();
         battle?.refresh();
       });
-      flip(row(4), 'Screen shake', getScreenShake, setScreenShake); // here for want of room on the page of the game
     },
     Dialog: () => {
       flip(row(0), 'Auto dialog', getAutoDialog, (on) => {
@@ -841,10 +852,6 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       flip(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
       flip(row(4), 'Historical mode', getHistorical, setHistorical);
       flip(row(5), 'Skip historical notes', getSkipNotes, setSkipNotes);
-      words(row(6), 'Time format', TIME_CHOICES, getTimeFormat, (f) => {
-        setTimeFormat(f);
-        battle?.refresh();
-      }); // here for want of room on the page of the game
     },
     Game: () => {
       words(row(0), 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
@@ -866,17 +873,29 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         });
       };
       page.add(makeButton(scene, control, row(3) - 28, right - control, 56, TERRAIN_NAMES[getTerrainStyle()], chooseTerrain, { fontSize: 19 }));
-      label(row(4), 'Color filter');
-      label(row(5), 'Label colors');
-      page.add(makeButton(scene, control, row(5) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
-      flip(row(6), 'Phone layout', phoneLayout, (on) => {
+      words(row(4), 'Time format', TIME_CHOICES, getTimeFormat, (f) => {
+        setTimeFormat(f);
+        battle?.refresh();
+      });
+      flip(row(5), 'Phone layout', phoneLayout, (on) => {
         // these options go with the layout they are made for, once this tap is done with them
         window.setTimeout(() => {
           close();
           setPhoneLayout(on);
         });
       });
-      addColorChoice(scene, page, control, row(4) - 28, right - control, 56, 1.45); // last, for its list lies over the rest
+    },
+    // and what helps with telling things apart: "Colors and UI assistance" on a computer
+    Colors: () => {
+      label(row(0), 'Color filter');
+      flip(row(1), LETTERS, getSideLetters, (on) => {
+        setSideLetters(on);
+        battle?.refresh();
+      });
+      label(row(2), 'Label colors');
+      page.add(makeButton(scene, control, row(2) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
+      flip(row(3), 'Screen shake', getScreenShake, setScreenShake);
+      addColorChoice(scene, page, control, row(0) - 28, right - control, 56, 1.45); // last, for its list lies over the rest
     },
     Rules: () => {
       const { campaign } = ruleSections(fixed);
@@ -920,9 +939,10 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   };
 
   const rowsOn: Record<PhonePage, () => number> = {
-    Sound: () => 5,
-    Dialog: () => 7,
-    Game: () => 7,
+    Sound: () => 4,
+    Dialog: () => 6,
+    Game: () => 6,
+    Colors: () => 4,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
     Extras: () => (battle ? 4 : 3),
   };
@@ -942,7 +962,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     layer.add(page);
     pages[which]();
     tabs.removeAll(true);
-    names.forEach((n, i) => tabs.add(makeButton(scene, 90 + i * 180, 9, 172, 68, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 23 })));
+    names.forEach((n, i) => tabs.add(makeButton(scene, 90 + i * 152, 9, 144, 68, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 23 })));
     tabs.add(makeButton(scene, 1010, 9, 180, 68, 'Close', close, { look: 'blue', fontSize: 23, picture: 'back' }));
   };
   show(first);
@@ -950,5 +970,5 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
 }
 
 /** The pages of a phone's options, and the one that was open last. */
-type PhonePage = 'Sound' | 'Dialog' | 'Game' | 'Rules' | 'Extras';
+type PhonePage = 'Sound' | 'Dialog' | 'Game' | 'Colors' | 'Rules' | 'Extras';
 let phonePage: PhonePage = 'Sound';

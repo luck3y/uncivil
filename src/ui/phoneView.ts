@@ -17,7 +17,7 @@ import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
-import { onPhoneLayout } from './settings';
+import { getSideLetters, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
 import { leastMove, mostOf } from './turnView';
 import { inWords } from './touch';
@@ -537,7 +537,7 @@ export class PhoneView {
     const room = W - this.right - 14 - x;
     if (this.goalSaid !== `${goal} ${room}`) {
       this.goalSaid = `${goal} ${room}`;
-      if (this.aim.setText(goal).width > room) this.aim.setText(shortGoal(goal));
+      if (this.aim.setText(goal).width > room) this.aim.setText(shortGoal(goal, getSideLetters()));
     }
     for (const t of [this.title, this.aim]) t.setX(x).setScale(Math.min(1, room / Math.max(1, t.width)));
 

@@ -16,7 +16,7 @@ here changes, change it here in the same commit.
 - **Button colors mean something:** gold is the one most players want next, or the tab that is open; cream is an ordinary one; blue
   and red belong to the Union and the Confederacy, and blue also to a second kind of action, such as loading a file. At most one gold button on a
   screen, besides tabs. Red is also for what can't be undone, such as deleting a profile.
-- **Never by color alone.** Some players are colorblind. Sides are also a square with a U and a circle with a C, a
+- **Never by color alone.** Some players are colorblind. Sides are also a square and a circle, and figures that face west or east. The letters U and C are an option, off by default. A
   condition also has a mark or a word, and yes and no are a check mark and an X.
 - Pictures are pixel art, drawn sharp and not smoothed. A paper or picture lies straight, because a tilt blurs its pixels.
 - Icons are big enough to recognize. If it takes knowing what it is to see it, it is too small.
@@ -89,7 +89,7 @@ here changes, change it here in the same commit.
 ## Campaigns
 
 - The map shows the battles fought and those that can be fought next. A battle that was fought has the stars it earned over it, and says the real
-  number when it is pointed at. Who won it is a letter in a square or a circle as well as a color.
+  number when it is pointed at. Who won it is a square or a circle as well as a color.
 - The description pane has the story, then **Conditions and Weather**, which must match what the battle does.
 - A battle that ended otherwise than the real one says so afterwards, and what really happened. It is not repeated in the description of the next one.
 - Only what is open can be chosen. What is still to come is in gray.
@@ -109,7 +109,7 @@ here changes, change it here in the same commit.
 - As the turn comes, each unit that was hit shows what it lost until an order is given. The **Lost** mark of one that is gone fades away in
   8 seconds, since an enemy may stand there now.
 - A place that a battle is fought over until dark (Malvern Hill's crest) is marked on the map like an objective: a box, and a pole with its
-  holder's flag and letter. While nobody holds it the box is gold, the pole bare, and a star stands for the letter. The letter has a gold rim
+  holder's flag and a badge with a star, or the holder's letter if the player has those on. While nobody holds it the box is gold and the pole bare. The badge has a gold rim
   and is drawn over the units: they crowd round such a place until the rest of the marker is hidden.
 - The objective says who has to do what and by when. Turns left are **hold out** if time is on the player's side and
   **time to win** if not. Units and places it is about have a gold star or a dotted outline on the map.

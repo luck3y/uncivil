@@ -70,8 +70,17 @@ export function setUnitMotion(on: boolean) {
   keep('unitMotion', on);
 }
 
+/** Whether units, flagpoles and badges have a letter for their side: U for the Union, C for the Confederacy. */
+let sideLetters = false;
+export const getSideLetters = (): boolean => sideLetters;
+
+export function setSideLetters(on: boolean) {
+  sideLetters = on;
+  keep('sideLetters', on);
+}
+
 /** All that the look of the units on the map depends on. */
-export const unitLook = (): string => `${unitStyle} ${unitMotion}`;
+export const unitLook = (): string => `${unitStyle} ${unitMotion} ${sideLetters}`;
 
 const USUAL_GROUND: TerrainStyle = 'cartoon';
 let terrainStyle: TerrainStyle = USUAL_GROUND;
@@ -391,6 +400,7 @@ export function reloadOptions() {
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
   unitStyle = UNIT_STYLES.find((s) => s === kept[ARMY_KEPT]) ?? USUAL_STYLE;
   unitMotion = flag('unitMotion', true);
+  sideLetters = flag('sideLetters', false);
   terrainStyle = TERRAIN_STYLES.find((s) => s === kept[GROUND_KEPT]) ?? USUAL_GROUND;
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);

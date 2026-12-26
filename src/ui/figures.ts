@@ -9,7 +9,7 @@ import { turnGray } from './gray';
 import { keepApart } from './sheets';
 import { inkOn, labelColor } from './labelColors';
 import { isArmySet, SET_CELL, SET_COLUMNS, setColumn, type ArmySet } from './armySets';
-import { getUnitMotion, getUnitStyle } from './settings';
+import { getSideLetters, getUnitMotion, getUnitStyle } from './settings';
 import { SIDE_COLORS } from './theme';
 
 // Units that have a pixel art figure (see assets/units/CREDITS.md). The drawings below stand in if one does not load.
@@ -408,8 +408,9 @@ export function drawUnitTile(g: Phaser.GameObjects.Graphics, side: Side, face: n
   layer(face, 1, 16.5);
 }
 
-/** A small U or C on a unit, so its side never depends on colour. Bottom left, clear of place names and strength. */
+/** A small U or C on a unit, for players who have turned them on. Bottom left, clear of place names and strength. */
 export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container, side: Side) {
+  if (!getSideLetters()) return;
   const g = scene.add.graphics();
   const color = labelColor(side, 'side', SIDE_COLORS[side].dark);
   g.fillStyle(0xffffff, 1).fillRoundedRect(-22, 8, 14, 14, 3);

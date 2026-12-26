@@ -56,6 +56,15 @@ describe('the choice of an army style', () => {
     expect(options.unitLook()).not.toBe(before);
   });
 
+  it('leaves the letters of the sides off until the player turns them on, and then draws the units again', () => {
+    expect(options.getSideLetters()).toBe(false);
+    const before = options.unitLook();
+    options.setSideLetters(true);
+    options.reloadOptions();
+    expect(options.getSideLetters()).toBe(true);
+    expect(options.unitLook()).not.toBe(before);
+  });
+
   it('is the original one if a set is no longer there', () => {
     localStorage.setItem('uncivil.options', '{"armyLook":"marble"}');
     options.reloadOptions();
