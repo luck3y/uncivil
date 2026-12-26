@@ -185,8 +185,8 @@ export class SelectScene extends Phaser.Scene {
       const w = phone.w - 20;
       const h = PHONE_BOTTOM - PHONE_TOP;
       panel(this, x, PHONE_TOP, w, h);
-      // two battles to a row
-      const visible = 6;
+      // two battles to a row, and more rows on a tablet
+      const visible = Math.max(6, Math.floor((h - 28) / 98));
       const rowH = (h - 28) / visible;
       const cell = (w - 86) / 2;
       let shown = this.add.container(0, 0);

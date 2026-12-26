@@ -169,8 +169,8 @@ export class UnitsScene extends Phaser.Scene {
       c.add(fig.setScale(2.1));
     });
     put(left + 230, y0 + 4, s.label, 32, INK, 'bold');
-    const about = put(left + 230, y0 + 48, [s.description, UNIT_NOTES[type].also].filter(Boolean).join(' '), 20).setWordWrapWidth(w - 230);
-    for (const size of [19, 18, 17]) if (about.height > 100) about.setFontSize(lettering(size).fontSize).setLineSpacing(1);
+    const about = put(left + 230, y0 + 48, [s.description, UNIT_NOTES[type].also].filter(Boolean).join(' '), 25).setWordWrapWidth(w - 230);
+    for (const size of [24, 23, 22, 21, 20, 19, 18, 17]) if (about.height > 100) about.setFontSize(lettering(size).fontSize).setLineSpacing(1);
     const ty = y0 + 158;
     const tw = (w - 30) / PARTS.length;
     PARTS.forEach((part, i) =>
@@ -191,7 +191,7 @@ export class UnitsScene extends Phaser.Scene {
         put(left + half, top + 6 + i * step, value, 22, INK, 'bold').setOrigin(1, 0);
       });
       put(left + half + 40, top + 6, 'Where you meet it', 22, INK, 'bold');
-      put(left + half + 40, top + 46, seenIn(type), 20).setWordWrapWidth(half);
+      put(left + half + 40, top + 46, seenIn(type), 24).setWordWrapWidth(half);
     } else if (this.part === 'Damage') {
       const rows = Math.ceil(TYPES.length / 2);
       const rowH = (room - 34) / rows;

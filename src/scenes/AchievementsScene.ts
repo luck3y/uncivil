@@ -175,7 +175,7 @@ export class AchievementsScene extends Phaser.Scene {
     const plans = listFor(this.side);
     const top = y + (phone ? 94 : TABS_H);
     const room = y + h - 14 - top;
-    const visible = phone ? 5 : Math.min(11, plans.length);
+    const visible = phone ? Math.max(5, Math.floor(room / 100)) : Math.min(11, plans.length);
     const rowH = phone ? room / visible : Math.min(48, room / visible);
     const rowW = w - 28 - (phone ? 46 : plans.length > visible ? 38 : 0);
     const show = this.rows((first) => plans.slice(first, first + visible).flatMap((p, i) => this.addPlan(p, x + 14, top + i * rowH, rowW, rowH - (phone ? 8 : 4), phone)));
@@ -231,10 +231,10 @@ export class AchievementsScene extends Phaser.Scene {
       this.add.text(x + w - 20, y + 28, tally(medalsIn(this.picked, this.side), this.side), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
     }
     const room = w - 74;
-    const cols = Math.floor(room / (phone ? 250 : 200));
+    const cols = Math.floor(room / (phone ? 230 : 200));
     const cellW = room / cols;
     if (!this.cells.length) this.add.text(x + w / 2, y + h / 2, 'No medal here fits that.', { ...lettering(phone ? 26 : 20), color: FAINT }).setOrigin(0.5);
-    const visible = 2;
+    const visible = phone ? Math.max(2, Math.floor((h - head - 12) / 270)) : 2; // more on a tablet
     const cellH = (h - head - 12) / visible;
     const show = this.rows((top) =>
       this.cells.slice(top * cols, (top + visible) * cols).flatMap((c, k) =>
