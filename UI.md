@@ -126,6 +126,7 @@ here changes, change it here in the same commit.
 - In every Terrain style each kind of ground keeps its shape, so that woods, hills, water, roads and works are known at a glance, and the ground stays quieter than the units on it.
 - **Units still to move stand out twice:** a gold ! on the upper left corner of the tile of each one that waits for orders, in the same place for every kind of unit, on the player's own turn only, and gray for
   those that have acted. Letters and strength keep their colors. The chosen unit has no pin.
+- Once a battle is over, the panel and a phone's bar say who won, and no unit has a pin.
 - **Undo** takes back the last order. End Turn warns of units that could still act.
 - The battle is saved after every order and every turn. There is no Save button.
 - Whatever a rule does is seen on the map, too: earthworks appear when a unit digs in, and a burnt house is a burnt house.

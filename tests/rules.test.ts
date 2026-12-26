@@ -440,6 +440,9 @@ describe('turns and winning', () => {
     for (let i = 0; i < 4; i++) endTurn(s);
     expect(s.active).toBe('union');
     expect([awaitsOrders(s, the(s, 'a')), awaitsOrders(s, the(s, 'b'))]).toEqual([false, true]);
+    s.result = { winner: 'union', reason: 'turnLimit', detail: '' }; // and nobody does once the battle is over
+    expect(awaitsOrders(s, the(s, 'b'))).toBe(false);
+    s.result = null;
     expect(the(s, 'a')).toMatchObject({ x: 1, y: 0, acted: false, guard: true });
     // it survives saving and Undo, and another order ends it
     const before = momentOf(s);

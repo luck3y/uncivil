@@ -697,7 +697,7 @@ export function forecast(state: GameState, attacker: Unit, defender: Unit, from:
 // ---------------------------------------------------------------------------
 
 /** Whether a unit still waits for an order this turn. Those on guard, on the march, at work on a line and taking a place need none. */
-export const awaitsOrders = (state: GameState, u: Unit): boolean => u.side === state.active && !u.acted && !u.guard && !u.march && !u.line && !keepsTaking(state, u);
+export const awaitsOrders = (state: GameState, u: Unit): boolean => !state.result && u.side === state.active && !u.acted && !u.guard && !u.march && !u.line && !keepsTaking(state, u);
 
 export function activeUnits(state: GameState): Unit[] {
   return state.units.filter((u) => u.side === state.active && !u.acted);

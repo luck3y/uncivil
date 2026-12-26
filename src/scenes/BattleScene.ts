@@ -2250,10 +2250,11 @@ export class BattleScene extends Phaser.Scene {
         return this.hintText?.text ? { x: PANEL_X + 6, y: MAP_Y + 436, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 436) } : null;
       },
       headline: () => {
-        const s = this.state.active;
+        const over = this.state.result;
+        const s = over?.winner ?? this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
-        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r, i) => heldBy(r.text.replace(FLAG_GAP, ' '), this.state.objectives[i].owner, getSideLetters())), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
-        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
+        const goal = over ? over.detail : this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r, i) => heldBy(r.text.replace(FLAG_GAP, ' '), this.state.objectives[i].owner, getSideLetters())), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
+        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${over ? ' victory' : mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
       },
       canEndTurn: () => this.canEndTurn(),
       canGoBack: () => this.canGoBack,
@@ -3960,7 +3961,8 @@ export class BattleScene extends Phaser.Scene {
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
-    this.headerText.setText(`${col.name} to move`).setColor(col.css);
+    const won = this.state.result && SIDE_COLORS[this.state.result.winner];
+    this.headerText.setText(won ? `${won.name} victory` : `${col.name} to move`).setColor((won || col).css);
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
     const time = getHistorical() && historicalTime(this.state);
     const clock = time ? `  ·  ${time}` : '';
@@ -4030,7 +4032,7 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(`Objective, ${sc.clock ? `when turn ${sc.turnLimit} is over` : `at night after turn ${sc.turnLimit}`}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it ${sc.clock ? 'then' : 'at night'} wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, ${until}\n★ Break the enemy army`);
     else this.objText.setText(inWords(heading));
-    const hold = this.holdLine();
+    const hold = this.state.result ? null : this.holdLine();
     if (hold && !this.objRows.length) this.objText.setText(`${this.objText.text}\n${hold}`);
     this.holdText?.setText(hold ?? '');
     this.refreshLessons();
@@ -4056,7 +4058,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshLog();
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
     this.endTurnBtn.setEnabled(humanTurn);
-    this.endMark.setVisible(humanTurn && !this.player && !this.lesson && !this.state.units.some((u) => awaitsOrders(this.state, u)));
+    this.endMark.setVisible(humanTurn && !this.state.result && !this.player && !this.lesson && !this.state.units.some((u) => awaitsOrders(this.state, u)));
     const mine = this.state.units.filter((u) => u.side === this.rosterSide());
     this.stepText?.setText(this.controllers[s] === 'human' ? `${mine.filter((u) => !u.acted && !u.guard).length} of ${mine.length}\nstill to act` : `${mine.length} units`);
     this.repointObjective?.();
