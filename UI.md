@@ -149,7 +149,8 @@ here changes, change it here in the same commit.
   lettering is 17.
 - Buttons side by side have one size of lettering: give the longest word the widest button instead of shrinking it.
 - Nothing lies over what the player is about to tap. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
-  about it goes in the corner where it hides least (`src/ui/cardPlace.ts`).
+  about it goes in the corner where it hides least (`src/ui/cardPlace.ts`). The menu of orders on a computer opens on the
+  unit's right, and elsewhere only when it would hide a target or a place to work on.
 - The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
 - What a click will do is shown before the click: the way, the tile, the forecast. A mouse and a finger give orders in the same way, and what
   one has the other gets too.

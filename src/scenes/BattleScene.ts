@@ -160,6 +160,7 @@ import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { muster, toll, type Muster } from '../engine/toll';
 import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
+import { besideTile, bestCorner } from '../ui/cardPlace';
 import { heldBy } from '../ui/goalLine';
 import { PhoneView, type Deed } from '../ui/phoneView';
 import { strikeTip } from '../ui/strikeTip';
@@ -2575,11 +2576,12 @@ export class BattleScene extends Phaser.Scene {
     const w = Math.max(150, Math.ceil(words.width) + (touching() ? 86 : 104));
     words.destroy();
     const h = touching() ? 48 : 38;
-    let mx = centerX(d.x) + TILE / 2 + 6;
-    const flipped = mx + w + 32 > MAP_X + this.state.scenario.width * TILE;
-    if (flipped) mx = centerX(d.x) - TILE / 2 - w - 6;
-    let my = centerY(d.y) - (items.length * (h + 4)) / 2;
-    my = Phaser.Math.Clamp(my, MAP_Y + 4, MAP_Y + this.state.scenario.height * TILE - items.length * (h + 4));
+    // on the unit's right, unless that hides whom it can strike or where it can work
+    const sc = this.state.scenario;
+    const spots = besideTile({ x: tileX(d.x), y: tileY(d.y), w: TILE, h: TILE }, w, items.length * (h + 4), { x: MAP_X, y: MAP_Y, w: sc.width * TILE, h: sc.height * TILE }, 32);
+    const place = (list: { x: number; y: number }[], worth: number) => list.map((t) => ({ x: centerX(t.x), y: centerY(t.y), worth }));
+    const needed = [...place(targets, 25), ...place(workOptions(this.state, probe, d).flatMap((o) => (o.kind === 'dig' || o.kind === 'spike' ? [] : o.tiles)), 25)];
+    const { x: mx, y: my, flipped } = spots[bestCorner(spots, needed, TILE * 0.3)];
     this.menu = this.add.container(0, 0).setDepth(50);
     items.forEach((it, i) => {
       this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn, { picture: DEED_PICTURE[it.label] ?? (it.label.startsWith('Crab') ? 'sabers' : undefined), look: i === 0 && it.label === 'Attack' ? 'gold' : undefined }));

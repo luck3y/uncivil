@@ -238,7 +238,7 @@ export class CampaignsScene extends Phaser.Scene {
     if (!c) return [...out, `A win is worth ${WIN_POINTS} points and a loss ${LOSS_POINTS}`];
     const { points } = standing(c);
     const fought = mine.filter((b) => c.results[b.id]).length;
-    out.push(`${fought} fought${c.side ? `: ${victories(c, c.side)} won, ${fought - victories(c, c.side)} lost` : ''}`);
+    out.push(!fought ? 'None fought yet' : `${fought} fought${c.side ? `: ${victories(c, c.side)} won, ${fought - victories(c, c.side)} lost` : ''}`);
     if (fought) out.push(`Points: Union ${points.union}, Confederate ${points.confederate}`);
     const next = nextBattle(c);
     if (this.picked !== WAR && next && openBattles(c).length === 1) out.push(`Next: ${next.title}`);
