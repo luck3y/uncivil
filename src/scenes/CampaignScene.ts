@@ -199,17 +199,18 @@ export class CampaignScene extends Phaser.Scene {
     const phone = this.phone;
     if (!phone) {
       this.tabs(true, pick);
-      return this.showReport(c, true);
+      return void this.showReport(c, true);
     }
     this.topBar(phone, 'Results', [{ label: 'Map', w: 150, go: () => this.reading || this.scene.restart({ pick }) }, { label: 'How it began', w: 230, go: () => void this.replayOpening() }]);
     this.phoneReport(phone, c, true);
   }
 
-  /** That list as large as a phone has room for under its bar. */
+  /** That list as large as a phone has room for under its bar. A tablet has room for more rows, and higher ones. */
   private phoneReport(phone: PhoneScreen, c: Campaign, soFar = false) {
     const k = Math.min(phone.w / 1110, (PHONE_BOTTOM - PHONE_TOP) / 566);
-    const box = together(this, () => this.showReport(c, soFar)).setScale(k);
-    box.setPosition((phone.left + phone.right) / 2 - (GAME_W / 2) * k, (PHONE_TOP + PHONE_BOTTOM) / 2 - 360 * k);
+    let more = 0;
+    const box = together(this, () => (more = this.showReport(c, soFar, Math.max(0, (PHONE_BOTTOM - PHONE_TOP) / k - 566)))).setScale(k);
+    box.setPosition((phone.left + phone.right) / 2 - (GAME_W / 2) * k, (PHONE_TOP + PHONE_BOTTOM) / 2 - (360 + more / 2) * k);
   }
 
   /** The campaign's battles by name, to tap instead of the marks on the map: as many as there is room for, around the one that is open. */
@@ -415,7 +416,7 @@ export class CampaignScene extends Phaser.Scene {
     const open = openBattles(c);
     if (!open.length) {
       const phone = this.phone;
-      if (!phone) return this.showReport(c);
+      if (!phone) return void this.showReport(c);
       this.topBar(phone, campaignName(c), [
         // the bar has room for two: in the whole war the way on matters more than the ending, which has just been seen
         ...(inMarch(c.plan) ? [{ label: warStep(marching()!.side) ? 'The war goes on' : 'The Whole War', w: 260, look: 'gold' as const, go: () => this.reading || this.goOn(c) }] : [{ label: 'How it ended', w: 220, go: () => this.reading || this.showEnding() }]),
@@ -689,15 +690,19 @@ export class CampaignScene extends Phaser.Scene {
     this.scene.start('campaigns', { plan });
   }
 
-  /** Every battle's result, the points and who won the whole campaign; or, `soFar`, who is ahead in one that goes on. */
-  private showReport(c: Campaign, soFar = false) {
+  /** Every battle's result, the points and who won the whole campaign; or, `soFar`, who is ahead in one that goes on. `room`: how much higher than on the desktop it can be; what it takes of that comes back. */
+  private showReport(c: Campaign, soFar = false, room = 0): number {
     // in the order they were fought while it goes on, and by date at the end
     const mine = battlesOf(c);
     const battles = soFar ? c.order.flatMap((id) => mine.filter((b) => b.id === id && c.results[id])) : mine;
     const { points, left, winner, tieBroken } = standing(c);
     const x = 90;
     const w = GAME_W - 2 * x;
-    panel(this, x, 80, w, 560);
+    // a row for each battle of the campaign, as far as there is room; fewer, and higher, for a finger
+    const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 + Math.floor(room / 58) : 12);
+    const rowH = Math.min((12 * 29 + room) / shown, 76);
+    const more = rowH * shown - 12 * 29;
+    panel(this, x, 80, w, 560 + more);
     const score = winner === 'confederate' ? `${points.confederate} to ${points.union}` : `${points.union} to ${points.confederate}`;
     const ahead = points.union === points.confederate ? null : winner;
     const title = soFar
@@ -722,10 +727,7 @@ export class CampaignScene extends Phaser.Scene {
     if (c.side) this.text(starX, 184, 'Stars', head, GREY, 'bold').setOrigin(0.5);
     const rule = this.add.graphics().lineStyle(1.5, 0x8a97bd, 1);
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${wholePercent(v)}%`);
-    // a row for each battle of the campaign, as far as there is room; fewer, and higher, for a finger
-    const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 : 12);
     const right = battles.length > shown ? x + w - 56 : x + w - 24; // the scrollbar is beyond
-    const rowH = (12 * 29) / shown;
     const roomy = rowH > 40; // what happened in history goes on a line of its own
     const size = this.phone ? 22 : roomy ? 18 : 16;
     let list: Phaser.GameObjects.Container | null = null;
@@ -782,10 +784,11 @@ export class CampaignScene extends Phaser.Scene {
     else if (c.side && !soFar) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${mine.length} battles.`);
     if (!soFar && planOf(c.plan).surrender) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
     this.text(GAME_W / 2, y + 18, this.phone ? notes.join(' ') : [notes.slice(0, 2).join(' '), notes.slice(2).join(' ')].join('\n'), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
-    if (this.phone || soFar) return; // they are in its top bar
+    if (this.phone || soFar) return more; // they are in its top bar
     const after = goesOnWith(c);
     if (inMarch(c.plan) || nextOpen(c)) makeButton(this, 562, GAME_H - 64, 294, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the real one ended', () => this.showEnding(), { fontSize: 17 });
     this.startOverButton(GAME_W - 412, 130);
+    return more;
   }
 }

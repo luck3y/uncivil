@@ -234,15 +234,20 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     const frame = scene.add.graphics();
     frame.fillStyle(DARK, 1).fillRect(-400, 0, 400 + x, GAME_H).fillRect(x + w, 0, 400 + x, GAME_H).fillRect(-400, -400, GAME_W + 800, 400 + y).fillRect(-400, y + h, GAME_W + 800, GAME_H);
     frame.lineStyle(4, INK_NUM, 1).strokeRect(x - 2, y - 2, w + 4, h + 4);
-    const below = y + h + 10;
     // a phone has room on both sides for larger words and buttons
     const [left, right] = phone ? [phone.left, phone.right].map((v, i) => GAME_W / 2 + (v - GAME_W / 2) / k + (i ? -14 : 14)) : [x - 4, x + w + 4];
+    // a tablet has room for a larger picture, and the whole of it stands in the middle
+    const high = phone ? PHONE_H / k : GAME_H;
+    const grown = phone ? Math.max(1, Math.min((right - left) / w, (high - 154) / h)) : 1;
+    const up = grown > 1 ? GAME_H / 2 - (h * grown + 122) / 2 : y;
+    const art = scene.add.container((GAME_W / 2) * (1 - grown), up - y * grown, [pictures, frame]).setScale(grown);
+    const below = up + h * grown + 10;
     const bw = phone ? 270 : 226;
     const sizes = phone ? [33, 31, 29, 27] : [21, 20, 19, 18, 17];
     const words = scene.add.text(left + 26, below + (phone ? 10 : 14), '', { ...lettering(sizes[0]), color: INK, lineSpacing: phone ? -2 : 1 }).setWordWrapWidth(right - left - bw - (phone ? 220 : 78));
     const buttons = scene.add.container(0, 0);
     let links: Phaser.GameObjects.Container | null = null;
-    layer.add([pictures, frame, panel(scene, left, below, right - left, 112), words, buttons]);
+    layer.add([art, panel(scene, left, below, right - left, 112), words, buttons]);
 
     const finish = () => {
       scene.events.off(Phaser.Scenes.Events.UPDATE, tick);
