@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import type { GameState, Point, Unit } from '../engine/types';
-import { barWidth, clearLine, marksFor, type NameAt } from './chainMarks';
+import { barWidth, clearLine, marksFor, starsFrom, type NameAt } from './chainMarks';
 import { tileX, tileY } from './draw';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
@@ -32,16 +32,20 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
   const right = MAP_X + state.scenario.width * TILE;
   const bottom = MAP_Y + state.scenario.height * TILE;
   const taken: NameAt[] = [];
+  const busy = [at, ...state.units.filter((u) => u.id !== unit.id)];
   for (const m of [...marks].sort((p, q) => q.stars - p.stars || Number(q.over) - Number(p.over))) {
     const { x, y } = middle(m);
     const c = color(m.over);
     if (m.onUnit) {
-      g.lineStyle(6, 0x1a1a1a, 0.9).strokeRoundedRect(x - 23, y - 23, 46, 46, 7);
-      g.lineStyle(3, c, 1).strokeRoundedRect(x - 23, y - 23, 46, 46, 7);
+      // the unit itself stands out from those over it
+      const self = m.x === at.x && m.y === at.y;
+      g.lineStyle(self ? 8 : 4, 0x1a1a1a, 0.9).strokeRoundedRect(x - 23, y - 23, 46, 46, 7);
+      g.lineStyle(self ? 5 : 2, c, 1).strokeRoundedRect(x - 23, y - 23, 46, 46, 7);
     }
-    // stars on a dark bar along the top of the unit
+    // stars on a dark bar, clear of the faces if it can be
     const w = barWidth(m.stars);
-    const sy = Math.max(MAP_Y + 8, m.onUnit ? y - 23 : y);
+    const from = m.onUnit ? starsFrom(m, busy, state.scenario.height) : 0;
+    const sy = m.onUnit ? Math.max(MAP_Y - 13, y + from) : Math.max(MAP_Y + 8, y);
     const bar = scene.add.graphics();
     if (m.off) {
       // not on the field: an arrowhead beside the stars, out over the edge of the map
@@ -65,7 +69,7 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
       .setStroke('#fff8e0', 4);
     // above the stars, or wherever nearby is clear of the other names
     const tx = Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 2, right - t.width / 2 - 2);
-    const spots = [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59].filter((v) => v > MAP_Y + 8 && v < bottom - 6);
+    const spots = [from > 0 ? sy + 16 : sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59].filter((v) => v > MAP_Y + 8 && v < bottom - 6);
     const ty = clearLine(tx, t.width, spots, taken);
     taken.push({ x: tx, y: ty, w: t.width });
     layer.add(t.setPosition(tx, ty));

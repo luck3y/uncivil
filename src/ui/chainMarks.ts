@@ -131,3 +131,12 @@ const LINE = 14;
 /** The first of the heights `spots` at which a name of width `w`, with its middle at `x`, is clear of those there already, or the first of all if none is. */
 export const clearLine = (x: number, w: number, spots: number[], taken: NameAt[]): number =>
   spots.find((y) => !taken.some((n) => Math.abs(n.y - y) < LINE && Math.abs(n.x - x) < (n.w + w) / 2)) ?? spots[0];
+
+/**
+ * How far from the middle of a unit's tile the bar with its commander's stars goes: on the hats, so that the faces can be seen; at the feet if another
+ * unit stands in the tile above; and on its own top edge if there is one below as well.
+ */
+export function starsFrom(p: Point, busy: Point[], height: number): number {
+  const free = (y: number) => !busy.some((u) => u.x === p.x && u.y === y);
+  return free(p.y - 1) ? -37 : p.y + 1 < height && free(p.y + 1) ? 27 : -23;
+}

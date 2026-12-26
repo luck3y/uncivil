@@ -74,8 +74,12 @@ function drawWeather(g: GameObjects.Graphics, weather: Weather, x: number, y: nu
     return;
   }
   if (weather === 'fog') {
-    g.lineStyle(2.5, CLOUD, 1);
-    for (const [i, dx] of [[0, 3], [1, -2], [2, 2], [3, -3]]) g.lineBetween(x - 11 + dx, y - 9 + i * 6, x + 9 + dx, y - 9 + i * 6);
+    // a cloud that lies on wavy ground mist: three straight lines would be the sign for a menu
+    cloud(y - 3, CLOUD);
+    for (const [dy, half] of [[6, 13], [11, 9]]) {
+      const wave = Array.from({ length: 2 * half + 1 }, (_, i) => new PhaserMath.Vector2(x - half + i, y + dy + 1.6 * Math.sin((i * Math.PI) / 4.5)));
+      g.lineStyle(2.2, DARK_CLOUD, 1).strokePoints(wave);
+    }
     return;
   }
   cloud(y - 5, weather === 'snow' || weather === 'rain' ? CLOUD : DARK_CLOUD);

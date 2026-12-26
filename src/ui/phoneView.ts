@@ -703,7 +703,8 @@ export class PhoneView {
     const [xs, ys] = [tiles.map((t) => t.x), tiles.map((t) => t.y)];
     const [l, t] = [Math.min(...xs), Math.min(...ys)];
     const rim = 0.25 * TILE;
-    const box = { x: MAP_X + l * TILE - rim, y: MAP_Y + t * TILE - rim, w: (Math.max(...xs) - l + 1) * TILE + 2 * rim, h: (Math.max(...ys) - t + 1) * TILE + 2 * rim };
+    const head = t ? rim : HEAD + 8; // from the top row up to the map's very edge, for the stars of its commanders
+    const box = { x: MAP_X + l * TILE - rim, y: MAP_Y + t * TILE - head, w: (Math.max(...xs) - l + 1) * TILE + 2 * rim, h: (Math.max(...ys) - t + 1) * TILE + rim + head };
     this.goal = this.aimAt(box, true);
     this.seek = { box, frames: 30, lesson: false, whole: true };
   }

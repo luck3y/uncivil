@@ -3275,6 +3275,9 @@ export class BattleScene extends Phaser.Scene {
           }
       }
     }
+    // the chosen unit stands on gold
+    const own = this.selected && ['selected', 'menu', 'targeting'].includes(this.mode) ? (this.dest ?? this.selected) : null;
+    if (own) fillTile(own.x, own.y, 0xffd21f, 0.8);
     if (this.mode === 'targeting') {
       for (const t of this.targets) {
         danger(t.x, t.y);
