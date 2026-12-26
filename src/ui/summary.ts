@@ -39,17 +39,28 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     layer.add(panel(scene, x, y, w, h));
     layer.add(plaque(scene, GAME_W / 2 + (phone ? 200 : 0), y, `Battle summary: ${sc.title}`, 'brown', { size: 28, centred: true }));
 
-    const battlePage = (page: Phaser.GameObjects.Container, part: 'both' | 'game' | 'real' = 'both') => {
+    type Part = 'both' | 'game' | 'real';
+    /** The page in the largest letters that fit it: on a phone, larger than on a computer. */
+    const battlePage = (page: Phaser.GameObjects.Container, part: Part = 'both') => {
+      if (!phone) return void drawPage(page, part, 1);
+      for (const g of [1.3, 1.25, 1.2, 1.15, 1.1, 1.05, 1]) {
+        page.removeAll(true);
+        if (drawPage(page, part, g) <= y + h - 76) break;
+      }
+    };
+    /** `g`: how much larger than usual. Returns where it ends. */
+    const drawPage = (page: Phaser.GameObjects.Container, part: Part, g: number): number => {
       const text = (tx: number, ty: number, s: string, size = 19, color = INK, ww = 0) => {
-        const t = scene.add.text(tx, ty, s, { ...lettering(size), color, lineSpacing: 3 });
+        const t = scene.add.text(tx, ty, s, { ...lettering(Math.round(size * g)), color, lineSpacing: 3 });
         if (ww) t.setWordWrapWidth(ww);
         page.add(t);
         return t;
       };
       const rule = (ry: number) => page.add(scene.add.rectangle(x + 24, ry, w - 48, 2, 0x8b7d5a).setOrigin(0));
 
-      const colW = (w - 48 - 230) / 2;
-      const col = (i: number) => x + 24 + 230 + i * colW;
+      const names = 230 * Math.min(g, 1.2); // the labels' column
+      const colW = (w - 48 - names) / 2;
+      const col = (i: number) => x + 24 + names + i * colW;
       let top = y + 44;
       SIDES.forEach((s, i) => text(col(i), top, SIDE_COLORS[s].name, 26, SIDE_COLORS[s].css));
 
@@ -57,17 +68,17 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       const row = (label: string, values: Record<Side, string>, size = 19) => {
         text(x + 24, top, label, size);
         const hs = SIDES.map((s, i) => text(col(i), top, values[s], size, INK, colW - 16).height);
-        top += Math.max(...hs, 20) + 7;
+        top += Math.max(...hs, 20 * g) + 7 * g;
       };
 
       if (part !== 'real') {
       // --- the game's battle, its heading beside the names of the sides
       text(x + 24, top + 2, 'This Battle', 23, '#8f2a1c');
-      top += 36;
+      top += 36 * g;
       const res = state.result;
       if (res && res.reason !== 'lesson') {
         text(x + 24, top, 'Result');
-        top += Math.max(20, text(col(0), top, inTime(howItEnded(res, state.turn, SIDE_COLORS[res.winner].name)), 19, INK, w - 48 - 230).height) + 7;
+        top += Math.max(20, text(col(0), top, inTime(howItEnded(res, state.turn, SIDE_COLORS[res.winner].name)), 19, INK, w - 48 - names).height) + 7 * g;
       }
       // of the strength that came onto the field: what was lost, beside what is still standing
       const share = (s: Side) => `${Math.round((100 * state.losses[s].hp) / Math.max(1, state.losses[s].hp + armyLeft(state, s).left))}%`;
@@ -91,7 +102,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       if (part === 'game') top += 8;
       else if (real) {
         text(x + 24, top, 'Real Battle', 23, '#8f2a1c');
-        top += 32;
+        top += 32 * g;
         const share = (s: Side) => {
           const r = realShare(sc.id, s);
           return r === null ? 'not known' : r > 0 && r < 0.01 ? 'under 1%' : `${typeof real.losses[s].total === 'number' ? '' : 'about '}${Math.round(r * 100)}%`;
@@ -113,17 +124,18 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         top += note.height + 10;
       } else {
         text(x + 24, top, 'A random battle', 23, '#8f2a1c');
-        top += 32;
+        top += 32 * g;
         text(x + 24, top, 'There is no real battle to compare this one with.', 19, INK, w - 48);
         top += 30;
       }
 
-      if (part === 'real') return;
+      if (part === 'real') return top;
       // --- how the estimate is made
       const how = real
         ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle, and its health lost is their share of the army.`
         : `How the estimate is made: an infantry brigade is about 1,500 men, a cavalry brigade 900 and a battalion of guns 300. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken. The losses are divided as a typical Civil War battle's were.`;
-      text(x + 24, Math.min(top, y + h - 112), how, 16, '#6b5d42', w - 48);
+      const foot = text(x + 24, phone ? top : Math.min(top, y + h - 112), how, 16, '#6b5d42', w - 48);
+      return foot.y + foot.height;
     };
     // the video shows only the numbers
     if (!button) battlePage(layer);

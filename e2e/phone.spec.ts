@@ -42,6 +42,13 @@ test('the battle log has a page of its own in the menu', async ({ game }) => {
   await game.sees(/^Turn 1 of 13 · Union to move/);
 });
 
+test('the units of a battle are shown one army at a time', async ({ game }) => {
+  await game.start(/Glorieta/, 'Command the Union');
+  await game.press('Units');
+  await game.press(/^Confederate: \d+ units$/);
+  await game.sees('4th Texas, Center');
+});
+
 test.describe('with a finger', () => {
   test.use({ hasTouch: true });
 

@@ -2137,7 +2137,9 @@ export class BattleScene extends Phaser.Scene {
         const about = [this.aim, this.dest, this.selected, this.steppedUnit(), this.hover].filter((p) => !!p);
         const enemies = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : this.mode === 'selected' ? [...this.strikeSpots().keys()].map((id) => getUnit(this.state, id)!) : [];
         const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((u) => awaitsOrders(this.state, u)) : [];
-        return [...at(about, 100), ...at(enemies, 25), ...at(waiting, 8), ...at(this.mode === 'selected' ? this.reach?.values() ?? [] : [], 4), ...at(this.enemyPreview?.values() ?? [], 1)];
+        // with a unit chosen, where it can go matters more than the others that wait
+        const chosen = this.mode === 'selected';
+        return [...at(about, 100), ...at(enemies, 25), ...at(waiting, chosen ? 2 : 8), ...at(chosen ? this.reach?.values() ?? [] : [], 8), ...at(this.enemyPreview?.values() ?? [], 1)];
       },
       focus: () => this.dest ?? this.selected ?? this.steppedUnit() ?? this.hover,
       watch: () => {
@@ -4752,18 +4754,19 @@ export class BattleScene extends Phaser.Scene {
     // with a crab about, nobody keeps their dignity
     const open = !newspaper && !this.note && crabAlive(this.state) ? cutOutMouth(this, portrait, ch.face ?? ch.id, CROP) : null;
     if (open) this.flapping = { open, text: line.text, ms: 0 };
-    if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 28, ch.title, { ...lettering(13), color: '#6b5d42' }));
+    const small = this.phone.active ? 17 : 15;
+    if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 26, ch.title, { ...lettering(small), color: '#6b5d42' }));
     const voice = { side: ch.side === 'neutral' ? undefined : ch.side };
     const said = this.film ? line.text : withChoices(line.text, this.state.scenario, voice);
     const body = this.add
-      .text(x + 152, y + (ch.title ? 48 : 34), said, { ...lettering(20), color: INK, lineSpacing: 1 })
+      .text(x + 152, y + (ch.title ? 50 : 34), said, { ...lettering(20), color: INK, lineSpacing: 1 })
       .setWordWrapWidth(w - 177);
     // long speeches in smaller letters
     for (const size of [23, 21, 20]) if (body.setFontSize(size).y + body.height + (line.aside ? 16 : 0) <= y + h - 38) break;
     this.dialogLayer.add(body);
     const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
     if (aside) this.dialogLayer.add(aside);
-    if (!this.film) this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or {next}'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    if (!this.film) this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or {next}'), { ...lettering(small), color: '#6b5d42' }).setOrigin(1, 1));
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
@@ -4788,7 +4791,7 @@ export class BattleScene extends Phaser.Scene {
       };
     } else link();
     this.voiceLabel = this.add
-      .text(x + 152, y + h - 20, inWords(this.voiceLabelText()), { ...lettering(14), color: '#6b5d42' })
+      .text(x + 152, y + h - 20, inWords(this.voiceLabelText()), { ...lettering(small), color: '#6b5d42' })
       .setOrigin(0, 1)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.toggleDialogVoice())
@@ -4963,7 +4966,7 @@ export class BattleScene extends Phaser.Scene {
         const other = otherSide(side);
         const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
         const top = y + 50;
-        const room = vs ? h - 182 : h - 158; // down to the line above the button, or the button itself
+        const room = h - 158; // down to the button
         const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
         for (const size of (phone ? [24, 23, 22, 21] : [24, 23, 22, 21, 20, 19, 18])) if (orders.setFontSize(size).height <= room) break;
         const names = this.add.container(0, 0);
@@ -4986,7 +4989,8 @@ export class BattleScene extends Phaser.Scene {
           scrollTo(0);
           page.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
         }
-        page.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
+        // beside the button
+        page.add(this.add.text(x + 34, y + h - 72, vs, { ...lettering(17), color: '#6b5d42' }).setOrigin(0, 0.5).setWordWrapWidth(w / 2 - 160));
       };
       if (tutorial) orderPage(layer);
       else {
