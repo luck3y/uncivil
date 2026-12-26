@@ -43,6 +43,13 @@ export function setDifficulty(d: Difficulty) {
 
 export type { UnitStyle } from './armySets';
 
+/**
+ * The names that the two styles are kept under. A new name brings everybody to the default once, whatever they had before;
+ * what they choose after that is kept. Both were changed when Big heads and Cartoon became the defaults.
+ */
+const ARMY_KEPT = 'armyLook';
+const GROUND_KEPT = 'groundLook';
+
 const USUAL_STYLE: UnitStyle = 'giants';
 let unitStyle: UnitStyle = USUAL_STYLE;
 
@@ -50,7 +57,7 @@ export const getUnitStyle = (): UnitStyle => unitStyle;
 
 export function setUnitStyle(s: UnitStyle) {
   unitStyle = s;
-  keep('unitStyle', s);
+  keep(ARMY_KEPT, s);
 }
 
 /** Whether the units of a set that can move do so. */
@@ -74,7 +81,7 @@ export const getTerrainStyle = (): TerrainStyle => terrainStyle;
 
 export function setTerrainStyle(s: TerrainStyle) {
   terrainStyle = s;
-  keep('terrainStyle', s);
+  keep(GROUND_KEPT, s);
   for (const w of terrainWatchers) w();
 }
 
@@ -372,9 +379,9 @@ export function reloadOptions() {
   const kept = readKept();
   const flag = (name: string, usual: boolean) => (typeof kept[name] === 'boolean' ? kept[name] : usual);
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
-  unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? USUAL_STYLE;
+  unitStyle = UNIT_STYLES.find((s) => s === kept[ARMY_KEPT]) ?? USUAL_STYLE;
   unitMotion = flag('unitMotion', true);
-  terrainStyle = TERRAIN_STYLES.find((s) => s === kept.terrainStyle) ?? USUAL_GROUND;
+  terrainStyle = TERRAIN_STYLES.find((s) => s === kept[GROUND_KEPT]) ?? USUAL_GROUND;
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);
   autoDialog = flag('autoDialog', false);

@@ -69,8 +69,20 @@ describe('the option', () => {
     stop();
     options.reloadOptions();
     expect([options.getTerrainStyle(), told]).toEqual(['candy', 1]);
-    localStorage.setItem('uncivil.options', '{"terrainStyle":"lava"}');
+    localStorage.setItem('uncivil.options', '{"groundLook":"lava"}');
     options.reloadOptions();
     expect(options.getTerrainStyle()).toBe('cartoon');
+  });
+
+  it('comes to the default once for those who had chosen before, and keeps what they choose after that', async () => {
+    const options = await import('../src/ui/settings');
+    localStorage.clear();
+    localStorage.setItem('uncivil.options', '{"unitStyle":"cats","terrainStyle":"original","difficulty":"hard"}');
+    options.reloadOptions();
+    expect([options.getUnitStyle(), options.getTerrainStyle(), options.getDifficulty()]).toEqual(['giants', 'cartoon', 'hard']);
+    options.setUnitStyle('cats');
+    options.setTerrainStyle('original');
+    options.reloadOptions();
+    expect([options.getUnitStyle(), options.getTerrainStyle()]).toEqual(['cats', 'original']);
   });
 });

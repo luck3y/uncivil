@@ -57,7 +57,7 @@ describe('the choice of an army style', () => {
   });
 
   it('is the original one if a set is no longer there', () => {
-    localStorage.setItem('uncivil.options', '{"unitStyle":"marble"}');
+    localStorage.setItem('uncivil.options', '{"armyLook":"marble"}');
     options.reloadOptions();
     expect(options.getUnitStyle()).toBe('giants');
   });
