@@ -15,7 +15,8 @@ import { faceOf } from '../scenario/places';
 import { lookBack } from '../ui/ending';
 import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
+import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_H, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
+import { deskScale } from '../ui/phoneSize';
 import { addAudioControls } from '../ui/musicToggle';
 import { mapHeight } from '../ui/screenSize';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, sideBadge, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
@@ -108,6 +109,12 @@ function careerNote(c: Campaign, next: Scenario): string {
 /** The campaign that a finished one leads to: in the whole war the next that isn't finished, otherwise the next in its army's story. */
 const goesOnWith = (c: Campaign): string | null => (inMarch(c.plan) ? (warStep(marching()!.side)?.plan ?? null) : nextPlan(planSide(c)));
 
+/** The same, unless it can't be begun yet. */
+const nextOpen = (c: Campaign): string | null => {
+  const after = goesOnWith(c);
+  return after && after !== c.plan && !lockedBy(after) ? after : null;
+};
+
 /** The campaign being played: the story and the score between battles. CampaignsScene is where one is chosen. */
 export class CampaignScene extends Phaser.Scene {
   private reading = false;
@@ -175,8 +182,9 @@ export class CampaignScene extends Phaser.Scene {
     this.time.delayedCall(0, () => (this.reading = false));
   }
 
-  private topBar(phone: PhoneScreen, title: string, buttons: BarButton[]) {
-    return phoneBar(this, phone, title, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Campaigns', w: 210, go: () => this.reading || this.scene.start('campaigns') }, ...buttons, { label: 'Options', w: 232, picture: 'gear', go: () => this.openOptions() }]);
+  /** `onward` stands in for the way to the campaigns, where it leads too. */
+  private topBar(phone: PhoneScreen, title: string, buttons: BarButton[], onward?: BarButton) {
+    return phoneBar(this, phone, title, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [onward ?? { label: 'Campaigns', w: 210, go: () => this.reading || this.scene.start('campaigns') }, ...buttons, { label: 'Options', w: 232, picture: 'gear', go: () => this.openOptions() }]);
   }
 
   /** The two pages of a campaign under way: the map, and the list of results. */
@@ -279,17 +287,25 @@ export class CampaignScene extends Phaser.Scene {
       layer.destroy();
       then();
     };
-    const says = this.text(x + 22, below + 42, withChoices(words, null), 15).setLineSpacing(1).setWordWrapWidth(w - 290);
-    for (const size of [14, 13]) if (says.height > 66) says.setFontSize(lettering(size).fontSize);
+    // a phone is lower than this, and has room on both sides for larger words, with the title on the edge of their box
+    const phone = this.phone;
+    const small = phone ? deskScale(PHONE_H) : 1;
+    const [left, right] = phone ? [phone.left, phone.right].map((v, i) => GAME_W / 2 + (v - GAME_W / 2) / small + (i ? -14 : 14)) : [x - 4, x + w + 4];
+    const bw = phone ? 280 : 226;
+    const bh = phone ? 76 : 50;
+    const [top, high] = phone ? [below + 20, 88] : [below + 42, 66];
+    const says = this.text(left + 26, top, withChoices(words, null), 15).setLineSpacing(1).setWordWrapWidth(right - left - bw - 72);
+    for (const size of phone ? [28, 26, 24, 22, 20, 18, 16, 15, 14, 13] : [15, 14, 13]) if (says.setFontSize(lettering(size).fontSize).height <= high) break;
     layer.add([
       this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x0b1433, 0.92).setOrigin(0).setInteractive(),
       makeMoment(this, moment, x, y, k),
-      panel(this, x - 4, below, w + 8, 112),
-      this.text(x + 22, below + 14, title, 20, INK, 'bold'),
+      panel(this, left, below, right - left, 112),
+      phone ? plaque(this, left + 26, below, title, 'blue', { size: 22 }) : this.text(left + 26, below + 14, title, 20, INK, 'bold'),
       says,
-      makeButton(this, x + w - 246, below + 32, 226, 50, button, close, { look: 'gold', fontSize: 19 }),
+      makeButton(this, right - bw - 24, below + (112 - bh) / 2, bw, bh, button, close, { look: 'gold', fontSize: phone ? 25 : 19 }),
     ]);
     linkNames(this, layer, says, null, (p) => popPage(this, p));
+    if (phone) layer.setScale(small).setPosition((GAME_W / 2) * (1 - small), (PHONE_H - GAME_H * small) / 2);
     const deaf = onAction(this, 'next', close);
   }
 
@@ -316,7 +332,7 @@ export class CampaignScene extends Phaser.Scene {
   /** The medal of a campaign that has been fought to its end. */
   private showCampaignMedal(plan: string, side: Side, then: () => void) {
     const { stars, average } = campaignMedal(plan, side);
-    this.showMedal(side, planOf(plan).name, (x, y) => makeCampaignMedal(this, plan, side, stars, x, y, 4, true), stars, `Average ${averageStars(average)} stars`, `The average is always rounded down. To earn a better medal, win battles of this ${plan === WAR ? 'war' : 'campaign'} again with more stars. All your medals are in Achievements.`, then);
+    this.showMedal(side, planOf(plan).name, (x, y) => makeCampaignMedal(this, plan, side, stars, x, y, 4, true), stars, `Average ${averageStars(average)} stars`, `${stars < MAX_STARS ? `The average is always rounded down. To earn a better medal, win battles of this ${plan === WAR ? 'war' : 'campaign'} again with more stars.` : 'There is no better medal than this one.'} All your medals are in Achievements.`, then);
   }
 
   /** The war medal, the first time the player wins it as `side`. */
@@ -404,7 +420,7 @@ export class CampaignScene extends Phaser.Scene {
         // the bar has room for two: in the whole war the way on matters more than the ending, which has just been seen
         ...(inMarch(c.plan) ? [{ label: warStep(marching()!.side) ? 'The war goes on' : 'The Whole War', w: 260, look: 'gold' as const, go: () => this.reading || this.goOn(c) }] : [{ label: 'How it ended', w: 220, go: () => this.reading || this.showEnding() }]),
         { label: 'Start over', w: 190, go: () => this.askStartOver() },
-      ]);
+      ], !inMarch(c.plan) && nextOpen(c) ? { ...(phone.w < 1300 ? { label: 'Next', w: 130 } : { label: 'Next campaign', w: 240 }), look: 'gold', go: () => this.reading || this.goOn(c) } : undefined);
       this.phoneReport(phone, c);
       return;
     }
@@ -732,6 +748,9 @@ export class CampaignScene extends Phaser.Scene {
       } else if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
       list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
     };
+    // those not fought yet, as far as the map has them
+    const open = soFar ? openBattles(c) : [];
+    const waiting = soFar ? mine.filter((b) => !c.results[b.id] && (open.includes(b) || getAdvanced().includes('allbattles'))) : [];
     let top = 0;
     const showRows = (from: number) => {
       top = from;
@@ -739,6 +758,11 @@ export class CampaignScene extends Phaser.Scene {
       list = this.add.container(0, 0);
       holder.add(list);
       battles.slice(from, from + shown).forEach(addRow);
+      waiting.slice(0, Math.max(0, shown - battles.length)).forEach((b, i) => {
+        const y = 198 + (battles.length + i + 0.5) * rowH;
+        const title = this.text(cols[0], y, b.title, size, GREY).setOrigin(0, 0.5);
+        list!.add([title.setScale(Math.min(1, (cols[1] - cols[0] - 8) / title.width)), this.text(cols[1], y, open.includes(b) ? 'To fight' : 'To come', size, GREY).setOrigin(0, 0.5)]);
+      });
     };
     for (let i = 0; i < shown; i++) rule.lineBetween(x + 24, 198 + i * rowH, right, 198 + i * rowH);
     const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: battles.length, visible: shown, onScroll: showRows, drag: right - x, paused: () => this.reading });
@@ -760,7 +784,7 @@ export class CampaignScene extends Phaser.Scene {
     this.text(GAME_W / 2, y + 18, this.phone ? notes.join(' ') : [notes.slice(0, 2).join(' '), notes.slice(2).join(' ')].join('\n'), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     if (this.phone || soFar) return; // they are in its top bar
     const after = goesOnWith(c);
-    if (inMarch(c.plan) || (after && after !== c.plan && !lockedBy(after))) makeButton(this, 562, GAME_H - 64, 294, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
+    if (inMarch(c.plan) || nextOpen(c)) makeButton(this, 562, GAME_H - 64, 294, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the real one ended', () => this.showEnding(), { fontSize: 17 });
     this.startOverButton(GAME_W - 412, 130);
   }

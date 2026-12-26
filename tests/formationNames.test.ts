@@ -15,6 +15,12 @@ describe('formations named in a text', () => {
     expect(named('The Army of the Potomac is beaten.', 'bull-run-1861')).toEqual([['Army of the Potomac', 'confederate: Army of the Potomac']]);
   });
 
+  it('are not the campaigns that are called after them', () => {
+    expect(named('The story goes on with Army of the Potomac II.')).toEqual([]);
+    expect(named('Army of the Potomac I: the end')).toEqual([]);
+    expect(named('With the Army of the Potomac I marched to Richmond.')).toEqual([['Army of the Potomac', 'union: Army of the Potomac']]);
+  });
+
   it('are found by whoever led them in the battle', () => {
     expect(named("Hancock's corps holds the ridge.", 'wilderness-1864')).toEqual([["Hancock's corps", 'union: II Corps']]);
     expect(named("Wait for A. P. Hill's division.", 'antietam-1862')).toEqual([["A. P. Hill's division", 'confederate: Light Division']]);

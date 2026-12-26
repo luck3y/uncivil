@@ -176,9 +176,13 @@ export function withChoices(text: string, battle: Scenario | null, about: About 
   return out;
 }
 
+/** What follows an army's name when it is a campaign's: "Army of the Potomac II". */
+const PART = /^ (?:I(?=[.,:;!?)]|$)|I{2,3}\b)/;
+
 /** The formations named in `text`, in order, each only the first time: by name where it is clear which is meant, and else by the numbers that `withChoices` put there. */
 export function formationsNamedIn(text: string, battle: Scenario | null, about: About = {}): { formation: Formation; from: number; to: number }[] {
   return find(text, battle, about).flatMap(({ which, from, to }) => {
+    if (/^Army\b/.test(text.slice(from, to)) && PART.test(text.slice(to))) return []; // a campaign, not the army
     if (which.length === 1) return [{ formation: which[0], from, to }];
     const choices = CHOICES.exec(text.slice(to));
     if (!choices) return [];
