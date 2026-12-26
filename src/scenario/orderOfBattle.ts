@@ -384,6 +384,8 @@ export const below = (f: Formation): Formation[] => f.under;
 export interface Strength {
   battle: Scenario;
   men: number;
+  /** Whether an estimate is in it. */
+  rough: boolean;
   /** Of so many units there is a number. */
   known: number;
   of: number;
@@ -394,9 +396,9 @@ export function strengthOf(f: Formation): Strength | null {
   let best: Strength | null = null;
   for (const { battle, units } of f.outings) {
     const fighting = units.filter((u) => levelOfUnit(u) !== 'Others');
-    const counts = fighting.flatMap((u) => menOf(battle.id, u)?.men ?? []);
+    const counts = fighting.flatMap((u) => menOf(battle.id, u) ?? []);
     if (!counts.length) continue;
-    const s = { battle, men: counts.reduce((a, b) => a + b, 0), known: counts.length, of: fighting.length };
+    const s = { battle, men: counts.reduce((a, b) => a + b.men, 0), rough: counts.some((c) => c.rough), known: counts.length, of: fighting.length };
     if (!best || s.known / s.of > best.known / best.of || (s.known / s.of === best.known / best.of && s.men > best.men)) best = s;
   }
   return best;

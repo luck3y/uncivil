@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { badgeOf, FACT_KEYS, factsOf } from '../src/scenario/formationFacts';
+import { commandsOf } from '../src/scenario/commands';
+import { badgeOf, FACT_KEYS, factKeysOf, factsOf, honorsOf } from '../src/scenario/formationFacts';
+import { PAGE_KEYS, pageOf } from '../src/scenario/formationPages';
 import { BATTLES } from '../src/scenario/index';
 import { below, corpsName, formations, inOrder, leadersOf, LEVELS, numberOf, ofLevel, strengthOf, type Formation } from '../src/scenario/orderOfBattle';
 
@@ -82,8 +84,30 @@ describe('every formation of the game', () => {
 
 describe('what is told about them', () => {
   it('is about formations that are in the game', () => {
-    const told = new Set(formations().filter((f) => factsOf(f).length).map((f) => `${f.side}:${f.name.replace(/\s*\([^)]*\)\s*$/, '')}${/#\d$/.exec(f.key)?.[0] ?? ''}`));
+    const told = new Set(formations().flatMap(factKeysOf));
     expect(FACT_KEYS.filter((k) => !told.has(k))).toEqual([]);
+    const keys = new Set(formations().map((f) => f.key));
+    expect(PAGE_KEYS.filter((k) => !keys.has(k))).toEqual([]);
+  });
+
+  it('is not told of a namesake in another army', () => {
+    expect(factsOf(the('Third Corps', 'confederate', 'Army of Northern Virginia')).join()).toContain('A. P. Hill');
+    expect(factsOf(the('Third Corps', 'confederate', 'Army of Mississippi'))).toEqual([]);
+    expect(factsOf(the('III Corps', 'union', 'Army of Virginia'))).not.toEqual(factsOf(the('III Corps', 'union', 'Army of the Potomac')));
+  });
+
+  it('has an article and honors where there are some, and nothing where there are none', () => {
+    const iron = formations().find((f) => f.name.startsWith('Iron Brigade'))!;
+    expect(pageOf(iron)).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\/Iron_Brigade/);
+    const plain = formations().find((f) => !PAGE_KEYS.includes(f.key))!;
+    expect(pageOf(plain)).toBeNull();
+    expect(formations().some((f) => honorsOf(f).length)).toBe(true);
+  });
+
+  it('leads back from a person to all they led, the largest first', () => {
+    expect(commandsOf('hancock').map((f) => f.full)).toEqual(['II Corps', '1st Division, II Corps']);
+    expect(commandsOf('relee').map((f) => f.name)).toEqual(['Army of Northern Virginia']);
+    expect(commandsOf('lincoln')).toEqual([]);
   });
 
   it('knows the badges of the corps, and the color of a division', () => {

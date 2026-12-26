@@ -3,9 +3,11 @@
 import type * as Phaser from 'phaser';
 import type { Place } from '../scenario/places';
 import { clipped, endOf } from './clipped';
+import { linkWords } from './links';
 import { openPage } from './newspaper';
 import { CARD_MIDDLE } from './personCard';
 import { PICTURE, placePicture } from './placePictures';
+import { canShowUnits, showUnits } from './showUnits';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { makeButton, panel } from './widgets';
 
@@ -29,11 +31,16 @@ export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void
     const t = scene.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
     layer.add(t);
     ty += t.height + 10;
+    return t;
   };
   beside(p.name, 30, INK, 'bold');
   beside(p.where, 18, FAINT, 'italic');
   beside(p.battles.length > 1 ? `In ${p.battles.length} battles` : 'In one battle', 17, INK, 'bold');
-  for (const b of p.battles) beside(`${b.title}, ${b.date}`, 16, INK);
+  for (const b of p.battles) {
+    const t = beside(`${b.title}, ${b.date}`, 16, INK);
+    // the armies as they stood there
+    if (canShowUnits(scene)) linkWords(scene, layer, t, 0, b.title.length, `armies at ${b.id}`, () => showUnits(scene, { battle: b.id }));
+  }
 
   const by = y + h - 72;
   const top = y + 32 + ph + 20;

@@ -5,6 +5,7 @@ import * as Phaser from 'phaser';
 import type { Side, Unit } from '../engine/types';
 import type { Scenario } from '../engine/types';
 import { kindOf, lanesOf, reigns, rowsOf, said, shortName, sizeOf } from '../scenario/armyChart';
+import { menShort } from '../scenario/men';
 import { leadersOf, type Day, type Formation, type Post } from '../scenario/orderOfBattle';
 import { personNamed } from '../scenario/people';
 import { makeUnitIcon } from './draw';
@@ -257,11 +258,11 @@ function chip(pen: Pen, into: Phaser.GameObjects.Container, post: Post, lane: Po
   const tx = x + pic + 10;
   const most = x + w - 4 - tx;
   write(pen, into, tx, y + h * 0.3, shortName(u.name, lane, pen.fits(big ? 16 : 12, most, 'bold')), big ? 16 : 12, INK, most, 'bold');
-  const { men } = sizeOf([post]);
+  const men = menShort(post.battle.id, u);
   // some have only a description, "Sharpshooters of two brigades"
   const last = plainName(u.leader).split(' ').at(-1)!;
   const surname = /^[A-Z]/.test(last) ? last : u.leader;
-  const both = men ? `${surname}, ${men.toLocaleString('en-US')}` : surname;
+  const both = men ? `${surname}, ${men}` : surname;
   write(pen, into, tx, y + h * 0.74, both, big ? 15 : 11, FAINT, most);
 }
 

@@ -7,7 +7,7 @@ import type { Formation } from '../scenario/orderOfBattle';
 
 const KEY = 'standards';
 const URL_ = new URL('../assets/flags/standards.png', import.meta.url).href;
-const FRAMES = ['union', 'confederate', 'irish', 'texas', 'blank'] as const;
+const FRAMES = ['union', 'confederate', 'irish', 'texas', 'blank', 'hardee', 'polk', 'vandorn', 'potomac', 'palmetto'] as const;
 export const STANDARD = { w: 128, h: 96 };
 
 export function loadStandards(scene: Phaser.Scene) {
@@ -27,11 +27,26 @@ export const badgeSaid = (f: Formation): string | null => {
   return b && `Badge: ${b.division && COLOR_SAID[b.division] ? SAID[b.badge].replace(/^an? /, `a ${COLOR_SAID[b.division]} `) : SAID[b.badge]}, worn on the cap from 1863 on.`;
 };
 
+/** Formations with a flag of their own, by side and name. Only those whose pattern is known: the others have the flag of their side. */
+const OWN: [frame: (typeof FRAMES)[number], side: Formation['side'], name: RegExp, said: string][] = [
+  ['potomac', 'union', /^Army of the Potomac$/, "the headquarters flag that Meade chose in 1864, with a golden eagle in a silver wreath. Grant is said to have asked if Imperial Caesar was about."],
+  ['irish', 'union', /Irish Brigade/, 'a golden harp on green, carried beside the national flag.'],
+  ['texas', 'confederate', /Texas Brigade/, 'the Lone Star of Texas.'],
+  ['hardee', 'confederate', /^(Hardee's Corps|Cleburne's (old )?Division)/, "the blue flag with a white moon of Hardee's troops. When the others had to change to a new pattern in 1864, Cleburne's division was allowed to keep it."],
+  ['polk', 'confederate', /^(Polk's Corps|Cheatham's Division)$/, "the flag of Polk's corps, with the red cross of Saint George. Polk was a bishop."],
+  ['vandorn', 'confederate', /^(Army of the West|Army of West Tennessee|Price's (Corps|Division|Wing))$/, "the pattern that Van Dorn gave his troops in 1862, with a crescent and thirteen stars."],
+  ['palmetto', 'confederate', /South Carolinians|^(Kershaw|McGowan)'s Brigade$/, 'the palmetto flag of South Carolina, which many of its regiments carried early in the war.'],
+];
+const ownOf = (f: Formation) => OWN.find(([, side, name]) => f.side === side && name.test(f.name));
+/** What the flag of a formation is, where it has one of its own. */
+export const flagSaid = (f: Formation): string | null => {
+  const own = badgeOf(f) ? undefined : ownOf(f);
+  return own ? `Flag: ${own[3]}` : null;
+};
+
 function frameOf(f: Formation): (typeof FRAMES)[number] {
   if (badgeOf(f)) return 'blank';
-  if (f.side === 'union' && /Irish Brigade/.test(f.name)) return 'irish';
-  if (f.side === 'confederate' && /Texas Brigade/.test(f.name)) return 'texas';
-  return f.side;
+  return ownOf(f)?.[0] ?? f.side;
 }
 
 const ring = (n: number, r: (i: number) => number, turn = -Math.PI / 2) => Array.from({ length: n }, (_, i) => ({ x: r(i) * Math.cos(turn + (i * 2 * Math.PI) / n), y: r(i) * Math.sin(turn + (i * 2 * Math.PI) / n) }));

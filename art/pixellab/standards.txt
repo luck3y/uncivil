@@ -11,3 +11,7 @@ standard-confederate.png  First National Flag of the Confederacy of 1861, the St
 standard-irish.png        Green silk flag of the Irish Brigade: a golden harp, a wreath of shamrocks below it, gold fringe
 standard-texas.png        Lone Star flag of Texas
 standard-blank.png        Completely blank plain white cloth headquarters flag
+standard-palmetto.png     State flag of South Carolina of 1861: plain dark blue, one white palmetto tree, a small white crescent in the upper left corner
+standard-eagle.png        Emblem, 56x56: a golden American eagle with spread wings inside a round silver laurel wreath. draw_standards.py puts it on Meade's flag
+
+Drawn by draw_standards.py, not by PixelLab, so that the patterns are right: hardee, polk, vandorn, potomac.

@@ -495,6 +495,22 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['whtwalker', 'William H. T. Walker', 'confederate', 'William_H._T._Walker', '1816–1864', 'Led the reserve at Chickamauga and a division at Atlanta, where he was shot from his horse and killed.'],
   ['walthall', 'Edward C. Walthall', 'confederate', 'Edward_C._Walthall', '1831–1898', 'Led a division at Franklin, where two horses were shot under him, and covered the retreat after Nashville.'],
   ['withers', 'Jones M. Withers', 'confederate', 'Jones_M._Withers', '1814–1890', 'Led a division at Shiloh and Stones River, where his men had some of the hardest fighting and lost about a third of their number.'],
+  ['jnewton', 'John Newton', 'union', 'John_Newton_(engineer)', '1823–1895', 'Took over the I Corps at Gettysburg after Reynolds fell, though Doubleday had led it all day and thought it should stay his. A Virginian who stayed with the Union. After the war he blew up the rocks of Hell Gate in New York\'s East River, and his small daughter pressed the button.'],
+  ['ahays', 'Alexander Hays', 'union', 'Alexander_Hays', '1819–1864', 'Held the right of the line against Pickett\'s Charge, then rode up and down in front of his division, dragging a captured flag in the dust behind his horse. A friend of Grant since West Point. He was killed on the first day in the Wilderness.'],
+  ['gsgreene', 'George S. Greene', 'union', 'George_S._Greene', '1801–1899', 'Held Culp\'s Hill at Gettysburg with one brigade behind breastworks that he had insisted on building. He was 62, one of the oldest generals in the field, and his men called him "Pap" and "Pop". He was an engineer: he built reservoirs and railroads before the war, and again after it.'],
+  ['jccaldwell', 'John C. Caldwell', 'union', 'John_C._Caldwell', '1833–1912', 'Led the division that charged into the Wheatfield at Gettysburg. He had been a school principal in Maine, and later he was the American envoy in Uruguay and Paraguay.'],
+  ['wdpender', 'William Dorsey Pender', 'confederate', 'William_Dorsey_Pender', '1834–1863', 'Led one of the best divisions of A. P. Hill at 29. A shell splinter hit his leg at Gettysburg, and he died of it two weeks later. His letters to his wife Fanny are still in print.'],
+  ['emlaw', 'Evander M. Law', 'confederate', 'Evander_M._Law', '1836–1920', 'Took over Hood\'s division at Gettysburg when Hood was hit, and again at Chickamauga. He never got on with Longstreet, who tried to have him court-martialed. He lived until 1920, one of the last of the Confederate generals.'],
+  ['westarke', 'William E. Starke', 'confederate', 'William_E._Starke', '1814–1862', 'A cotton broker from New Orleans who led Jackson\'s old division for a few hours at Antietam. He took a flag, led the men forward, and was hit three times. He died within the hour.'],
+  ['trobriand', 'Régis de Trobriand', 'union', 'Régis_de_Trobriand', '1816–1897', 'A French baron\'s son who wrote novels and poems, painted, and came to America on a dare. He led a brigade in the Wheatfield at Gettysburg, and a division at the end of the war. His book about the army is one of the best by any of its generals. It is said "ray-ZHEES duh TROH-bree-ahn".'],
+  ['namiles', 'Nelson A. Miles', 'union', 'Nelson_A._Miles', '1839–1925', 'A clerk in a crockery shop in Boston when the war began, and a general at 24. He was wounded four times, and got the Medal of Honor for Chancellorsville. Later he fought the Plains nations and the Apache, and ended as the commander of the whole army.'],
+  ['hgberry', 'Hiram G. Berry', 'union', 'Hiram_Gregory_Berry', '1824–1863', 'A carpenter, bank president and mayor from Rockland, Maine. His division stopped the Confederates on the night after Jackson\'s flank attack at Chancellorsville. A sharpshooter killed him the next morning, as he crossed the road to give an order himself.'],
+  ['gamccall', 'George A. McCall', 'union', 'George_A._McCall', '1802–1868', 'Trained the Pennsylvania Reserves, and led them in the Seven Days, at 60. At Glendale he rode into the wrong lines in the dark and was captured.'],
+  ['jlkemper', 'James L. Kemper', 'confederate', 'James_L._Kemper', '1823–1895', 'A lawyer and politician who led a brigade in Pickett\'s Charge, and was shot off his horse near the wall. They thought he would die, but he lived with the bullet in him, and was elected governor of Virginia in 1873.'],
+  ['ttmunford', 'Thomas T. Munford', 'confederate', 'Thomas_T._Munford', '1831–1918', 'Led Fitzhugh Lee\'s cavalry division at Five Forks, while Lee and Pickett were at a fish dinner. He did a general\'s work for years, but was never properly made one. At Appomattox he got away with his men and did not surrender with the rest.'],
+  ['bullnelson', 'William "Bull" Nelson', 'union', 'William_%22Bull%22_Nelson', '1824–1862', 'The only naval officer who became a major general in the war. His division was the first of Buell\'s army to cross the river at Shiloh. Six months later he slapped another Union general, Jefferson C. Davis, in a hotel in Louisville, and Davis shot him dead. Davis was never tried for it.'],
+  ['bfbutler', 'Benjamin F. Butler', 'union', 'Benjamin_Butler', '1818–1893', 'A lawyer who refused to send back people who had escaped from slavery, since their masters called them property: he kept them as "contraband of war". He ruled New Orleans in 1862, where people hated him so much that they had his face painted inside their chamber pots. He led the Army of the James in 1864, and was sent home after Fort Fisher.'],
+  ['thneill', 'Thomas H. Neill', 'union', 'Thomas_H._Neill', '1826–1885', 'Led a division of the VI Corps through the Wilderness, Spotsylvania and Cold Harbor. In the army he was known as "Beau" Neill.'],
 ];
 
 /** Ordinary people, invented. They have portraits, but are in no battle yet. */
@@ -538,7 +554,7 @@ export interface Person {
 export const surname = (name: string) => {
   const words = name.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
   let i = words.length - 1;
-  while (i > 1 && /^(van|von|de|du|den|der|la|le)$/i.test(words[i - 1])) i--;
+  while (i > 0 && /^(van|von|de|du|den|der|la|le)$/i.test(words[i - 1])) i--;
   return words.slice(i).join(' ');
 };
 
@@ -588,6 +604,14 @@ function parts(name: string) {
   return { first: (given[0] ?? '').toLowerCase().replace('.', ''), between: given.slice(1).map((w) => w[0].toLowerCase()), last };
 }
 
+const known = new Map<string, ReturnType<typeof parts>>();
+/** The same, worked out once for each name. */
+function partsOf(name: string) {
+  const its = known.get(name) ?? parts(name);
+  known.set(name, its);
+  return its;
+}
+
 /** Whether two spellings are surely of one name: "A. P. Stewart" and "Alexander P. Stewart", but not William and Wesley Merritt, nor John G. and John F. Reynolds. */
 function oneName(a: ReturnType<typeof parts>, b: ReturnType<typeof parts>): boolean {
   if (a.last !== b.last || !a.first || !b.first) return false;
@@ -600,7 +624,8 @@ const MEANT: Record<string, string | null> = {
   'Rooney Lee': 'W. H. F. Lee',
   'Custis Lee': 'G. W. Custis Lee',
   'second-bull-run-1862 Hatch': null, // John P., not Edward
-  'antietam-1862 Greene': null, // George S., not Samuel Dana
+  'antietam-1862 Greene': 'George S. Greene', // not Samuel Dana
+  'antietam-1862 Hays': null, // William, not Alexander
   'chickamauga-1863 Reynolds': null, // Joseph J., not John F., who had fallen at Gettysburg
   'port-hudson-1863 Paine': null, // Halbert E., not Eleazer A.
   'second-bull-run-1862 Stevens': 'Isaac I. Stevens',
@@ -630,11 +655,11 @@ export function personNamed(battle: Scenario, side: Side, name: string): Person 
   if (MEANT[`${battle.id} ${name}`] === null) return null;
   const who = parts(name);
   const pick = (list: Person[]) => (list.length === 1 ? list[0] : null);
-  if (who.first) return pick(people.filter((p) => oneName(who, parts(p.character.name))));
-  const here = battle.characters.filter((c) => c.side === side && parts(c.name).last === who.last);
+  if (who.first) return pick(people.filter((p) => oneName(who, partsOf(p.character.name))));
+  const here = battle.characters.filter((c) => c.side === side && partsOf(c.name).last === who.last);
   if (here.length) return here.length === 1 ? people.find((p) => p.character.id === here[0].id) ?? null : null;
   const units = [...battle.units, ...battle.reinforcements.flatMap((r) => r.units)].filter((u) => u.side === side);
-  const leaders = [...new Set(units.map((u) => u.leader).filter((l) => parts(l).last === who.last))];
+  const leaders = [...new Set(units.map((u) => u.leader).filter((l) => partsOf(l).last === who.last))];
   if (leaders.length) return leaders.length === 1 && parts(leaders[0]).first ? personNamed(battle, side, leaders[0]) : null;
-  return pick(people.filter((p) => parts(p.character.name).last === who.last));
+  return pick(people.filter((p) => partsOf(p.character.name).last === who.last));
 }

@@ -59,7 +59,7 @@ export function sizeOf(posts: Post[]): { units: number; men: number | null } {
   return { units: units.length, men: men.length && men.every((n) => n) ? men.reduce<number>((a, n) => a + n!, 0) : null };
 }
 
-export const said = ({ units, men }: { units: number; men: number | null }): string => (men ? `about ${(men >= 1000 ? Math.round(men / 100) * 100 : men).toLocaleString('en-US')} men` : `${units} unit${units === 1 ? '' : 's'}`);
+export const said = ({ units, men }: { units: number; men: number | null }): string => (men ? `about ${(men >= 1000 ? Math.round(men / 100) * 100 : Math.round(men)).toLocaleString('en-US')} men` : `${units} unit${units === 1 ? '' : 's'}`);
 
 /** A unit's name where there is little room, and its corps and its commander stand beside it: "Guns" of "First Corps Guns". */
 export function shortName(name: string, lane: Post | null, fits: (s: string) => boolean): string {

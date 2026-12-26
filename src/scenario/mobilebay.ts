@@ -84,14 +84,14 @@ export const MOBILE_BAY: Scenario = {
     // ---- Union: the monitors, in the column nearest to Fort Morgan ----
     // the computer sends the Tecumseh where Craven took her, across the torpedoes
     { id: 'u_tecumseh', side: 'union', type: 'ironclad', name: 'USS Tecumseh', leader: 'Cmdr. Tunis Craven', x: 13, y: 12, order: { kind: 'defend', x: 11, y: 9, radius: 0, untilTurn: 4 } },
-    { id: 'u_manhattan', side: 'union', type: 'ironclad', name: 'USS Manhattan', leader: 'Her captain', x: 14, y: 13, order: PAST_THE_FORTS },
-    { id: 'u_chickasaw', side: 'union', type: 'ironclad', name: 'USS Winnebago and Chickasaw', leader: 'River monitors', x: 14, y: 14, hp: 80, under: 'light monitors, built for rivers', order: PAST_THE_FORTS },
+    { id: 'u_manhattan', side: 'union', type: 'ironclad', name: 'USS Manhattan', leader: 'Cmdr. James Nicholson', x: 14, y: 13, order: PAST_THE_FORTS },
+    { id: 'u_chickasaw', side: 'union', type: 'ironclad', name: 'USS Winnebago and Chickasaw', leader: 'Cmdr. Thomas Stevens and Lt. Cmdr. George Perkins', x: 14, y: 14, hp: 80, under: 'light monitors, built for rivers', order: PAST_THE_FORTS },
     // ---- Union: the wooden ships, lashed in pairs ----
     { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn, with Octorara', leader: 'Capt. James Alden', x: 12, y: 12, order: PAST_THE_FORTS },
     { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford, with Metacomet', leader: 'Capt. Percival Drayton', x: 12, y: 13, order: PAST_THE_FORTS },
-    { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond, with Port Royal', leader: 'Her captain', x: 12, y: 14, hp: 90, order: PAST_THE_FORTS },
-    { id: 'u_lackawanna', side: 'union', type: 'gunboat', name: 'USS Lackawanna, with Seminole', leader: 'Her captain', x: 11, y: 13, hp: 90, order: PAST_THE_FORTS },
-    { id: 'u_monongahela', side: 'union', type: 'gunboat', name: 'USS Monongahela, with Kennebec', leader: 'Her captain', x: 11, y: 14, hp: 90, order: PAST_THE_FORTS },
+    { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond, with Port Royal', leader: 'Capt. Thornton Jenkins', x: 12, y: 14, hp: 90, order: PAST_THE_FORTS },
+    { id: 'u_lackawanna', side: 'union', type: 'gunboat', name: 'USS Lackawanna, with Seminole', leader: 'Capt. John Marchand', x: 11, y: 13, hp: 90, order: PAST_THE_FORTS },
+    { id: 'u_monongahela', side: 'union', type: 'gunboat', name: 'USS Monongahela, with Kennebec', leader: 'Cmdr. James Strong', x: 11, y: 14, hp: 90, order: PAST_THE_FORTS },
     // ---- Union: Granger's men, ashore on Dauphin Island ----
     { id: 'u_granger1', side: 'union', type: 'infantry', name: "Granger's Infantry", leader: 'Maj. Gen. Gordon Granger', x: 0, y: 10 },
     { id: 'u_granger2', side: 'union', type: 'artillery', name: "Granger's Battery", leader: 'Dragged through the sand', x: 0, y: 8 },
@@ -104,9 +104,9 @@ export const MOBILE_BAY: Scenario = {
     { id: 'c_gaines2', side: 'confederate', type: 'infantry', name: 'Fort Gaines Garrison', leader: 'Col. Charles Anderson', x: 5, y: 8, hp: 50, under: 'a small garrison', order: { kind: 'hold', radius: 0 } },
     // ---- Confederate: the squadron ----
     { id: 'c_tennessee', side: 'confederate', type: 'ironclad', name: 'CSS Tennessee', leader: 'Cmdr. James Johnston', x: 12, y: 3, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 4 } },
-    { id: 'c_selma', side: 'confederate', type: 'gunboat', name: 'CSS Selma', leader: 'Her captain', x: 10, y: 4, hp: 70, order: { kind: 'defend', x: 10, y: 4, radius: 1, untilTurn: 4 } },
-    { id: 'c_gaines', side: 'confederate', type: 'gunboat', name: 'CSS Gaines', leader: 'Her captain', x: 12, y: 5, hp: 70, order: { kind: 'defend', x: 12, y: 5, radius: 1, untilTurn: 4 } },
-    { id: 'c_morgan', side: 'confederate', type: 'gunboat', name: 'CSS Morgan', leader: 'Her captain', x: 15, y: 5, hp: 70, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 4 } },
+    { id: 'c_selma', side: 'confederate', type: 'gunboat', name: 'CSS Selma', leader: 'Lt. Peter Murphey', x: 10, y: 4, hp: 70, order: { kind: 'defend', x: 10, y: 4, radius: 1, untilTurn: 4 } },
+    { id: 'c_gaines', side: 'confederate', type: 'gunboat', name: 'CSS Gaines', leader: 'Lt. John Bennett', x: 12, y: 5, hp: 70, order: { kind: 'defend', x: 12, y: 5, radius: 1, untilTurn: 4 } },
+    { id: 'c_morgan', side: 'confederate', type: 'gunboat', name: 'CSS Morgan', leader: 'Cmdr. George Harrison', x: 15, y: 5, hp: 70, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 4 } },
   ],
 
   reinforcements: [],
@@ -261,7 +261,7 @@ export const MOBILE_BAY: Scenario = {
   edge: {
     union: {
       text: "Because the Confederate line was broken at Petersburg, Washington is sending Admiral Farragut all the ships he asked for: the Oneida and the Galena join the end of the line.",
-      unit: { id: 'u_oneida', side: 'union', type: 'gunboat', name: 'USS Oneida, with Galena', leader: 'Her captain', x: 10, y: 14, hp: 70 },
+      unit: { id: 'u_oneida', side: 'union', type: 'gunboat', name: 'USS Oneida, with Galena', leader: 'Cmdr. J. R. Madison Mullany', x: 10, y: 14, hp: 70 },
     },
     confederate: {
       text: "Because the Confederate line held at Petersburg, guns can be spared for the coast: another battery stands on the sand beside Fort Morgan.",

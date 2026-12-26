@@ -181,7 +181,9 @@ Sheet 27 is full. `portraits-28-sheet.png` has the people of First Winchester, f
 `portraits-29c-sheet.png` has Ambrose Bierce, from [portraits-29c-prompts.md](portraits-29c-prompts.md).
 `portraits-29d-sheet.png` has Wise, Kautz, Dearing, Averell, Fagan and Pennypacker, from [portraits-29d-prompts.md](portraits-29d-prompts.md).
 `portraits-29e-sheet.png` has Harman, from [portraits-29e-prompts.md](portraits-29e-prompts.md).
-The game's sheet 29 is full, and next comes sheet 30: make them one at a time (PixelLab mixes up men in one picture), as `portraits-30-sheet.png`, `portraits-30b-sheet.png` and so on,
+The game's sheet 29 is full. `portraits-30-sheet.png` has sixteen commanders of corps and divisions who only had a name before, from [portraits-30-prompts.md](portraits-30-prompts.md):
+Newton, Alexander Hays, George S. Greene, Caldwell; Pender, Law, Starke, Trobriand; Miles, Berry, McCall, Kemper; Munford, Nelson, Butler, Neill.
+Sheet 30 is full too, and next comes sheet 31: make them one at a time (PixelLab mixes up men in one picture), as `portraits-31-sheet.png`, `portraits-31b-sheet.png` and so on,
 and have `build_portraits.py` paste them in. People whose battle is not made yet also go in `WAITING` in `src/ui/portraits.ts`.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
@@ -213,4 +215,4 @@ newspaper reporter, farmer, freedwoman, freedman.
 their edges. It needs Python with Pillow.
 
 `standard-*.png` are the flags of the Units screen. `build_standards.py` puts them side by side in `src/assets/flags/standards.png`; the prompts are in
-`standards.txt`.
+`standards.txt`. `draw_standards.py` draws those with a known pattern on the cloth of `standard-blank.png`: Hardee's, Polk's, Van Dorn's and Meade's.

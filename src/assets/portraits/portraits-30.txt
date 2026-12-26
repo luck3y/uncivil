@@ -1,0 +1,23 @@
+Portraits 30: commanders of corps and divisions
+===============================================
+
+Made with PixelLab by Claude for luck3y, from the prompts in art/pixellab/portraits-30-prompts.md. All follow photographs; Miles was made younger than in his.
+The game's copy, on a transparent background.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+  1,1  John Newton, Union (id: jnewton)
+  2,1  Alexander Hays, Union (id: ahays)
+  3,1  George S. Greene, Union (id: gsgreene)
+  4,1  John C. Caldwell, Union (id: jccaldwell)
+  1,2  William Dorsey Pender, Confederate (id: wdpender)
+  2,2  Evander M. Law, Confederate (id: emlaw)
+  3,2  William E. Starke, Confederate (id: westarke)
+  4,2  Régis de Trobriand, Union (id: trobriand)
+  1,3  Nelson A. Miles, Union (id: namiles)
+  2,3  Hiram G. Berry, Union (id: hgberry)
+  3,3  George A. McCall, Union (id: gamccall)
+  4,3  James L. Kemper, Confederate (id: jlkemper)
+  1,4  Thomas T. Munford, Confederate (id: ttmunford)
+  2,4  William "Bull" Nelson, Union (id: bullnelson)
+  3,4  Benjamin F. Butler, Union (id: bfbutler)
+  4,4  Thomas H. Neill, Union (id: thneill)

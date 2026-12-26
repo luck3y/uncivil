@@ -476,3 +476,14 @@ for x, y in ((8, 30), (9, 30), (10, 9), (23, 0), (44, 27)):  # pale specks along
     harman.putpixel((x, y), (0, 0, 0, 0))
 twentyninth.paste(harman.crop((0, 0, CELL, CELL)), (3 * CELL, 3 * CELL))
 save(twentyninth, 29)
+# commanders of corps and divisions who only had a name
+thirtieth = lift(30, ((0, 64),), tuple(range(0, 1024, 64)), 1024)
+px = thirtieth.load()
+# pale specks along the edges
+specks = [
+    (x, y) for x in range(256) for y in range(256)
+    if px[x, y][3] and min(px[x, y][:3]) > 165 and sum(px[a, b][3] == 0 for a in range(max(0, x - 1), min(256, x + 2)) for b in range(max(0, y - 1), min(256, y + 2))) >= 3
+]
+for at in specks:
+    px[at] = (0, 0, 0, 0)
+save(thirtieth, 30)

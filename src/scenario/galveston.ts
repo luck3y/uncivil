@@ -82,9 +82,9 @@ export const GALVESTON: Scenario = {
     // ---- Union: the squadron, and three companies on the wharf ----
     { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, order: { kind: 'hold', radius: 0 } },
     { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 75 },
-    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 65 },
+    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Lt. Cmdr. Henry Wilson', x: 14, y: 2, hp: 65 },
     // one ship by the wharf, or the computer's battle turns on its first few moves
-    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 65, order: { kind: 'defend', x: 12, y: 1, radius: 3 } },
+    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Lt. Cmdr. Richard Law', x: 7, y: 0, hp: 65, order: { kind: 'defend', x: 12, y: 1, radius: 3 } },
     // aground on Pelican Spit: she can fire, but she cannot move
     { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 70, order: { kind: 'hold', radius: 0 } },
 
@@ -219,7 +219,7 @@ export const GALVESTON: Scenario = {
   edge: {
     union: {
       text: 'Your win at Stones River has the navy yards working double shifts: the gunboat Sachem is repaired in time, and joins the others in the harbor.',
-      unit: { id: 'u_sachem', side: 'union', type: 'gunboat', name: 'USS Sachem', leader: 'Her captain', x: 11, y: 0, hp: 50 },
+      unit: { id: 'u_sachem', side: 'union', type: 'gunboat', name: 'USS Sachem', leader: 'Acting Master Amos Johnson', x: 11, y: 0, hp: 50 },
     },
     confederate: {
       text: "Your win at Stones River means that no more Texans have to go east: Colonel Xavier Debray's cavalry has come over the railroad bridge with the guns.",

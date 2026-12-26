@@ -698,6 +698,16 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'averell', 'fagan', 'gpennypacker', 'jaharman',
     ],
   },
+  {
+    key: 'portraits-30',
+    url: new URL('../assets/portraits/portraits-30.png', import.meta.url).href,
+    who: [
+      'jnewton', 'ahays', 'gsgreene', 'jccaldwell',
+      'wdpender', 'emlaw', 'westarke', 'trobriand',
+      'namiles', 'hgberry', 'gamccall', 'jlkemper',
+      'ttmunford', 'bullnelson', 'bfbutler', 'thneill',
+    ],
+  },
   // these two are only on the People screen so far
   {
     key: 'portraits-politicians',

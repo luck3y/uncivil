@@ -96,7 +96,7 @@ export const MALVERN_HILL: Scenario = {
     { id: 'u_kingsbury', side: 'union', type: 'artillery', name: "Couch's Guns (Kingsbury)", leader: 'Lt. Henry Kingsbury', x: 12, y: 8, order: at(12, 8, 0) },
     // ---- Union: the heavy guns, and the navy ----
     { id: 'u_tyler', side: 'union', type: 'artillery', name: '1st Connecticut Heavy Artillery', leader: 'Col. Robert Tyler', x: 10, y: 10, order: at(10, 10, 0) },
-    { id: 'u_aroostook', side: 'union', type: 'gunboat', name: 'USS Aroostook and Jacob Bell', leader: 'Their captains', x: 7, y: 13, hp: 80, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_aroostook', side: 'union', type: 'gunboat', name: 'USS Aroostook and Jacob Bell', leader: 'Lts. John Beaumont and Edward McCrea', x: 7, y: 13, hp: 80, order: { kind: 'hold', radius: 1 } },
 
     // ---- Confederate: Huger's men, who got here without Huger ----
     { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 4th Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 8, y: 3, order: wait(3) },

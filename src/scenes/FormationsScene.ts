@@ -4,13 +4,16 @@ import { sfx } from '../audio/sfx';
 import { UNIT_STATS } from '../engine/data';
 import { lineageOf } from '../engine/veterans';
 import type { Scenario, Side, Unit } from '../engine/types';
-import { factsOf } from '../scenario/formationFacts';
-import { menOf, menSaid } from '../scenario/men';
+import { commandsOf, type UnitsShown } from '../scenario/commands';
+import { factsOf, honorsOf } from '../scenario/formationFacts';
+import { pageOf } from '../scenario/formationPages';
+import { menOf, menSaid, totalSaid } from '../scenario/men';
 import { wallOf } from '../scenario/armyChart';
 import { below, daysOf, leadersOf, LEVELS, ofLevel, strengthOf, type Day, type Formation, type Level } from '../scenario/orderOfBattle';
 import { personNamed } from '../scenario/people';
 import { onAction, type Heard } from '../ui/controls';
 import { drawChart, drawWall } from '../ui/armyView';
+import { openPage } from '../ui/newspaper';
 import { makeUnitIcon } from '../ui/draw';
 import { Finder } from '../ui/finder';
 import { linkNames, linkWords } from '../ui/links';
@@ -19,7 +22,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { popPage, popPerson, popupOpen } from '../ui/personPopup';
 import { phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { makePortrait } from '../ui/portraits';
-import { badgeSaid, loadStandards, makeStandard, STANDARD } from '../ui/standards';
+import { badgeSaid, flagSaid, loadStandards, makeStandard, STANDARD } from '../ui/standards';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { sideBadge } from '../ui/warMap';
@@ -38,6 +41,8 @@ interface Line {
   battle?: Scenario | null;
   side?: Side;
   leader?: string;
+  /** The page that the whole line opens. */
+  url?: string;
 }
 
 /** The days of each army, found once. */
@@ -57,6 +62,9 @@ export class FormationsScene extends Phaser.Scene {
   /** The army that is open, the battle it is shown at, and what is chosen in it. */
   private chart: { army: Formation; at: number; chosen: Formation; top: number } | null = null;
   private wallTop = 0;
+  /** Whose commands the first list has, where a person's page led here. */
+  private led: { id: string; name: string } | null = null;
+  private wanted: UnitsShown | null = null;
   /** What is chosen in each list, from the left. */
   private path: Formation[] = [];
   /** The first row on the screen of each list. */
@@ -72,6 +80,12 @@ export class FormationsScene extends Phaser.Scene {
 
   constructor() {
     super('formations');
+  }
+
+  init(data: { show?: UnitsShown }) {
+    this.wanted = data.show ?? null;
+    // Phaser keeps it for the next start, from the main menu
+    this.sys.settings.data = {};
   }
 
   preload() {
@@ -101,6 +115,7 @@ export class FormationsScene extends Phaser.Scene {
       changed: () => this.fromTheTop(),
     });
     this.finder.button(bar.x + bar.w + 8, bar.y, phone ? 70 : 44, bar.h);
+    this.show();
     this.drawTop();
     onAction(this, 'back', () => {
       if (this.menu) this.closeMenu();
@@ -122,6 +137,27 @@ export class FormationsScene extends Phaser.Scene {
       if (list.length) this.choose(this.path.length, list[0]);
     });
     this.draw();
+  }
+
+  /** What the page of a person or a place asked for. */
+  private show() {
+    const { wanted } = this;
+    if (!wanted) return;
+    this.path = [];
+    this.tops = [];
+    this.chart = this.led = this.side = null;
+    this.level = 'Armies';
+    if ('led' in wanted) {
+      this.led = { id: wanted.led, name: wanted.name };
+      this.path = commandsOf(wanted.led).slice(0, 1);
+      return;
+    }
+    // the army that had the most units there
+    const [army] = wallOf(days).flatMap((f) => {
+      const at = days(f).findIndex((d) => d.battle.id === wanted.battle);
+      return at < 0 ? [] : [{ f, at, n: days(f)[at].units.length }];
+    }).sort((a, b) => b.n - a.n);
+    if (army) this.chart = { army: army.f, at: army.at, chosen: army.f, top: 0 };
   }
 
   /** Where the tabs for the sides go, after the select box. */
@@ -188,6 +224,7 @@ export class FormationsScene extends Phaser.Scene {
 
   /** The first list: all of the level, or those that the search finds. */
   private first(): Formation[] {
+    if (this.led) return commandsOf(this.led.id);
     const typed = this.finder.typed.trim().toLowerCase();
     // from the wall of armies the search goes through everything
     const list = this.level === 'Armies' ? LEVELS.flatMap((level) => ofLevel(level, this.side)) : ofLevel(this.level, this.side);
@@ -197,14 +234,14 @@ export class FormationsScene extends Phaser.Scene {
   private fromTheTop() {
     this.path = [];
     this.tops = [];
-    this.chart = null;
+    this.chart = this.led = null;
     this.wallTop = 0;
     this.draw();
   }
 
   /** Whether the wall of armies is what is open. */
   private wall() {
-    return this.level === 'Armies' && !this.chart && !this.path.length && !this.finder.typed.trim();
+    return this.level === 'Armies' && !this.led && !this.chart && !this.path.length && !this.finder.typed.trim();
   }
 
   /** One step back, if there is anywhere to go: from a part of an army to the army, and from there to the wall. */
@@ -214,7 +251,8 @@ export class FormationsScene extends Phaser.Scene {
     else if (chart) {
       this.chart = null;
       this.draw();
-    } else if (this.path.length) this.goUp();
+    } else if (this.led && this.path.length < 2) this.fromTheTop();
+    else if (this.path.length) this.goUp();
     else return false;
     return true;
   }
@@ -363,7 +401,7 @@ export class FormationsScene extends Phaser.Scene {
     const before = this.room[n] ?? visible;
     this.room[n] = visible;
     const parent = n ? this.path[n - 1] : null;
-    this.words(c, x + 16, y + 23, parent ? `In ${parent.name}` : `${this.level} (${list.length})`, big ? 19 : 15, HEAD, w - 32, 'bold');
+    this.words(c, x + 16, y + 23, parent ? `In ${parent.name}` : this.led ? `Led by ${this.led.name}` : `${this.level} (${list.length})`, big ? 19 : 15, HEAD, w - 32, 'bold');
     if (!list.length) this.words(c, x + 16, y + 60, 'Nothing fits that.', big ? 20 : 16, FAINT, w - 32);
     const rows = this.add.container(0, 0);
     c.add(rows);
@@ -413,8 +451,14 @@ export class FormationsScene extends Phaser.Scene {
     const out: Line[] = [];
     const facts = factsOf(f);
     const badge = facts.some((t) => t.includes('badge')) ? null : badgeSaid(f);
-    if (facts.length || badge) out.push({ text: 'History', head: true }, ...facts.map((text) => ({ text })));
+    const flag = facts.some((t) => /\bflags?\b/.test(t)) ? null : flagSaid(f);
+    const url = pageOf(f);
+    if (facts.length || badge || flag || url) out.push({ text: 'History', head: true }, ...facts.map((text) => ({ text })));
     if (badge) out.push({ text: badge });
+    if (flag) out.push({ text: flag });
+    if (url) out.push({ text: 'Find out more on Wikipedia', url });
+    const honors = honorsOf(f);
+    if (honors.length) out.push({ text: 'Honors', head: true }, ...honors.map((text) => ({ text })));
     const { unit } = f;
     if (unit) {
       const s = UNIT_STATS[unit.type];
@@ -432,7 +476,7 @@ export class FormationsScene extends Phaser.Scene {
       if (parts.length) out.push({ text: `Directly under it, over all its battles: ${parts.join(', ')}.` });
       out.push({ text: `Largest at ${most.battle.title}: ${most.units.length} unit${most.units.length === 1 ? '' : 's'}.`, battle: most.battle });
       const men = strengthOf(f);
-      if (men) out.push({ text: `About ${(Math.round(men.men / 100) * 100 || men.men).toLocaleString('en-US')} men at ${men.battle.title}${men.known < men.of ? `, counting the ${men.known} of its ${men.of} fighting units there whose numbers are known` : ''}.`, battle: men.battle });
+      if (men) out.push({ text: `${men.rough ? 'Perhaps' : 'About'} ${(Math.round(men.men / 100) * 100 || men.men).toLocaleString('en-US')} men at ${men.battle.title}${men.known < men.of ? `, counting the ${men.known} of its ${men.of} fighting units there whose numbers are known` : ''}.`, battle: men.battle });
     }
     const leaders = leadersOf(f);
     out.push({ text: leaders.length > 1 ? 'Commanders' : 'Commander', head: true }, ...leaders.map(({ name, battle }) => ({ text: `${personNamed(battle, f.side, name)?.character.name ?? name}, from ${battle.title}`, leader: name, battle, side: f.side })));
@@ -440,7 +484,8 @@ export class FormationsScene extends Phaser.Scene {
     for (const { battle, units } of f.outings) {
       const u = units[0];
       const more = !unit ? `${units.length} unit${units.length === 1 ? '' : 's'}` : [menOf(battle.id, u) ? menSaid(battle.id, u).slice(1, -1) : 'number of men unknown', (u.hp ?? 100) < 100 ? `starts at ${Math.max(1, Math.round((u.hp ?? 100) / 10))}/10${u.under ? `: ${u.under}` : ''}` : ''].filter(Boolean).join(', ');
-      out.push({ text: `${battle.title}, ${battle.date}: ${more}`, battle });
+      const total = f.level === 'Armies' ? totalSaid(battle.id, f.side) : null;
+      out.push({ text: `${battle.title}, ${battle.date}: ${more}.${total ? ` The whole side had ${total}.` : ''}`, battle });
     }
     return out;
   }
@@ -519,6 +564,10 @@ export class FormationsScene extends Phaser.Scene {
         const t = this.add.text(left + (line.head ? 0 : 14), ry, text, { ...lettering(size, line.head ? 'bold' : ''), color: line.head ? HEAD : INK });
         body.add(t);
         if (line.head) return;
+        if (line.url) {
+          linkWords(this, body, t, 0, text.length, `page of ${f.full}`, () => openPage(line.url!));
+          return;
+        }
         const leader = line.leader && start ? personNamed(line.battle!, line.side!, line.leader) : null;
         if (leader && text.startsWith(leader.character.name)) linkWords(this, body, t, 0, leader.character.name.length, `link to ${leader.character.id}`, () => popPerson(this, leader));
         else if (!line.leader) linkNames(this, body, t, line.battle ?? null, (p) => popPage(this, p));

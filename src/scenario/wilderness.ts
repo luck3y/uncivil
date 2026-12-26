@@ -192,7 +192,7 @@ export const WILDERNESS: Scenario = {
         { id: 'c_perrin', side: 'confederate', type: 'infantry', name: "Perrin's Alabamians", leader: 'Brig. Gen. Abner Perrin', x: 1, y: 12 },
       ],
     },
-    { turn: 4, side: 'union', units: [{ id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '2nd U.S. Sharpshooters', leader: 'With Hays\'s brigade', x: 16, y: 14, hp: 55 }] },
+    { turn: 4, side: 'union', units: [{ id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '2nd U.S. Sharpshooters', leader: 'Lt. Col. Homer Stoughton', x: 16, y: 14, hp: 55 }] },
   ],
 
   characters: [
