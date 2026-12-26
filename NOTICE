@@ -1,0 +1,55 @@
+Most Uncivil
+Copyright 2026 luck3y
+
+This repository holds work under more than one license. This file says which
+applies to what.
+
+1. Code: Apache License 2.0
+
+   The source code, the scripts, the tests and the documentation are licensed
+   under the Apache License, Version 2.0. The full text is in LICENSE.
+
+2. Art and sounds: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+   The pictures made for this game (units, terrain, portraits, places, scenes,
+   flags, medals, maps, menus and icons, in src/assets, art, public and docs)
+   and the project's own sounds and arrangements of music are licensed under
+   CC BY 4.0. The full text is in LICENSE-ART, and a summary is at
+   https://creativecommons.org/licenses/by/4.0/
+
+   You may share and change them, also commercially, if you give credit, link
+   to the license and say what you changed. This is enough:
+
+     "Most Uncivil" by luck3y, https://uncivil.zaptillion.net, CC BY 4.0
+
+   Most of the pictures were generated with PixelLab (https://www.pixellab.ai).
+   Its terms of service do not let its users train other models on them without
+   its permission.
+
+   The parts listed below are not covered by this license.
+
+3. What others made, under its own terms
+
+   - Wikipedia and Wikimedia Commons. Anything taken from them stays under the
+     license or public domain status that it has there. The newspaper pictures
+     in src/assets/papers come from Wikimedia Commons; the source and status of
+     each is in src/assets/papers/CREDITS.md. Text from Wikipedia is under
+     Creative Commons Attribution-ShareAlike 4.0,
+     https://creativecommons.org/licenses/by-sa/4.0/
+
+   - Recorded sound clips and instrument notes, the .mp3 files in
+     src/assets/sounds and src/assets/notes. They were made with ElevenLabs
+     (https://elevenlabs.io) and stay under its terms, which do not allow them
+     to be licensed or distributed on their own. They are here as part of the
+     game only, and neither license above covers them.
+
+   - The VT323 font, by Peter Hull, is under the SIL Open Font License 1.1. Its
+     text is in src/assets/fonts/VT323-OFL.txt.
+
+   - The coasts, rivers and state lines of the campaign maps come from Natural
+     Earth and their heights from the U.S. Geological Survey. Both are in the
+     public domain.
+
+   - The old melodies are in the public domain.
+
+   - Phaser and the other npm packages are under their own licenses.

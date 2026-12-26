@@ -1103,3 +1103,11 @@ from being routed before its last reinforcements are up.
 
 Treat these numbers as a smoke test for big imbalances only. The AI is simple, and they react
 strongly to small changes in how the AI behaves.
+
+## License
+
+- **Code:** the source, scripts, tests and documentation are under the [Apache License 2.0](LICENSE).
+- **Art:** the pictures, and the project's own sounds, are under [Creative Commons Attribution 4.0](LICENSE-ART) (CC BY 4.0): use and change them, and give credit to "Most Uncivil" by luck3y, https://uncivil.zaptillion.net.
+- **Not ours to license:** anything from Wikipedia or Wikimedia Commons keeps its own license, and so do the font, the packages, and the sound clips recorded with ElevenLabs, whose terms don't let them be licensed or passed on by themselves.
+
+[NOTICE](NOTICE) says exactly what is under which.
