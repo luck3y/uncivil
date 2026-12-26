@@ -394,7 +394,7 @@ A **controller** plays the whole game (`src/ui/gamepad.ts`). The left stick move
 Choose how characters talk with **Dialog voices** in the Options window, or press **V** during a battle:
 
 - **Mumbling** (default): a short burst of made-up language, synthesized live. Each character has their own pitch, size, speed and gravel.
-- **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead, as they do for a line that the browser took but never began to read.
+- **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead, as they do for a line that the browser took but never began to read, or was done with too soon to have read. Such a voice is not used again, and Apple's voices that sing and ring never are.
   An iPhone or iPad speaks only after a tap has started speech once, so the first taps do that.
 - **Off:** nobody is heard. The lines are still shown.
 
