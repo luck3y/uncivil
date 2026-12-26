@@ -70,6 +70,7 @@ here changes, change it here in the same commit.
 
 ## Boxes over the screen
 
+- A box that is a web page over the game (the bug report, the changes, the keys) gets the same frame and leaning buttons from `boxLook` (`src/ui/boxLook.ts`).
 - A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
 - Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a page or a newspaper. A new box that is only read does the same.
 - In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.

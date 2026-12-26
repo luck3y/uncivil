@@ -74,7 +74,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
 
       if (part !== 'real') {
       // --- the game's battle, its heading beside the names of the sides
-      text(x + 24, top + 2, 'This Battle', 23, '#8f2a1c');
+      text(x + 24, top + 2, 'This Battle', 23, '#1d4aa8');
       top += 36 * g;
       const res = state.result;
       if (res && res.reason !== 'lesson') {
@@ -102,7 +102,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       }
       if (part === 'game') top += 8;
       else if (real) {
-        text(x + 24, top, 'Real Battle', 23, '#8f2a1c');
+        text(x + 24, top, 'Real Battle', 23, '#1d4aa8');
         top += 32 * g;
         const share = (s: Side) => {
           const r = realShare(sc.id, s);
@@ -124,7 +124,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         for (const { at, length, url } of sourcesOf(sc.id, PAPERS[sc.id]?.wikipedia)) linkWords(scene, page, note, at, length, `source ${url}`, () => openPage(url));
         top += note.height + 10;
       } else {
-        text(x + 24, top, 'A random battle', 23, '#8f2a1c');
+        text(x + 24, top, 'A random battle', 23, '#1d4aa8');
         top += 32 * g;
         text(x + 24, top, 'There is no real battle to compare this one with.', 19, INK, w - 48);
         top += 30;

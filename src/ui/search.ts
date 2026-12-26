@@ -20,8 +20,8 @@ export function search<T>(items: T[], typed: string, name: (t: T) => string, res
 
 const CSS = `
 #search-box { position: fixed; z-index: 900; box-sizing: border-box; margin: 0; font-family: VT323, Georgia, serif; background: #fffdf0; color: #101c44;
-  border: 3px solid #2f4f9e; box-shadow: 0 0 0 2px #101c44; padding: 0 .5em; outline: none; }
-#search-box:focus { border-color: #c99a2e; }
+  border: 4px solid #101c44; border-radius: 6px; box-shadow: 4px 4px 0 #101c44; padding: 0 .5em; outline: none; }
+#search-box:focus { box-shadow: 4px 4px 0 #101c44, inset 0 0 0 3px #ffd21f; }
 #search-box::placeholder { color: #55607f; }
 #search-box::-webkit-search-cancel-button { display: none; }
 `;

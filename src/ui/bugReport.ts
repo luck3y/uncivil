@@ -1,6 +1,7 @@
 // The "Report a bug" and "Feedback" boxes. They are plain HTML laid over the game, so typing works as in any web page.
 // Both go to one Google Form: the player writes what happened, and the game adds what it knows. Feedback is marked as such.
 
+import { boxLook } from './boxLook';
 import { campaigns } from '../campaign';
 import { shareLeft } from '../engine/rules';
 import type { GameState } from '../engine/types';
@@ -113,9 +114,8 @@ function details() {
 const CSS = `
 #bug-report { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#bug-report form { background: #fffdf0; border: 4px solid #2f4f9e; box-shadow: 0 0 0 3px #101c44, 0 8px 30px rgba(0,0,0,.6);
-  width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 18px 22px; box-sizing: border-box; }
-#bug-report h2 { margin: 0 0 4px; font-size: 34px; color: #8f2a1c; font-weight: normal; }
+#bug-report form { width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 18px 22px; box-sizing: border-box; }
+#bug-report h2 { margin: 0 0 4px; font-size: 34px; color: #1d4aa8; font-weight: normal; }
 #bug-report p { margin: 0 0 10px; font-size: 19px; line-height: 1.15; }
 #bug-report label { display: block; font-size: 21px; margin: 10px 0 3px; }
 #bug-report textarea, #bug-report input { width: 100%; box-sizing: border-box; font: 19px VT323, Georgia, serif;
@@ -127,13 +127,11 @@ const CSS = `
 #bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #dbe5fa;
   padding: 6px 8px; margin: 4px 0 0; font: 15px/1.15 VT323, monospace; }
 #bug-report .buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; border: 3px solid #101c44;
-  background: #c9d7f5; color: #101c44; }
-#bug-report button.send { background: #c99a2e; }
+#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; }
 #bug-report button:disabled { opacity: .5; cursor: default; }
 #bug-report a { color: #2f4f9e; font-size: 18px; align-self: center; }
 #bug-report .note { min-height: 22px; margin-top: 8px; font-size: 19px; color: #8f2a1c; }
-`;
+${boxLook('#bug-report form', '.send')}`;
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 

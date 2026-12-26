@@ -21,7 +21,7 @@ import { makeScrollbar } from './widgets';
 import { cut, plainName, titleName, wrapName } from './wrapName';
 
 const FAINT = '#55607f';
-const HEAD = '#8f2a1c';
+const HEAD = '#1d4aa8';
 
 const ruler = document.createElement('canvas').getContext('2d')!;
 

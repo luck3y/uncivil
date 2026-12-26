@@ -81,7 +81,7 @@ export function addColorChoice(scene: Phaser.Scene, layer: Phaser.GameObjects.Co
       for (const { f, big, small, cy } of rows) {
         const on = f.id === now;
         // the band and the dot: not told by color alone
-        if (on) mark.fillStyle(0x2f4e8c, 1).fillRect(3, cy - ROW / 2 + 1, lw - 6, ROW - 2).fillStyle(0xfff8e0, 1).fillRect(11, cy - 4, 8, 8);
+        if (on) mark.fillStyle(0x2f6fe0, 1).fillRect(3, cy - ROW / 2 + 1, lw - 6, ROW - 2).fillStyle(0xfff8e0, 1).fillRect(11, cy - 4, 8, 8);
         big.setColor(on ? '#fff8e0' : INK);
         small.setColor(on ? '#d9e2f7' : '#55607f');
       }

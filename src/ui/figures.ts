@@ -5,6 +5,7 @@
 
 import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
+import { keepApart } from './sheets';
 import { inkOn, labelColor } from './labelColors';
 import { isArmySet, SET_CELL, SET_COLUMNS, setColumn, type ArmySet } from './armySets';
 import { getUnitMotion, getUnitStyle } from './settings';
@@ -113,6 +114,7 @@ async function readSet(game: Phaser.Game, set: ArmySet): Promise<boolean> {
   const texture = game.textures.addCanvas(setKey(set), canvas);
   if (!texture) return false;
   for (let i = 0; i < rows * SET_COLUMNS; i++) texture.add(i, 0, (i % SET_COLUMNS) * px, Math.floor(i / SET_COLUMNS) * px, px, px);
+  keepApart(texture, 0.5);
   const frames = rows / 2;
   if (frames > 1)
     for (let i = 0; i < 2 * SET_COLUMNS; i++) {
@@ -172,6 +174,7 @@ export function counterImage(scene: Phaser.Scene, type: UnitType, side: Side, si
     ctx.drawImage(source, 0, 0, px * count, px);
     const texture = scene.textures.addCanvas(big, canvas);
     for (let n = 0; n < count; n++) texture?.add(n, 0, n * px, 0, px, px);
+    if (texture) keepApart(texture, 0.5);
   }
   const frame = (side === 'union' ? 0 : COUNTER_TYPES.length) + i;
   return scene.add.image(0, 0, big, frame).setDisplaySize(size, size);

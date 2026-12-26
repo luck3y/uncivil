@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
+import { keepApart } from './sheets';
 import { lettering, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
 import { onTap, TAP_SLOP, touching } from './touch';
 
@@ -68,6 +69,7 @@ export function picture(scene: Phaser.Scene, name: Picture, x: number, y: number
   if (!texture.has(name)) {
     texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
     PICTURE_NAMES.forEach((n, i) => texture.add(n, 0, i * 32, 0, 32, 32));
+    keepApart(texture, 0.05);
   }
   return scene.add.image(Math.round(x), Math.round(y), PICTURES, name).setScale(scale);
 }

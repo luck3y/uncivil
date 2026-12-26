@@ -4,6 +4,7 @@ import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
 import { drawObjectiveBox, drawObjectiveFlag, tileX, tileY } from './draw';
 import { inkOn, labelColor } from './labelColors';
+import { keepApart } from './sheets';
 import { MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 const SHEET = 'flags';
@@ -34,6 +35,7 @@ function enlarged(scene: Phaser.Scene): boolean {
     for (let i = 0; i < WAVES; i++) canvas.add(`${side}${i}`, 0, i * FLAG.w * STEPS, row * FLAG.h * STEPS, FLAG.w * STEPS, FLAG.h * STEPS);
   });
   canvas.add('pole', 0, POLE.x * STEPS, 0, POLE.w * STEPS, POLE.h * STEPS);
+  keepApart(canvas, 0.5);
   return true;
 }
 

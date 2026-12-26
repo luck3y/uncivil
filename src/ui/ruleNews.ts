@@ -1,26 +1,25 @@
 // New Changes: when rules have been made standard, whoever has a campaign under way that began before that is told once,
 // and may turn them on for it. Other changes, such as a new default, are told there too. Like the list of changes it is a web page box over the game.
 
+import { boxLook } from './boxLook';
 import { answerRuleNews, ruleNews } from '../campaign';
 import { ADVANCED_RULES } from '../engine/rules';
 
 const CSS = `
 #rule-news { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#rule-news .box { background: #fffdf0; border: 4px solid #2f4f9e; box-shadow: 0 0 0 3px #101c44, 0 8px 30px rgba(0,0,0,.6);
-  width: min(620px, 94vw); max-height: 94vh; display: flex; flex-direction: column; padding: 16px 22px; box-sizing: border-box; }
-#rule-news h2 { margin: 0 0 8px; font-size: 34px; line-height: 1; color: #8f2a1c; font-weight: normal; }
+#rule-news .box { width: min(620px, 94vw); max-height: 94vh; display: flex; flex-direction: column; padding: 16px 22px; box-sizing: border-box; }
+#rule-news h2 { margin: 0 0 8px; font-size: 34px; line-height: 1; color: #1d4aa8; font-weight: normal; }
 #rule-news p { margin: 0 0 10px; font-size: 20px; line-height: 1.15; }
 #rule-news .rules { background: #fffdf0; border: 2px solid #8a97bd; padding: 8px 14px 0; margin-bottom: 10px;
   flex: 0 1 auto; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; outline: none; scrollbar-color: #2f4f9e #c9d7f5; }
-#rule-news b { color: #2f4e8c; font-weight: normal; font-size: 24px; display: block; }
+#rule-news b { color: #1d4aa8; font-weight: normal; font-size: 24px; display: block; }
 #rule-news .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-#rule-news button { font: 22px VT323, Georgia, serif; padding: 4px 18px; cursor: pointer; border: 3px solid #101c44; background: #c9d7f5; color: #101c44; }
-#rule-news button.yes { background: #c99a2e; }
+#rule-news button { font: 22px VT323, Georgia, serif; padding: 4px 18px; cursor: pointer; }
 @media (max-height: 420px) { #rule-news .box { width: 96vw; max-width: 740px; padding: 6px 14px; } #rule-news h2 { font-size: 26px; margin-bottom: 4px; }
   #rule-news p { font-size: 16px; line-height: 1.05; margin-bottom: 5px; } #rule-news .rules { padding-top: 4px; margin-bottom: 5px; }
   #rule-news b { font-size: 19px; line-height: 1.05; } #rule-news button { font-size: 20px; } }
-`;
+${boxLook('#rule-news .box', '.yes')}`;
 
 const listed = (names: string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 

@@ -210,19 +210,19 @@ function installSteps(): Steps {
   };
 }
 
+import { boxLook } from './boxLook';
+
 const CSS = `
 #fullscreen-steps { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#fullscreen-steps div { background: #fffdf0; border: 4px solid #2f4f9e; box-shadow: 0 0 0 3px #101c44, 0 8px 30px rgba(0,0,0,.6);
-  width: min(560px, 90vw); max-height: 92vh; overflow: auto; padding: 14px 22px 18px; box-sizing: border-box; }
-#fullscreen-steps h2 { margin: 0 0 4px; font-size: 32px; color: #8f2a1c; font-weight: normal; }
+#fullscreen-steps div { width: min(560px, 90vw); max-height: 92vh; overflow: auto; padding: 14px 22px 18px; box-sizing: border-box; }
+#fullscreen-steps h2 { margin: 0 0 4px; font-size: 32px; color: #1d4aa8; font-weight: normal; }
 #fullscreen-steps p, #fullscreen-steps ol { margin: 0 0 10px; font-size: 20px; line-height: 1.15; }
 #fullscreen-steps ol { padding-left: 26px; }
 #fullscreen-steps li { margin-bottom: 6px; }
-#fullscreen-steps b { color: #8f2a1c; font-weight: normal; }
-#fullscreen-steps button { font: 22px VT323, Georgia, serif; padding: 6px 22px; cursor: pointer; border: 3px solid #101c44;
-  background: #c99a2e; color: #101c44; }
-`;
+#fullscreen-steps b { color: #1d4aa8; font-weight: normal; }
+#fullscreen-steps button { font: 22px VT323, Georgia, serif; padding: 6px 22px; cursor: pointer; }
+${boxLook('#fullscreen-steps div', '')}`;
 
 function showSteps(title: string, { intro, list, note }: Steps, onClose: () => void): void {
   if (document.getElementById('fullscreen-steps')) return;

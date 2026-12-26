@@ -4274,7 +4274,7 @@ export class BattleScene extends Phaser.Scene {
     const tw = w - 52;
     const px = x + 36;
     const pw = w - 36 - 54;
-    const plate = stretched(this, 'brown', px, y, pw, 26);
+    const plate = stretched(this, ch.side === 'union' ? 'blue' : ch.side === 'confederate' ? 'red' : 'brown', px, y, pw, 26);
     if (plate) this.infoPlate.add(plate);
     else this.infoPlate.add(this.add.rectangle(px, y, pw, 26, 0x1c2f66).setOrigin(0).setStrokeStyle(1.5, 0xb4c3ea));
     const name = this.add.text(px + pw / 2, y + 13, ch.name, { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(0.5);

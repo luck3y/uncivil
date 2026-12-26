@@ -217,7 +217,7 @@ function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: n
     plain.clear();
     if (box) return;
     plain.fillStyle(PAPER, 1).fillRect(cx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x101c44, 1).strokeRect(cx - 9, cy - 9, 18, 18);
-    if (on) plain.fillStyle(0x2f4e8c, 1).fillRect(cx - 5, cy - 5, 10, 10);
+    if (on) plain.fillStyle(0x2f6fe0, 1).fillRect(cx - 5, cy - 5, 10, 10);
   };
   draw();
   layer.add(parts);
@@ -365,7 +365,7 @@ function pickWords<T>(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, 
     for (const { v, t, cx } of words) {
       const on = get() === v;
       if (on) {
-        pick.fillStyle(0x2f4e8c, 1).fillRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
+        pick.fillStyle(0x2f6fe0, 1).fillRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
         pick.lineStyle(1.5, 0x101c44, 1).strokeRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
       }
       t.setColor(on ? '#fff8e0' : INK);
@@ -419,7 +419,7 @@ function optionRows(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, he
       ticked?.setVisible(on);
       state.setText(on ? 'on' : 'off');
       if (box) return;
-      pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
+      pill.fillStyle(on ? 0x2f6fe0 : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
       pill.lineStyle(1.5, 0x101c44, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
       pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
       pill.lineStyle(1.5, 0x101c44, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
@@ -667,9 +667,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     .text(x + w / 2, fy + 18, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })
     .setOrigin(0.5)
     .setInteractive({ useHandCursor: true });
-  const underline = scene.add.rectangle(link.x, link.y + 10, link.width, 1.5, 0x2f4e8c);
+  const underline = scene.add.rectangle(link.x, link.y + 10, link.width, 1.5, 0x2f6fe0);
   link.on('pointerover', () => (link.setColor('#8b2a1f'), underline.setFillStyle(0x8b2a1f)));
-  link.on('pointerout', () => (link.setColor('#2f4e8c'), underline.setFillStyle(0x2f4e8c)));
+  link.on('pointerout', () => (link.setColor('#2f4e8c'), underline.setFillStyle(0x2f6fe0)));
   link.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     window.open(REPO_URL, '_blank', 'noopener');

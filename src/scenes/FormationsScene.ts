@@ -23,7 +23,7 @@ import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui
 import { plainName, tell, tellName, wrapName } from '../ui/wrapName';
 
 const FAINT = '#55607f';
-const HEAD = '#8f2a1c';
+const HEAD = '#1d4aa8';
 const SIDES: [Side | null, string][] = [[null, 'All'], ['union', 'Union'], ['confederate', 'Confederate']];
 
 /** The days of each army, found once. */
@@ -179,7 +179,7 @@ export class FormationsScene extends Phaser.Scene {
         this.later(() => this.drawTop());
       }, { look: on ? 'gold' : 'cream', fontSize: size }));
       // and a line in the one that is open, for those who can't tell the colors apart
-      if (on) this.tabs.add(this.add.rectangle(x + 24, bar.y + bar.h - 10, w - 56, 3, 0x8f2a1c).setOrigin(0));
+      if (on) this.tabs.add(this.add.rectangle(x + 24, bar.y + bar.h - 10, w - 56, 3, 0x101c44).setOrigin(0));
       x += w;
     });
   }

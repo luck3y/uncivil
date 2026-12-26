@@ -18,7 +18,7 @@ import { makeScrollbar, panel } from './widgets';
 import { cut, plainName, tellName } from './wrapName';
 
 const FAINT = '#55607f';
-const HEAD = '#8f2a1c';
+const HEAD = '#1d4aa8';
 const PAPER = 0xeef3fd;
 const LINE = 0x8a97bd;
 const GOLD = 0xffc21a;

@@ -1,25 +1,24 @@
 // The list of changes, from CHANGES.md at the root of the project: a box in the middle of the screen, over the game.
 // Like the bug report it is a web page box, so that it scrolls with a wheel, a finger or the keys.
 
+import { boxLook } from './boxLook';
 import { VERSION_LABEL } from './bugReport';
 
 const CSS = `
 #changes { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#changes .box { background: #fffdf0; border: 4px solid #2f4f9e; box-shadow: 0 0 0 3px #101c44, 0 8px 30px rgba(0,0,0,.6);
-  width: min(720px, 94vw); height: min(560px, 90vh); display: flex; flex-direction: column; padding: 14px 20px; box-sizing: border-box; }
+#changes .box { width: min(720px, 94vw); height: min(560px, 90vh); display: flex; flex-direction: column; padding: 14px 20px; box-sizing: border-box; }
 #changes .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
-#changes h2 { margin: 0; font-size: 34px; line-height: 1; color: #8f2a1c; font-weight: normal; }
+#changes h2 { margin: 0; font-size: 34px; line-height: 1; color: #1d4aa8; font-weight: normal; }
 #changes .head span { font-size: 18px; color: #55607f; }
 #changes .list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #fffdf0; border: 2px solid #8a97bd;
   padding: 4px 16px 10px; outline: none; scrollbar-color: #2f4f9e #c9d7f5; }
-#changes h3 { margin: 12px 0 4px; font-size: 24px; font-weight: normal; color: #2f4e8c; }
+#changes h3 { margin: 12px 0 4px; font-size: 24px; font-weight: normal; color: #1d4aa8; }
 #changes ul { margin: 0; padding-left: 20px; }
 #changes li { font-size: 19px; line-height: 1.15; margin-bottom: 5px; }
-#changes button { align-self: flex-end; margin-top: 10px; font: 22px VT323, Georgia, serif; padding: 4px 22px; cursor: pointer;
-  border: 3px solid #101c44; background: #c99a2e; color: #101c44; }
+#changes button { align-self: flex-end; margin-top: 10px; font: 22px VT323, Georgia, serif; padding: 4px 22px; cursor: pointer; }
 @media (max-height: 420px) { #changes .box { padding: 8px 14px; } #changes h2 { font-size: 26px; } #changes button { margin-top: 6px; } }
-`;
+${boxLook('#changes .box', '')}`;
 
 /** The versions and their changes. CHANGES.md is plain: "## a version", then "- a change" on a line of its own. */
 function fill(list: HTMLElement, md: string) {

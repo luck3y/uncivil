@@ -108,7 +108,7 @@ export class TitleScene extends Phaser.Scene {
     this.drawFoot(left, right);
 
     music.play('title');
-    this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
+    this.options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 22, GAME_H - 56, sampleVoice, undefined, { button: false });
     const [hold, free] = [() => this.pauseInput(true), () => this.pauseInput(false)];
     const panel = takeRequest();
     const known = currentProfile()?.id;
