@@ -151,6 +151,7 @@ here changes, change it here in the same commit.
 - The view of a phone's map goes a little past its top and left edges, so that no unit's ! is cut off there.
 - Zoomed out on a phone until it is narrower than the screen, the map stands to the left of the buttons, not under them (`acrossMap` in `src/ui/turnView.ts`).
 - On a tablet a battle begins with the whole map above the buttons (`wholeMap`, the same file), and it can't be made smaller than that.
+- Choosing a unit moves the map only if the unit or its reach is under the card or the buttons: what is beside the card stays where it is.
 - A banner over the map, such as the crab's bar, takes its room from the map: one that was seen whole is still whole under it.
 - Where the map is above the buttons, the orders of a unit and the question before the turn ends are in the strip under it too, not over it (`inStrip`).
 - As the player's turn begins on a phone, an objective under the buttons comes out from under them, unless a unit would go out of view for it.

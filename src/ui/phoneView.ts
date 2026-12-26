@@ -810,20 +810,29 @@ export class PhoneView {
     const cards = talk ? [] : Object.values(this.cards).filter((c) => c.want && !(whole && c === this.cards.details));
     // the details at the top cover only their own corner, and were put where they hide least
     const beside = cards.filter((c) => this.isTall(c) && !(c.high && this.corner));
-    const foot = H - (talk ? this.talkHeight(talk.box) : Math.max(whole && this.dockBox && !this.dockBox.deeds ? H - this.dockBox.y : 0, ...cards.filter((c) => !this.isTall(c)).map((c) => this.cardHeight(c))));
+    // clear of the buttons: beside them or above them
+    const dock = talk ? null : this.dockBox;
+    // where the map ends before the buttons begin, all of it is beside them
+    const apart = !!dock && this.mapEnd() <= dock.x;
+    const under = (low: Card[]) => H - (talk ? this.talkHeight(talk.box) : Math.max(whole && dock && !dock.deeds && !apart ? H - dock.y : 0, ...low.map((c) => this.cardHeight(c))));
+    const low = cards.filter((c) => !this.isTall(c));
+    const foot = under(low);
     let [left, right] = [0, this.W];
     for (const c of beside) {
       const w = c.from.w * c.zoom;
       if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
       else right = Math.min(right, c.x - 10);
     }
-    // clear of the buttons: beside them or above them
-    const dock = talk ? null : this.dockBox;
-    const pane = { left, right, top: this.top, foot };
-    const panes = dock ? [{ ...pane, foot: Math.min(foot, dock.y) }] : [pane];
     // the map goes on past its right edge for the orders only, so what is near that edge has to go above the other buttons
     const edge = MAP_X + this.host.size.width * TILE + 8;
-    if (dock && (dock.deeds || this.W - (edge - b.x - b.w) * this.zoom <= dock.x - 10)) panes.unshift({ ...pane, right: Math.min(right, dock.x - 10) });
+    const clear = (pane: Pane): Pane[] => [
+      ...(dock && (dock.deeds || apart || this.W - (edge - b.x - b.w) * this.zoom <= dock.x - 10) ? [{ ...pane, right: Math.min(pane.right, dock.x - 10) }] : []),
+      dock ? { ...pane, foot: Math.min(pane.foot, dock.y) } : pane,
+    ];
+    const panes = clear({ left, right, top: this.top, foot });
+    // the short card about a unit lies in the lower left corner only: what is beside it need not go above it
+    const d = this.cards.details;
+    if (low.includes(d) && !d.high) panes.push(...clear({ left: Math.max(left, d.x + d.from.w * d.zoom + 10), right, top: this.top, foot: under(low.filter((c) => c !== d)) }));
     return panes;
   }
 
