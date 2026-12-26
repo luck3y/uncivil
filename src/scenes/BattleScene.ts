@@ -171,6 +171,7 @@ import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
 import { emptierSide } from '../ui/mapView';
+import { whyNot } from '../ui/whyNot';
 import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
@@ -2437,8 +2438,9 @@ export class BattleScene extends Phaser.Scene {
           this.hover = t;
           this.drawOverlay();
           const ground = terrainAt(this.state, wall.x, wall.y);
-          return this.popText(centerX(wall.x), centerY(wall.y), `${this.state.scenario.terrainNames?.[ground] ?? TERRAIN[ground].label} in the way`, '#ffffff');
+          return this.popText(centerX(wall.x), centerY(wall.y), `${this.state.scenario.terrainNames?.[ground] ?? TERRAIN[ground].label} in the way`, '#ffffff', 1100);
         }
+        if (other && other.side !== this.state.active && !this.lesson) return this.sayWhyNot(this.selected, other);
         const plan = (!other || other === this.selected) && this.marchPlan(t);
         if (plan) {
           this.pendingMarch = t;
@@ -2457,7 +2459,11 @@ export class BattleScene extends Phaser.Scene {
         // a click on an enemy in range takes aim at it, as Attack does; anywhere else goes back a step
         const inRange = this.menuTargets();
         const foe = t && inRange.find((u) => u.x === t.x && u.y === t.y);
-        if (!foe) return this.cancel();
+        if (!foe) {
+          const other = t && unitAt(this.state, t.x, t.y);
+          if (other && other.side !== this.state.active && this.selected && !this.lesson && !this.blocked().some((b) => b.target === other)) this.sayWhyNot(this.selected, other, this.dest ?? undefined);
+          return this.cancel();
+        }
         this.startTargeting(inRange);
         if (!this.aim) this.takeAim(foe);
         return;
@@ -2542,6 +2548,11 @@ export class BattleScene extends Phaser.Scene {
     return this.spots.at;
   }
   private spots: { reach: object; at: Map<string, Point> } | null = null;
+
+  /** Over an enemy that can't be attacked now: why. The unit stays chosen. */
+  private sayWhyNot(u: Unit, foe: Unit, from?: Point) {
+    this.popText(centerX(foe.x), centerY(foe.y), whyNot(this.state, u, foe, from), '#ffffff', 1100);
+  }
 
   /** `strike`: the enemy it goes there to attack. */
   private async chooseDestination(t: Point, strike?: Unit) {
@@ -3261,12 +3272,12 @@ export class BattleScene extends Phaser.Scene {
     return h && this.arrivals.find((a) => a.tile.x === h.x && a.tile.y === h.y);
   }
 
-  /** Stars over the commanders of the clicked unit, while nothing else is going on. */
+  /** Stars over the commanders of the clicked unit, while nothing else is going on: with its orders open, the map is for whom it could strike. */
   private showChain() {
     this.chainLayer?.destroy();
     this.chainLayer = null;
     const u = this.chainUnit;
-    if (!u || !['idle', 'selected', 'menu'].includes(this.mode)) return;
+    if (!u || !['idle', 'selected'].includes(this.mode)) return;
     this.chainLayer = drawChain(this, this.state, u, (u === this.selected && this.dest) || u).setDepth(7);
   }
 
@@ -3379,10 +3390,7 @@ export class BattleScene extends Phaser.Scene {
     if (own) fillTile(own.x, own.y, 0xffd21f, 0.8);
     for (const t of this.menuTargets()) this.boxEnemy(t);
     if (this.mode === 'targeting') {
-      for (const t of this.targets) {
-        danger(t.x, t.y);
-        this.boxEnemy(t);
-      }
+      for (const t of this.targets) this.boxEnemy(t);
       // where the engineers can work, boxed in the brown of fresh earth
       for (const p of (!this.drawing && this.working?.tiles) || []) {
         g.fillStyle(0xc89a4a, 0.3).fillRect(tileX(p.x) + 1, tileY(p.y) + 1, TILE - 2, TILE - 2);
@@ -3402,12 +3410,12 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
-  /** The corners of a box round an enemy within reach. */
+  /** A box with thick corners round an enemy within reach, who stands on pale ground there, so that a dark figure shows up. */
   private boxEnemy(u: Unit) {
     const g = this.aimLayer;
     const [x, y] = [tileX(u.x) + 1, tileY(u.y) + 1];
     const [s, n] = [TILE - 2, 13];
-    g.fillStyle(0xff2a10, 0.12).fillRect(x, y, s, s);
+    this.overlay.fillStyle(0xffd9cc, 0.8).fillRect(x, y, s, s);
     for (const [w, color] of [[6, 0x2b0a06], [3, 0xff5a3c]]) {
       g.lineStyle(w, color, 1).strokeRect(x, y, s, s).lineStyle(w + 2, color, 1);
       for (const [cx, dx] of [[x, n], [x + s, -n]]) for (const [cy, dy] of [[y, n], [y + s, -n]]) g.lineBetween(cx, cy, cx + dx, cy).lineBetween(cx, cy, cx, cy + dy);
@@ -3584,7 +3592,8 @@ export class BattleScene extends Phaser.Scene {
     g.destroy();
   }
 
-  private popText(x: number, y: number, text: string, color: string) {
+  /** `stay`: how long it stands still before it drifts off, in milliseconds. */
+  private popText(x: number, y: number, text: string, color: string, stay = 250) {
     // a message about no place in particular goes where a phone can see it
     if (this.phone?.active && y === MAP_Y + 40) ({ x, y } = this.phone.middle());
     const loose = y === MAP_Y + 40;
@@ -3594,7 +3603,7 @@ export class BattleScene extends Phaser.Scene {
       .setStroke('#000000', 4)
       .setDepth(60);
     if (loose) this.zoom.over.add(t.once('destroy', () => this.zoom.over.delete(t)));
-    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: 250, onComplete: () => t.destroy() });
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: stay, onComplete: () => t.destroy() });
   }
 
   private turnLabel(): string {

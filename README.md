@@ -274,7 +274,7 @@ You never need to tell colours apart to know whose unit is whose, in any style:
 
 **Label units with Union(U) or Confederate(C)**, in the options under **Colors and UI assistance**, also puts a letter on every unit, flagpole and badge. It is off by default.
 
-Enemy ranges and attack targets are striped as well as red. The tiles you can move to are plain blue.
+Enemy ranges are striped as well as red, and attack targets have a thick box with a pale ground. The tiles you can move to are plain blue.
 
 The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on the map, and `makeUnitCounter` in `src/ui/draw.ts` adds the tags, flags and marks, which a battle draws above all the figures (`liftMarks`). The sets are listed in `src/ui/armySets.ts` and cut by `art/pixellab/build_sets.py`; each is loaded when it is first chosen. If the art fails to load, units are drawn in code.
 
