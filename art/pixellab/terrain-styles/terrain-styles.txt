@@ -1,0 +1,11 @@
+Sources of the terrain styles
+=============================
+
+Made with PixelLab's edit_image out of the game's own tiles, three pieces of 256x256 for each style:
+
+  <style>-a.png  rows 2-9 of src/assets/tiles/terrain.png
+  <style>-b.png  rows 10-17
+  <style>-c.png  row 1 at the top, rows 18-19 from y = 32, Fort Sumter from y = 104
+
+build_terrain_styles.py puts them together, takes the ground out from behind the pieces that stand on it, and writes
+src/assets/tiles/styles.

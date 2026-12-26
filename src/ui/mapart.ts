@@ -7,6 +7,8 @@ import { MAP_LEGEND } from '../engine/data';
 import { terrainAt } from '../engine/rules';
 import type { GameState, Scenario, Terrain } from '../engine/types';
 import { laidBridge, worksStamp } from '../engine/works';
+import { getTerrainStyle, watchTerrain } from './settings';
+import { channels, colorsOf, GROUND_PATTERNS, toneOf, type TerrainSheet, type TerrainStyle } from './terrainStyles';
 import { MAP_X, MAP_Y, TILE } from './theme';
 
 const SHEET = 'map-tiles';
@@ -15,6 +17,8 @@ const SHEET_URL = new URL('../assets/tiles/terrain.png', import.meta.url).href;
 const FORT = 'fort-sumter';
 const FORT_URL = new URL('../assets/tiles/fort-sumter.png', import.meta.url).href;
 const FORT_SIZE = { w: 160, h: 145, above: 5 };
+/** The sheet of a terrain style has the fort under the tiles, from this row on. */
+const FORT_ROW = 608;
 
 /** Size of a tile in the sheet, and tiles in a row of it. */
 const S = 32;
@@ -96,6 +100,32 @@ const DIAGONALS = [[1, -1], [1, 1], [-1, 1], [-1, -1]] as const;
 export function loadMapTiles(scene: Phaser.Scene) {
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
   if (!scene.textures.exists(FORT)) scene.load.image(FORT, FORT_URL);
+  const style = getTerrainStyle();
+  if (style !== 'original') void loadStyle(style);
+}
+
+/** The sheets of the terrain styles that are here, and those asked for. Each is fetched only once it is chosen; one that failed is tried again. */
+const styleSheets = new Map<TerrainSheet, HTMLImageElement>();
+const coming = new Map<TerrainSheet, Promise<boolean>>();
+
+function loadStyle(style: TerrainSheet): Promise<boolean> {
+  let loading = coming.get(style);
+  if (!loading) {
+    const image = new Image();
+    image.src = new URL(`../assets/tiles/styles/${style}.png`, import.meta.url).href;
+    loading = image.decode().then(
+      () => !!styleSheets.set(style, image),
+      () => !coming.delete(style),
+    );
+    coming.set(style, loading);
+  }
+  return loading;
+}
+
+/** The style that maps can be painted in now: the original stands in until the sheet of the one chosen has come. */
+function styleNow(): TerrainStyle {
+  const style = getTerrainStyle();
+  return style === 'original' || styleSheets.has(style) ? style : 'original';
 }
 
 /** Deterministic pseudo-random number in [0,1) for a tile, so decoration is stable. */
@@ -110,13 +140,14 @@ const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'h
 
 /** The whole map as one texture, painted the first time that it is needed. */
 export function mapTexture(scene: Phaser.Scene, state: GameState): string {
-  const key = `map-${state.scenario.id}${state.scenario.oldMap ?? ''}${state.scenario.dryWoods ? '-dry' : ''}${worksStamp(state)}`;
+  const style = styleNow();
+  const key = `map-${style === 'original' ? '' : `${style}-`}${state.scenario.id}${state.scenario.oldMap ?? ''}${state.scenario.dryWoods ? '-dry' : ''}${worksStamp(state)}`;
   if (scene.textures.exists(key)) return key;
   const { width, height } = state.scenario;
   const big = document.createElement('canvas');
   big.width = width * S * ZOOM;
   big.height = height * S * ZOOM;
-  paint(big.getContext('2d')!, scene, state);
+  paint(big.getContext('2d')!, scene, state, style);
   const texture = scene.textures.createCanvas(key, width * TILE, height * TILE)!;
   texture.context.imageSmoothingQuality = 'high';
   texture.context.drawImage(big, 0, 0, texture.width, texture.height);
@@ -124,10 +155,12 @@ export function mapTexture(scene: Phaser.Scene, state: GameState): string {
   return key;
 }
 
-/** The sheet with everything green gone dry, made once. */
-let drySheet: HTMLCanvasElement | null = null;
-function dried(sheet: HTMLImageElement): HTMLCanvasElement {
-  if (drySheet) return drySheet;
+/** The sheets with everything green gone dry, each made once. */
+const drySheets = new Map<TerrainStyle, HTMLCanvasElement>();
+function dried(sheet: HTMLImageElement, style: TerrainStyle): HTMLCanvasElement {
+  const made = drySheets.get(style);
+  if (made) return made;
+  const tint = style === 'original' ? DRY_TINT : channels(colorsOf(style).dry).map((v, i) => v / channels(colorsOf(style).ground)[i]);
   const canvas = document.createElement('canvas');
   canvas.width = sheet.width;
   canvas.height = sheet.height;
@@ -137,16 +170,19 @@ function dried(sheet: HTMLImageElement): HTMLCanvasElement {
   const p = image.data;
   for (let i = 0; i < p.length; i += 4) {
     if (p[i + 1] < p[i] || p[i + 1] <= p[i + 2]) continue; // not green
-    for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, p[i + k] * DRY_TINT[k]);
+    for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, p[i + k] * tint[k]);
   }
   c.putImageData(image, 0, 0);
-  return (drySheet = canvas);
+  drySheets.set(style, canvas);
+  return canvas;
 }
 
-function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameState) {
+function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameState, style: TerrainStyle) {
   const { width, height, terrainNames, sandbar, dryWoods } = state.scenario;
-  const green = scene.textures.exists(SHEET) ? (scene.textures.get(SHEET).getSourceImage() as HTMLImageElement) : null;
-  const sheet = green && dryWoods ? dried(green) : green;
+  const styled = style === 'original' ? undefined : styleSheets.get(style);
+  const green = styled ?? (scene.textures.exists(SHEET) ? (scene.textures.get(SHEET).getSourceImage() as HTMLImageElement) : null);
+  const sheet = green && dryWoods ? dried(green, style) : green;
+  const tone = (color: string) => toneOf(style, color);
   const at = (x: number, y: number): Terrain | null => {
     if (x < 0 || y < 0 || x >= width || y >= height) return null;
     const t = terrainAt(state, x, y);
@@ -167,7 +203,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const pick = (from: number[], x: number, y: number) => from[Math.floor(hash(x, y, 3) * from.length)];
   /** A rectangle in sixteenths of a tile. */
   const px = (x: number, y: number, a: number, b: number, w: number, h: number, color: string) => {
-    g.fillStyle = color;
+    g.fillStyle = tone(color);
     const u = size / T;
     g.fillRect(x * size + a * u, y * size + b * u, w * u, h * u);
   };
@@ -208,14 +244,28 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   };
   /** A crossing made in the battle over a wide river: a bridge of boats, or shallows where the water has fallen. */
   const overWide = (x: number, y: number) => inside(x, y) && !coast && (at(x, y) === 'bridge' || at(x, y) === 'ford') && MAP_LEGEND[state.scenario.map[y][x]] === 'water';
-  const brick = fortSumter && scene.textures.exists(FORT) ? (scene.textures.get(FORT).getSourceImage() as HTMLImageElement) : null;
+  const brick = fortSumter && (styled ?? (scene.textures.exists(FORT) ? (scene.textures.get(FORT).getSourceImage() as HTMLImageElement) : null));
+  const fortRow = styled ? FORT_ROW : 0;
   const inFort = (x: number, y: number) => !!fortSumter && x >= fortSumter.x && x < fortSumter.x + 5 && y >= fortSumter.y && y < fortSumter.y + 4;
 
   // 1. Grass, or snow
   const snow = state.scenario.snow === true;
   const set = snow ? SNOW_SET : sandbar ? SAND_SET : dryWoods ? DRY_SET : SUMMER_SET;
-  g.fillStyle = set.color;
+  g.fillStyle = tone(set.color);
   g.fillRect(0, 0, width * size, height * size);
+  const pattern = snow || sandbar ? undefined : GROUND_PATTERNS[style];
+  if (pattern) {
+    const cell = document.createElement('canvas');
+    cell.width = cell.height = pattern.every * ZOOM;
+    const c = cell.getContext('2d')!;
+    const base = channels(tone(set.color));
+    for (const [a, b, w, h, k] of pattern.spots) {
+      c.fillStyle = `rgb(${base.map((v) => Math.min(255, Math.round(v * k))).join(',')})`;
+      c.fillRect(a * ZOOM, b * ZOOM, w * ZOOM, h * ZOOM);
+    }
+    g.fillStyle = g.createPattern(cell, 'repeat')!;
+    g.fillRect(0, 0, width * size, height * size);
+  }
   if (sandbar) {
     // ripples that the wind made
     each((_, x, y) => {
@@ -311,7 +361,8 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   each((t, x, y) => {
     if (isWet(t) && t !== 'water' && !sea(x, y) && !overWide(x, y) && !slanting(x, y).length) path(CREEK, creekSides(x, y), x, y);
   });
-  for (const [color, slantWidth, straightWidth] of RIBBON) {
+  for (const [ring, [usual, slantWidth, straightWidth]] of RIBBON.entries()) {
+    const color = style === 'original' ? usual : colorsOf(style).ribbon[ring];
     each((t, x, y) => {
       if (!isWet(t) || t === 'water' || sea(x, y) || overWide(x, y)) return;
       const slants = slanting(x, y);
@@ -392,7 +443,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   // Fort Sumter first, so that what engineers dig or set in its yard is seen
   if (brick && fortSumter) {
     const { w, h, above } = FORT_SIZE;
-    g.drawImage(brick, 0, 0, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
+    g.drawImage(brick, 0, fortRow, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
   }
   const woods = snow ? SNOW_WOODS : dryWoods ? DRY_WOODS : WOODS[season(state.scenario.date)];
   each((t, x, y) => {
@@ -452,7 +503,9 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'fort';
         const beside = same(-1, 0) || same(1, 0);
         const above = same(0, -1) || same(0, 1);
-        if (coast) {
+        if (brick) {
+          if (!inFort(x, y)) g.drawImage(brick, FORT_SIZE.w, fortRow, S, S, x * size, y * size, size, size);
+        } else if (coast) {
           // a brick fort: earth inside, and a wall with a pale coping along every outer side
           px(x, y, 0, 0, T, T, '#8f8152');
           for (let i = 0; i < 5; i++) px(x, y, Math.floor(hash(x, y, i + 50) * 14), Math.floor(hash(x, y, i + 60) * 15), 2, 0.5, '#7d7046');
@@ -461,8 +514,6 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
               if (!same(dx, dy)) px(x, y, dx > 0 ? T - w : 0, dy > 0 ? T - w : 0, dx ? w : T, dy ? w : T, color);
             }
           }
-        } else if (brick) {
-          if (!inFort(x, y)) g.drawImage(brick, FORT_SIZE.w, 0, S, S, x * size, y * size, size, size);
         } else {
           if (above) tile(set.trench, x, y, 1);
           if (beside) tile(set.trench, x, y);
@@ -719,5 +770,18 @@ function season(date: string): keyof typeof WOODS {
   return /^sep/i.test(date) ? 'early' : 'summer';
 }
 
-/** Where the painted map goes on the screen. */
-export const addMap = (scene: Phaser.Scene, state: GameState) => scene.add.image(MAP_X, MAP_Y, mapTexture(scene, state)).setOrigin(0);
+/** The painted map, in its place on the screen. It is painted again when another terrain style is chosen. */
+export function addMap(scene: Phaser.Scene, state: GameState): Phaser.GameObjects.Image {
+  const image = scene.add.image(MAP_X, MAP_Y, mapTexture(scene, state)).setOrigin(0);
+  const repaint = () => {
+    if (image.active) image.setTexture(mapTexture(scene, state));
+  };
+  const update = () => {
+    const style = getTerrainStyle();
+    if (style !== 'original' && !styleSheets.has(style)) void loadStyle(style).then((there) => there && repaint());
+    else repaint();
+  };
+  image.once('destroy', watchTerrain(update));
+  if (getTerrainStyle() !== styleNow()) update();
+  return image;
+}

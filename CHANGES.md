@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.15.0
+
+- Terrain style, in the options under Army style, has fourteen new looks for the battlefields: Realistic, Cartoon, Comic book, Calm, Board game, Handheld, Storybook, Newspaper, Haunted, Living room, Sea floor, Staff map, Bricks and Candy land. The original ground is still the default.
+
 ## 0.14.0
 
 - Army style, in the options, has eleven new sets of units to choose from, from realistic to comical, and seven of them move. Big heads is the default. The original figures and the wargame counters are still there.

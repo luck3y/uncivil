@@ -324,6 +324,11 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     name: 'New looks for the armies',
     text: 'The armies now have big heads, so that every unit is easy to see. The original figures and ten more sets, from realistic to comical, are under Army style in the Options.',
   },
+  {
+    id: 'terrain-styles-2026-12-26',
+    name: 'New looks for the ground',
+    text: 'The battlefields can be drawn in fourteen new ways, from realistic to candy, under Terrain style in the Options. The ground you know stays until you choose another.',
+  },
 ];
 
 /** Rules that may be changed between the battles of a campaign. */

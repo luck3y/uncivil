@@ -1,0 +1,10 @@
+The ground of Terrain style, a sheet for each style
+===================================================
+
+Made with PixelLab from ../terrain.png and ../fort-sumter.png, and cut by art/pixellab/build_terrain_styles.py.
+
+Every sheet has the same tiles in the same places as ../terrain.png (see ../terrain.txt), and below them, from
+y = 608, Fort Sumter with a strip of its wall (see ../fort-sumter.txt).
+
+colors.json has the colors the game needs to draw the rest itself: the ground, the creeks that run at a slant, and so on.
+src/ui/terrainStyles.ts lists the styles and reads them.

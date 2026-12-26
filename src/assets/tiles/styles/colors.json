@@ -1,0 +1,268 @@
+{
+ "realistic": {
+  "ground": "#6b7442",
+  "dry": "#93844e",
+  "sandbar": "#cbb27c",
+  "snow": "#e3e7e8",
+  "water": "#3d616d",
+  "waterDark": "#314e57",
+  "waterLight": "#6e8892",
+  "shore": "#d4ba8b",
+  "shoreDark": "#948261",
+  "road": "#ac9271",
+  "roadEdge": "#6b5b46",
+  "ribbon": [
+   "#86824a",
+   "#7a704a",
+   "#69776d",
+   "#505d53"
+  ]
+ },
+ "cartoon": {
+  "ground": "#84cb45",
+  "dry": "#d3b44a",
+  "sandbar": "#f6d98c",
+  "snow": "#e8f7ff",
+  "water": "#41c2db",
+  "waterDark": "#349baf",
+  "waterLight": "#70d1e4",
+  "shore": "#f8dc9b",
+  "shoreDark": "#ae9a6c",
+  "road": "#f3cd91",
+  "roadEdge": "#977f5a",
+  "ribbon": [
+   "#dba374",
+   "#c89069",
+   "#65e8ea",
+   "#41c2db"
+  ]
+ },
+ "comic": {
+  "ground": "#a4d23c",
+  "dry": "#e0bb3a",
+  "sandbar": "#ffdf62",
+  "snow": "#e6f6ff",
+  "water": "#30aac5",
+  "waterDark": "#26889e",
+  "waterLight": "#64bfd4",
+  "shore": "#f7d467",
+  "shoreDark": "#ad9448",
+  "road": "#fbce2f",
+  "roadEdge": "#9c801d",
+  "ribbon": [
+   "#020504",
+   "#4c6310",
+   "#152a31",
+   "#23b3d6"
+  ]
+ },
+ "calm": {
+  "ground": "#c0cbae",
+  "dry": "#d3c9a6",
+  "sandbar": "#e6dcc4",
+  "snow": "#f1f4f6",
+  "water": "#a7bdca",
+  "waterDark": "#8697a2",
+  "waterLight": "#bdced7",
+  "shore": "#eee6d1",
+  "shoreDark": "#a7a192",
+  "road": "#ebe4d8",
+  "roadEdge": "#928d86",
+  "ribbon": [
+   "#a1b79e",
+   "#b0c1a8",
+   "#c0d1dc",
+   "#adc3d2"
+  ]
+ },
+ "board": {
+  "ground": "#779a4e",
+  "dry": "#ab8f4c",
+  "sandbar": "#dcb87c",
+  "snow": "#eef3f6",
+  "water": "#3a75af",
+  "waterDark": "#2e5e8c",
+  "waterLight": "#6b98c3",
+  "shore": "#e6cb92",
+  "shoreDark": "#a18e66",
+  "road": "#d8a96e",
+  "roadEdge": "#866944",
+  "ribbon": [
+   "#8d5734",
+   "#bd8b5a",
+   "#826063",
+   "#4188b8"
+  ]
+ },
+ "handheld": {
+  "ground": "#8bac0f",
+  "dry": "#9fb42a",
+  "sandbar": "#c4d86a",
+  "snow": "#e0f8d0",
+  "water": "#153912",
+  "waterDark": "#112e0e",
+  "waterLight": "#506a4d",
+  "shore": "#e1f7cc",
+  "shoreDark": "#9ead8f",
+  "road": "#c4d86a",
+  "roadEdge": "#306230",
+  "ribbon": [
+   "#38602c",
+   "#5a7d2b",
+   "#375d2b",
+   "#163a14"
+  ]
+ },
+ "storybook": {
+  "ground": "#c3dcaa",
+  "dry": "#dfce98",
+  "sandbar": "#f3dcb4",
+  "snow": "#f3f8fb",
+  "water": "#91bccb",
+  "waterDark": "#7496a2",
+  "waterLight": "#accdd8",
+  "shore": "#f9e4be",
+  "shoreDark": "#aea085",
+  "road": "#f5d1b3",
+  "roadEdge": "#98826f",
+  "ribbon": [
+   "#c8d59f",
+   "#d6d8aa",
+   "#b3cdd3",
+   "#bcdae4"
+  ]
+ },
+ "newspaper": {
+  "ground": "#eadfc2",
+  "dry": "#ddcba0",
+  "sandbar": "#f3ead2",
+  "snow": "#f8f4e8",
+  "water": "#bdb7a6",
+  "waterDark": "#979285",
+  "waterLight": "#958c71",
+  "shore": "#f4edd9",
+  "shoreDark": "#aba698",
+  "road": "#fbf6e8",
+  "roadEdge": "#2a2620",
+  "ribbon": [
+   "#0e0e0d",
+   "#655f58",
+   "#8a837a",
+   "#bdb7a6"
+  ]
+ },
+ "haunted": {
+  "ground": "#4a5360",
+  "dry": "#5f5347",
+  "sandbar": "#9a98a0",
+  "snow": "#c9d3e0",
+  "water": "#4ab253",
+  "waterDark": "#3b8e42",
+  "waterLight": "#77c57e",
+  "shore": "#c4c6ba",
+  "shoreDark": "#898b82",
+  "road": "#bbb4b2",
+  "roadEdge": "#74706e",
+  "ribbon": [
+   "#554766",
+   "#646072",
+   "#c1f857",
+   "#4ebb52"
+  ]
+ },
+ "livingroom": {
+  "ground": "#8f9f72",
+  "dry": "#ab8f5e",
+  "sandbar": "#d2b88a",
+  "snow": "#eef2f6",
+  "water": "#3f76ab",
+  "waterDark": "#325e89",
+  "waterLight": "#6f98c0",
+  "shore": "#e4cb9f",
+  "shoreDark": "#a08e6f",
+  "road": "#d4bfa1",
+  "roadEdge": "#837664",
+  "ribbon": [
+   "#4c88b9",
+   "#4c88b9",
+   "#4c88b9",
+   "#4c88b9"
+  ]
+ },
+ "undersea": {
+  "ground": "#5a9aa6",
+  "dry": "#8d9a86",
+  "sandbar": "#d9cba0",
+  "snow": "#dfeef0",
+  "water": "#1d3350",
+  "waterDark": "#172940",
+  "waterLight": "#56667c",
+  "shore": "#e8d8ac",
+  "shoreDark": "#a29778",
+  "road": "#f0e1be",
+  "roadEdge": "#958c76",
+  "ribbon": [
+   "#444852",
+   "#4d5661",
+   "#223951",
+   "#1a2539"
+  ]
+ },
+ "parchment": {
+  "ground": "#e0cc9c",
+  "dry": "#d2b377",
+  "sandbar": "#ecdcb4",
+  "snow": "#f4ecd6",
+  "water": "#8ea6ab",
+  "waterDark": "#728589",
+  "waterLight": "#aabcc0",
+  "shore": "#e8d9bb",
+  "shoreDark": "#a29883",
+  "road": "#e7d6b7",
+  "roadEdge": "#8f8571",
+  "ribbon": [
+   "#52482b",
+   "#977c57",
+   "#818076",
+   "#7e969c"
+  ]
+ },
+ "bricks": {
+  "ground": "#5fae38",
+  "dry": "#c0a03c",
+  "sandbar": "#e5c98a",
+  "snow": "#edf4f8",
+  "water": "#178be7",
+  "waterDark": "#126fb9",
+  "waterLight": "#51a8ed",
+  "shore": "#c7aa6d",
+  "shoreDark": "#8b774c",
+  "road": "#cb9c65",
+  "roadEdge": "#7e613f",
+  "ribbon": [
+   "#33993c",
+   "#33993c",
+   "#32a96c",
+   "#1f99ea"
+  ]
+ },
+ "candy": {
+  "ground": "#aee8bf",
+  "dry": "#e6cf98",
+  "sandbar": "#f6dca6",
+  "snow": "#f6fbff",
+  "water": "#3e9ddd",
+  "waterDark": "#327eb1",
+  "waterLight": "#6eb6e6",
+  "shore": "#eec379",
+  "shoreDark": "#a78855",
+  "road": "#e3a95f",
+  "roadEdge": "#8d693b",
+  "ribbon": [
+   "#b66b3b",
+   "#cc8a4d",
+   "#60cde5",
+   "#348bce"
+  ]
+ }
+}

@@ -250,6 +250,18 @@ chosen, and it can be changed in the middle of a battle too:
 - Ten more sets: **Realistic**, **Comic book**, **High contrast**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, **Skeletons**, **Cats** and **Crabs**. Within a set everything is drawn to one scale, and both armies have the same figures in their own uniforms. Seven of the sets, Big heads among them, move while they wait for orders, and stand still once they have acted; **Units that move** turns that off.
 - **NATO counters:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot), blue for the Union and red for the Confederates.
 
+## Terrain styles
+
+Under it, **Terrain style** chooses how the ground looks. Its window shows a small map with a little of everything. The rules and the maps stay the same in every style, and dry ground, snow and night are drawn in all of them.
+
+- **Original** (default): the ground the game began with.
+- To go with a set of units: **Realistic**, **Comic book**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, and **Haunted** for the Skeletons, **Living room** for the Cats and **Sea floor** for the Crabs.
+- For any of them: **Cartoon**, **Calm** (pale, so that the units stand out), **Staff map**, **Bricks** and **Candy land**.
+
+The styles are listed in `src/ui/terrainStyles.ts` and cut by `art/pixellab/build_terrain_styles.py`; `src/ui/mapart.ts` draws the map. Each is loaded when it is first chosen.
+
+## Telling the sides apart
+
 You never need to tell colours apart to know whose unit is whose, in any style:
 
 | | Union | Confederate |

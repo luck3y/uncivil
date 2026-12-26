@@ -107,6 +107,7 @@ here changes, change it here in the same commit.
 - The marks of the units (letter, strength, flag, stars) are drawn above all the figures, so that a tall one never hides those of the unit behind it.
 - An enemy that can be struck has a red frame over all the figures, and stands in front of its neighbors while it does. The yellow frame of the unit pointed at is over the figures too.
 - In a set of Army style everything has one scale: every man the same height, build and outline, and horses, wagons, guns and boats to fit them. Both sides have the same figures. A set that moves does so gently, and a unit that has acted stands still. The Confederates have the First National flag.
+- In every Terrain style each kind of ground keeps its shape, so that woods, hills, water, roads and works are known at a glance, and the ground stays quieter than the units on it.
 - **Undo** takes back the last order. End Turn warns of units that could still act.
 - The battle is saved after every order and every turn. There is no Save button.
 - Whatever a rule does is seen on the map, too: earthworks appear when a unit digs in, and a burnt house is a burnt house.
@@ -122,7 +123,7 @@ here changes, change it here in the same commit.
 
 ## Units and people
 
-- A new kind of unit goes on the Unit types screen, in the tutorial and in every set of Army style, and a new person on the People screen, in the same commit.
+- A new kind of unit goes on the Unit types screen, in the tutorial and in every set of Army style, a new kind of ground in every Terrain style, and a new person on the People screen, in the same commit.
 - A list whose rows have something under them opens it in another list to its right, with a "›" on such rows, and the details of the last one chosen are at the far right. It opens on a wall of armies, a card each; an army fills the screen as it stood at one battle, from the battle's own order of battle, never from all battles thrown together. **←** and **→** go along its battles, and **Esc** goes back a step at a time. In the lists, **Esc** closes the last one. The largest thing is on the left: armies, then corps, and so on down.
 - On a card and in a list, the word that tells a name from the others is large, and what many have in common is small under it: "Mississippi" over "Army of the", "II Corps" over "1st Division" (`tellName`). The armies are in alphabetical order by that word. In running text and in the details the name is whole.
 - People, places and units lead to each other: a person's card to the units they led, a place's page to the armies at each of its battles, and a unit's text to its people and places. From a battle or a story their pages open as cards over it, without the way to the Units screen, which would leave it behind.

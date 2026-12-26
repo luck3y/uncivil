@@ -28,6 +28,7 @@ import {
   canDespawn,
   despawnCrab,
   getTypeDialog,
+  getTerrainStyle,
   getUnitStyle,
   getVolume,
   setAutoDialog,
@@ -53,6 +54,8 @@ import { labelKinds } from './labelKinds';
 import { ADVANCED_RULES, CAMPAIGN_RULES, LOOSE_RULES, type AdvancedRule } from '../engine/rules';
 import { STYLE_NAMES } from './armySets';
 import { openArmyStyle } from './armyStyle';
+import { openTerrainStyle } from './terrainStyle';
+import { TERRAIN_NAMES } from './terrainStyles';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
 import { hasTouch, inWords } from './touch';
@@ -185,6 +188,7 @@ const HELP: Record<string, string> = {
   Speech: 'How loud the spoken dialog and shouted orders are.',
   'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press {voices} in a battle to switch.',
   'Army style': 'How the units of both armies look: the original figures, eleven other sets from realistic to comical, or wargame counters with NATO-style symbols. Click to see every unit in each of them.',
+  'Terrain style': 'How the ground looks: the original, or one of fourteen others, most of them made to go with an army style. Click to see a small map in each of them.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
   'Dialog style': 'Typewriter: each line appears one letter at a time, and a click shows the rest of it. Instant: the whole line appears at once.',
@@ -456,7 +460,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'time', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'terrain', 'time', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -630,6 +634,11 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     });
   };
   layer.add([label(at.style, 'Army style'), styleValue, chooseButton(at.style, chooseStyle)]);
+
+  const terrainValue = valueText(at.terrain);
+  const writeTerrain = () => terrainValue.setText(TERRAIN_NAMES[getTerrainStyle()]);
+  writeTerrain();
+  layer.add([label(at.terrain, 'Terrain style'), terrainValue, chooseButton(at.terrain, () => openTerrainStyle(scene, layer, GAME_H, writeTerrain))]);
 
   // this opens a window of its own
   buttonRow(at.controls, 'Controls', 'Choose keys', () => openControlsBox(ACTIONS, () => battle?.refresh()));
@@ -814,6 +823,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
           sampleSpeech();
           battle?.refresh();
         });
+      flip(row(canSpeak() ? 4 : 3), 'Screen shake', getScreenShake, setScreenShake); // here for want of room on the page of the game
     },
     Dialog: () => {
       flip(row(0), 'Auto dialog', getAutoDialog, (on) => {
@@ -856,7 +866,14 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         });
       };
       page.add(makeButton(scene, control, row(2) - 28, right - control, 56, STYLE_NAMES[getUnitStyle()], chooseStyle, { fontSize: 19 }));
-      flip(row(3), 'Screen shake', getScreenShake, setScreenShake);
+      label(row(3), 'Terrain style');
+      const chooseTerrain = () => {
+        const box = openTerrainStyle(scene, layer, H, () => {
+          show('Game');
+          layer.bringToTop(box);
+        });
+      };
+      page.add(makeButton(scene, control, row(3) - 28, right - control, 56, TERRAIN_NAMES[getTerrainStyle()], chooseTerrain, { fontSize: 19 }));
       label(row(4), 'Color filter');
       label(row(5), 'Label colors');
       page.add(makeButton(scene, control, row(5) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
@@ -911,7 +928,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   };
 
   const rowsOn: Record<PhonePage, () => number> = {
-    Sound: () => (canSpeak() ? 4 : 3),
+    Sound: () => (canSpeak() ? 5 : 4),
     Dialog: () => 7,
     Game: () => 7,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),

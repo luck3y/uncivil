@@ -232,3 +232,10 @@ cuts them. How each was made, so that another one comes out to one scale:
    National flag. Size and pose stay the same.
 3. For a set that moves, `animate_image` on each whole tidied sheet (`build_sets.py --clean`), 8 frames, with the same sheet as
    the first and the last frame. Say that nobody shoots.
+
+## The terrain styles
+
+[`terrain-styles`](terrain-styles/terrain-styles.txt) has the sources of the looks of the ground; `build_terrain_styles.py` cuts them. Each is
+the finished sheet of tiles, laid out in three pieces and drawn again by `edit_image`. The description names the
+pieces and the style, and ends: "Every tile keeps its exact place, size, outline shape and meaning, and strips still join at the
+edges of their tiles. Empty space stays empty." Six more styles were tried and left out.

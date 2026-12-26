@@ -8,6 +8,7 @@ import { ADVANCED_RULES, LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRul
 
 import { own } from '../profiles';
 import { UNIT_STYLES, type UnitStyle } from './armySets';
+import { TERRAIN_STYLES, type TerrainStyle } from './terrainStyles';
 
 export { DIFFICULTIES, difficultyName, getDifficulty, type Difficulty } from '../engine/difficulty';
 
@@ -64,6 +65,23 @@ export function setUnitMotion(on: boolean) {
 
 /** All that the look of the units on the map depends on. */
 export const unitLook = (): string => `${unitStyle} ${unitMotion}`;
+
+let terrainStyle: TerrainStyle = 'original';
+const terrainWatchers = new Set<() => void>();
+
+export const getTerrainStyle = (): TerrainStyle => terrainStyle;
+
+export function setTerrainStyle(s: TerrainStyle) {
+  terrainStyle = s;
+  keep('terrainStyle', s);
+  for (const w of terrainWatchers) w();
+}
+
+/** Call `watcher` after each change of the terrain style, until the returned function is called. */
+export function watchTerrain(watcher: () => void): () => void {
+  terrainWatchers.add(watcher);
+  return () => terrainWatchers.delete(watcher);
+}
 
 /** Historical mode: clicking a unit shows what it really did next. */
 let historical = false;
@@ -355,6 +373,7 @@ export function reloadOptions() {
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
   unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? USUAL_STYLE;
   unitMotion = flag('unitMotion', true);
+  terrainStyle = TERRAIN_STYLES.find((s) => s === kept.terrainStyle) ?? 'original';
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);
   autoDialog = flag('autoDialog', false);
