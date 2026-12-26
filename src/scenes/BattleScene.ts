@@ -3973,13 +3973,13 @@ export class BattleScene extends Phaser.Scene {
       } else out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
       // torrential rain makes mud of the fields
       const costs = ([['inf', 'infantry'], ['cav', 'cavalry'], ['art', 'artillery']] as const).map(([word, type]) => `${word} ${cost(info.cost[type] + mire(this.state, type, t))}`).join(' · ');
-      const near = this.dangers().get(key(h.x, h.y)) ?? 0;
-      if (this.threatsOn && !firing) out.push(near ? `${near} enemy unit${near > 1 ? 's' : ''} could strike here next turn` : 'Out of the enemy\'s reach');
       const wet = t === 'water' || t === 'mines' || t === 'chain';
       if (wet && focus && !this.state.scenario.upstream) out[out.length - 1] += `  ships ${cost(info.cost.gunboat)}`;
       else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
       else if (focus && !firing) out[out.length - 1] += `  ${costs}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  ${costs}`);
+      const near = this.dangers().get(key(h.x, h.y)) ?? 0;
+      if (this.threatsOn && !firing) out.push(near ? `${near} enemy unit${near > 1 ? 's' : ''} could strike here next turn` : 'Out of the enemy\'s reach');
       const fire = ablazeAt(this.state, h);
       if (fire && inHistory(this.state)) out.push('On fire, as it really was. In historical mode fires hurt and stop nobody.');
       else if (fire) out.push(`On fire, for ${fire.turns} more ${fire.turns === 1 ? 'round' : 'rounds'}. Nobody can go in, and a unit that ends its turn here loses ${BURN_HURT / 10} health.`);

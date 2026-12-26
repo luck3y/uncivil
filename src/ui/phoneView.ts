@@ -16,7 +16,7 @@ import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { inWords } from './touch';
-import { makeButton, panel, type Picture } from './widgets';
+import { makeButton, panel, picture, type Picture } from './widgets';
 
 /** The size of the screen in the game's pixels, which goes by the phone's shape (phoneSize.ts). */
 let H = GAME_H;
@@ -349,10 +349,8 @@ export class PhoneView {
     const { scene, host } = this;
     if (this.menu || this.overlaid) return;
     const replay = host.replay();
-    const threats = host.threats();
     const items: [string, Picture, () => void][] = [
       ['Objectives', 'flag', () => (this.showGoals = true)],
-      ...(threats ? ([[threats.on ? 'Hide the enemy\'s reach' : 'Show the enemy\'s reach', 'glasses', threats.go]] as [string, Picture, () => void][]) : []),
       ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
       ...(replay ? ([[replay.speed, 'spyglass', () => replay.faster()], [replay.dialog, 'quill', () => replay.talk()]] as [string, Picture, () => void][]) : []),
       [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],
@@ -850,7 +848,8 @@ export class PhoneView {
     const end = !hidden && !back && host.canEndTurn();
     const press = end && host.pressEnd();
     const left = step || end ? host.waiting() : 0;
-    const says = hidden ? 'hidden' : [deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
+    const threats = step || end ? host.threats() : null;
+    const says = hidden ? 'hidden' : [threats?.on,deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
     if (says !== this.dockKey) {
       this.dockKey = says;
       this.putTipAway();
@@ -909,6 +908,13 @@ export class PhoneView {
           if (step) {
             this.arrowKey((x -= 104), y, 104, 1, left);
             this.arrowKey((x -= 78 + GAP), y, 78, -1, 0);
+            x -= GAP;
+          }
+          if (threats) {
+            // the ground that the enemy can strike: gold while it is shown
+            const help = 'Shows the ground that the enemy could strike on its next turn, in red with stripes. Another tap hides it.';
+            x -= 88;
+            this.dock.add(makeButton(scene, x, y, 88, KEY, '', () => host.threats()?.go(), { icon: picture(scene, 'glasses', 0, 0, 2) ?? undefined, look: threats.on ? 'gold' : undefined, onHold: () => this.explain('The enemy\'s reach', help) }));
             x -= GAP;
           }
           if (back) put(150, 'Back', () => host.back());

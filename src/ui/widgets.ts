@@ -215,7 +215,8 @@ export function makeButton(
   const tall = h >= 60; // room for a picture at twice its size
   const pic = opts.icon ?? (opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null);
   const ends = large && pic ? 62 : wood ? buttonEnds(w, h) : 18;
-  if (pic && opts.under) {
+  if (pic && !label) pic.setPosition(w / 2, h / 2);
+  else if (pic && opts.under) {
     pic.setPosition(w / 2, h / 2 - 16);
     t.setY(h - 25).setScale(Math.min(1, (w - 38) / t.width));
   } else {

@@ -5,7 +5,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 ## 0.13.0
 
 - With a unit chosen, point at an enemy it can reach: the map shows the way, the tile it would strike from, and what the attack would do to both. Click, and it goes there and takes aim.
-- The field glasses over End Turn (or T) show all the ground that the enemy could strike on its next turn. On a phone they are in the battle's menu.
+- The field glasses over End Turn (or T) show all the ground that the enemy could strike on its next turn. Phones have them beside the arrows.
 - The orders beside a unit have pictures, and number keys.
 - When your turn begins, red tags show what the enemy's turn cost each of your units, and a cross marks where one was lost.
 
