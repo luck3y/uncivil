@@ -23,7 +23,7 @@ const CSS = `
 #page-box progress { width: 100%; height: 20px; accent-color: #ffd21f; }
 #page-box .wrong { color: #8f2a1c; }
 #page-box .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
-#page-box button { font: 22px VT323, Georgia, serif; padding: 4px 18px; cursor: pointer; }
+#page-box button { font: 26px VT323, Georgia, serif; min-height: 44px; padding: 4px 24px; cursor: pointer; }
 #page-box .color { display: flex; align-items: center; gap: 8px; min-height: 34px; }
 #page-box .color > span { flex: 1; }
 #page-box .color > b { box-sizing: border-box; min-width: 28px; height: 28px; padding: 0 4px; border: 2px solid #101c44; font: bold 18px/24px VT323, Georgia, serif; text-align: center; }

@@ -33,6 +33,24 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.sees(/you win in 12\/13 turns/);
 });
 
+test("a tap on an enemy in range takes aim at it while the unit's orders are up", async ({ game }) => {
+  await game.start(/Glorieta/, 'Command the Union');
+  await game.press('To battle');
+  await game.listen();
+  await game.clickTile(...KERBER.from);
+  await game.clickTile(...KERBER.to);
+  await game.sees('Attack');
+  const enemy = await game.battle((b) => (b as unknown as { menuTargets: () => { id: string; x: number; y: number; hp: number }[] }).menuTargets().map(({ id, x, y, hp }) => ({ id, x, y, hp }))[0]);
+  await game.clickTile(enemy.x, enemy.y);
+  expect(await game.battle((b) => b.mode)).toBe('targeting');
+  await game.sees(/^Damage: /m); // its forecast, before anything is done
+  expect((await game.unit(enemy.id))?.hp).toBe(enemy.hp);
+  await game.press('Attack');
+  await game.listen();
+  expect(await game.unit(KERBER.id)).toMatchObject({ x: KERBER.to[0], y: KERBER.to[1], acted: true });
+  expect((await game.unit(enemy.id))?.hp ?? 0).toBeLessThan(enemy.hp);
+});
+
 test('the way of a march is shown before it is ordered', async ({ game }) => {
   await game.start(/Glorieta/, 'Command the Union');
   await game.press('To battle');
@@ -93,4 +111,16 @@ test.describe('with a finger', () => {
     });
     expect(inView).toBe(true);
   });
+});
+
+test('New Changes can be closed on a phone, however much there is to tell', async ({ game }) => {
+  await game.page.evaluate(() => {
+    localStorage.setItem('uncivil.honors@t', '{"before":true}'); // somebody who has played before
+    localStorage.removeItem('uncivil.told@t');
+  });
+  await game.page.reload();
+  const ok = game.page.locator('#rule-news .yes');
+  await expect(ok).toBeInViewport({ ratio: 1 });
+  await ok.click();
+  await expect(game.page.locator('#rule-news')).toHaveCount(0);
 });

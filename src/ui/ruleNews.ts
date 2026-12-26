@@ -11,14 +11,15 @@ const CSS = `
 #rule-news .box { width: min(620px, 94vw); max-height: 94vh; display: flex; flex-direction: column; padding: 16px 22px; box-sizing: border-box; }
 #rule-news h2 { margin: 0 0 8px; font-size: 34px; line-height: 1; color: #1d4aa8; font-weight: normal; }
 #rule-news p { margin: 0 0 10px; font-size: 20px; line-height: 1.15; }
-#rule-news .rules { background: #fffdf0; border: 2px solid #8a97bd; padding: 8px 14px 0; margin-bottom: 10px;
+#rule-news .rules { border: 2px solid #8a97bd; padding: 8px 14px 0; margin-bottom: 10px; }
+#rule-news .body { margin-bottom: 10px; padding-right: 8px;
   flex: 0 1 auto; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; outline: none; scrollbar-color: #2f4f9e #c9d7f5; }
 #rule-news b { color: #1d4aa8; font-weight: normal; font-size: 24px; display: block; }
 #rule-news .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-#rule-news button { font: 22px VT323, Georgia, serif; padding: 4px 18px; cursor: pointer; }
+#rule-news button { font: 26px VT323, Georgia, serif; min-height: 46px; padding: 4px 26px; cursor: pointer; }
 @media (max-height: 420px) { #rule-news .box { width: 96vw; max-width: 740px; padding: 6px 14px; } #rule-news h2 { font-size: 26px; margin-bottom: 4px; }
-  #rule-news p { font-size: 16px; line-height: 1.05; margin-bottom: 5px; } #rule-news .rules { padding-top: 4px; margin-bottom: 5px; }
-  #rule-news b { font-size: 19px; line-height: 1.05; } #rule-news button { font-size: 20px; } }
+  #rule-news p { font-size: 17px; line-height: 1.05; margin-bottom: 5px; } #rule-news .rules { padding-top: 4px; margin-bottom: 5px; }
+  #rule-news b { font-size: 19px; line-height: 1.05; } #rule-news button { font-size: 22px; min-height: 42px; } }
 ${boxLook('#rule-news .box', '.yes')}`;
 
 const listed = (names: string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
@@ -50,20 +51,22 @@ export function tellRuleNews(onOpen: () => void, onClose: () => void) {
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'New Changes');
   add(box, 'h2', 'New Changes');
-  for (const c of news.changes) {
-    add(box, 'b', c.name);
-    add(box, 'p', c.text);
+  // all of it scrolls, so that the buttons are in reach on any screen
+  const body = add(box, 'div', '', 'body');
+  body.tabIndex = 0; // so that the arrow keys can scroll it
+  for (const c of [...news.changes].reverse()) {
+    add(body, 'b', c.name);
+    add(body, 'p', c.text);
   }
-  if (rules.length) add(box, 'p', `${one ? 'This rule is' : 'These rules are'} now on by default. ${listed(news.names)} began before that, and we suggest turning ${them} on there.`);
+  if (rules.length) add(body, 'p', `${one ? 'This rule is' : 'These rules are'} now on by default. ${listed(news.names)} began before that, and we suggest turning ${them} on there.`);
   if (rules.length) {
-    const list = add(box, 'div', '', 'rules');
-    list.tabIndex = 0; // so that the arrow keys can scroll it when it doesn't fit
+    const list = add(body, 'div', '', 'rules');
     for (const r of rules) {
       add(list, 'b', r.name);
       add(list, 'p', r.help);
     }
   }
-  if (rules.length) add(box, 'p', `${one ? 'It counts' : 'They count'} from the next battle you start. You can change this between battles, in the Options on the Campaign screen.`);
+  if (rules.length) add(body, 'p', `${one ? 'It counts' : 'They count'} from the next battle you start. You can change this between battles, in the Options on the Campaign screen.`);
   const buttons = add(box, 'div', '', 'buttons');
 
   const answer = (on: boolean) => {

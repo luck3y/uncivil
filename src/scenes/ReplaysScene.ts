@@ -281,11 +281,13 @@ export class ReplaysScene extends Phaser.Scene {
       for (const u of end.units) mark(u.side, tx + (u.x + 0.5) * TILE * k, top + (u.y + 0.5) * TILE * k);
       const ky = top + sc.height * TILE * k + (phone ? 20 : 18);
       const key = { ...lettering(phone ? 19 : 16), color: FAINT };
-      const a = this.add.text(tx, ky, 'At the end:', key).setOrigin(0, 0.5);
-      mark('union', tx + a.width + 18, ky);
-      const b = this.add.text(tx + a.width + 32, ky, 'Union', key).setOrigin(0, 0.5);
-      mark('confederate', b.x + b.width + 18, ky);
-      this.add.text(b.x + b.width + 32, ky, 'Confederate', key).setOrigin(0, 0.5);
+      if (!phone || !this.says) { // a phone has room for one line there
+        const a = this.add.text(tx, ky, 'At the end:', key).setOrigin(0, 0.5);
+        mark('union', tx + a.width + 18, ky);
+        const b = this.add.text(tx + a.width + 32, ky, 'Union', key).setOrigin(0, 0.5);
+        mark('confederate', b.x + b.width + 18, ky);
+        this.add.text(b.x + b.width + 32, ky, 'Confederate', key).setOrigin(0, 0.5);
+      }
       tx += sc.width * TILE * k + 24;
     }
     const tw = x + w - 24 - tx;

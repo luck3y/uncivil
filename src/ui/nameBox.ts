@@ -5,14 +5,21 @@ import { boxLook } from './boxLook';
 const CSS = `
 #name-box { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#name-box form { width: min(420px, 94vw); padding: 14px 20px; box-sizing: border-box; }
-#name-box label { display: block; font-size: 28px; margin: 0 0 6px; }
-#name-box input { width: 100%; box-sizing: border-box; font: 26px VT323, Georgia, serif; background: #fffdf0; color: #101c44;
-  border: 2px solid #8a97bd; padding: 6px 10px; }
-#name-box p { font-size: 20px; line-height: 1.1; margin: 0 0 10px; }
-#name-box .note { min-height: 22px; margin-top: 6px; font-size: 19px; color: #8f2a1c; }
-#name-box .buttons { display: flex; gap: 10px; margin-top: 6px; }
-#name-box button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; }
+#name-box form { width: min(560px, 92vw); padding: 20px 28px 24px; box-sizing: border-box; }
+#name-box label { display: block; font-size: 38px; line-height: 1; margin: 0 0 10px; color: #1d4aa8; }
+#name-box input { width: 100%; box-sizing: border-box; font: 32px VT323, Georgia, serif; background: #fffdf0; color: #101c44;
+  border: 2px solid #8a97bd; padding: 8px 12px; }
+#name-box p { font-size: 22px; line-height: 1.15; margin: 0 0 14px; }
+#name-box .note { min-height: 24px; margin: 4px 0; font-size: 21px; color: #8f2a1c; }
+#name-box .buttons { display: flex; gap: 10px; }
+#name-box button { flex: 1; font: 30px VT323, Georgia, serif; min-height: 52px; padding: 6px 18px; cursor: pointer; }
+/* a phone held sideways: all of it above the keyboard, with the buttons beside the name */
+@media (max-height: 480px) { #name-box { padding-top: 14px; }
+  #name-box form { width: min(720px, 94vw); padding: 8px 18px 10px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+  #name-box label, #name-box p, #name-box .note { grid-column: 1 / -1; }
+  #name-box label { font-size: 26px; margin-bottom: 4px; } #name-box p { font-size: 18px; line-height: 1.05; margin-bottom: 8px; }
+  #name-box .note { order: 1; min-height: 18px; margin: 4px 0 0; font-size: 18px; line-height: 1; }
+  #name-box input { font-size: 26px; height: 46px; } #name-box button { font-size: 24px; min-height: 46px; padding: 4px 24px; } }
 ${boxLook('#name-box form', '.ok')}`;
 
 /**
