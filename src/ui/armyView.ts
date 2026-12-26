@@ -15,7 +15,7 @@ import { INK, lettering, SIDE_COLORS } from './theme';
 import { onTap } from './touch';
 import { sideBadge } from './warMap';
 import { makeScrollbar, panel } from './widgets';
-import { cut, plainName, tellName } from './wrapName';
+import { cut, plainName, tellName, wrapName } from './wrapName';
 
 const FAINT = '#55607f';
 const HEAD = '#1d4aa8';
@@ -220,12 +220,18 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
           if (who) body.add(makePortrait(scene, who.character, left + 5 + p / 2, y + (rowH - 5) / 2, p));
           const nx = left + (who ? p + 11 : 8);
           const most = left + laneW - 6 - nx;
-          write(pen, body, nx, y + (rowH - 5) * 0.3, f.name, size, INK, most, 'bold');
-          write(pen, body, nx, y + (rowH - 5) * 0.72, who ? who.character.name.split(' ').at(-1)! : plainName(post.leader), less, FAINT, most);
-          if (n > 1) write(pen, body, left + 8, y + rowH + 3, said(sizeOf([post])), less, FAINT, laneW - 14);
+          // a long name goes on in a second line where the card is high enough, and is smaller where it isn't
+          const small = [size, size - 1, less].find((s) => pen.fits(s, most, 'bold')(f.name));
+          const wrapped = (s: number) => ({ s, ...wrapName(f.name, pen.fits(s, most, 'bold'), pen.fits(s, most, 'bold'), 1) });
+          const two = !small && n > (lane.over ? 2 : 1) ? [size, size - 1, size - 2].map(wrapped).find((t) => !t.more.some((m) => m.endsWith('…'))) ?? wrapped(less) : null;
+          const drop = two ? size + 4 : 0;
+          write(pen, body, nx, y + (rowH - 5) * 0.3, two?.first ?? f.name, small ?? two?.s ?? less, INK, most, 'bold');
+          if (two) write(pen, body, nx, y + (rowH - 5) * 0.3 + drop, two.more[0] ?? '', two.s, INK, most, 'bold');
+          write(pen, body, nx, y + (rowH - 5) * 0.72 + drop, who ? who.character.name.split(' ').at(-1)! : plainName(post.leader), less, FAINT, most);
+          if (n > 1) write(pen, body, left + 8, y + rowH + 3 + drop, said(sizeOf([post])), less, FAINT, laneW - 14);
           const badge = n > 1 && makeStandard(scene, f, left + laneW - STANDARD.w * 0.36 - 4, y + h - STANDARD.h * 0.36 - 2, 0.36, battle);
           if (badge) body.add(badge);
-          if (n > 1 && lane.over) write(pen, body, left + 8, y + rowH + (big ? 24 : 19), lane.over.formation.name, less, HEAD, laneW - 60);
+          if (n > 1 && lane.over) write(pen, body, left + 8, y + rowH + (big ? 24 : 19) + drop, lane.over.formation.name, less, HEAD, laneW - 60);
         } else write(pen, body, left + 8, y + (rowH - 5) / 2, lanes.length > 1 ? 'Under the army itself' : 'The army', less, FAINT, laneW - 14);
       }
       const group = lane.groups[row.group];

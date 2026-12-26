@@ -137,9 +137,9 @@ export function formationDetails(scene: Phaser.Scene, c: Phaser.GameObjects.Cont
   more.forEach((line, i) => words(tx, top + largeH + (i + 0.5) * lessH, line, less, SIDE_COLORS[f.side].css, most));
   let under = top + largeH + more.length * lessH;
   const kind = f.unit ? UNIT_STATS[f.unit.type].label : f.level === 'Corps' ? 'Corps' : f.level === 'Armies' ? 'Army' : f.level === 'Fleets and ships' ? 'Fleet' : f.level.slice(0, -1);
-  const about = wrapName(`${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, fits(big ? 18 : 13, most), fits(big ? 18 : 13, most));
+  const about = wrapName(`${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, fits(big ? 18 : 14, most), fits(big ? 18 : 14, most));
   for (const line of [about.first, ...about.more]) {
-    words(tx, under + 9, line, big ? 18 : 13, FAINT, most);
+    words(tx, under + 9, line, big ? 18 : 14, FAINT, most);
     under += big ? 22 : 17;
   }
   // its commander's face, or the first of them
@@ -157,32 +157,40 @@ export function formationDetails(scene: Phaser.Scene, c: Phaser.GameObjects.Cont
   c.add(scene.add.rectangle(left, top - 4, w - 40, 1, 0x8a97bd).setOrigin(0));
 
   // the rest in lines of one height, so that it can scroll
-  const size = big ? 20 : 15;
-  const lineH = big ? 26 : 20;
-  const visible = Math.floor((y + h - 14 - top) / lineH);
-  const measure = scene.add.text(0, 0, '', lettering(size)).setVisible(false);
-  const width = w - 40 - (big ? 52 : 44);
+  const measure = scene.add.text(0, 0, '').setVisible(false);
   interface Row { text: string; line: Line; start: boolean; links: { at: number; length: number; name: string; act: () => void }[] }
-  const rows: Row[] = [];
-  linesOf(f, now).forEach((line, i) => {
-    if (line.head && i) rows.push({ text: '', line, start: false, links: [] });
-    measure.setStyle(lettering(size, line.head ? 'bold' : '')).setWordWrapWidth(width - (line.head ? 0 : 14));
-    const about = { side: f.side, self: f };
-    const plain = !!(line.head || line.url || line.leader);
-    const full = plain ? line.text : withChoices(line.text, line.battle ?? null, about);
-    const leader = line.leader ? personNamed(line.battle!, line.side!, line.leader) : null;
-    // over the whole paragraph, so that a name can run on into the next line
-    const links = line.url ? [{ from: 0, to: full.length, name: `page of ${f.full}`, act: () => openPage(line.url!) }]
-      : leader && full.startsWith(leader.character.name) ? [{ from: 0, to: leader.character.name.length, name: `link to ${leader.character.id}`, act: () => open(leader) }]
-      : plain ? [] : linksIn(full, line.battle ?? null, about).map((l) => ({ from: l.from, to: l.to, name: `link to ${idOf(l.who)}`, act: () => open(l.who) }));
-    let end = 0;
-    measure.getWrappedText(full).forEach((piece, k) => {
-      const text = piece.trim();
-      const from = full.indexOf(text, end);
-      end = from + text.length;
-      rows.push({ text, line, start: !k, links: links.filter((l) => l.from < end && l.to > from).map((l) => ({ at: Math.max(l.from, from) - from, length: Math.min(l.to, end) - Math.max(l.from, from), name: l.name, act: l.act })) });
+  const lines = linesOf(f, now);
+  const lay = (size: number, bar = 0) => {
+    const width = w - 40 - bar;
+    const rows: Row[] = [];
+    lines.forEach((line, i) => {
+      if (line.head && i) rows.push({ text: '', line, start: false, links: [] });
+      measure.setStyle(lettering(size, line.head ? 'bold' : '')).setWordWrapWidth(width - (line.head ? 0 : 14));
+      const about = { side: f.side, self: f };
+      const plain = !!(line.head || line.url || line.leader);
+      const full = plain ? line.text : withChoices(line.text, line.battle ?? null, about);
+      const leader = line.leader ? personNamed(line.battle!, line.side!, line.leader) : null;
+      // over the whole paragraph, so that a name can run on into the next line
+      const links = line.url ? [{ from: 0, to: full.length, name: `page of ${f.full}`, act: () => openPage(line.url!) }]
+        : leader && full.startsWith(leader.character.name) ? [{ from: 0, to: leader.character.name.length, name: `link to ${leader.character.id}`, act: () => open(leader) }]
+        : plain ? [] : linksIn(full, line.battle ?? null, about).map((l) => ({ from: l.from, to: l.to, name: `link to ${idOf(l.who)}`, act: () => open(l.who) }));
+      let end = 0;
+      measure.getWrappedText(full).forEach((piece, k) => {
+        const text = piece.trim();
+        const from = full.indexOf(text, end);
+        end = from + text.length;
+        rows.push({ text, line, start: !k, links: links.filter((l) => l.from < end && l.to > from).map((l) => ({ at: Math.max(l.from, from) - from, length: Math.min(l.to, end) - Math.max(l.from, from), name: l.name, act: l.act })) });
+      });
     });
-  });
+    const lineH = Math.round(size * 1.3);
+    return { size, rows, lineH, visible: Math.floor((y + h - 14 - top) / lineH) };
+  };
+  // as large as it can be without having to scroll
+  const sizes = big ? [24, 22, 20] : [20, 19, 18, 17, 16];
+  let laid = lay(sizes[0]);
+  for (const s of sizes.slice(1)) if (laid.rows.length > laid.visible) laid = lay(s);
+  if (laid.rows.length > laid.visible) laid = lay(laid.size, big ? 52 : 44);
+  const { size, rows, lineH, visible } = laid;
   measure.destroy();
   const body = scene.add.container(0, 0);
   c.add(body);

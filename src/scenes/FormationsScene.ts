@@ -382,7 +382,7 @@ export class FormationsScene extends Phaser.Scene {
     const big = !!this.phone;
     c.add(panel(this, x, y, w, h));
     // every first line has one size, and every line under it a smaller one. The rows of a list are as high as its longest name needs
-    const [size, small, sizeH, smallH] = big ? [21, 17, 26, 21] : [15, 12, 19, 15];
+    const [size, small, sizeH, smallH] = big ? [21, 17, 26, 21] : [15, 14, 19, 17];
     const pic = big ? 40 : 28;
     const twins = new Map<string, number>();
     if (!n) for (const f of list) twins.set(f.full, (twins.get(f.full) ?? 0) + 1);
