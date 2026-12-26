@@ -140,8 +140,14 @@ here changes, change it here in the same commit.
 - Screens listen for actions, not keys (`onAction`), so that every key can be changed and a controller works. Text that names a key uses the
   one the player has set.
 - **Esc goes back a step** everywhere. Space or Enter goes on.
-- A phone held sideways has layouts of its own (`phoneScreen`): a bar on top with Menu, the search and Options, and everything to tap is
-  about as large as a fingertip. The desktop doesn't change for it. A new screen needs both.
+- A phone or tablet held sideways has layouts of its own (`phoneScreen`): a bar on top with Menu, the search and Options. A new screen
+  needs both.
+- There the screen is 620 to 960 high, by its shape, and not 720: lay it out from `PHONE_TOP`, `PHONE_BOTTOM` and `PHONE_H`, in as many
+  whole rows as fit. A box over the screen says how large it is (`ROOM`) and is drawn as large as fits (`fitPhone`).
+- What is tapped often is at least 70 high there, which is a fingertip (44 points) on a small phone, with 12 between two of them. The least
+  lettering is 17.
+- The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
+- An order that can't be taken back takes two taps, or can be undone.
 - With a finger, a tap acts when it lifts, so that a slide can scroll instead (`onTap`).
 
 ## When you add a screen

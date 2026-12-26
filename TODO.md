@@ -14,7 +14,7 @@ they come up.
 
 ## Phones and tablets
 
-Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts for battles (`src/ui/phoneView.ts`) and menus (`src/ui/phoneMenu.ts`) are done. What is left:
+Touch controls (`src/ui/touch.ts`) and the phone layouts for battles (`src/ui/phoneView.ts`) and menus (`src/ui/phoneMenu.ts`) are done. What is left:
 
 - [ ] **Held upright**, if it is wanted.
 

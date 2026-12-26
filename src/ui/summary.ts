@@ -9,6 +9,8 @@ import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
 import { howItEnded } from './ending';
 import { inTime } from './settings';
 import { makeButton, panel, plaque } from './widgets';
+import { fitPhone, ROOM } from './phoneMenu';
+import { wanted } from './phoneSize';
 import { popPerson, popupOpen } from './personPopup';
 import { makeTabs } from './tabs';
 import { drawUnits } from './unitsPage';
@@ -28,13 +30,16 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     const layer = scene.add.container(0, 0).setDepth(300);
     layer.add(scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
     const w = 1180;
-    const h = 650;
+    // a phone has the two battles on a page each, in larger letters
+    const phone = button && wanted();
+    const h = phone ? 500 : 650;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2 + 12;
+    layer.setData(ROOM, { w: w + 24, h: h + 70 });
     layer.add(panel(scene, x, y, w, h));
-    layer.add(plaque(scene, GAME_W / 2, y, `Battle summary: ${sc.title}`, 'brown', { size: 28, centred: true }));
+    layer.add(plaque(scene, GAME_W / 2 + (phone ? 200 : 0), y, `Battle summary: ${sc.title}`, 'brown', { size: 28, centred: true }));
 
-    const battlePage = (page: Phaser.GameObjects.Container) => {
+    const battlePage = (page: Phaser.GameObjects.Container, part: 'both' | 'game' | 'real' = 'both') => {
       const text = (tx: number, ty: number, s: string, size = 19, color = INK, ww = 0) => {
         const t = scene.add.text(tx, ty, s, { ...lettering(size), color, lineSpacing: 3 });
         if (ww) t.setWordWrapWidth(ww);
@@ -55,6 +60,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         top += Math.max(...hs, 20) + 7;
       };
 
+      if (part !== 'real') {
       // --- the game's battle, its heading beside the names of the sides
       text(x + 24, top + 2, 'This Battle', 23, '#8f2a1c');
       top += 36;
@@ -75,11 +81,15 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       };
       row('Of whom, about', { union: parts('union'), confederate: parts('confederate') });
 
+      }
       // --- the real battle
-      top += 6;
-      rule(top);
-      top += 12;
-      if (real) {
+      if (part === 'both') {
+        top += 6;
+        rule(top);
+        top += 12;
+      }
+      if (part === 'game') top += 8;
+      else if (real) {
         text(x + 24, top, 'Real Battle', 23, '#8f2a1c');
         top += 32;
         const share = (s: Side) => {
@@ -108,6 +118,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         top += 30;
       }
 
+      if (part === 'real') return;
       // --- how the estimate is made
       const how = real
         ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle, and its health lost is their share of the army.`
@@ -118,7 +129,8 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     if (!button) battlePage(layer);
     else {
       makeTabs(scene, layer, x + 20, y, [
-        { label: 'Battle', picture: 'sabers', page: battlePage },
+        { label: phone ? 'This one' : 'Battle', picture: 'sabers', page: (page) => battlePage(page, phone ? 'game' : 'both') },
+        ...(phone ? [{ label: 'Real one', picture: 'quill' as const, page: (page: Phaser.GameObjects.Container) => battlePage(page, 'real') }] : []),
         { label: 'Units', picture: 'kepi', page: (page) => drawUnits(scene, page, state, x + 28, y + 44, w - 56, h - 118, (p) => popPerson(scene, p, 301), popupOpen, veterans) },
       ]);
     }
@@ -130,5 +142,6 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     };
     const deaf = onAction(scene, 'back', close);
     if (button) layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 62, 220, 46, 'Close', close, { fontSize: 18 }));
+    if (button) fitPhone(scene, layer);
   });
 }

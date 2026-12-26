@@ -3,7 +3,7 @@
 // tablets never come here.
 
 import * as Phaser from 'phaser';
-import { wanted } from './phoneView';
+import { deskScale, phoneSize, wanted, type PhoneSize } from './phoneSize';
 import { onPhoneLayout } from './settings';
 import { GAME_H, GAME_W, lettering } from './theme';
 import { makeButton, type Picture } from './widgets';
@@ -11,23 +11,28 @@ import { makeButton, type Picture } from './widgets';
 /** The bar's height, and where what is under it starts and ends. */
 const BAR = 84;
 export const PHONE_TOP = BAR + 10;
-export const PHONE_BOTTOM = GAME_H - 10;
+/** The height of the screen, which goes by the phone's shape, and where a menu ends. Set by `phoneScreen`. */
+export let PHONE_H = GAME_H;
+export let PHONE_BOTTOM = GAME_H - 10;
 
-/** The width of the screen. The middle stays where the desktop has it, so there is as much again on both sides. */
+/** The part of the screen that can be used, clear of a notch. The middle stays where the desktop has it, so there is as much again on both sides. */
 export interface PhoneScreen {
   left: number;
   right: number;
   w: number;
+  /** How wide the whole screen is, notch and all, for what lies behind. */
+  full: number;
 }
 
-const widthNow = () => (wanted() ? Math.round(GAME_H * Phaser.Math.Clamp(window.innerWidth / Math.max(1, window.innerHeight), GAME_W / GAME_H, 2.4)) : 0);
+const sizeNow = (): PhoneSize | null => (wanted() ? phoneSize() : null);
+const same = (a: PhoneSize | null, b: PhoneSize | null) => a?.w === b?.w && a?.h === b?.h && a?.left === b?.left;
 
 /**
  * Give a menu the phone's shape, or return null when it should look as it does on a computer. The menu starts again,
  * with what `again` returns, when the phone is turned or the Phone layout option changes.
  */
 export function phoneScreen(scene: Phaser.Scene, again?: () => object): PhoneScreen | null {
-  const w = widthNow();
+  const size = sizeNow();
   let later = 0;
   // the browser gives the new size a moment after a phone is turned
   const check = () => {
@@ -35,7 +40,7 @@ export function phoneScreen(scene: Phaser.Scene, again?: () => object): PhoneScr
     later = window.setTimeout(() => {
       // a phone's keyboard takes half the screen while a form is filled in; that is not a new shape
       if (document.activeElement?.matches('input, textarea, iframe')) return;
-      if (scene.scene.isActive() && widthNow() !== w) scene.scene.restart(again?.() ?? {});
+      if (scene.scene.isActive() && !same(sizeNow(), size)) scene.scene.restart(again?.() ?? {});
     }, 150);
   };
   window.addEventListener('resize', check);
@@ -45,21 +50,29 @@ export function phoneScreen(scene: Phaser.Scene, again?: () => object): PhoneScr
     window.removeEventListener('resize', check);
     off();
     scene.events.off(Phaser.Scenes.Events.PRE_UPDATE, refit);
-    if (w) scene.scale.setGameSize(GAME_W, GAME_H);
+    if (!size) return;
+    scene.scale.setGameSize(GAME_W, GAME_H);
+    PHONE_H = GAME_H;
+    PHONE_BOTTOM = GAME_H - 10;
   });
-  if (!w) return null;
+  if (!size) return null;
+  const { w, h } = size;
+  PHONE_H = h;
+  PHONE_BOTTOM = h - 10;
   const left = -Math.round((w - GAME_W) / 2);
   const fit = () => {
-    scene.scale.setGameSize(w, GAME_H);
-    scene.cameras.main.setSize(w, GAME_H).setScroll(left, 0);
+    PHONE_H = h;
+    PHONE_BOTTOM = h - 10;
+    scene.scale.setGameSize(w, h);
+    scene.cameras.main.setSize(w, h).setScroll(left, 0);
   };
   fit();
   // a battle left for the menu gives the screen its own shape back, perhaps only after the menu is up
   scene.events.on(Phaser.Scenes.Events.PRE_UPDATE, refit);
   function refit() {
-    if (scene.scale.width !== w) fit();
+    if (scene.scale.width !== w || scene.scale.height !== h) fit();
   }
-  return { left, right: left + w, w };
+  return { left: left + size.left, right: left + w - size.right, w: w - size.left - size.right, full: w };
 }
 
 export interface BarButton {
@@ -85,8 +98,10 @@ export function phoneBar(scene: Phaser.Scene, phone: PhoneScreen, title: string,
   return name.setScale(Math.min(1, Math.max(1, x - at) / Math.max(1, name.width)));
 }
 
-/** Make a box laid out for the desktop `k` times as large, with `middle`, its middle, in the middle of the screen. */
-export function enlarge<T extends Phaser.GameObjects.Container>(box: T, k: number, middle = GAME_H / 2, to = GAME_H / 2): T {
+/** Make a box laid out for the desktop `k` times as large as it is there, with `middle`, its middle, in the middle of the screen, or `below` that. */
+export function enlarge<T extends Phaser.GameObjects.Container>(box: T, k: number, middle = GAME_H / 2, below = 0): T {
+  k *= deskScale(PHONE_H);
+  const to = PHONE_H / 2 + below * deskScale(PHONE_H);
   return box.setScale(k).setPosition((GAME_W / 2) * (1 - k), to - middle * k);
 }
 
@@ -96,4 +111,15 @@ export function together(scene: Phaser.Scene, draw: () => void): Phaser.GameObje
   draw();
   const made = scene.children.list.filter((o) => !before.has(o));
   return scene.add.container(0, 0, made);
+}
+
+/** A box over the whole screen that knows its own size, frame and all, carries it under this name: a phone draws it as large as fits. */
+export const ROOM = 'room';
+
+/** Do that in a menu; a battle's own view (phoneView.ts) does it by itself. The box must be complete, and in the middle of the desktop's screen. */
+export function fitPhone(scene: Phaser.Scene, box: Phaser.GameObjects.Container) {
+  const room = box.getData(ROOM) as { w: number; h: number } | undefined;
+  if (!wanted() || scene.scene.key === 'battle') return;
+  const k = room ? Math.min((scene.scale.width - 20) / room.w, (PHONE_H - 16) / room.h, 1.7) : deskScale(PHONE_H);
+  box.setScale(k).setPosition((GAME_W / 2) * (1 - k), PHONE_H / 2 - (GAME_H / 2) * k);
 }

@@ -280,7 +280,7 @@ export class AchievementsScene extends Phaser.Scene {
     const h = 500;
     const x = (GAME_W - w) / 2;
     const y = 100;
-    const shade = this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    const shade = this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
     layer.add(makeMedalBox(this, x + 150, y + 150, 4));
@@ -310,7 +310,7 @@ export class AchievementsScene extends Phaser.Scene {
     const h = 460;
     const x = (GAME_W - w) / 2;
     const y = 120;
-    const shade = this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    const shade = this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     const state = whole ? campaignMedal(c.plan.id, c.side) : null;
     const earned = whole ? state!.stars : starsFor(c.id, only(this.side));

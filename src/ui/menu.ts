@@ -1,6 +1,7 @@
 // Pieces shared by the title, campaign and battle selection screens.
 
 import * as Phaser from 'phaser';
+import { PHONE_H } from './phoneMenu';
 import { lettering, GAME_H, GAME_W } from './theme';
 
 const BACKDROP = 'backdrop';
@@ -19,9 +20,10 @@ export function loadBackdrop(scene: Phaser.Scene) {
 }
 
 /** Where the picture is on the screen, and at what scale. A phone's screen is wider: fill it, and lose a little at the top and bottom. */
-export function backdropPlace(phone?: { left: number; w: number } | null): { left: number; top: number; scale: number } {
-  const scale = phone ? phone.w / GAME_W : 1;
-  return { left: phone?.left ?? 0, top: (GAME_H - GAME_H * scale) / 2, scale };
+export function backdropPlace(phone?: { full: number } | null): { left: number; top: number; scale: number } {
+  if (!phone) return { left: 0, top: 0, scale: 1 };
+  const scale = Math.max(phone.full / GAME_W, PHONE_H / GAME_H);
+  return { left: (GAME_W - GAME_W * scale) / 2, top: (PHONE_H - GAME_H * scale) / 2, scale };
 }
 
 /** The bush in the picture, to go in front of something that stands behind it. */
@@ -32,7 +34,7 @@ export function drawBush(scene: Phaser.Scene, at: { left: number; top: number; s
 }
 
 /** Two armies across a field from a cannon, or plain hills if the picture did not load. */
-export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: number } | null) {
+export function drawBackdrop(scene: Phaser.Scene, phone?: { full: number } | null) {
   if (scene.textures.exists(BACKDROP)) {
     scene.textures.get(BACKDROP).setFilter(Phaser.Textures.FilterMode.NEAREST);
     const image = scene.add.image(0, 0, BACKDROP).setOrigin(0).setDepth(-2); // with room in front of it for a visitor (crabDream.ts)

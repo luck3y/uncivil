@@ -45,8 +45,13 @@ const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 182, left: 48, to
 /** As many portraits to a row as the phone is wide enough for, a little larger. */
 function phoneLayout(phone: PhoneScreen): Layout {
   const w = phone.w - 100;
-  const cols = Math.floor(w / 172);
-  return { cols, rows: 3, cellW: w / cols, cellH: 203, left: phone.left + 24, top: PHONE_TOP + 8, k: 1.13, tuneW: w, tuneH: 100, tuneRows: 6, placeCols: Math.floor(w / 220) };
+  const h = PHONE_BOTTOM - PHONE_TOP - 16;
+  const rows = Math.round(h / 185); // whole rows, as high as the screen allows
+  const cellH = h / rows;
+  const k = (cellH - 36) / 140;
+  const cols = Math.floor(w / Math.max(150, 145 * k));
+  const tuneRows = Math.floor(h / 96);
+  return { cols, rows, cellW: w / cols, cellH, left: phone.left + 24, top: PHONE_TOP + 8, k, tuneW: w, tuneH: h / tuneRows, tuneRows, placeCols: Math.floor(w / (212 * k)) };
 }
 const WHERE = { menus: 'Menus', idle: 'Main menu', campaign: 'Campaign map', battle: 'Battles', defeat: 'After a defeat', costly: 'After a costly battle' };
 
@@ -353,6 +358,8 @@ class ShelfScene extends Phaser.Scene {
   private showPlaces(grid: Phaser.GameObjects.Container) {
     const { rows, cellH, left, top, placeCols: cols, cellW, cols: portraits } = this.at;
     const w = (cellW * portraits) / cols;
+    const k = this.phone ? this.at.k * 0.94 : 1;
+    const [pw, ph] = [PICTURE.w * k, PICTURE.h * k];
     const all = this.shownPlaces();
     if (!all.length) this.nothing(grid);
     const from = this.row * cols;
@@ -360,8 +367,8 @@ class ShelfScene extends Phaser.Scene {
     places.forEach((p, i) => {
       const x = left + (i % cols) * w + w / 2;
       const y = top + Math.floor(i / cols) * cellH;
-      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - PICTURE.w / 2 - 4, y + 2, PICTURE.w + 8, PICTURE.h + 8).setVisible(false);
-      const name = this.add.text(x, y + PICTURE.h + 13, p.name, { ...lettering(this.phone ? 17 : 15, 'bold'), color: INK }).setOrigin(0.5, 0);
+      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - pw / 2 - 4, y + 2, pw + 8, ph + 8).setVisible(false);
+      const name = this.add.text(x, y + ph + 13, p.name, { ...lettering(this.phone ? 19 : 15, 'bold'), color: INK }).setOrigin(0.5, 0);
       name.setScale(Math.min(1, (w - 8) / name.width));
       const zone = this.add.zone(x, y + cellH / 2, w - 6, cellH - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
@@ -371,7 +378,7 @@ class ShelfScene extends Phaser.Scene {
         sfx.play((s, t) => s.beep(t));
         this.showDetail(p);
       });
-      grid.add([placePicture(this, p, x, y + PICTURE.h / 2 + 6, 1), mark, name, zone]);
+      grid.add([placePicture(this, p, x, y + ph / 2 + 6, k), mark, name, zone]);
     });
     if (!this.phone) this.count(grid, places.length < all.length ? `${from + 1}-${from + places.length} of ${all.length}` : all.length === 1 ? '1 place' : `${all.length} places`);
   }

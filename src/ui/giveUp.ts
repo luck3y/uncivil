@@ -23,7 +23,7 @@ export function startOrAsk(scene: Phaser.Scene, options: BattleOptions, phone: u
   };
   const layer = scene.add.container(0, 0).setDepth(7000);
   layer.add([
-    scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.8).setOrigin(0).setInteractive(),
+    scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.8).setOrigin(0).setInteractive(),
     panel(scene, 290, 200, 700, 300),
     text(226, 'Give up your battle in progress?', 28, INK, 'bold'),
     text(278, `${waiting.title}, ${waiting.turn}, is saved and waiting for you. Only one battle can be, so if you start another one it is lost.`, 19, '#6b5d42'),

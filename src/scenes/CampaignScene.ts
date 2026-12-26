@@ -193,14 +193,43 @@ export class CampaignScene extends Phaser.Scene {
       return this.showReport(c, true);
     }
     this.topBar(phone, 'Results', [{ label: 'Map', w: 150, go: () => this.reading || this.scene.restart({ pick }) }, { label: 'How it began', w: 230, go: () => void this.replayOpening() }]);
-    enlarge(together(this, () => this.showReport(c, true)), 1.1, 368, 402);
+    this.phoneReport(phone, c, true);
+  }
+
+  /** That list as large as a phone has room for under its bar. */
+  private phoneReport(phone: PhoneScreen, c: Campaign, soFar = false) {
+    const k = Math.min(phone.w / 1110, (PHONE_BOTTOM - PHONE_TOP) / 566);
+    const box = together(this, () => this.showReport(c, soFar)).setScale(k);
+    box.setPosition((phone.left + phone.right) / 2 - (GAME_W / 2) * k, (PHONE_TOP + PHONE_BOTTOM) / 2 - 360 * k);
+  }
+
+  /** The campaign's battles by name, to tap instead of the marks on the map: as many as there is room for, around the one that is open. */
+  private rollOf(markers: MapMarker[], box: { x: number; y: number; w: number; h: number }, shown: string) {
+    const all = getAdvanced().includes('allbattles') ? markers : markers.filter((m) => m.state !== 'closed');
+    const cols = 2;
+    const rows = Math.max(1, Math.min(Math.ceil(all.length / cols), Math.floor(box.h / 66)));
+    const rowH = Math.min(78, box.h / rows);
+    const w = (box.w - 12) / cols;
+    const from = Phaser.Math.Clamp(Math.floor(all.findIndex((m) => m.id === shown) / cols) - rows + 2, 0, Math.max(0, Math.ceil(all.length / cols) - rows)) * cols;
+    all.slice(from, from + rows * cols).forEach((m, i) => {
+      const x = box.x + (i % cols) * (w + 12);
+      const y = box.y + Math.floor(i / cols) * rowH;
+      const on = m.id === shown;
+      const back = this.add.rectangle(x, y, w, rowH - 8, on ? 0xf0b92c : 0xe5d3ae, on ? 0.75 : 0.8).setOrigin(0).setStrokeStyle(2, on ? 0x26211a : 0xa8997a);
+      const title = this.text(x + 16, y + (rowH - 8) / 2, m.label.split(',')[0], 21, INK, 'bold').setOrigin(0, 0.5);
+      const won = m.state === 'union' || m.state === 'confederate' ? m.state : null;
+      const says = this.text(x + w - (won ? 40 : 14), y + (rowH - 8) / 2, won ? '★'.repeat(m.stars ?? 0) : 'To fight', 18, won ? '#a0701a' : '#6b5d42').setOrigin(1, 0.5);
+      title.setScale(Math.min(1, (w - says.width - 70) / title.width));
+      if (won) sideBadge(this, x + w - 22, y + (rowH - 8) / 2, won, 20);
+      if (m.onClick) onTap(back.setInteractive({ useHandCursor: true }), m.onClick);
+    });
   }
 
   /** Starting over loses progress, so a phone asks first. */
   private askStartOver() {
     this.reading = true;
     const box = together(this, () => {
-      this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.8).setOrigin(0).setInteractive();
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.8).setOrigin(0).setInteractive();
       panel(this, 290, 210, 700, 290);
       this.text(GAME_W / 2, 240, 'Start the campaign over?', 30, INK, 'bold').setOrigin(0.5, 0);
       this.text(GAME_W / 2, 300, 'Its results and points are lost. Your medals are kept.', 21, '#6b5d42').setOrigin(0.5, 0);
@@ -247,7 +276,7 @@ export class CampaignScene extends Phaser.Scene {
     const says = this.text(x + 22, below + 42, withChoices(words, null), 15).setLineSpacing(1).setWordWrapWidth(w - 290);
     for (const size of [14, 13]) if (says.height > 66) says.setFontSize(lettering(size).fontSize);
     layer.add([
-      this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.92).setOrigin(0).setInteractive(),
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.92).setOrigin(0).setInteractive(),
       makeMoment(this, moment, x, y, k),
       panel(this, x - 4, below, w + 8, 112),
       this.text(x + 22, below + 14, title, 20, INK, 'bold'),
@@ -303,7 +332,7 @@ export class CampaignScene extends Phaser.Scene {
     };
     const medal = make(GAME_W / 2, y + 170);
     layer.add([
-      this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.85).setOrigin(0).setInteractive(),
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.85).setOrigin(0).setInteractive(),
       panel(this, x, y, w, h),
       plaque(this, GAME_W / 2, y, title, side === 'union' ? 'blue' : 'red', { centred: true }),
       medal,
@@ -370,7 +399,7 @@ export class CampaignScene extends Phaser.Scene {
         ...(inMarch(c.plan) ? [{ label: warStep(marching()!.side) ? 'The war goes on' : 'The Whole War', w: 260, look: 'gold' as const, go: () => this.reading || this.goOn(c) }] : [{ label: 'How it ended', w: 220, go: () => this.reading || this.showEnding() }]),
         { label: 'Start over', w: 190, go: () => this.askStartOver() },
       ]);
-      enlarge(together(this, () => this.showReport(c)), 1.1, 368, 402);
+      this.phoneReport(phone, c);
       return;
     }
     const held = unfinishedBattle(this);
@@ -389,12 +418,18 @@ export class CampaignScene extends Phaser.Scene {
     const FAR = 3000;
     const side = phone ? 450 : 0;
     const zoom = phone ? Math.min((phone.w - side - 50) / MAP_W, (PHONE_BOTTOM - PHONE_TOP - 58) / MAP_H) : 1;
+    let foot = 0; // where the map's panel ends, key and all
+    let roll: { x: number; y: number; w: number; h: number } | null = null;
     if (phone) {
       const x = phone.left + 10;
       const w = phone.w - side - 30;
       const mw = Math.round(MAP_W * zoom);
       const mh = Math.round(MAP_H * zoom);
       panel(this, x, PHONE_TOP, w, PHONE_BOTTOM - PHONE_TOP);
+      foot = PHONE_TOP + 10 + mh + 48;
+      // a tablet has room under it for the battles by name
+      if (PHONE_BOTTOM - foot >= 150) roll = { x: x + 16, y: foot + 6, w: w - 32, h: PHONE_BOTTOM - foot - 20 };
+      else foot = PHONE_BOTTOM;
       this.lens = this.cameras.add(x - phone.left + (w - mw) / 2, PHONE_TOP + 10, mw, mh).setZoom(zoom).centerOn(MAP_W / 2, FAR + MAP_H / 2);
     } else panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
     const latest = c.order.at(-1);
@@ -432,11 +467,12 @@ export class CampaignScene extends Phaser.Scene {
       onMap = this.lens ? drawWarMap(this, 0, FAR, some, routes, this.lens, area) : drawWarMap(this, mapBox.x + 14, mapBox.y + 14, some, routes, undefined, area);
     };
     drawMap();
+    if (roll) this.rollOf(markers, roll, shown.id);
     const unwatch = watchRules(drawMap);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, unwatch);
     // the key under the map
     let kx = phone ? phone.left + 44 : mapBox.x + 30;
-    const ky = phone ? PHONE_BOTTOM - 24 : mapBox.y + mapBox.h - 26;
+    const ky = phone ? foot - 24 : mapBox.y + mapBox.h - 26;
     const keySize = phone ? 17 : 14;
     const sabers = this.textures.exists(MARKERS_KEY);
     for (const [frame, color, text] of [[0, 0xf0b92c, 'Can be fought next'], [1, 0xa8a297, 'To come'], [2, 0x2f4e8c, 'Union won'], [3, 0x9a2f22, 'Confederates won']] as [number, number, string][]) {
@@ -641,17 +677,18 @@ export class CampaignScene extends Phaser.Scene {
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
       cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
     const GREY = '#6b5d42';
-    this.text((cols[4] + cols[5]) / 2, 164, 'Army left', 14, GREY, 'bold').setOrigin(0.5);
-    this.text((cols[6] + cols[7]) / 2, 164, 'Points', 14, GREY, 'bold').setOrigin(0.5);
-    row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
-    if (c.side) this.text(starX, 184, 'Stars', 14, GREY, 'bold').setOrigin(0.5);
+    const head = this.phone ? 18 : 14;
+    this.text((cols[4] + cols[5]) / 2, 164, 'Army left', head, GREY, 'bold').setOrigin(0.5);
+    this.text((cols[6] + cols[7]) / 2, 164, 'Points', head, GREY, 'bold').setOrigin(0.5);
+    row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], head, GREY, 'bold');
+    if (c.side) this.text(starX, 184, 'Stars', head, GREY, 'bold').setOrigin(0.5);
     const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
     const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
     // fewer rows, and higher, for a finger
-    const shown = this.phone ? 7 : 12;
+    const shown = this.phone ? 6 : 12;
     const rowH = (12 * 29) / shown;
-    const size = this.phone ? 18 : 16;
+    const size = this.phone ? 22 : 16;
     let list: Phaser.GameObjects.Container | null = null;
     const holder = this.add.container(0, 0);
     const addRow = (b: Scenario, i: number) => {
@@ -660,12 +697,16 @@ export class CampaignScene extends Phaser.Scene {
       const cells = row(y, ['', '', r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], size);
       cells[0].setStyle(lettering(size, 'bold')).setText(b.title);
       cells[0].setScale(Math.min(1, (cols[1] - cols[0] - 8) / cells[0].width));
+      cells[2].setScale(Math.min(1, ((c.side ? starX - 40 : cols[3] - 30) - cols[2]) / Math.max(1, cells[2].width)));
       cells[1].setStyle({ ...lettering(size, 'bold'), color: SIDE_COLORS[r.winner].css }).setText(`★ ${SIDE_COLORS[r.winner].name}`);
       const note = historyNote(b.id, r.winner);
       list!.add(cells);
       const stars = starsIn(c, b.id);
       if (stars !== null) list!.add(makeStars(this, stars, starX, y, 1.5));
-      if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
+      if (note && this.phone) {
+        cells[1].setY(y - 11);
+        list!.add(this.text(cols[1], y + 15, note, 16, GREY).setOrigin(0, 0.5));
+      } else if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
       list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
     };
     let top = 0;
@@ -693,7 +734,7 @@ export class CampaignScene extends Phaser.Scene {
     if (c.side && soFar && battles.length) notes.push(`You lead the ${SIDE_COLORS[c.side].name} side, and have won ${victories(c, c.side)} of ${battles.length} so far, with ${to} still to come.`);
     else if (c.side && !soFar) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${mine.length} battles.`);
     if (!soFar && planOf(c.plan).surrender) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
-    this.text(GAME_W / 2, y + 18, notes.join(' '), 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
+    this.text(GAME_W / 2, y + 18, notes.join(' '), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     if (this.phone || soFar) return; // they are in its top bar
     const after = goesOnWith(c);
     if (inMarch(c.plan) || (after && after !== c.plan && !lockedBy(after))) makeButton(this, GAME_W / 2 - 230, GAME_H - 64, 360, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });

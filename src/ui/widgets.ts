@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { lettering, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
-import { onTap, TAP_SLOP } from './touch';
+import { onTap, TAP_SLOP, touching } from './touch';
 
 const SHEET = 'interface';
 const SHEET_URL = new URL('../assets/menu/interface.png', import.meta.url).href;
@@ -181,7 +181,7 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; /** a picture of its own instead, at the size it should have */ icon?: Phaser.GameObjects.Image; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; /** a picture of its own instead, at the size it should have */ icon?: Phaser.GameObjects.Image; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void; /** a finger held on it does this instead, such as saying what it is for */ onHold?: () => void } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
@@ -214,18 +214,20 @@ export function makeButton(
   if (wood && look !== 'gold') t.setStroke('#24170d', large ? 5 : 4);
   const tall = h >= 60; // room for a picture at twice its size
   const pic = opts.icon ?? (opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null);
-  const pad = large && pic ? 62 : wood ? buttonEnds(w, h) : 18;
+  const ends = large && pic ? 62 : wood ? buttonEnds(w, h) : 18;
   if (pic && opts.under) {
     pic.setPosition(w / 2, h / 2 - 16);
-    t.setY(h - 25).setScale(Math.min(1, (w - 60) / t.width));
+    t.setY(h - 25).setScale(Math.min(1, (w - 38) / t.width));
   } else {
     const room = pic ? (tall ? 62 : 38) : 0;
-    t.setScale(Math.min(1, (w - pad - room) / t.width)).setX((w + room) / 2);
+    t.setScale(Math.min(1, (w - ends - room) / t.width)).setX((w + room) / 2);
     pic?.setPosition(t.x - t.displayWidth / 2 - (tall ? 36 : 22), h / 2);
   }
   c.add([g, ...(art ? [art, pointed!, gray!] : []), ...(pic ? [pic] : []), t]);
   c.setSize(w, h);
-  const zone = scene.add.zone(w / 2, h / 2, w, h).setInteractive({ useHandCursor: true });
+  // a finger that just misses it still counts
+  const pad = touching() ? 5 : 0;
+  const zone = scene.add.zone(w / 2, h / 2, w + 2 * pad, h + 2 * pad).setInteractive({ useHandCursor: true });
   c.add(zone);
   let over = false;
   const boards = [art, pointed, gray].filter((o) => !!o).map((o) => ({ o, width: o.width }));
@@ -257,17 +259,41 @@ export function makeButton(
     draw(true, true);
     grow(opts.stretch ?? 0);
   });
+  // with a finger it acts when that lifts, so that sliding off it, or sliding the list it is in, does nothing
+  let pressed = false;
+  let holding = 0;
+  const letGo = () => {
+    pressed = false;
+    window.clearTimeout(holding);
+  };
+  c.once(Phaser.GameObjects.Events.DESTROY, letGo);
   zone.on('pointerout', () => {
     over = false;
+    letGo();
     draw(false, enabled);
     grow(0);
     opts.onStretch?.(false);
   });
-  zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-    ev.stopPropagation();
-    if (!enabled) return;
+  const act = () => {
     sfx.play((s, t) => s.beep(t));
     onClick();
+  };
+  zone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+    ev.stopPropagation();
+    if (!enabled) return;
+    if (!p.wasTouch) return act();
+    letGo();
+    pressed = true;
+    if (!opts.onHold) return;
+    holding = window.setTimeout(() => {
+      pressed = false;
+      opts.onHold!();
+    }, 450);
+  });
+  zone.on('pointerup', (p: Phaser.Input.Pointer) => {
+    if (!p.wasTouch || !pressed) return;
+    letGo();
+    if (enabled && !p.wasCanceled && Phaser.Math.Distance.Between(p.downX, p.downY, p.upX, p.upY) <= 1.6 * TAP_SLOP) act();
   });
   c.setEnabled = (on: boolean) => {
     enabled = on;
@@ -470,20 +496,41 @@ export function makeScrollbar(
   const release = () => (held = null);
   // a finger can also slide what the bar scrolls: the `drag` pixels to the left of it
   let slide: { at: number; row: number } | null = null;
+  // and goes on for a while after the finger lifts, at the speed that had, in rows a second
+  let speed = 0;
+  let seen = { row: 0, when: 0 };
+  let far = 0;
+  const glide = (_t: number, ms: number) => {
+    if (!speed || slide) return;
+    far += (speed * ms) / 1000;
+    c.scrollTo(far);
+    speed *= Math.exp(-ms / 325);
+    if (Math.abs(speed) < 1 || far < 0 || far > last()) speed = 0;
+  };
   const press = (p: Phaser.Input.Pointer, objects: Phaser.GameObjects.GameObject[]) => {
     slide = null;
+    speed = 0;
     const at = pointIn(c, p);
     const inside = opts.drag && at.x < x && at.x > x - opts.drag && at.y >= y && at.y <= y + h;
     if (p.wasTouch && inside && c.visible && !objects.includes(trackZone) && !opts.paused?.()) slide = { at: at.y, row };
   };
   const pull = (p: Phaser.Input.Pointer) => {
     if (!slide || !p.isDown || Math.abs(p.y - p.downY) < TAP_SLOP) return;
-    c.scrollTo(slide.row + ((slide.at - pointIn(c, p).y) * visible) / h);
+    far = slide.row + ((slide.at - pointIn(c, p).y) * visible) / h;
+    const now = performance.now();
+    const dt = now - seen.when;
+    if (dt > 0) speed = dt > 120 ? 0 : 0.6 * speed + 0.4 * (((far - seen.row) * 1000) / dt);
+    seen = { row: far, when: now };
+    c.scrollTo(far);
   };
-  const lift = () => (slide = null);
+  const lift = () => {
+    if (performance.now() - seen.when > 80) speed = 0; // it stood still before it lifted
+    slide = null;
+  };
   scene.input.on('pointerdown', press);
   scene.input.on('pointermove', pull);
   scene.input.on('pointerup', lift);
+  scene.events.on(Phaser.Scenes.Events.UPDATE, glide);
   const wheel = (_p: unknown, _o: unknown, _dx: number, dy: number) => {
     if (dy && c.visible && !opts.paused?.()) c.scrollTo(row + Math.sign(dy));
   };
@@ -492,6 +539,7 @@ export function makeScrollbar(
   scene.input.on('pointerupoutside', release);
   scene.input.on('wheel', wheel);
   c.once('destroy', () => {
+    scene.events?.off(Phaser.Scenes.Events.UPDATE, glide);
     scene.input?.off('pointerdown', press);
     scene.input?.off('pointermove', pull);
     scene.input?.off('pointerup', lift);

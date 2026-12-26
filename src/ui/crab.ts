@@ -618,7 +618,7 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   const verse = scene.add.text(bx + w - 26, by + h - 20, '', { ...lettering(14), color: '#6b5d45' }).setOrigin(1, 1);
   box.add(verse);
   // a click anywhere puts it away
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, far ? 0.15 : 0.35).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, far ? 0.15 : 0.35).setOrigin(0).setInteractive();
   layer.add([shade, box, ...(face ? [face] : []), ...(body ? [body] : [])]);
   let gone = false;
   /** Which page it is on, -1 while it is still coming up. */

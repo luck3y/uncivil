@@ -1,0 +1,4 @@
+# the scripts that start the game need the line endings of the system they run on
+bin/*.sh text eol=lf
+bin/*.command text eol=lf
+bin/*.cmd text eol=crlf

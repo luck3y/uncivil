@@ -29,7 +29,7 @@ import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { backdropPlace, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
-import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
+import { PHONE_H, phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
@@ -174,13 +174,16 @@ export class TitleScene extends Phaser.Scene {
 
   /** On a phone the sign is on top in the middle, and the small print along the bottom. */
   private drawPhoneSign() {
-    drawTitle(this, (GAME_W - 496) / 2, 22);
+    // on a tablet there is more sky over it
+    const low = this.signLow();
+    drawTitle(this, (GAME_W - 496) / 2, 18 + low);
     const line = (y: number, text: string, size: number, stroke: number) =>
       this.add.text(GAME_W / 2, y, text, { ...lettering(size), color: '#fff8e0', align: 'center' }).setOrigin(0.5).setStroke('#1b1712', stroke);
-    line(246, 'Battles of the American Civil War', 26, 6);
-    const print = line(702, 'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.', 15, 4);
-    const version = line(702, VERSION_LABEL, 15, 4);
-    const link = this.changesLink(0, 702, 20, 4);
+    line(238 + low, 'Battles of the American Civil War', 26, 6);
+    const y = PHONE_H - 18;
+    const print = line(y, 'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.', 15, 4);
+    const version = line(y, VERSION_LABEL, 15, 4);
+    const link = this.changesLink(0, y, 22, 4);
     // the three side by side, in the middle
     const gap = 16;
     let x = (GAME_W - print.width - link.width - version.width - 2 * gap) / 2;
@@ -188,6 +191,7 @@ export class TitleScene extends Phaser.Scene {
     link.setX((x += print.width + gap));
     version.setX(x + link.width + gap + version.width / 2);
   }
+  private signLow = () => Math.max(0, Math.round((PHONE_H - 640) * 0.2));
   private list: Phaser.GameObjects.Container | null = null;
 
   /** While a web page box lies over the game, the game takes no clicks or keys. */
@@ -204,20 +208,35 @@ export class TitleScene extends Phaser.Scene {
 
   /** The same for a phone, leaving most of the picture to be seen: what plays the game in the middle, and the rest in a row of small signs along the bottom. */
   private showPhoneMenu(layer: Phaser.GameObjects.Container, items: Item[], phone: PhoneScreen) {
+    if (this.menu === 'intel') {
+      // tall signs, in rows of four
+      const cols = 4;
+      const rows = Math.ceil(items.length / cols);
+      const top = 266 + this.signLow();
+      const [gx, gy] = [20, 14];
+      const w = (phone.w - 40 - gx * (cols - 1)) / cols;
+      const h = Math.min(170, (PHONE_H - 40 - top - gy * (rows - 1)) / rows);
+      items.forEach((item, i) =>
+        layer.add(makeButton(this, phone.left + 20 + (i % cols) * (w + gx), top + Math.floor(i / cols) * (h + gy), w, h, item.label, item.go, { fontSize: 28, picture: item.picture, under: true })),
+      );
+      return;
+    }
     if (this.menu !== 'main') {
       // what doesn't fit in one column, above Back, stands in two
       const two = items.length > 4;
       const rows = two ? Math.ceil((items.length - 1) / 2) : items.length - 1;
+      const top = 268 + this.signLow();
+      const step = Math.min(98, (PHONE_H - 34 - top) / (rows + 1));
       const margin = two ? 40 : 150;
       const w = two ? 290 : 400;
       const col = (phone.w - margin * 2) / (two ? 2 : 1);
       items.forEach((item, i) => {
         const back = i === items.length - 1;
         const x = phone.left + margin + (back ? 0 : Math.floor(i / rows) * col);
-        const y = 290 + (back ? rows : i % rows) * 98;
-        layer.add(makeButton(this, x, y, back ? 220 : w, back ? 70 : 82, item.label, item.go, { fontSize: 27, look: i || two ? undefined : 'gold', picture: item.picture }));
+        const y = top + (back ? rows : i % rows) * step;
+        layer.add(makeButton(this, x, y, back ? 220 : w, step - 13, item.label, item.go, { fontSize: 27, look: i || two ? undefined : 'gold', picture: item.picture }));
         if (back) return;
-        layer.add(this.add.text(x + w + 20, y + 41, inWords(item.hint), { ...lettering(two ? 19 : 21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(col - w - 40).setStroke('#1b1712', 6));
+        layer.add(this.add.text(x + w + 20, y + (step - 13) / 2, inWords(item.hint), { ...lettering(two ? 20 : 22), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(col - w - 40).setStroke('#1b1712', 6));
       });
       return;
     }
@@ -227,8 +246,10 @@ export class TitleScene extends Phaser.Scene {
     const fit = Math.min(1, (phone.w - 40 - 24 * (main.length - 1)) / full.reduce((a, b) => a + b, 0));
     const widths = full.map((v) => v * fit);
     let x = (GAME_W - widths.reduce((a, b) => a + b + 24, -24)) / 2;
+    const foot = PHONE_H - 158;
+    const mainY = (258 + this.signLow() + foot) / 2 - 50;
     main.forEach((item, i) => {
-      layer.add(makeButton(this, x, 350, widths[i], 96, item.label, item.go, { fontSize: 32, look: i ? undefined : 'gold', picture: item.picture }));
+      layer.add(makeButton(this, x, mainY, widths[i], 100, item.label, item.go, { fontSize: 32, look: i ? undefined : 'gold', picture: item.picture }));
       x += widths[i] + 24;
     });
     const rest = items.slice(wide);
@@ -241,7 +262,7 @@ export class TitleScene extends Phaser.Scene {
     let at = (GAME_W - rest.reduce((n, item) => n + (wider(item) || w) + gap, -gap)) / 2;
     for (const item of rest) {
       const wide = wider(item) || w;
-      layer.add(makeButton(this, at, 562, wide, 118, item.label, item.go, { fontSize: 21, picture: item.picture, icon: this.crabIcon(item, 64), under: true }));
+      layer.add(makeButton(this, at, foot, wide, 122, item.label, item.go, { fontSize: 23, picture: item.picture, icon: this.crabIcon(item, 64), under: true }));
       at += wide + gap;
     }
   }
@@ -261,7 +282,7 @@ export class TitleScene extends Phaser.Scene {
       const waiting = unfinishedBattle(this);
       if (waiting) {
         items.push({
-          label: this.phone ? `Resume battle: ${waiting.title}, ${waiting.turn}` : 'Resume battle',
+          label: this.phone ? `Resume battle\n${waiting.title}, ${waiting.turn}` : 'Resume battle',
           picture: 'bugle',
           hint: `${waiting.title}, ${waiting.turn}. Go back to it just as you left it.`,
           go: () => {

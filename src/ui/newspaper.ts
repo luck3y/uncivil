@@ -8,6 +8,7 @@ import { MEANWHILE } from '../scenario/meanwhile';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { REALLY, type FrontPage } from './frontPages';
 import { engraving, sheet, type } from './paperArt';
+import { fitPhone, ROOM } from './phoneMenu';
 import { GAME_H, GAME_W, lettering } from './theme';
 import { enter } from './paperEntrances';
 import { withChoices } from '../scenario/formationNames';
@@ -15,7 +16,7 @@ import { linkNames } from './links';
 import { popPage } from './personPopup';
 import { onTap } from './touch';
 import { makeButton } from './widgets';
-import { wanted as onPhone } from './phoneView';
+import { wanted as onPhone } from './phoneSize';
 import { onAction } from './controls';
 
 // spelled out one by one so that the build finds and bundles each file
@@ -152,6 +153,9 @@ const PAD = 30;
 const INK = '#26211a';
 const FAINT = '#5d5341';
 const MIDDLE = { x: GAME_W / 2, y: 324 };
+/** On a phone the buttons are beside the page, and so it can be larger. */
+const BESIDE = { w: 300, gap: 24 };
+const PHONE_MIDDLE = { x: (GAME_W - BESIDE.w - BESIDE.gap) / 2, y: GAME_H / 2 };
 
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
 
@@ -206,8 +210,8 @@ export function openPage(url: string) {
 /** A front page small, `k` times its size, with nothing in it to click. */
 export const miniature = (scene: Phaser.Scene, page: FrontPage, k: number) => print(scene, page, false).setScale(k);
 
-function print(scene: Phaser.Scene, page: FrontPage, links = true): Phaser.GameObjects.Container {
-  const c = scene.add.container(MIDDLE.x, MIDDLE.y);
+function print(scene: Phaser.Scene, page: FrontPage, links = true, at = MIDDLE): Phaser.GameObjects.Container {
+  const c = scene.add.container(at.x, at.y);
   const L = -W / 2 + PAD;
   const R = W / 2 - PAD;
   const top = -H / 2;
@@ -304,11 +308,17 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fr
     const layer = scene.add.container(0, 0).setDepth(200);
     // a phone's screen is wider than the page; in a battle its own view darkens the sides
     const phone = onPhone();
-    const wide = phone && scene.scene.key !== 'battle' ? 400 : 0;
-    const shade = scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive();
+    const at = phone ? PHONE_MIDDLE : MIDDLE;
+    if (phone) {
+      layer.setData(ROOM, { w: W + BESIDE.gap + BESIDE.w + 10, h: H + 10 });
+      fitPhone(scene, layer);
+    }
+    const wide = phone ? 400 : 0;
+    const dark = scene.scene.key === 'battle' ? 0 : wide;
+    const shade = scene.add.rectangle(-dark, -dark, GAME_W + 2 * dark, GAME_H + 2 * dark, 0x000000, dark ? 0.75 : 0.6).setOrigin(0).setInteractive();
     // a click beside the paper goes on, or puts the last one away; one on it does nothing
-    layer.add([shade, scene.add.zone(MIDDLE.x, MIDDLE.y, W, H).setInteractive()]);
-    const paper = print(scene, page);
+    layer.add([shade, scene.add.zone(at.x, at.y, W, H).setInteractive()]);
+    const paper = print(scene, page, true, at);
     layer.add(paper);
 
     let deaf = () => {};
@@ -325,18 +335,27 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fr
       if (back) buttons.push([page.back ?? 'Back to the battle result', () => close('back')]);
       buttons.push([page.next, () => close('next')]);
       if (leave) buttons.push([leave, () => close('leave')]);
-      const gap = 20;
-      const w = Math.min(270, (GAME_W - 40) / buttons.length - gap);
-      const h = phone ? 62 : 46;
-      const y = phone ? (extra ? 632 : 648) : extra ? 648 : 655;
-      const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
-      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17, look: label === (leave ?? page.next) ? 'gold' : undefined })));
-      if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
+      const look = (label: string) => (label === (leave ?? page.next) ? 'gold' : undefined);
       deaf = onAction(scene, 'next', onward);
       onTap(shade, onward);
+      if (phone) {
+        // from the bottom up, the one that goes on under the thumb
+        const x = at.x + W / 2 + BESIDE.gap;
+        const foot = at.y + H / 2 - (extra ? 60 : 0);
+        [...buttons].reverse().forEach(([label, go], i) => layer.add(makeButton(scene, x, foot - 84 - i * 98, BESIDE.w, 84, label, go, { fontSize: 23, look: look(label) })));
+        if (extra) layer.add(scene.add.text(x + BESIDE.w / 2, foot + 28, extra.note, { ...lettering(17), color: '#fff8e0', align: 'center' }).setOrigin(0.5).setWordWrapWidth(BESIDE.w));
+        return;
+      }
+      const gap = 20;
+      const w = Math.min(270, (GAME_W - 40) / buttons.length - gap);
+      const h = 46;
+      const y = extra ? 648 : 655;
+      const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
+      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: 17, look: look(label) })));
+      if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
     };
     // it always ends up lying straight, or its pixels would blur
-    if (fresh) enter({ scene, layer, paper, w: W, h: H, headline: 130, wide, copy: () => print(scene, page, false), landed });
+    if (fresh) enter({ scene, layer, paper, w: W, h: H, headline: 130, wide, copy: () => print(scene, page, false, at), landed });
     else landed();
   });
 }

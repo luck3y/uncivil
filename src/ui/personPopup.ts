@@ -12,7 +12,7 @@ import { formationCard } from './formationCard';
 import { CARD_MIDDLE, personCard } from './personCard';
 import { placeCard } from './placeCard';
 import { enlarge } from './phoneMenu';
-import { wanted as onPhone } from './phoneView';
+import { wanted as onPhone } from './phoneSize';
 
 let card: Phaser.GameObjects.Container | null = null;
 

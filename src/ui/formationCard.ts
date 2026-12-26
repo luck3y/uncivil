@@ -16,7 +16,7 @@ export function formationCard(scene: Phaser.Scene, f: Formation, on: { close: ()
   const [w, h] = [820, 560];
   const x = (GAME_W - w) / 2;
   const y = CARD_MIDDLE - h / 2;
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
   shade.on('pointerdown', on.close);
   layer.add([shade, scene.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(scene, x, y, w, h)]);
   formationDetails(scene, layer, { x: x + 12, y: y + 8, w: w - 24, h: h - 88 }, f, { big: false, battle, open: on.open });

@@ -10,7 +10,8 @@ import { hasEffects } from './effects';
 import { formationCard } from './formationCard';
 import { linkNames } from './links';
 import { CARD_MIDDLE, personCard } from './personCard';
-import { enlarge, type PhoneScreen } from './phoneMenu';
+import { enlarge, PHONE_H, type PhoneScreen } from './phoneMenu';
+import { deskScale } from './phoneSize';
 import { placeCard } from './placeCard';
 import { SCENE_H, SCENE_W } from './storyScene';
 import { GAME_H, GAME_W, INK, INK_NUM, lettering } from './theme';
@@ -204,6 +205,9 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     const x = (GAME_W - w) / 2;
     const y = 16;
     const layer = scene.add.container(0, 0).setDepth(6000);
+    // a phone is lower than this is drawn, and a tablet higher
+    const k = phone ? deskScale(PHONE_H) : 1;
+    if (phone) layer.setScale(k).setPosition((GAME_W / 2) * (1 - k), (PHONE_H - GAME_H * k) / 2);
     let update: (t: number, dt: number) => void = () => {};
     let time = 0;
     // the page of a person or a place, over the scene, which waits for it
@@ -224,15 +228,15 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     let shot = -1;
     let stage: Phaser.GameObjects.Container | null = null;
 
-    layer.add(scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, DARK).setOrigin(0).setInteractive());
+    layer.add(scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, DARK).setOrigin(0).setInteractive());
     const pictures = scene.add.container(0, 0);
     // whoever is outside the picture is behind these
     const frame = scene.add.graphics();
-    frame.fillStyle(DARK, 1).fillRect(-400, 0, 400 + x, GAME_H).fillRect(x + w, 0, 400 + x, GAME_H).fillRect(-400, 0, GAME_W + 800, y).fillRect(-400, y + h, GAME_W + 800, GAME_H);
+    frame.fillStyle(DARK, 1).fillRect(-400, 0, 400 + x, GAME_H).fillRect(x + w, 0, 400 + x, GAME_H).fillRect(-400, -400, GAME_W + 800, 400 + y).fillRect(-400, y + h, GAME_W + 800, GAME_H);
     frame.lineStyle(4, INK_NUM, 1).strokeRect(x - 2, y - 2, w + 4, h + 4);
     const below = y + h + 10;
     // a phone has room on both sides for larger words and buttons
-    const [left, right] = phone ? [phone.left + 14, phone.right - 14] : [x - 4, x + w + 4];
+    const [left, right] = phone ? [phone.left, phone.right].map((v, i) => GAME_W / 2 + (v - GAME_W / 2) / k + (i ? -14 : 14)) : [x - 4, x + w + 4];
     const bw = phone ? 270 : 226;
     const sizes = phone ? [33, 31, 29, 27] : [21, 20, 19, 18, 17];
     const words = scene.add.text(left + 26, below + (phone ? 10 : 14), '', { ...lettering(sizes[0]), color: INK, lineSpacing: phone ? -2 : 1 }).setWordWrapWidth(right - left - bw - (phone ? 220 : 78));

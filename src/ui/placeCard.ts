@@ -21,7 +21,7 @@ export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void
   const [w, h] = [820, 560];
   const x = (GAME_W - w) / 2;
   const y = CARD_MIDDLE - h / 2;
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
   shade.on('pointerdown', on.close);
   const paper = scene.add.zone(x, y, w, h).setOrigin(0).setInteractive();
   const [pw, ph] = [PICTURE.w * 2, PICTURE.h * 2];

@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.12.0
+
+- Phones and tablets have new controls. The buttons of a battle are at the bottom right, under the thumb: End Turn, the next unit that can act, Back, Undo, and a unit's orders after its move. Hold an order to read what it does.
+- With a unit chosen, tap an enemy it can reach: the unit goes to the best tile to strike from and shows the forecast.
+- The map glides and zooms with two fingers, and everything is larger, in the menus too. Tablets use their whole screen.
+
 ## 0.9.0
 
 - Balance starts over. The armies start with the strengths that each battle gives them. The hidden corrections for the rules that are on are gone, so many battles are harder or easier than before.

@@ -183,13 +183,12 @@ export class UnitsScene extends Phaser.Scene {
     );
     const top = ty + 92;
     const room = PHONE_BOTTOM - 14 - top;
-    let end = top + room; // of the words, and so of the paper
     if (this.part === 'Base stats') {
       const half = w / 2 - 20;
-      end = top + this.facts(type).length * 48;
+      const step = Math.min(64, room / this.facts(type).length);
       this.facts(type).forEach(([name, value], i) => {
-        put(left, top + 6 + i * 48, name, 21, FAINT);
-        put(left + half, top + 6 + i * 48, value, 21, INK, 'bold').setOrigin(1, 0);
+        put(left, top + 6 + i * step, name, 22, FAINT);
+        put(left + half, top + 6 + i * step, value, 22, INK, 'bold').setOrigin(1, 0);
       });
       put(left + half + 40, top + 6, 'Where you meet it', 22, INK, 'bold');
       put(left + half + 40, top + 46, seenIn(type), 20).setWordWrapWidth(half);
@@ -219,7 +218,6 @@ export class UnitsScene extends Phaser.Scene {
           made.push(t);
           y += t.height + 10;
         }
-        end = y;
         if (y - 10 <= top + room || size === 17) break;
         made.forEach((t) => t.destroy());
       }
@@ -247,7 +245,7 @@ export class UnitsScene extends Phaser.Scene {
         });
       }
     }
-    c.addAt(together(this, () => panel(this, left - 24, PHONE_TOP, w + 48, Math.min(end + 14, PHONE_BOTTOM) - PHONE_TOP)), 0);
+    c.addAt(together(this, () => panel(this, left - 24, PHONE_TOP, w + 48, PHONE_BOTTOM - PHONE_TOP)), 0);
   }
 
   /** A unit's numbers, by name. */

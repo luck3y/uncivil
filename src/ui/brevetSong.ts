@@ -7,7 +7,7 @@ import { music } from '../audio/music';
 import type { Character } from '../engine/types';
 import { cutOutMouth } from './cutoutMouth';
 import { CROP, makePortrait } from './portraits';
-import { GAME_W, INK, lettering } from './theme';
+import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { makeButton, panel, plaque } from './widgets';
 
 const W = 1000;
@@ -21,7 +21,7 @@ const FAINT = '#6b5d42';
 
 export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => void, after = () => music.play('title')): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(60);
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, 720, 0x000000, 0.4).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.4).setOrigin(0).setInteractive();
   const portrait = makePortrait(scene, who, X + 116, Y + 150, 176);
   const mouth = cutOutMouth(scene, portrait, who.face ?? who.id, CROP);
   layer.add([shade, panel(scene, X, Y, W, H), portrait]);

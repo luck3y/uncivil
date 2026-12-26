@@ -1,8 +1,9 @@
-// The battle screen on a phone held sideways. Everything is still drawn where the desktop has it; what changes is
+// The battle screen on a phone held sideways, or a tablet. Everything is still drawn where the desktop has it; what changes is
 // how it is looked at. One camera fills the screen with the map, and can be dragged and zoomed. Smaller ones look at
 // parts of the side panel, enlarged, and slide up from the bottom when there is something to show. Two more look at
-// the dialog box and at whatever lies over the whole screen (orders, newspapers, the options). A thin bar on top,
-// which only this view has, stands in for the rest.
+// the dialog box and at whatever lies over the whole screen (orders, newspapers, the options). Only this view has a
+// thin bar on top, which says how things stand, and the buttons at the bottom right, where the thumb is: what can be
+// done just now, and nothing else.
 
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
@@ -11,13 +12,15 @@ import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
 import type { GameState } from '../engine/types';
-import { onPhoneLayout, usePhoneLayout } from './settings';
-import { touching } from './touch';
-import { makeButton, type Button, type Picture } from './widgets';
+import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
+import { ROOM } from './phoneMenu';
+import { onPhoneLayout } from './settings';
+import { inWords } from './touch';
+import { makeButton, panel, type Picture } from './widgets';
 
-/** The height of the screen, in the game's pixels. Its width follows from the phone's shape. */
-const H = GAME_H;
-const BAR = 78;
+/** The size of the screen in the game's pixels, which goes by the phone's shape (phoneSize.ts). */
+let H = GAME_H;
+const BAR = 76;
 const DIAL_ZOOM = 1.6;
 const PLAY_ZOOM = 1.6;
 /** Where the bar and the cards' frames are drawn, far from everything else. */
@@ -26,9 +29,16 @@ const CHROME_Y = 3000;
 const OVERLAY = 80;
 /** The desktop's Save and Options buttons and the name of the tune, which the phone does without. */
 const isTopBar = (depth: number) => depth === 95 || (depth >= 110 && depth <= 112);
-const MAX_ZOOM = 3;
-/** Small boxes over the whole screen that have room to be larger, by their depth: the orders, this view's menu, somebody's page from the People screen and the song over it, the question before leaving. */
-const ENLARGED: Record<number, number> = { 150: 1.15, 240: 1.25, 245: 1.25, 246: 1.19, 250: 1.8 };
+const MAX_ZOOM = 3.4;
+/** How large a tile is at first, at least, in the browser's pixels: a fingertip covers about 44, and taps that just miss are helped (`snap`). */
+const TILE_CSS = 40;
+/** The buttons at the bottom right: their height, and the room between and around them. */
+const KEY = 80;
+const GAP = 12;
+/** How far the player has zoomed in, from the width of the map: kept from one battle to the next. */
+let lastZoom = 0;
+/** Small boxes over the whole screen that have room to be larger, by their depth: this view's menu, somebody's page from the People screen and the song over it, the question before leaving. */
+const ENLARGED: Record<number, number> = { 240: 1.25, 245: 1.25, 246: 1.19, 250: 1.8 };
 const NONE = 0;
 const ALL = ~0;
 
@@ -49,6 +59,8 @@ export interface PhoneHost {
   dialog(): { box: Box; onMap: Set<Phaser.GameObjects.GameObject>; hidden: Set<Phaser.GameObjects.GameObject> } | null;
   /** How much of the unit details to show, from the top of their part of the panel: 0 for none. */
   detailsHeight(): number;
+  /** The part of them that says enough while the map matters more: the unit itself, without its commander and the small print. */
+  brief(): { y: number; h: number } | null;
   /** The tile the details are about, so that the card keeps clear of it. */
   focus(): { x: number; y: number } | null;
   /**
@@ -56,8 +68,8 @@ export interface PhoneHost {
    * orders to get (with `one`, any one of them will do); and what should at least be pointed to when a card hides it, such as units still waiting for orders.
    */
   watch(): { keep: { x: number; y: number }[]; point: { x: number; y: number }[]; one?: boolean };
-  /** The part of the panel to keep in view: a lesson's instructions, a warning, a historical note. */
-  note(): Box | null;
+  /** The part of the panel to keep in view: a lesson's instructions, a historical note, or a warning, which has buttons and takes the place of the others. */
+  note(): (Box & { asks?: boolean }) | null;
   /** The words in the bar. */
   headline(): { title: string; color: string; goal: string; time: Moment | null; state: GameState };
   canEndTurn(): boolean;
@@ -65,6 +77,16 @@ export interface PhoneHost {
   /** Whether the last order can be taken back. Undo asks first. */
   canUndo(): boolean;
   undo(): void;
+  /** What the unit can be told to do where it now stands, the likeliest first, while the player is choosing. */
+  actions(): Deed[] | null;
+  /** What a second tap on the target would do. */
+  confirm(): { label: string; go: () => void } | null;
+  /** How many units still wait for orders. */
+  waiting(): number;
+  /** While the computer moves its units: how fast, and to change that. */
+  pace(): { label: string; go: () => void } | null;
+  /** The tiles that a tap is most likely meant for, and how far beside one it may fall, in tiles. */
+  likely(): { tiles: { x: number; y: number }[]; reach: number };
   /** Whether the arrows can go to the next of the player's units, or the one before. */
   canStep(): boolean;
   step(by: 1 | -1): void;
@@ -91,6 +113,13 @@ export interface PhoneHost {
   replay(): { button: string; speed: string; faster(): void; dialog: string; talk(): void } | null;
 }
 
+/** One thing a unit can be told to do. */
+export interface Deed {
+  label: string;
+  fn: () => void;
+  help: string;
+}
+
 /** A piece of the side panel, enlarged, that slides in from the bottom of the screen. */
 interface Card {
   camera: Phaser.Cameras.Scene2D.Camera;
@@ -104,15 +133,12 @@ interface Card {
   foot: number;
 }
 
-/** Whether the player holds a phone: a touch screen, and a small one. */
-const isPhone = () => touching() && Math.min(window.innerWidth, window.innerHeight) < 520;
-
-/** Whether battles are shown this way now: on a phone, unless the player would rather not. */
-export const wanted = () => usePhoneLayout(isPhone());
-
 export class PhoneView {
   private on = false;
   private W = GAME_W;
+  /** What a notch covers at the sides. */
+  private left = 0;
+  private right = 0;
   private cx = 0;
   private cy = 0;
   private zoom = 1;
@@ -123,6 +149,8 @@ export class PhoneView {
   private seek: { box: Box; frames: number; lesson: boolean } | null = null;
   private saved: { x: number; y: number } | null = null;
   private wasMine = false;
+  /** Whether the player has touched the map yet: until then the view is not theirs to keep. */
+  private used = false;
   private overlaid = false;
   private showGoals = false;
   private chrome!: Phaser.Cameras.Scene2D.Camera;
@@ -136,29 +164,31 @@ export class PhoneView {
   private frames!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
   private aim!: Phaser.GameObjects.Text;
-  private endBtn!: Button;
-  private backBtn!: Button;
-  /** In the place of Back, when there is nothing to go back from. */
-  private undoBtn!: Button;
-  /** To the unit before, and to the next. */
-  private stepBtns!: Button[];
-  private glow!: Phaser.GameObjects.Graphics;
+  /** The buttons at the bottom right, where they are, and what they were made for. */
+  private dock!: Phaser.GameObjects.Container;
+  private dockBox: (Box & { deeds: boolean }) | null = null;
+  private dockKey = '';
+  /** Round End Turn, when a lesson waits for it. */
+  private glow: Phaser.GameObjects.Graphics | null = null;
+  /** What a button does, while a finger holds it and until the next tap. */
+  private tip: Phaser.GameObjects.Container | null = null;
   /** Along the bottom in a replay, and the room it takes there. */
   private playBar: PlayBar | null = null;
   private foot = 0;
   private menu: Phaser.GameObjects.Container | null = null;
   private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean; line?: boolean } | null = null;
   private spread = 0;
-  /** The note is in the right corner, unless the player has moved it to the left. */
-  private noteLeft = false;
-  private carry: { id: number; x: number; from: number } | null = null;
+  private at = { x: 0, y: 0 };
+  /** How fast the finger moved the map, in the screen's pixels a second, and how fast it glides on after. */
+  private flick = { x: 0, y: 0, when: 0 };
+  private glide: { x: number; y: number } | null = null;
+  private mid: { x: number; y: number } | null = null;
   /** Arrows to things that can't be seen. A tap on one goes there. */
   private arrows: { x: number; y: number; tile: { x: number; y: number } }[] = [];
   /** What was kept in sight last, and from which cards. */
   private kept = '';
   /** Darkens the screen on both sides of the orders and other things made for the desktop's shape. */
   private wings!: Phaser.GameObjects.Graphics;
-  private endOn: boolean | null = null;
 
   constructor(
     private scene: Phaser.Scene,
@@ -192,21 +222,27 @@ export class PhoneView {
     return this.on;
   }
 
+  /** How many of the browser's pixels one of the screen's is. */
+  private scale = 1;
+
   /** Take up or put away the phone's view, or fit it to the screen's new shape. */
   private layout() {
     if (!wanted()) return this.stop();
     if (this.scene.sys.settings.status >= Phaser.Scenes.SLEEPING) return; // the menu is up
-    const shape = window.innerWidth / Math.max(1, window.innerHeight);
-    const W = Math.round(H * Phaser.Math.Clamp(shape, GAME_W / GAME_H, 2.4));
-    if (this.on && W === this.W) return;
-    const keep = this.on ? this.zoom / this.fit() : 1;
+    const size = phoneSize();
+    if (this.on && size.w === this.W && size.h === H && size.left === this.left) return;
     const first = !this.on;
+    if (this.on) lastZoom = this.zoom / this.fit();
     this.clear();
-    this.W = W;
+    this.W = size.w;
+    H = size.h;
+    this.left = size.left;
+    this.right = size.right;
+    this.scale = cssScale(size);
     this.on = true;
-    this.scene.scale.setGameSize(W, H);
+    this.scene.scale.setGameSize(size.w, H);
     this.build();
-    this.zoom = this.fit() * keep;
+    this.zoom = lastZoom ? this.fit() * lastZoom : Math.max(this.fit(), TILE_CSS / (TILE * this.scale));
     if (first) {
       this.cx = MAP_X + (this.host.size.width * TILE) / 2;
       this.cy = MAP_Y + (this.host.size.height * TILE) / 2;
@@ -217,6 +253,7 @@ export class PhoneView {
   /** Back to the way the desktop has it. */
   private stop() {
     if (!this.on) return;
+    lastZoom = this.zoom / this.fit();
     this.clear();
     this.on = false;
     const { scene } = this;
@@ -233,10 +270,15 @@ export class PhoneView {
     const { cameras } = this.scene;
     for (const c of [this.chrome, this.strip, this.talk, this.full, ...Object.values(this.cards).map((k) => k.camera)]) cameras?.remove(c);
     this.closeMenu();
+    this.putTipAway();
+    this.dock.destroy();
+    this.dockBox = null;
+    this.dockKey = '';
+    this.glow = this.glide = null;
     this.bar.destroy();
     this.frames.destroy();
     this.wings.destroy();
-    this.held = this.carry = this.seek = this.goal = null;
+    this.held = this.seek = this.goal = null;
     this.arrows = [];
     this.kept = '';
   }
@@ -258,31 +300,19 @@ export class PhoneView {
 
     this.frames = scene.add.graphics();
     this.wings = scene.add.graphics().setDepth(OVERLAY).setVisible(false);
-    this.wings.fillStyle(0x000000, 0.55).fillRect(-400, 0, 400, GAME_H).fillRect(GAME_W, 0, 400, GAME_H);
+    this.wings.fillStyle(0x000000, 0.55).fillRect(-400, 0, 400, GAME_H).fillRect(GAME_W, 0, 400, GAME_H).fillRect(-400, -400, GAME_W + 800, 400).fillRect(-400, GAME_H, GAME_W + 800, 400);
     const bar = (this.bar = scene.add.container(0, CHROME_Y));
     // it takes the taps between its buttons, so they don't fall through to the map
     const back = scene.add.rectangle(0, 0, W, BAR, 0x2b2419, 1).setOrigin(0).setInteractive();
     back.on('pointerdown', () => (this.showGoals = !this.showGoals));
-    const h = BAR - 14;
-    const end = 210;
-    this.title = scene.add.text(176, 7, '', { ...lettering(24, 'bold'), color: '#efe3c2' });
-    this.aim = scene.add.text(176, 42, '', { ...lettering(20), color: '#cdbf98' });
-    this.endBtn = makeButton(scene, W - end - 10, 6, end, h, 'End Turn', () => host.endTurn(), { fontSize: 24 });
-    this.endOn = null;
-    this.endSays = 'End Turn';
-    this.backBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Back', () => host.back(), { fontSize: 24 });
-    this.undoBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Undo', () => host.undo(), { fontSize: 24 });
-    this.stepBtns = ([-1, 1] as const).map((by) => {
-      const b = makeButton(scene, W - end - (by < 0 ? 320 : 240), 6, 74, h, '', () => host.step(by));
-      const g = scene.add.graphics();
-      for (const [r, color] of [[18, 0x24170d], [13, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(37 + by * r, h / 2, 37 - by * r * 0.7, h / 2 - r, 37 - by * r * 0.7, h / 2 + r);
-      b.add(g);
-      return b;
-    });
-    this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
-    this.dial = new TimeDial(scene, 170 + (TimeDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
-    this.weather = new WeatherTile(scene, 170 + TimeDial.WIDTH * DIAL_ZOOM + 8, 6, true).setScale(DIAL_ZOOM);
-    bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
+    const h = BAR - 12;
+    const from = this.left + 10;
+    this.title = scene.add.text(0, 6, '', { ...lettering(25, 'bold'), color: '#efe3c2' });
+    this.aim = scene.add.text(0, 41, '', { ...lettering(21), color: '#cdbf98' });
+    this.dial = new TimeDial(scene, 0, 4).setScale(DIAL_ZOOM);
+    this.weather = new WeatherTile(scene, 0, 5, true).setScale(DIAL_ZOOM);
+    bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, from, 5, 150, h, 'Menu', () => this.openMenu(), { fontSize: 24 })]);
+    this.dock = scene.add.container(0, CHROME_Y);
     const played = host.played();
     this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true).setScale(PLAY_ZOOM);
     this.foot = played ? 40 * PLAY_ZOOM : 0;
@@ -292,12 +322,20 @@ export class PhoneView {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
       this.pad.on('pointerdown', (p: Phaser.Input.Pointer) => {
         const c = this.cards.details.camera;
-        if (this.on && c.visible && Phaser.Geom.Rectangle.Contains(new Phaser.Geom.Rectangle(c.x, c.y, c.width, c.height), p.x, p.y)) host.dismiss();
+        if (this.on && c.visible && Phaser.Geom.Rectangle.Contains(new Phaser.Geom.Rectangle(c.x, c.y, c.width, c.height), p.x, p.y)) this.unfold();
       });
     }
   }
   private pad: Phaser.GameObjects.Zone | null = null;
-  private endSays = 'End Turn';
+
+  /** Whether the details of a unit are shown whole. */
+  private wide = false;
+
+  /** A tap on the details: unfold them, or fold them up. What has no short form is put away. */
+  private unfold() {
+    if (this.host.brief()) this.wide = !this.wide;
+    else this.host.dismiss();
+  }
 
   private closeMenu() {
     this.menu?.destroy();
@@ -316,17 +354,17 @@ export class PhoneView {
       [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],
       [replay ? 'Back to the replay' : 'Back to the battle', 'cannon', () => {}],
     ];
-    const w = 380;
-    const row = 80;
+    const w = 420;
+    const row = 88;
     const h = items.length * row - 12;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
-    const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.4).setOrigin(0).setInteractive();
+    const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.4).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeMenu());
     this.menu = scene.add.container(0, 0, [shade]).setDepth(240);
     items.forEach(([label, pic, act], i) =>
       this.menu!.add(
-        makeButton(scene, x, y + i * row, w, 68, label, () => {
+        makeButton(scene, x, y + i * row, w, 76, label, () => {
           this.closeMenu();
           act();
         }, { fontSize: 25, picture: pic, look: i === items.length - 1 ? 'gold' : undefined }),
@@ -349,6 +387,7 @@ export class PhoneView {
     let overlaid = false;
     let shaded = false;
     let top = 0;
+    let sized: { w: number; h: number } | undefined;
     for (const o of scene.children.list as (Phaser.GameObjects.Graphics & { visible: boolean })[]) {
       const d = o.depth;
       if (o === this.wings) o.cameraFilter = only(this.full);
@@ -357,7 +396,10 @@ export class PhoneView {
       else if (d >= OVERLAY) {
         o.cameraFilter = only(this.full);
         overlaid ||= o.visible;
-        if (o.visible) top = Math.max(top, d);
+        if (o.visible && d >= top) {
+          top = d;
+          sized = o.getData(ROOM);
+        }
         shaded ||= o.visible && d >= 150 && o !== (this.menu as unknown);
       } else o.cameraFilter = this.full.id | this.talk.id;
     }
@@ -365,7 +407,7 @@ export class PhoneView {
       o.cameraFilter = talk?.hidden.has(o) ? ALL : talk?.onMap.has(o) ? only(main) : only(this.talk);
     }
     this.overlaid = overlaid;
-    this.full.setVisible(overlaid).setZoom(ENLARGED[top] ?? 1);
+    this.full.setVisible(overlaid).setZoom(sized ? Math.min((W - 20) / sized.w, (H - 16) / sized.h, 1.7) : (ENLARGED[top] ?? 1) * deskScale(H));
     this.wings.setVisible(shaded);
     // nothing beneath takes taps meant for it
     for (const c of [main, this.chrome, this.strip, this.talk, ...Object.values(this.cards).map((k) => k.camera)]) c.inputEnabled = !overlaid;
@@ -373,10 +415,10 @@ export class PhoneView {
     // the player's own view comes back after the enemy's turn
     const mine = host.myTurn();
     if (this.wasMine !== mine && !this.seek?.lesson) this.seek = null;
-    if (this.wasMine && !mine) this.saved = { x: this.cx, y: this.cy };
+    if (this.wasMine && !mine && this.used) this.saved = { x: this.cx, y: this.cy };
     else if (!this.wasMine && mine && !this.seek) {
       if (this.saved) this.goal = this.saved;
-      else this.revealTiles(host.army());
+      else this.revealTiles(this.mostOf(host.army()));
     }
     this.wasMine = mine;
 
@@ -401,8 +443,15 @@ export class PhoneView {
       this.cy += (this.goal.y - this.cy) * 0.2;
       if (Math.abs(this.goal.x - this.cx) + Math.abs(this.goal.y - this.cy) < 1) this.goal = null;
     }
+    if (this.glide) {
+      const ms = Math.min(50, scene.game.loop.delta);
+      this.cx -= (this.glide.x * ms) / 1000 / this.zoom;
+      this.cy -= (this.glide.y * ms) / 1000 / this.zoom;
+      const less = Math.exp(-ms / 300);
+      this.glide = Math.hypot(this.glide.x, this.glide.y) < 30 ? null : { x: this.glide.x * less, y: this.glide.y * less };
+    }
     // it can be drawn up from under the cards, or what is in its last rows could not be reached
-    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
+    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, this.dockBox ? H - this.dockBox.y : 0, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
 
     // the dialog box, along the bottom
     this.talk.setVisible(!!talk);
@@ -418,32 +467,18 @@ export class PhoneView {
     this.dial.show(time);
     this.playBar?.refresh();
     this.weather.show(state);
-    this.weather.setX(170 + (time ? TimeDial.WIDTH * DIAL_ZOOM + 8 : 0));
-    const dialW = (time ? TimeDial.WIDTH * DIAL_ZOOM + 10 : 0) + (state.sky ? this.weather.width * DIAL_ZOOM + 10 : 0);
-    for (const t of [this.title, this.aim]) t.setX(176 + dialW);
+    let x = this.left + 172;
+    this.dial.setX(x + (TimeDial.WIDTH * DIAL_ZOOM) / 2);
+    if (time) x += TimeDial.WIDTH * DIAL_ZOOM + 8;
+    this.weather.setX(x);
+    if (state.sky) x += this.weather.width * DIAL_ZOOM + 12;
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);
     if (this.aim.text !== goal) this.aim.setText(goal);
-    const canGoBack = host.canGoBack();
-    const canUndo = !canGoBack && host.canUndo();
-    const canStep = host.canStep();
-    const room = W - 370 - (canStep ? 316 : canGoBack || canUndo ? 156 : 0) - 40 - dialW;
-    for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
-    this.backBtn.setVisible(canGoBack);
-    this.undoBtn.setVisible(canUndo);
-    for (const b of this.stepBtns) b.setVisible(canStep);
-    const says = host.replay()?.button ?? 'End Turn';
-    if (says !== this.endSays) {
-      this.endSays = says;
-      this.endBtn.destroy();
-      this.endBtn = makeButton(scene, W - 220, 6, 210, BAR - 14, says, () => host.endTurn(), { fontSize: 24 });
-      this.bar.add(this.endBtn);
-      this.endOn = null;
-    }
-    const canEnd = host.canEndTurn();
-    if (canEnd !== this.endOn) this.endBtn.setEnabled((this.endOn = canEnd));
-    this.glow.setVisible(host.pressEnd()).setAlpha(0.6 + 0.4 * Math.sin(scene.time.now / 200));
+    const room = W - this.right - 14 - x;
+    for (const t of [this.title, this.aim]) t.setX(x).setScale(Math.min(1, room / Math.max(1, t.width)));
 
+    this.setDock(!!talk);
     this.slideCards(!!talk);
     this.keepInSight(mine && !talk && !overlaid && !this.menu);
   };
@@ -452,43 +487,39 @@ export class PhoneView {
     const { host, W } = this;
     const { details, note, goals, log } = this.cards;
     const Z = 1.6;
-    const GAP = 14;
+    const left = this.left + 14;
 
+    // instructions are at the top right, over the buttons, and a question in the place of those
     const n = talking ? null : host.note();
     note.want = !!n;
     if (n) {
       note.from = n;
-      note.zoom = Math.min(Z, (H - this.top - 2 * GAP) / n.h);
-      const x = this.noteLeft ? GAP : W - n.w * note.zoom - GAP;
-      if (!note.up) note.x = x;
-      else if (!this.carry) note.x += (x - note.x) * 0.35;
-      note.foot = H - GAP - this.foot;
+      const over = n.asks || !this.dockBox ? H - 14 - this.foot : this.dockBox.y - GAP - 8;
+      note.zoom = Math.min(Z, (over - this.top - 14) / n.h);
+      note.x = W - this.right - 14 - n.w * note.zoom;
+      note.foot = n.asks ? over : this.top + 14 + n.h * note.zoom;
     }
 
     this.showGoals &&= !talking && !this.overlaid;
     goals.want = this.showGoals;
     log.want = this.showGoals && !n; // the note lies over the casualties in the panel, and over the foot of the details
-    goals.zoom = log.zoom = Z;
     log.from = { x: PANEL_X + 8, y: MAP_Y + 485, w: PANEL_W - 16, h: 72 };
     goals.from = { x: PANEL_X + 8, y: MAP_Y + 10, w: PANEL_W - 16, h: 201 };
-    // the other cards take the side the note leaves free
-    const beside = (w: number) => (this.noteLeft ? W - w - GAP : GAP);
-    goals.x = log.x = n ? beside(goals.from.w * Z) : GAP;
-    log.foot = H - GAP - this.foot;
-    goals.foot = n ? log.foot : log.foot - log.from.h * Z - GAP;
+    const room = H - this.top - this.foot - 14;
+    goals.zoom = log.zoom = Math.min(Z, (room - (n ? 14 : 28)) / (goals.from.h + (n ? 0 : log.from.h)));
+    goals.x = log.x = left;
+    log.foot = H - 14 - this.foot;
+    goals.foot = n ? log.foot : log.foot - log.from.h * log.zoom - 14;
 
     const tall = talking || this.showGoals ? 0 : host.detailsHeight();
-    const most = Math.min((H - this.top - 2 * GAP) / Z, n ? n.y - (MAP_Y + 215) - 2 : Infinity);
+    const most = Math.min((room - 14) / Z, n ? n.y - (MAP_Y + 215) - 2 : Infinity);
     details.want = tall > 0;
     if (tall) {
-      details.from = { x: PANEL_X + 8, y: MAP_Y + 215, w: PANEL_W - 16, h: Math.min(tall, most) };
-      details.zoom = Z;
-      const w = details.from.w * Z;
-      // on the left, unless that would hide what it is about; the note has the right
-      const at = host.focus();
-      const sx = at ? this.toScreen(MAP_X + (at.x + 0.5) * TILE, 0).x : W;
-      details.x = n ? beside(w) : sx < w + 90 ? W - w - GAP : GAP;
-      details.foot = H - GAP - this.foot;
+      const brief = this.wide ? null : host.brief();
+      details.from = { x: PANEL_X + 8, y: MAP_Y + 215, w: PANEL_W - 16, h: Math.min(tall, most), ...brief };
+      details.zoom = brief ? 1.4 : Z;
+      details.x = left;
+      details.foot = H - 14 - this.foot;
     }
 
     this.frames.clear();
@@ -506,6 +537,12 @@ export class PhoneView {
       this.frames.fillStyle(0x000000, 0.35).fillRect(c.x - 4, top - 4, w + 14, h + 14);
       this.frames.fillStyle(0x2b2419, 1).fillRect(c.x - 8, top - 8, w + 16, h + 16);
       this.frames.fillStyle(0x6b4a2b, 1).fillRect(c.x - 5, top - 5, w + 10, h + 10);
+      if (c !== details || !host.brief()) continue;
+      // a tab on it, to unfold the rest or fold it up again
+      const [tx, tw, th] = [c.x + w - 70, 78, 34];
+      this.frames.fillStyle(0x2b2419, 1).fillRect(tx, top - 8 - th, tw, th).fillStyle(0xe8d7a8, 1);
+      const [mx, my, d] = [tx + tw / 2, top - 6 - th / 2, this.wide ? -9 : 9];
+      this.frames.fillTriangle(mx, my - d, mx - 14, my + d, mx + 14, my + d);
     }
   }
 
@@ -527,12 +564,21 @@ export class PhoneView {
     const h = H - this.top;
     const hw = w / 2 / z;
     const hh = h / 2 / z;
-    this.cx = right - left <= 2 * hw + 1 ? (left + right) / 2 : Phaser.Math.Clamp(this.cx, left + hw, right - hw);
+    // and far enough to the left to bring its right edge out from under the note or the orders
+    const over = Math.max(this.cards.note.want && !this.isAsking ? this.W - this.cards.note.x : 0, this.dockBox?.deeds ? this.W - this.dockBox.x : 0) / z;
+    this.cx = right - left + over <= 2 * hw + 1 ? (left + right) / 2 : Phaser.Math.Clamp(this.cx, left + hw, right - hw + over);
     this.cy = bottom - top + covered / z <= 2 * hh ? (top + bottom) / 2 : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
     // at the map's edge there is no going further
     if (this.goal && !this.seek && Math.abs(was.x - this.cx) + Math.abs(was.y - this.cy) > 0.5) this.goal = null;
-    main.setViewport((this.W - w) / 2, this.top, w, h).setZoom(z);
-    main.centerOn(this.cx, this.cy);
+    // drawn past its right edge, it ends there: the side panel is beside it, and would take the taps
+    const from = (this.W - w) / 2;
+    const shown = Math.min(w, Math.ceil((right - this.cx) * z + this.W / 2 - from));
+    main.setViewport(from, this.top, shown, h).setZoom(z);
+    main.centerOn(this.cx - (w - shown) / 2 / z, this.cy);
+  }
+
+  private get isAsking() {
+    return !!this.host.note()?.asks;
   }
 
   private toScreen(x: number, y: number) {
@@ -573,6 +619,7 @@ export class PhoneView {
       if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
       else right = Math.min(right, c.x - 10);
     }
+    if (!talk && this.dockBox?.deeds) right = Math.min(right, this.dockBox.x - 10);
     const z = this.zoom;
     // from where it is going already
     const from = this.goal ?? { x: this.cx, y: this.cy };
@@ -587,6 +634,18 @@ export class PhoneView {
     const up = (H - foot) / 2 / z;
     const y = shift(b.y, b.y + b.h, from.y - up, foot - this.top) + up;
     return { x, y };
+  }
+
+  /** Those of the tiles that can be seen at once, as many as possible. */
+  private mostOf(tiles: { x: number; y: number }[]) {
+    const [w, h] = [this.W / this.zoom / TILE - 3, (H - this.top - 100) / this.zoom / TILE - 2];
+    let best: { x: number; y: number }[] = [];
+    for (const { x } of tiles)
+      for (const { y } of tiles) {
+        const seen = tiles.filter((t) => t.x >= x && t.x < x + w && t.y >= y && t.y < y + h);
+        if (seen.length > best.length) best = seen;
+      }
+    return best;
   }
 
   /** Bring tiles into view, with a little of what is around them. */
@@ -607,7 +666,8 @@ export class PhoneView {
     const m = 0.3 * TILE * this.zoom;
     if (p.x < m || p.x > this.W - m || p.y < this.top + m || p.y > H - m) return 'edge';
     const under = Object.values(this.cards).some((c) => c.want && p.x > c.x - 8 - m && p.x < c.x + c.from.w * c.zoom + 8 + m && p.y > H - this.cardHeight(c) - m && p.y < c.foot + 8 + m);
-    return under ? 'card' : null;
+    const d = this.dockBox;
+    return under || (d && p.x > d.x - m && p.y > d.y - m) ? 'card' : null;
   }
 
   /**
@@ -619,8 +679,9 @@ export class PhoneView {
     if (!watching) return;
     const { keep, point, one } = this.host.watch();
     const cards = Object.entries(this.cards).filter(([, c]) => c.want).map(([k, c]) => `${k}${Math.round(this.cardHeight(c))}${c.x + (c.from.w * c.zoom) / 2 < this.W / 2 ? 'l' : 'r'}`);
+    if (this.dockBox?.deeds) cards.push(`dock${this.dockBox.x},${this.dockBox.y}`);
     const now = [...keep.map((t) => `${t.x},${t.y}`), ...cards].join(' ');
-    if (this.seek || this.goal || this.held?.moved || this.carry) return;
+    if (this.seek || this.goal || this.held?.moved || this.glide) return;
     if (now !== this.kept) {
       this.kept = now;
       const lost = keep.find((t) => this.hiding(t));
@@ -638,6 +699,7 @@ export class PhoneView {
       const x = Phaser.Math.Clamp(p.x, 40, this.W - 40);
       let y = Phaser.Math.Clamp(p.y, this.top + 40, H - 40);
       for (const c of Object.values(this.cards)) if (c.want && !this.isTall(c) && x > c.x - 30 && x < c.x + c.from.w * c.zoom + 30) y = Math.min(y, H - this.cardHeight(c) - 34);
+      if (this.dockBox && x > this.dockBox.x - 30) y = Math.min(y, this.dockBox.y - 34);
       if (this.arrows.some((a) => Math.hypot(a.x - x, a.y - y) < 50)) continue; // one arrow will do for neighbours
       this.arrows.push({ x, y, tile: t });
       const turn = Math.atan2(p.y - y, p.x - x);
@@ -647,6 +709,17 @@ export class PhoneView {
         g.fillStyle(color, 1).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
       }
     }
+  }
+
+  /** How large a box over the whole screen can be, if its words are to be drawn `k` times as large as on a computer. */
+  room = (k: number) => ({ w: (this.W - 20) / k, h: (H - 16) / k });
+
+  /** A line of news across the screen, for the moment. */
+  news(label: string, color: number, high: number): Phaser.GameObjects.GameObject[] {
+    const y = CHROME_Y + this.top + 0.32 * (H - this.top);
+    const text = this.scene.add.text(this.W / 2, y, label, { ...lettering(34, 'bold'), color: '#ffffff', align: 'center' }).setOrigin(0.5).setDepth(81);
+    text.setScale(Math.min(1, (this.W - 60) / text.width));
+    return [this.scene.add.rectangle(this.W / 2, y, this.W, high * 1.15, color, 0.85).setDepth(80), text];
   }
 
   /** The middle of what is in view, for messages that belong to no place on the map. */
@@ -669,16 +742,16 @@ export class PhoneView {
     const others = this.scene.input.manager.pointers.filter((f) => f !== p && f.isDown);
     this.held = null;
     this.spread = 0;
-    const note = this.cards.note;
-    if (!this.overlaid && !this.menu && !others.length && note.want && p.x > note.x && p.x < note.x + note.from.w * note.zoom && p.y > note.foot - note.from.h * note.zoom && p.y < note.foot) {
-      this.carry = { id: p.id, x: p.x, from: note.x }; // it can be moved to the other corner
-      return;
-    }
+    this.glide = this.mid = null;
+    if (this.putTipAway()) return;
     if (this.overlaid || this.menu || over.length) return;
     if (this.host.dialog()) return this.host.hurry();
     if (others.length) return; // the start of a pinch
+    const d = this.cards.details;
+    if (d.want && this.host.brief() && p.x > d.x + d.from.w * d.zoom - 90 && p.x < d.x + d.from.w * d.zoom + 20 && Math.abs(p.y - (d.foot - d.from.h * d.zoom - 25)) < 35) return this.unfold();
     const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < 40);
     if (arrow) return this.revealTiles([arrow.tile], 1);
+    this.used = true;
     this.held = { id: p.id, x: p.x, y: p.y, cx: this.cx, cy: this.cy, moved: false };
   }
 
@@ -691,12 +764,13 @@ export class PhoneView {
       if (this.held?.line) this.host.drawn(false);
       this.held = null;
       if (this.spread) this.zoomAt(mid.x, mid.y, now / this.spread);
+      // two fingers that move together move the map
+      if (this.mid) {
+        this.cx -= (mid.x - this.mid.x) / this.zoom;
+        this.cy -= (mid.y - this.mid.y) / this.zoom;
+      }
+      this.mid = mid;
       this.spread = now;
-      return;
-    }
-    if (this.carry?.id === p.id && p.isDown) {
-      const { note } = this.cards;
-      note.x = Phaser.Math.Clamp(this.carry.from + p.x - this.carry.x, 14, this.W - 14 - note.from.w * note.zoom);
       return;
     }
     const h = this.held;
@@ -706,27 +780,172 @@ export class PhoneView {
       h.moved = h.line = true;
       return this.host.draw(this.tileAt(p.x, p.y), this.tileAt(h.x, h.y));
     }
-    if (!h.moved) Object.assign(h, { moved: true, x: p.x, y: p.y, cx: this.cx, cy: this.cy }); // so that it doesn't jump
+    if (!h.moved) {
+      Object.assign(h, { moved: true, x: p.x, y: p.y, cx: this.cx, cy: this.cy }); // so that it doesn't jump
+      this.flick = { x: 0, y: 0, when: 0 };
+    }
+    const now = performance.now();
+    const ms = now - this.flick.when;
+    if (ms > 0) {
+      const part = ms > 120 ? 0 : 0.5;
+      const v = (d: number, was: number) => part * was + (ms > 120 ? 0 : (0.5 * d * 1000) / ms);
+      this.flick = { x: v(p.x - this.at.x, this.flick.x), y: v(p.y - this.at.y, this.flick.y), when: now };
+    }
+    this.at = { x: p.x, y: p.y };
     this.goal = this.seek = null;
     this.cx = h.cx - (p.x - h.x) / this.zoom;
     this.cy = h.cy - (p.y - h.y) / this.zoom;
   }
 
   lift(p: Phaser.Input.Pointer) {
-    if (this.carry?.id === p.id) {
-      // a third of the way over is far enough
-      const by = p.x - this.carry.x;
-      if (Math.abs(by) > this.W * 0.15) this.noteLeft = by < 0;
-      this.carry = null;
-      return;
-    }
     const h = this.held;
     this.held = null;
     this.spread = 0;
     if (h?.line && h.id === p.id) return this.host.drawn(!p.wasCanceled);
+    // the map goes on a little, as if it had weight
+    if (h?.moved && h.id === p.id && p.wasTouch && performance.now() - this.flick.when < 80 && Math.hypot(this.flick.x, this.flick.y) > 200) this.glide = this.flick;
     if (!h || h.id !== p.id || h.moved || p.wasCanceled) return;
     this.showGoals = false;
-    this.host.tap(this.tileAt(h.x, h.y));
+    this.host.tap(this.snap(h.x, h.y));
+  }
+
+  /** The tile that a tap is meant for: the one under it, or one beside it that is far more likely, if it only just missed that. */
+  private snap(x: number, y: number) {
+    const on = this.tileAt(x, y);
+    const { tiles, reach } = this.host.likely();
+    if (on && tiles.some((t) => t.x === on.x && t.y === on.y)) return on;
+    const p = this.toWorld(x, y);
+    const off = (t: { x: number; y: number }) => {
+      const beside = (v: number, at: number) => Math.max(0, at - v, v - at - TILE);
+      return Math.hypot(beside(p.x, MAP_X + t.x * TILE), beside(p.y, MAP_Y + t.y * TILE)) / TILE;
+    };
+    let best = on;
+    let least = reach;
+    for (const t of tiles) {
+      const d = off(t);
+      if (d < least) [best, least] = [{ x: t.x, y: t.y }, d];
+    }
+    return best;
+  }
+
+  // ---------------------------------------------------------------------------
+  // The buttons at the bottom right
+  // ---------------------------------------------------------------------------
+
+  /** Make the buttons for what can be done now, if that has changed. */
+  private setDock(talking: boolean) {
+    const { host, scene } = this;
+    const hidden = talking || this.overlaid || !!this.menu || !!host.note()?.asks;
+    const replay = host.replay();
+    const deeds = hidden ? null : host.actions();
+    const sure = hidden ? null : host.confirm();
+    const pace = hidden || replay ? null : host.pace();
+    const back = !hidden && host.canGoBack();
+    const undo = !hidden && !back && host.canUndo();
+    const step = !hidden && host.canStep();
+    const end = !hidden && !back && host.canEndTurn();
+    const press = end && host.pressEnd();
+    const left = step || end ? host.waiting() : 0;
+    const says = hidden ? 'hidden' : [deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
+    if (says !== this.dockKey) {
+      this.dockKey = says;
+      this.putTipAway();
+      this.dock.removeAll(true);
+      this.glow = null;
+      this.dockBox = null;
+      const right = this.W - this.right - 14;
+      const foot = H - 14 - this.foot;
+      // behind the buttons, so that a tap between two of them does nothing
+      const behind = (x: number, y: number, dark: boolean) => {
+        this.dockBox = { x, y, w: this.W - x, h: H - y, deeds: dark };
+        this.dock.addAt(scene.add.rectangle(x, y, this.W - x, H - this.foot - y, 0x1b1712, dark ? 0.72 : 0.001).setOrigin(0).setInteractive(), 0);
+      };
+      const key = (x: number, y: number, w: number, label: string, go: () => void, look?: 'gold' | 'blue' | 'red', help?: string) => {
+        const b = makeButton(scene, x, y, w, KEY, label, go, { fontSize: 25, look, onHold: help ? () => this.explain(label, help) : undefined });
+        this.dock.add(b);
+        return b;
+      };
+      if (deeds) {
+        // two to a row, with Cancel at the bottom left, away from the rest. An odd one out is the first, right across
+        const w = 218;
+        const cancel = deeds.find((d) => d.label === 'Cancel');
+        const rest = deeds.filter((d) => d !== cancel);
+        if (cancel) rest.splice(-1, 0, cancel);
+        const rows = Math.ceil(rest.length / 2);
+        const odd = rest.length % 2;
+        const x0 = right - 2 * w - GAP;
+        const y0 = foot - rows * (KEY + GAP) + GAP;
+        rest.forEach((d, i) => {
+          const at = i + (odd && i ? 1 : 0);
+          const first = i === 0 && (d.label === 'Attack' || d.label === 'Capture');
+          key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help);
+        });
+        const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#efe3c2' }).setOrigin(1, 1);
+        this.dock.add(hint);
+        behind(x0 - GAP, y0 - 34, true);
+      } else {
+        // from the right
+        const y = foot - KEY;
+        let x = right;
+        const put = (w: number, label: string, go: () => void, look?: 'gold' | 'blue') => {
+          x -= w;
+          const b = key(x, y, w, label, go, look);
+          x -= GAP;
+          return b;
+        };
+        if (!hidden && replay) {
+          put(170, replay.button, () => host.endTurn(), 'gold');
+          put(210, replay.speed, () => replay.faster());
+        } else {
+          if (sure) put(250, sure.label, sure.go, 'gold');
+          if (end) {
+            put(214, 'End Turn', () => host.endTurn(), left ? undefined : 'gold');
+            if (press) this.dock.add((this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(right - 217, y - 3, 220, KEY + 6)));
+          }
+          if (step) {
+            this.arrowKey((x -= 104), y, 104, 1, left);
+            this.arrowKey((x -= 78 + GAP), y, 78, -1, 0);
+            x -= GAP;
+          }
+          if (back) put(150, 'Back', () => host.back());
+          if (undo) put(150, 'Undo', () => host.undo());
+          if (pace) put(250, pace.label, pace.go);
+        }
+        if (x < right) behind(x, y - GAP, false);
+      }
+    }
+    this.glow?.setAlpha(0.7 + 0.3 * Math.sin(scene.time.now / 320));
+  }
+
+  /** The button to the next unit, with how many still wait for orders, or to the one before. */
+  private arrowKey(x: number, y: number, w: number, by: 1 | -1, count: number) {
+    const { scene } = this;
+    const b = makeButton(scene, x, y, w, KEY, '', () => this.host.step(by));
+    const g = scene.add.graphics();
+    const cx = count ? w / 2 + 16 : w / 2;
+    for (const [r, color] of [[19, 0x24170d], [14, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(cx + by * r, KEY / 2, cx - by * r * 0.7, KEY / 2 - r, cx - by * r * 0.7, KEY / 2 + r);
+    b.add(g);
+    if (count) b.add(scene.add.text(cx - 20, KEY / 2, String(count), { ...lettering(23, 'bold'), color: '#fff8e0' }).setOrigin(1, 0.5).setStroke('#24170d', 5));
+    this.dock.add(b);
+  }
+
+  /** Say what a button does, over the buttons, until the next tap. */
+  private explain(label: string, text: string) {
+    this.putTipAway();
+    const { scene } = this;
+    const w = 520;
+    const head = scene.add.text(24, 18, label, { ...lettering(24, 'bold'), color: '#2b2419' });
+    const words = scene.add.text(24, 56, inWords(text), { ...lettering(21), color: '#2b2419', lineSpacing: 2 }).setWordWrapWidth(w - 48);
+    const h = words.y + words.height + 20;
+    const x = Math.max(this.left + 14, (this.dockBox?.x ?? this.W) - w - 20);
+    this.tip = scene.add.container(x, CHROME_Y + Math.max(this.top + 14, H - 14 - this.foot - h), [panel(scene, 0, 0, w, h), head, words]);
+  }
+
+  private putTipAway(): boolean {
+    const was = !!this.tip;
+    this.tip?.destroy();
+    this.tip = null;
+    return was;
   }
 
   /** Zoom by `by`, keeping the spot at x, y on the screen where it is. */

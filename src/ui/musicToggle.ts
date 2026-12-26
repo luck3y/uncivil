@@ -59,7 +59,8 @@ import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
 import { hasTouch, inWords, onPoint } from './touch';
-import { wanted as phoneLayout } from './phoneView';
+import { wanted as phoneLayout } from './phoneSize';
+import { PHONE_H } from './phoneMenu';
 import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
 import { ACTIONS } from './actions';
@@ -728,18 +729,26 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
  * The options for a phone: the same ones, large, a few at a time on pages chosen from the signs on top. The window is no larger than what is on the page.
  */
 function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: () => void, battle?: BattleHooks, fixed?: FixedRules, first: PhonePage = 'Sound') {
-  const y = 100;
-  const ROW = 74;
-  const ruleCount = () => Math.max(...Object.values(ruleSections(fixed)).map((list) => list.length));
+  const y = 88;
+  /** The height of the screen: a menu's goes by the phone, a battle draws this as the desktop would. */
+  const H = PHONE_H;
+  const ROW = Math.min(76, Math.floor((H - y - 62) / 7));
+  /** The rules of every battle in two columns, and those for campaigns in a third, with the test under them. */
+  const ruleLists = (): (RuleRow | null)[][] => {
+    const { rows, campaign } = ruleSections(fixed);
+    const half = Math.ceil(rows.length / 2);
+    return [rows.slice(0, half), rows.slice(half), [...campaign, ...(campaign.length ? [null] : []), balanceRow()]];
+  };
+  const ruleCount = () => Math.max(...ruleLists().map((list) => list.length));
   /** From one rule to the next: closer together once there are too many for the page. */
-  const ruleStep = () => Math.min(ROW, Math.floor((560 - (fixed ? 0.9 : 0.4) * ROW) / ruleCount()));
+  const ruleStep = () => Math.min(ROW, Math.floor((H - y - 62 - (fixed ? 0.9 : 0.4) * ROW) / ruleCount()));
   // of the page: the rules have two columns
   let left = 0;
   let right = 0;
   let control = 0;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const stop = (o: Phaser.GameObjects.GameObject) => o.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  const shade = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.3).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, 2080, 1700, 0x000000, 0.45).setOrigin(0).setInteractive();
   stop(shade);
   layer.add(shade);
   let page = scene.add.container(0, 0);
@@ -750,12 +759,12 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   /** What an option does, over everything, until the next tap. */
   const explain = (name: string, text: string) => {
     const box = scene.add.container(0, 0);
-    const cover = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.6).setOrigin(0).setInteractive();
+    const cover = scene.add.rectangle(-400, -400, 2080, 1700, 0x000000, 0.6).setOrigin(0).setInteractive();
     stop(cover);
     cover.on('pointerdown', () => box.destroy());
     const words = scene.add.text(200, 0, inWords(text), { ...lettering(22), color: INK, lineSpacing: 4 }).setWordWrapWidth(880);
     const bh = words.height + 90;
-    const by = (720 - bh) / 2;
+    const by = (H - bh) / 2 + 10;
     words.setY(by + 48);
     box.add([cover, dialogPanel(scene, 160, by, 960, bh), plaque(scene, 640, by, name, 'brown', { size: 24, centred: true }), words]);
     layer.add(box);
@@ -903,21 +912,21 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       addColorChoice(scene, page, control, row(4) - 28, right - control, 56, 1.45); // last, for its list lies over the rest
     },
     Rules: () => {
-      const { rows, campaign } = ruleSections(fixed);
-      const wide = (right - left - 40) / 2;
+      const { campaign } = ruleSections(fixed);
+      const wide = (right - left - 2 * 34) / 3;
       const step = ruleStep();
-      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 34), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
       head(0, 'Every battle');
-      if (campaign.length) head(1, 'Campaign only');
+      if (campaign.length) head(2, 'Campaign only');
       const testing = campaign.length ? campaign.length + 1 : 0; // under its own heading, below those for campaigns
-      page.add(scene.add.text(left + wide + 40, testing ? y + 92 + (testing - 0.8) * step : y + 40, 'Testing', { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
-      [rows, [...campaign, ...(testing ? [null] : []), balanceRow()]].forEach((list, n) =>
+      page.add(scene.add.text(left + 2 * (wide + 34), testing ? y + 92 + (testing - 0.8) * step : y + 40, 'Testing', { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      ruleLists().forEach((list, n) =>
         list.forEach((r, i) => {
           if (!r) return;
-          const from = left + n * (wide + 40);
+          const from = left + n * (wide + 34);
           const cy = y + 92 + i * step;
           const stuck = !!fixed && !r.loose;
-          label(cy, r.name, r.help, from, wide - 150, stuck ? 0.45 : 1);
+          label(cy, r.name, r.help, from, wide - 126, stuck ? 0.45 : 1);
           tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: Math.min(48, Math.floor(step / K)) });
         }),
       );
@@ -957,7 +966,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     phonePage = which;
     page.destroy();
     redraws = [];
-    const w = which === 'Rules' ? 1120 : 900;
+    const w = which === 'Rules' ? 1260 : 900;
     left = 640 - w / 2 + 34;
     right = 640 + w / 2 - 34;
     control = left + 372;
@@ -966,8 +975,8 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     layer.add(page);
     pages[which]();
     tabs.removeAll(true);
-    names.forEach((n, i) => tabs.add(makeButton(scene, 90 + i * 180, 14, 172, 64, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 23 })));
-    tabs.add(makeButton(scene, 1010, 14, 180, 64, 'Close', close, { look: 'blue', fontSize: 23, picture: 'back' }));
+    names.forEach((n, i) => tabs.add(makeButton(scene, 90 + i * 180, 9, 172, 68, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 23 })));
+    tabs.add(makeButton(scene, 1010, 9, 180, 68, 'Close', close, { look: 'blue', fontSize: 23, picture: 'back' }));
   };
   show(first);
   return { layer, refresh };

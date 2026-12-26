@@ -7,7 +7,7 @@ import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile,
 import { askName } from './nameBox';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { enlarge } from './phoneMenu';
-import { wanted as onPhone } from './phoneView';
+import { wanted as onPhone } from './phoneSize';
 import { dialogPanel, makeButton, plaque } from './widgets';
 import { onAction } from './controls';
 
@@ -57,7 +57,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     deaf();
     layer.destroy();
   };
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
   shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     close();

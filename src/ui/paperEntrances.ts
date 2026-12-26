@@ -59,7 +59,7 @@ function press({ scene, layer, paper, copy, landed }: Stage) {
 /** The room is dark. The page comes slowly closer as the light goes up: evenly, since flashing hurts some people. */
 function dark({ scene, layer, paper, wide, landed }: Stage) {
   sfx.play((s, t) => s.newspaper(t, 1.3, 'open'));
-  const night = scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000).setOrigin(0);
+  const night = scene.add.rectangle(-wide, -wide, GAME_W + 2 * wide, GAME_H + 2 * wide, 0x000000).setOrigin(0);
   layer.add(night);
   paper.setScale(0.8);
   scene.tweens.add({ targets: paper, scale: 1, duration: 1300, ease: 'Sine.Out' });
@@ -82,12 +82,13 @@ function iris({ scene, layer, paper, h, headline, wide, landed }: Stage) {
   layer.add(black);
   const top = paper.y - h / 2 + headline;
   const ROW = 4; // drawn in rows, so that its edge has pixels like everything else
+  const over = wide ? 200 : 0; // a tablet's screen is higher too
   const left = -wide;
   const right = GAME_W + wide;
   const hole = { x: paper.x, y: top, r: 0 };
   const draw = () => {
     black.clear().fillStyle(0x000000, 1);
-    for (let row = 0; row < GAME_H; row += ROW) {
+    for (let row = -over; row < GAME_H + over; row += ROW) {
       const up = row + ROW / 2 - hole.y;
       const half = Math.round(Math.sqrt(Math.max(0, hole.r * hole.r - up * up)) / ROW) * ROW;
       const from = Math.round((hole.x - half) / ROW) * ROW;
@@ -97,7 +98,7 @@ function iris({ scene, layer, paper, h, headline, wide, landed }: Stage) {
     }
   };
   draw();
-  const whole = Math.hypot(right - paper.x, GAME_H - top) + ROW;
+  const whole = Math.hypot(right - paper.x, GAME_H + over - top) + ROW;
   scene.tweens.chain({
     targets: hole,
     tweens: [

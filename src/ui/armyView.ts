@@ -60,7 +60,8 @@ export function drawWall(pen: Pen, box: Box, armies: Formation[], days: (f: Form
   const across = big ? 3 : 4;
   const gap = 10;
   const w = Math.floor((box.w - 32 - barW - gap * (across - 1)) / across);
-  const h = big ? 172 : 125;
+  // on a phone as many whole rows as fit, and no room left over
+  const h = big ? Math.floor((box.h - 18) / Math.round((box.h - 18) / 170)) - gap : 125;
   const visible = Math.floor((box.h - 18) / (h + gap));
   const total = Math.ceil(armies.length / across);
   const cards = scene.add.container(0, 0);

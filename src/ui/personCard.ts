@@ -82,7 +82,7 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
   const h = 560;
   const x = (GAME_W - w) / 2;
   const y = CARD_MIDDLE - h / 2;
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.55).setOrigin(0).setInteractive();
   shade.on('pointerdown', on.close);
   const paper = scene.add.zone(x, y, w, h).setOrigin(0).setInteractive();
   layer.add([shade, paper, panel(scene, x, y, w, h), makePortrait(scene, ch, x + 134, y + 164, 264)]);

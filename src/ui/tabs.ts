@@ -51,12 +51,14 @@ export function makeTabs(scene: Phaser.Scene, into: Phaser.GameObjects.Container
       }
       const image = scene.add.image(left, top, KEY, i === n ? 'open' : 'closed').setOrigin(0).setName(`tab ${tab.label}`);
       const label = scene.add.text(left + 48, top + 22, tab.label, { ...lettering(17, 'bold'), color: INK }).setOrigin(0, 0.5);
+      label.setScale(Math.min(1, (W - 62) / label.width));
       row.add([image, label]);
       const pic = picture(scene, tab.picture, left + 28, top + 22, 1);
       if (pic) row.add(pic);
-      if (i === n) row.add(scene.add.rectangle(left + 48, top + 33, label.width, 2, 0x2b2419).setOrigin(0));
+      if (i === n) row.add(scene.add.rectangle(left + 48, top + 33, label.displayWidth, 2, 0x2b2419).setOrigin(0));
       else {
-        image.setInteractive({ useHandCursor: true });
+        // a finger that lands a little above or below it still counts
+        image.setInteractive({ useHandCursor: true, hitArea: new Phaser.Geom.Rectangle(0, -14, W, TAB.h + 28), hitAreaCallback: (r: Phaser.Geom.Rectangle, px: number, py: number) => r.contains(px, py) });
         image.on('pointerover', () => image.setTint(0xfff0c8).setFrame('open')).on('pointerout', () => image.clearTint().setFrame('closed'));
         onTap(image, () => {
           sfx.play((s, t) => s.beep(t));
