@@ -446,6 +446,8 @@ export class BattleScene extends Phaser.Scene {
   private outlook: Outlook | null = null;
   private crabBarWidth = 0;
   private crabBarUp = false;
+  /** On a phone the bar is far above the map, where only the camera that shows it under the phone's own bar sees it: the map's would show its foot too. */
+  private crabBarY = () => (this.phone?.active ? -400 : CRAB_BAR.y);
   private barText!: Phaser.GameObjects.Text;
   private objText!: Phaser.GameObjects.Text;
   private lossText!: Phaser.GameObjects.Text;
@@ -743,7 +745,7 @@ export class BattleScene extends Phaser.Scene {
       this.crabBarWidth = PANEL_X - 8 - CRAB_BAR.x - (touching() ? 118 : 0);
       const crabs = makeCrabBar(this, () => this.state, this.crabBarWidth, 46);
       this.updateEvalBar = () => {
-        this.crabBarUp = crabs();
+        this.crabBarUp = crabs(this.crabBarY());
         usual?.();
       };
     }
@@ -2253,7 +2255,7 @@ export class BattleScene extends Phaser.Scene {
     const mine = () => this.controllers[this.state.active] === 'human';
     return new PhoneView(this, {
       size: this.state.scenario,
-      banner: () => (this.crabBarUp ? { x: CRAB_BAR.x - 3, y: CRAB_BAR.y - 2, w: this.crabBarWidth + 6, h: CRAB_BAR.h + 4 } : null),
+      banner: () => (this.crabBarUp ? { x: CRAB_BAR.x - 3, y: this.crabBarY() - 2, w: this.crabBarWidth + 6, h: CRAB_BAR.h + 4 } : null),
       dialogLayer: this.dialogLayer,
       dialog: () => (this.dialogResolve && this.dialogBox ? { box: this.dialogBox, onMap: this.dialogMarks, hidden: this.dialogHidden } : null),
       detailsHeight: () => {

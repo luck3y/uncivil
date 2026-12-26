@@ -78,7 +78,7 @@ function shellPicture(scene: Phaser.Scene, w: number, h: number): string {
  * Makes the bar, hidden, `w` wide. Call the returned function when the battle may have changed: the bar appears with
  * the first crab, slides as the fight goes, and goes with the last one. It returns whether the bar is up.
  */
-export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: number, depth: number): () => boolean {
+export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: number, depth: number): (y?: number) => boolean {
   const { x, y, h } = CRAB_BAR;
   const layer = scene.add.container(x, y).setDepth(depth).setVisible(false);
   const back = scene.add.graphics();
@@ -122,7 +122,8 @@ export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: numb
   };
 
   const proxy = { share: shown };
-  return () => {
+  return (at = y) => {
+    layer.setY(at);
     const s = state();
     const up = liveCrabs(s).length > 0;
     const was = layer.visible;

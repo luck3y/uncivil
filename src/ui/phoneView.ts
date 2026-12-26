@@ -333,7 +333,7 @@ export class PhoneView {
   private whole() {
     const { width, height } = this.host.size;
     const map = { w: width * TILE + PIN + 8, h: height * TILE + 16 + HEAD };
-    return wholeMap(map, { w: this.W, h: H - BAR }, { w: BUTTONS + this.right, h: KEY + GAP + 14 }, WHOLE_CSS / (TILE * this.scale));
+    return wholeMap(map, { w: this.W, h: H - this.top }, { w: BUTTONS + this.right, h: KEY + GAP + 14 }, WHOLE_CSS / (TILE * this.scale));
   }
   /** Whether there is a strip under the whole map, as on a tablet, for the orders and a question. */
   get hasStrip() {
@@ -542,6 +542,9 @@ export class PhoneView {
     // the banner, as wide as the screen
     const banner = host.banner();
     this.strip.setVisible(!!banner);
+    // a map that was seen whole stays so when the banner comes or goes, and takes room from it
+    const wasWhole = this.zoom <= this.leastZoom() * 1.001;
+    const topWas = this.top;
     this.top = BAR;
     if (banner) {
       const z = W / banner.w;
@@ -549,6 +552,7 @@ export class PhoneView {
       this.strip.setViewport(0, BAR, W, this.top - BAR).setZoom(z);
       this.strip.centerOn(banner.x + banner.w / 2, banner.y + banner.h / 2);
     }
+    if (wasWhole && this.top !== topWas) this.zoom = this.leastZoom();
 
     // the map
     if (this.seek) {
