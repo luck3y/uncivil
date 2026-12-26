@@ -338,7 +338,7 @@ export class AchievementsScene extends Phaser.Scene {
       text(y + 200, `Battle medals won leading the ${SIDE_COLORS[c.side].name} side: ${won} of ${battles.length}, ${averageStars(state!.average)} stars on average.`, 18, INK);
       text(y + 262, 'The medal has the average of the stars, always rounded down: for three, win every battle with three. A battle you have not won counts as none. Win one again with more stars and this medal gets better too.', 16, FAINT);
     } else if (lesson) {
-      text(y + 112, medal ? 'You finished the tutorial at the camp of instruction.' : 'Finish the tutorial to win this medal.', 18, INK);
+      text(y + 112, medal ? 'You finished the tutorial at the camp of instruction.' : 'Finish the tutorial to win this medal.', 20, INK);
     } else {
       SIDES.filter((side) => winnable(c, side)).forEach((side, k) => {
         const ty = y + 108 + k * 100;
@@ -346,10 +346,10 @@ export class AchievementsScene extends Phaser.Scene {
         const goals = goalsFor(c.id, side)!;
         layer.add(plaque(this, tx, ty + 14, SIDE_COLORS[side].name, side === 'union' ? 'blue' : 'red', { size: 16 }).setAlpha(win ? 1 : 0.4));
         layer.add(makeStars(this, win?.stars ?? 0, tx + 220, ty + 14, 2));
-        text(ty + 36, win ? (win.left === undefined ? 'Won.' : `Best win: ${win.left}% of your army left.`) : `Not won leading the ${SIDE_COLORS[side].name} side yet.`, 17, win ? INK : FAINT);
-        text(ty + 60, `Two stars for keeping ${goals[0]}%, three for ${goals[1]}%.`, 16, FAINT);
+        text(ty + 36, win ? (win.left === undefined ? 'Won.' : `Best win: ${win.left}% of your army left.`) : `Not won leading the ${SIDE_COLORS[side].name} side yet.`, 20, win ? INK : FAINT);
+        text(ty + 64, `Two stars for keeping ${goals[0]}%, three for ${goals[1]}%.`, 18, FAINT);
       });
-      text(y + 312, `One star for any win. In annihilation battles, ${ANNIHILATION_GOALS[0]}% and ${ANNIHILATION_GOALS[1]}% are enough.`, 14, FAINT);
+      text(y + 312, `One star for any win. In annihilation battles, ${ANNIHILATION_GOALS[0]}% and ${ANNIHILATION_GOALS[1]}% are enough.`, 17, FAINT);
     }
 
     const by = y + h - 72;
