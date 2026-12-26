@@ -52,7 +52,7 @@ export class NewspapersScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Read all about it!', { pitch: 150, size: 0.9, speed: 1.1, rough: 0.2, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     this.finder = new Finder(this, {
-      at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 78 - 2 * 12, h: 58 } : { x: 32, y: 18, w: 320, h: 44 }),
+      at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 78 - 2 * 12, h: 58 } : { x: 32, y: 18, w: 250, h: 44 }),
       hidden: () => this.reading || (!!phone && options()),
       heading: () => heading,
       changed: () => this.refind(),
@@ -65,7 +65,7 @@ export class NewspapersScene extends Phaser.Scene {
         { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
       ]);
     } else {
-      this.finder.button(366, 18, 44, 44);
+      this.finder.button(296, 18, 44, 44);
       makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', back);
     }
     // Escape puts an open paper away first

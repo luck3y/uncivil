@@ -126,6 +126,7 @@ export interface Deed {
   label: string;
   fn: () => void;
   help: string;
+  picture?: Picture;
 }
 
 /** A piece of the side panel, enlarged, that slides in from the bottom of the screen. */
@@ -383,7 +384,7 @@ export class PhoneView {
         makeButton(scene, x, y + i * row, w, row - 12, label, () => {
           this.closeMenu();
           act();
-        }, { fontSize: 25, picture: pic, look: i === items.length - 1 ? 'gold' : undefined }),
+        }, { fontSize: 25, picture: pic, left: true, look: i === items.length - 1 ? 'gold' : undefined }),
       ),
     );
   }
@@ -962,14 +963,14 @@ export class PhoneView {
         this.dockBox = { x, y, w: this.W - x, h: H - y, deeds: dark };
         this.dock.addAt(scene.add.rectangle(x, y, this.W - x, H - this.foot - y, 0x101c44, dark ? 0.72 : 0.001).setOrigin(0).setInteractive(), 0);
       };
-      const key = (x: number, y: number, w: number, label: string, go: () => void, look?: 'gold' | 'blue' | 'red', help?: string) => {
-        const b = makeButton(scene, x, y, w, KEY, label, go, { fontSize: 25, look, onHold: help ? () => this.explain(label, help) : undefined });
+      const key = (x: number, y: number, w: number, label: string, go: () => void, look?: 'gold' | 'blue' | 'red', help?: string, pic?: Picture) => {
+        const b = makeButton(scene, x, y, w, KEY, label, go, { fontSize: 25, look, picture: pic, left: !!pic, onHold: help ? () => this.explain(label, help) : undefined });
         this.dock.add(b);
         return b;
       };
       if (deeds) {
         // two to a row, with Cancel at the bottom left, away from the rest. An odd one out is the first, right across
-        const w = 218;
+        const w = 232;
         const cancel = deeds.find((d) => d.label === 'Cancel');
         const rest = deeds.filter((d) => d !== cancel);
         if (cancel) rest.splice(-1, 0, cancel);
@@ -980,7 +981,7 @@ export class PhoneView {
         rest.forEach((d, i) => {
           const at = i + (odd && i ? 1 : 0);
           const first = i === 0 && (d.label === 'Attack' || d.label === 'Capture');
-          key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help);
+          key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help, d.picture);
         });
         const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#fffdf0' }).setOrigin(1, 1);
         this.dock.add(hint);

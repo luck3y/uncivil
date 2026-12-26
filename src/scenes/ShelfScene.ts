@@ -146,8 +146,8 @@ class ShelfScene extends Phaser.Scene {
           { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
         ]);
       } else {
-        this.finderAt = { x: 32, y: 18, w: 320, h: 44 };
-        this.finder.button(366, 18, 44, 44);
+        this.finderAt = { x: 32, y: 18, w: 210, h: 44 };
+        this.finder.button(256, 18, 44, 44);
         makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', back);
       }
     }

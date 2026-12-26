@@ -565,7 +565,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   /** A button across the panel for a submenu of `count` rows, which `fill` puts in: `row` is the height of each. */
   const submenu = (cy: number, name: string, count: number, fill: (rows: ReturnType<typeof optionRows>, row: (i: number) => number, sub: Phaser.GameObjects.Container, subX: number) => void) =>
     layer.add(
-      makeButton(scene, x + 28, cy - 14, w - 56, 28, name, () =>
+      makeButton(scene, x + 28, cy - 14, w - 56, 25, name, () =>
         toggleSide(name, () => {
           const { layer: sub, x: subX } = sidePanel(scene, x - 10, y, w, 88 + (count - 1) * 32, name);
           const subHelp = makeHelp(scene, sub);

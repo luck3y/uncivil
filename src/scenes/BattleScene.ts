@@ -156,7 +156,7 @@ import { everyone, personNamed, type Person } from '../scenario/people';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
-import { dialogPanel, makeButton, markButton, makeScrollbar, panel, picture, pointIn, type Button, type Picture, type Scrollbar, plaque, stretched } from '../ui/widgets';
+import { dialogPanel, EDGE, makeButton, markButton, makeScrollbar, panel, picture, pointIn, type Button, type Picture, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { muster, toll, type Muster } from '../engine/toll';
 import { strikes, threats } from '../engine/approach';
@@ -221,6 +221,7 @@ const DEED_PICTURE: Record<string, Picture> = {
   [WORK_LABEL.bridge]: 'bridge', [WORK_LABEL.burn]: 'torch', [WORK_LABEL.dig]: 'spade', [WORK_LABEL.mine]: 'torch', [WORK_LABEL.tend]: 'bandage', [WORK_LABEL.douse]: 'bandage',
   [WORK_LABEL.dismount]: 'boots', [WORK_LABEL.mount]: 'horse', [WORK_LABEL.spike]: 'stakes', [WORK_LABEL.clear]: 'spade',
 };
+const deedPicture = (label: string): Picture | undefined => DEED_PICTURE[label] ?? (label.startsWith('Crab') ? 'sabers' : undefined);
 /** Somebody on the People screen whose name is in the side panel: in which of its entries, and where in that. */
 interface NameLink {
   person: Person;
@@ -591,6 +592,7 @@ export class BattleScene extends Phaser.Scene {
     this.lastSeen = new Map();
     this.lineTimer = null;
     this.leaving = null;
+    this.time.paused = false; // Phaser leaves it as the last battle did
     this.song = null;
     this.testing = false;
     this.remarked = false;
@@ -1343,6 +1345,8 @@ export class BattleScene extends Phaser.Scene {
     const w = PANEL_W;
     const h = 210;
     const layer = this.add.container(0, 0).setDepth(70);
+    // a phone shows this part of the screen as a card: nothing of the panel behind it at its corners
+    if (this.phone.active) layer.add(this.add.rectangle(x, y - 16, w, h + 24, EDGE).setOrigin(0));
     // keeps clicks from reaching the buttons underneath
     layer.add(this.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive());
     layer.add(dialogPanel(this, x, y, w, h));
@@ -2192,7 +2196,7 @@ export class BattleScene extends Phaser.Scene {
       canGoBack: () => this.canGoBack,
       canUndo: () => this.canUndo(),
       canStep: () => this.canStep(),
-      actions: () => (this.mode === 'menu' ? this.deeds : null),
+      actions: () => (this.mode === 'menu' ? this.deeds.map((d) => ({ ...d, picture: deedPicture(d.label) })) : null),
       confirm: () => {
         const at = this.mode === 'targeting' && !this.dialogResolve ? this.aim : null;
         return at && { label: this.working ? WORK_LABEL[this.working.kind] : 'Attack', go: () => this.onTile(at, true) };
@@ -2616,7 +2620,7 @@ export class BattleScene extends Phaser.Scene {
     const { x: mx, y: my, flipped } = spots[bestCorner(spots, needed, TILE * 0.3)];
     this.menu = this.add.container(0, 0).setDepth(50);
     items.forEach((it, i) => {
-      this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn, { picture: DEED_PICTURE[it.label] ?? (it.label.startsWith('Crab') ? 'sabers' : undefined), look: i === 0 && it.label === 'Attack' ? 'gold' : undefined }));
+      this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn, { picture: deedPicture(it.label), look: i === 0 && it.label === 'Attack' ? 'gold' : undefined }));
       // the key that gives it
       if (!touching() && i < 9) this.menu!.add(this.add.text(mx + w - 18, my + i * (h + 4) + h / 2, String(i + 1), { ...lettering(14, 'bold'), color: i === 0 && it.label === 'Attack' ? INK : '#55607f' }).setOrigin(1, 0.5));
     });
