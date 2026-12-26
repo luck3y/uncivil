@@ -1,0 +1,47 @@
+// The map of a battle brought closer with the mouse wheel.
+import { describe, expect, it } from 'vitest';
+import { CLOSEST, keepIn, middleOf, showing, turned, underneath, zoomedAt } from '../src/ui/mapView';
+import { MAP_X, MAP_Y, TILE } from '../src/ui/theme';
+
+const size = { width: 22, height: 15 };
+const tile = (x: number, y: number) => ({ x: MAP_X + (x + 0.5) * TILE, y: MAP_Y + (y + 0.5) * TILE });
+/** Whether the whole of a tile is in view. */
+const seen = (t: { x: number; y: number }, at: { x: number; y: number }, z: number) =>
+  Math.abs(tile(t.x, t.y).x - at.x) + TILE / 2 <= (size.width * TILE) / 2 / z + 0.01 && Math.abs(tile(t.x, t.y).y - at.y) + TILE / 2 <= (size.height * TILE) / 2 / z + 0.01;
+
+describe('zooming with the wheel', () => {
+  it('goes in and out a little at a time, and stops at both ends', () => {
+    let z = 1;
+    expect(turned(z, 100)).toBe(1);
+    z = turned(z, -100);
+    expect(z).toBeGreaterThan(1.1);
+    expect(z).toBeLessThan(1.25);
+    for (let i = 0; i < 20; i++) z = turned(z, -100);
+    expect(z).toBe(CLOSEST);
+    for (let i = 0; i < 20; i++) z = turned(z, 100);
+    expect(z).toBe(1); // exactly, so that the map is as it always was
+  });
+
+  it('keeps what is under the mouse there', () => {
+    const p = { x: 400, y: 300 };
+    const was = underneath(p, middleOf(size), 1, size);
+    const to = zoomedAt(p, middleOf(size), 1, 1.6, size);
+    const now = underneath(p, to, 1.6, size);
+    expect(now.x).toBeCloseTo(was.x);
+    expect(now.y).toBeCloseTo(was.y);
+  });
+
+  it('is the whole map at the usual size, and never leaves the map when it is closer', () => {
+    expect(keepIn({ x: 0, y: 0 }, 1, size)).toEqual(middleOf(size));
+    for (const [far, corner] of [[-9999, { x: 0, y: 0 }], [9999, { x: 21, y: 14 }]] as const) expect(seen(corner, keepIn({ x: far, y: far }, 2, size), 2)).toBe(true);
+  });
+
+  it('brings tiles into view, and stays where it is if they are', () => {
+    const at = keepIn(tile(5, 4), 2, size);
+    expect(showing([{ x: 5, y: 4 }], at, 2, size)).toEqual(at);
+    const to = showing([{ x: 18, y: 12 }, { x: 16, y: 11 }], at, 2, size);
+    expect(seen({ x: 18, y: 12 }, to, 2) && seen({ x: 16, y: 11 }, to, 2)).toBe(true);
+    // no room for both: the first
+    expect(seen({ x: 21, y: 14 }, showing([{ x: 21, y: 14 }, { x: 0, y: 0 }], at, 2, size), 2)).toBe(true);
+  });
+});

@@ -118,6 +118,7 @@ here changes, change it here in the same commit.
 - **What happened while the player could only watch is marked on the map** when the turn begins: health lost and units gone, until the first order.
 - Skulls on a tile mean that whoever stands there takes more damage, stars that they take less.
 - A unit that is capturing keeps at it next turn unless it gets new orders. An order for several tiles, such as digging, can be dragged with the mouse.
+- **The mouse wheel zooms the map**, never the panel, the bars or the boxes. At the usual size the whole map is seen and nothing moves. Closer, a click counts when the button is let go, since it may be a drag. What the game shows the player (a move, the next unit, an objective) is brought into view, with as little movement as it takes.
 - Any unit can be looked at while the computer plays.
 - The marks of the units (letter, strength, flag, stars) are drawn above all the figures, so that a tall one never hides those of the unit behind it.
 - An enemy that can be struck has a red frame over all the figures, and stands in front of its neighbors while it does. The yellow frame of the unit pointed at is over the figures too.
