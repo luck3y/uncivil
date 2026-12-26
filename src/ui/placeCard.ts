@@ -14,7 +14,7 @@ import { canShowUnits, showUnits } from './showUnits';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { makeButton, panel } from './widgets';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void; /** A click on the name of a formation. */ open: (who: Page) => void; /** To the next place or the one before, where there is a list of them. */ turn?: (by: number) => void }): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(50).setName(p.id);

@@ -20,7 +20,7 @@ import { INK, lettering, SIDE_COLORS } from './theme';
 import { makeScrollbar } from './widgets';
 import { cut, plainName, titleName, wrapName } from './wrapName';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 const HEAD = '#8f2a1c';
 
 const ruler = document.createElement('canvas').getContext('2d')!;
@@ -154,7 +154,7 @@ export function formationDetails(scene: Phaser.Scene, c: Phaser.GameObjects.Cont
     linkWords(scene, c, name, 0, name.text.length, `link to ${who.character.id}`, () => open(who));
   }
   top += Math.max(STANDARD.h, under - top + (who ? 52 : 0)) + 10;
-  c.add(scene.add.rectangle(left, top - 4, w - 40, 1, 0x8b7d5a).setOrigin(0));
+  c.add(scene.add.rectangle(left, top - 4, w - 40, 1, 0x8a97bd).setOrigin(0));
 
   // the rest in lines of one height, so that it can scroll
   const size = big ? 20 : 15;

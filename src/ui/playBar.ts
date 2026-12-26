@@ -38,7 +38,7 @@ export class PlayBar extends GameObjects.Container {
   constructor(scene: Scene, x: number, bottom: number, private long: number, private played: Played, private full = false) {
     super(scene, x, bottom);
     this.g = scene.add.graphics();
-    this.words = scene.add.text(long - 12, -TALL / 2, '', { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(1, 0.5);
+    this.words = scene.add.text(long - 12, -TALL / 2, '', { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(1, 0.5);
     this.zone = scene.add.zone(0, -TALL, long, TALL).setOrigin(0).setInteractive({ useHandCursor: true });
     this.add([this.g, this.words, this.zone]);
     this.zone.on('pointerdown', (p: Input.Pointer, _x: number, _y: number, ev: Types.Input.EventData) => {
@@ -100,23 +100,23 @@ export class PlayBar extends GameObjects.Container {
     // a hand only where a press does something
     if (this.zone.input) this.zone.input.cursor = this.open ? 'pointer' : 'default';
     if (!this.open) {
-      g.fillStyle(0x2b2419, 1).fillRect(0, -SLIM, this.long, SLIM);
-      g.fillStyle(0x6b5d42, 1).fillRect(0, -SLIM + 2, this.long, SLIM - 4);
+      g.fillStyle(0x101c44, 1).fillRect(0, -SLIM, this.long, SLIM);
+      g.fillStyle(0x55607f, 1).fillRect(0, -SLIM + 2, this.long, SLIM - 4);
       g.fillStyle(0xffd84a, 1).fillRect(0, -SLIM + 2, this.long * part(step), SLIM - 4);
       return;
     }
     const mid = -TALL / 2;
-    g.fillStyle(0x2b2419, 0.95).fillRect(0, -TALL, this.long, TALL).lineStyle(1.5, 0x8b7d5a, 1).lineBetween(0, -TALL, this.long, -TALL);
+    g.fillStyle(0x101c44, 0.95).fillRect(0, -TALL, this.long, TALL).lineStyle(1.5, 0x8a97bd, 1).lineBetween(0, -TALL, this.long, -TALL);
     // a turn back, a turn on: an arrow against a line
     for (const by of [-1, 1]) {
       const x = by < 0 ? BUTTON / 2 : BUTTON * 1.5;
-      g.fillStyle(0xefe3c2, 1).fillTriangle(x + by * 6, mid, x - by * 7, mid - 9, x - by * 7, mid + 9);
+      g.fillStyle(0xfffdf0, 1).fillTriangle(x + by * 6, mid, x - by * 7, mid - 9, x - by * 7, mid + 9);
       g.fillRect(x + by * 8 - 1.5, mid - 9, 3, 18);
     }
     const x = (n: number) => this.from + this.track * part(n);
-    g.fillStyle(0x6b5d42, 1).fillRect(this.from, mid - 4, this.track, 8);
+    g.fillStyle(0x55607f, 1).fillRect(this.from, mid - 4, this.track, 8);
     g.fillStyle(0xffd84a, 1).fillRect(this.from, mid - 4, this.track * part(step), 8);
-    for (const t of turns.slice(1)) g.fillStyle(t <= step ? 0x5a3e1c : 0xcdbf98, 1).fillRect(x(t) - 1, mid - 8, 2, 16);
-    g.fillStyle(0x1a100a, 1).fillCircle(x(step), mid, 10).fillStyle(0xfff3cf, 1).fillCircle(x(step), mid, 8);
+    for (const t of turns.slice(1)) g.fillStyle(t <= step ? 0x5a3e1c : 0xb4c3ea, 1).fillRect(x(t) - 1, mid - 8, 2, 16);
+    g.fillStyle(0x101c44, 1).fillCircle(x(step), mid, 10).fillStyle(0xffd21f, 1).fillCircle(x(step), mid, 8);
   }
 }

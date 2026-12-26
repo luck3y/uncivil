@@ -609,13 +609,13 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   const box = scene.add.container(0, 0).setAlpha(0);
   const tail = scene.add.graphics();
   const tx = fx - 10;
-  tail.fillStyle(0x2b2419, 1).fillTriangle(tx - 18, by + h - 4, tx + 18, by + h - 4, tx + 4, by + h + 26);
-  tail.fillStyle(0xf3e6c4, 1).fillTriangle(tx - 11, by + h - 6, tx + 11, by + h - 6, tx + 3, by + h + 17);
+  tail.fillStyle(0x101c44, 1).fillTriangle(tx - 18, by + h - 4, tx + 18, by + h - 4, tx + 4, by + h + 26);
+  tail.fillStyle(0xfffdf0, 1).fillTriangle(tx - 11, by + h - 6, tx + 11, by + h - 6, tx + 3, by + h + 17);
   box.add(tail);
   box.add(dialogPanel(scene, bx, by, w, h));
   box.add(plaque(scene, bx + 24, by, ballad ? 'The Ballad of the Crab' : 'The Giant Enemy Crab', 'red', { size: 16 }));
   box.add(words.setPosition(bx + 28, by + 30).setText(pages[0])); // the box was measured for a whole verse, the opening is shorter
-  const verse = scene.add.text(bx + w - 26, by + h - 20, '', { ...lettering(14), color: '#6b5d45' }).setOrigin(1, 1);
+  const verse = scene.add.text(bx + w - 26, by + h - 20, '', { ...lettering(14), color: '#55607f' }).setOrigin(1, 1);
   box.add(verse);
   // a click anywhere puts it away
   const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, far ? 0.15 : 0.35).setOrigin(0).setInteractive();

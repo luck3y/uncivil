@@ -55,12 +55,12 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
     box.add(t);
     return t;
   };
-  rows.forEach((_, i) => i % 2 || g.fillStyle(0xe0d1a8, 0.6).fillRect(x, y + head + i * rowH, w, rowH));
-  g.lineStyle(1, 0x8b7d5a, 0.8);
+  rows.forEach((_, i) => i % 2 || g.fillStyle(0xd9e2f7, 0.6).fillRect(x, y + head + i * rowH, w, rowH));
+  g.lineStyle(1, 0x8a97bd, 0.8);
   YEARS.forEach((year, i) => {
     const at = left + i * 12 * month;
     g.lineBetween(at, y, at, y + h - foot);
-    text(at + 5 * k, y + 2, `${year}`, 16, '#6b5d42', 'bold');
+    text(at + 5 * k, y + 2, `${year}`, 16, '#55607f', 'bold');
   });
   rows.forEach((army, i) => {
     const cy = y + head + (i + 0.5) * rowH;
@@ -74,7 +74,7 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
       const bh = Math.min(rowH - 8, 30 * k);
       const locked = comingSoon(plan.id) || !!lockedBy(plan.id);
       const c = plan.id === WAR ? warSoFar(side) : campaignOf(plan.id);
-      const bar = scene.add.rectangle(x0, cy - bh / 2, bw, bh, plan.id === picked ? 0xffd84a : locked ? 0xbdb39a : plan.aside ? 0xd9c593 : 0x9fb3d1).setOrigin(0).setStrokeStyle(plan.id === picked ? 3 : 2, INK_NUM, locked ? 0.4 : 1).setInteractive({ useHandCursor: true });
+      const bar = scene.add.rectangle(x0, cy - bh / 2, bw, bh, plan.id === picked ? 0xffd84a : locked ? 0xc3c8d6 : plan.aside ? 0xc9d7f5 : 0x9fb3d1).setOrigin(0).setStrokeStyle(plan.id === picked ? 3 : 2, INK_NUM, locked ? 0.4 : 1).setInteractive({ useHandCursor: true });
       onTap(bar, () => {
         sfx.play((s, t2) => s.beep(t2));
         pick(plan.id);
@@ -86,16 +86,16 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
         const marks = battlesOf(c).filter((b) => c.results[b.id] || b === next).map((b) => ({ at: when(b), says: `${b.title}, ${b.date}: ${b === next ? 'next' : c.results[b.id].winner === side ? 'won' : 'lost'}` }));
         bar.on('pointermove', (p: Phaser.Input.Pointer) => name(marks, p.worldX, cy - bh / 2)).on('pointerout', () => tip.setVisible(false));
         for (const b of battlesOf(c)) if (c.results[b.id]) box.add(scene.add.rectangle(when(b), cy + bh / 2, 3 * k, 8 * k, INK_NUM).setOrigin(0.5, 1).setName(`mark ${b.id}`));
-        if (next) box.add(scene.add.triangle(when(next), cy - bh / 2 - 1, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xf0b92c).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
+        if (next) box.add(scene.add.triangle(when(next), cy - bh / 2 - 1, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xffc21a).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
       }
-      const label = text(x0 + bw / 2, cy - (c ? 2 * k : 0), [plan.numeral, mark(plan, side)].filter(Boolean).join(' '), 14, locked ? '#5d5341' : INK, 'bold').setOrigin(0.5);
+      const label = text(x0 + bw / 2, cy - (c ? 2 * k : 0), [plan.numeral, mark(plan, side)].filter(Boolean).join(' '), 14, locked ? '#55607f' : INK, 'bold').setOrigin(0.5);
       label.setScale(Math.min(1, (bw - 4) / Math.max(1, label.width)));
     }
   });
-  g.lineStyle(2, 0x2b2419, 1).strokeRect(x, y, w, h - foot);
+  g.lineStyle(2, 0x101c44, 1).strokeRect(x, y, w, h - foot);
   // the key
   const ky = y + h - foot / 2 + 3;
-  box.add(scene.add.triangle(x + 12 * k, ky + 5 * k, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xf0b92c).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
+  box.add(scene.add.triangle(x + 12 * k, ky + 5 * k, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xffc21a).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
   let kx = text(x + 26 * k, ky, 'You are here', 13).setOrigin(0, 0.5).getBounds().right + 24 * k;
   box.add(scene.add.rectangle(kx, ky, 3 * k, 10 * k, INK_NUM));
   kx = text(kx + 10 * k, ky, 'A battle fought', 13).setOrigin(0, 0.5).getBounds().right + 24 * k;

@@ -22,7 +22,7 @@ import { sideBadge } from '../ui/warMap';
 import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui/widgets';
 import { plainName, tell, tellName, wrapName } from '../ui/wrapName';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 const HEAD = '#8f2a1c';
 const SIDES: [Side | null, string][] = [[null, 'All'], ['union', 'Union'], ['confederate', 'Confederate']];
 
@@ -199,7 +199,7 @@ export class FormationsScene extends Phaser.Scene {
     c.add([shade, panel(this, x, y, w, LEVELS.length * rowH + 20)]);
     LEVELS.forEach((level, i) => {
       const on = level === this.level;
-      const back = this.add.rectangle(x + 10, y + 10 + i * rowH, w - 20, rowH - 2, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
+      const back = this.add.rectangle(x + 10, y + 10 + i * rowH, w - 20, rowH - 2, 0xffc21a, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
       back.on('pointerover', () => on || back.setAlpha(0.3)).on('pointerout', () => on || back.setAlpha(0.001));
       onTap(back, () => {
         sfx.play((s, t) => s.beep(t));
@@ -416,7 +416,7 @@ export class FormationsScene extends Phaser.Scene {
         const ry = y + 40 + i * rowH;
         const on = this.path[n] === f;
         const rw = w - 24 - width;
-        const back = this.add.rectangle(x + 12, ry, rw, rowH - 3, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true }).setName(`row ${f.full}`);
+        const back = this.add.rectangle(x + 12, ry, rw, rowH - 3, 0xffc21a, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true }).setName(`row ${f.full}`);
         back.on('pointerover', () => on || back.setAlpha(0.25)).on('pointerout', () => on || back.setAlpha(0.001));
         onTap(back, () => this.choose(n, f));
         rows.add(back);

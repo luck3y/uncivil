@@ -19,7 +19,7 @@ import { linkFormations, linkWords } from './links';
 import { canShowUnits, showUnits } from './showUnits';
 import { makeButton, panel } from './widgets';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 /** The middle of the card, from the top of the screen. */
 export const CARD_MIDDLE = 360;
 /** The crab's story of its life that was told last. */
@@ -57,7 +57,7 @@ export function crabPerson(): Person {
 /** Marks a portrait that has not been generated yet. */
 export function drawnTag(scene: Phaser.Scene, x: number, y: number) {
   const text = scene.add.text(0, 0, 'Drawn', { ...lettering(12, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
-  return scene.add.container(x, y, [scene.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
+  return scene.add.container(x, y, [scene.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x101c44), text]);
 }
 
 /** Something they said, or a story about them, in the space between their picture and the buttons. */
@@ -72,7 +72,7 @@ function addStory(scene: Phaser.Scene, story: Story, x: number, y: number, w: nu
     if (note.y + note.height <= bottom) break;
   }
   if (!story.quote) note.setColor(INK);
-  return [scene.add.rectangle(x, y, w, 2, 0x8b7d5a).setOrigin(0), ...texts];
+  return [scene.add.rectangle(x, y, w, 2, 0x8a97bd).setOrigin(0), ...texts];
 }
 
 export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Phaser.GameObjects.Container {

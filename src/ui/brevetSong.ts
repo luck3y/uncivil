@@ -17,7 +17,7 @@ const Y = 80;
 /** The song turns the page after this many lines. */
 const TURN = 11;
 const ROW = 36;
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => void, after = () => music.play('title')): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(60);

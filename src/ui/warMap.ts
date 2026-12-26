@@ -55,7 +55,7 @@ export const MARKER_FRAME = 48;
 const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union: 2, confederate: 3 };
 
 const SEA = 0x5b8b9d;
-const EDGE = 0x3a2a1c;
+const EDGE = 0x101c44;
 
 /** Who won, by more than a color: a square with a U, or a circle with a C. */
 export function sideBadge(scene: Phaser.Scene, x: number, y: number, side: Side, size = 15): Phaser.GameObjects.Container {
@@ -83,7 +83,7 @@ export interface MapMarker {
   onClick?: () => void;
 }
 
-const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, closed: 0xa8a297, union: 0x2f4e8c, confederate: 0x9a2f22 };
+const FILL: Record<MarkerState, number> = { next: 0xffc21a, open: 0xffc21a, closed: 0xa5abbd, union: 0x2f4e8c, confederate: 0x9a2f22 };
 
 /** Where the map is looking, kept between visits to the campaign screen. Centre in whole-map units. */
 const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
@@ -94,7 +94,7 @@ let viewOf = '';
 const MAX_ZOOM = 6;
 const ROUTE = 0x5a2f1c;
 /** The ring round the battle fought last. */
-export const LAST = 0x26211a;
+export const LAST = 0x101c44;
 const MARKER = 17; // a marker's size, the same at every zoom
 /** This many battles or more, each this near the next on the screen, share one marker until the map is zoomed in. */
 const CROWD = 4;
@@ -267,7 +267,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     const capitals = CAPITALS.map((c) => ({ ...c, p: onScreen(base(c.at)) })).filter((c) => inside(c.p, 10) && !covered(c.p, 10));
     const kept: { p: Phaser.Math.Vector2; r: number }[] = [];
     const names = capitals.map((c) => {
-      const t = scene.add.text(0, c.p.y, c.name, { ...lettering(13, 'bold'), color: c.side === 'union' ? '#1f3f7d' : '#8e2323' }).setStroke('#f6eed6', 4);
+      const t = scene.add.text(0, c.p.y, c.name, { ...lettering(13, 'bold'), color: c.side === 'union' ? '#1f3f7d' : '#8e2323' }).setStroke('#fffdf0', 4);
       const right = c.p.x + 11 + t.width < left + MAP_W - 4;
       t.setOrigin(right ? 0 : 1, 0.5).setX(c.p.x + (right ? 11 : -11)).setDepth(1);
       kept.push({ p: c.p, r: 10 });
@@ -340,7 +340,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       const { name, dx, dy } = beyond[k];
       if (i < 0 || !name) continue;
       const p = spots[i];
-      const t = scene.add.text(p.x, p.y, `${dx < 0 ? '◄ ' : ''}${dy > 0 ? '▼ ' : dy < 0 ? '▲ ' : ''}${name}${dx > 0 ? ' ►' : ''}`, { ...lettering(14, 'bold'), color: INK }).setStroke('#f6eed6', 4);
+      const t = scene.add.text(p.x, p.y, `${dx < 0 ? '◄ ' : ''}${dy > 0 ? '▼ ' : dy < 0 ? '▲ ' : ''}${name}${dx > 0 ? ' ►' : ''}`, { ...lettering(14, 'bold'), color: INK }).setStroke('#fffdf0', 4);
       const onLeft = dx > 0 || (!dx && p.x + R + 12 + t.width > left + MAP_W);
       t.setOrigin(onLeft ? 1 : 0, 0.5).setX(p.x + (onLeft ? -1 : 1) * (R + 6));
       write(t);
@@ -349,9 +349,9 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       if (wide && degrees() / z > wide) continue;
       const p = onScreen(base([lat, lon]));
       if (!inside(p, 4)) continue;
-      const t = scene.add.text(p.x + 6, p.y, name, { ...lettering(12, 'bold'), color: '#33291d' }).setOrigin(0, 0.5).setStroke('#e9dfbd', 3);
+      const t = scene.add.text(p.x + 6, p.y, name, { ...lettering(12, 'bold'), color: '#101c44' }).setOrigin(0, 0.5).setStroke('#e9dfbd', 3);
       if (!write(t)) continue;
-      layer.push(scene.add.rectangle(p.x, p.y, 6, 6, 0xf6eed6).setStrokeStyle(2, 0x33291d));
+      layer.push(scene.add.rectangle(p.x, p.y, 6, 6, 0xfffdf0).setStrokeStyle(2, 0x101c44));
     }
     for (const [name, lat, lon, from, to, water] of LANDS) {
       if (degrees() < from || degrees() >= to) continue;
@@ -373,7 +373,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         if (!part) continue;
         const [a, b] = part;
         // solid, with a light edge: the picture's borders are dashed
-        lines.lineStyle(5, 0xf6eed6, 0.7).lineBetween(a.x, a.y, b.x, b.y).lineStyle(2, ROUTE, 1).lineBetween(a.x, a.y, b.x, b.y);
+        lines.lineStyle(5, 0xfffdf0, 0.7).lineBetween(a.x, a.y, b.x, b.y).lineStyle(2, ROUTE, 1).lineBetween(a.x, a.y, b.x, b.y);
         if (a.distance(b) < 2 * R + 24) continue; // no room between the markers
         const mid = a.clone().lerp(b, 0.5);
         const angle = Math.atan2(b.y - a.y, b.x - a.x);
@@ -388,7 +388,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         tipText.setText(inWords(label));
         const tw = tipText.width + 16;
         const th = tipText.height + 10;
-        tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
+        tipBack.clear().fillStyle(0xfffdf0, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x101c44, 1).strokeRect(0, 0, tw, th);
         tipText.setPosition(8, 5);
         const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + MAP_W - tw);
         const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
@@ -404,7 +404,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     capitals.forEach((c, i) => {
       const g = scene.add.graphics();
       const { x: cx, y: cy } = c.p;
-      g.fillStyle(FILL[c.side], 1).lineStyle(2, 0x26211a, 1);
+      g.fillStyle(FILL[c.side], 1).lineStyle(2, 0x101c44, 1);
       if (c.side === 'union') g.fillRect(cx - 8, cy - 8, 16, 16).strokeRect(cx - 8, cy - 8, 16, 16);
       else g.fillCircle(cx, cy, 9).strokeCircle(cx, cy, 9);
       g.fillStyle(0xfff8e0, 1).fillPoints(star(cx, cy, 6.5, 2.8), true);
@@ -417,14 +417,14 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         const p = spots[k];
         const count = (s: MarkerState) => set.filter((i) => markers[i].state === s).length;
         const disc = scene.add.graphics();
-        disc.fillStyle(0x26211a, 1).fillCircle(p.x, p.y, R + 5);
+        disc.fillStyle(0x101c44, 1).fillCircle(p.x, p.y, R + 5);
         let from = -Math.PI / 2;
         for (const s of ['union', 'confederate', 'closed'] as const) {
           const to = from + (count(s) / set.length) * 2 * Math.PI;
           if (to > from) disc.fillStyle(FILL[s], 1).slice(p.x, p.y, R + 3, from, to).fillPath();
           from = to;
         }
-        disc.fillStyle(0x26211a, 1).fillCircle(p.x, p.y, R - 3).fillStyle(0xf6eed6, 1).fillCircle(p.x, p.y, R - 5);
+        disc.fillStyle(0x101c44, 1).fillCircle(p.x, p.y, R - 3).fillStyle(0xfffdf0, 1).fillCircle(p.x, p.y, R - 5);
         const n = scene.add.text(p.x, p.y, `${set.length}`, { ...lettering(16, 'bold'), color: INK }).setOrigin(0.5);
         layer.push(disc, n);
         const parts = [
@@ -447,12 +447,12 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       }
       const r = m.state === 'next' ? R + 2 : R;
       if (m.state === 'next') {
-        const ring = scene.add.circle(p.x, p.y, r + 3).setStrokeStyle(3, 0xf0b92c, 1);
+        const ring = scene.add.circle(p.x, p.y, r + 3).setStrokeStyle(3, 0xffc21a, 1);
         scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 2200, repeat: -1 });
         layer.push(ring);
       }
       // gold swords are lost on brown mountains without something dark behind them
-      if (m.state === 'next' || m.state === 'open') layer.push(scene.add.circle(p.x, p.y, r + 3, 0x26211a, 0.85).setStrokeStyle(2, 0xf0b92c, 1));
+      if (m.state === 'next' || m.state === 'open') layer.push(scene.add.circle(p.x, p.y, r + 3, 0x101c44, 0.85).setStrokeStyle(2, 0xffc21a, 1));
       if (m.last) layer.push(scene.add.circle(p.x, p.y, r + 6, 0xfff8e0, 0.7).setStrokeStyle(2, LAST, 1));
       let g: Phaser.GameObjects.GameObject;
       if (scene.textures.exists(MARKERS_KEY)) {
@@ -461,7 +461,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         const d = scene.add.graphics();
         d.fillStyle(0x000000, 0.3).fillPoints(star(p.x + 1.5, p.y + 2, r, r * 0.55), true);
         d.fillStyle(FILL[m.state], 1).fillPoints(star(p.x, p.y, r, r * 0.55), true);
-        d.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
+        d.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x101c44, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
         g = d;
       }
       layer.push(g);
@@ -472,7 +472,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
           // one not earned is smaller as well as dark, so that color alone doesn't tell
           const earned = i < m.stars;
           const points = star(p.x + (i - 1) * 14, starsAt(p), earned ? 8 : 5, earned ? 3.6 : 2.2);
-          row.fillStyle(earned ? 0xf0b92c : 0x6f6a60, 1).fillPoints(points, true).lineStyle(1.5, 0x26211a, 1).strokePoints(points, true);
+          row.fillStyle(earned ? 0xffc21a : 0x6f6a60, 1).fillPoints(points, true).lineStyle(1.5, 0x101c44, 1).strokePoints(points, true);
         }
         layer.push(row);
       }

@@ -6,8 +6,10 @@ here changes, change it here in the same commit.
 
 ## The look
 
-- **Old paper on wood.** Panels are cream paper with a dark edge (`panel`), headings sit on wooden signs or plaques, and the menus
-  have the painted field behind them (`drawBackdrop`). The colors are in `src/ui/theme.ts`.
+- **Bright and bold, like a handheld game.** Everything has a thick navy edge (`EDGE`) and a hard shadow. Buttons are plates that lean to the
+  right, with a darker lip at the foot (`drawPlate`); panels are cream with round corners (`panel`), dialog boxes have a blue frame, and headings sit on plaques.
+  Quiet blue and red stripes are behind the menus (`drawBackdrop`); the main menu has the bright ones, with the two generals. The colors are in
+  `src/ui/theme.ts` and `LOOKS` in `src/ui/widgets.ts`, and `art/build_interface.py` makes the pieces. No brown, no wood.
 - **One pixel lettering** everywhere, through `lettering(size)`. Only newspaper headlines have a face of their own.
 - The screen is 1280 by 720 in the game's own measure, whatever the window. The map is on the left, with the side panel to
   its right.
@@ -33,7 +35,7 @@ here changes, change it here in the same commit.
 
 ## Buttons and menus
 
-- The main menu is a column under the sign. Pointing at a button makes it grow to the right, with a note beside it that says
+- The main menu is a column under the game's name, each button shorter than the one over it, and small things are links in the bar at the foot. On a phone the buttons stand two by two. Pointing at a button makes it grow to the right, with a note beside it that says
   what it does. Every item needs such a note.
 - **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units (the order of battle), Unit types, People, Places,
   Music, Newspapers, Replays.
@@ -48,7 +50,7 @@ here changes, change it here in the same commit.
 ## Lists, scrolling and searching
 
 - **Text or a list that doesn't fit scrolls.** It is never cut off, and never shrunk until it is hard to read: a little smaller first, then a scrollbar
-  (`makeScrollbar`). A long list has the wooden scrollbar with brass ends; `slim` is only for a few lines inside a panel.
+  (`makeScrollbar`). A long list has the blue scrollbar with the gold block; `slim` is only for a few lines inside a panel.
 - A scrollbar shows only when there is something to scroll. The wheel, its arrows, its block and, on a touch screen, a slide of the finger all
   move it, a line or a row at a time.
 - It doesn't move while something lies over it (`paused`).

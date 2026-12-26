@@ -1,4 +1,4 @@
-// When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, and far away the crab
+// When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, the generals give way to a field with two armies, and far away the crab
 // comes over the top of the hills, swaying to it. The longer it is left alone, the nearer it comes. At the first touch it is gone, with a zap and a scuttle.
 
 import * as Phaser from 'phaser';
@@ -6,7 +6,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { CRAB_FRAME, CRAB_KEY, CRAB_LASER_POSE, CRAB_POSE, CRAB_ZAP, ZAP } from './crab';
 import { crackling, dreamAt, LAST_TALL, QUIET_MS } from './crabDreamPath';
-import { drawBush } from './menu';
+import { drawBush, drawField } from './menu';
 
 /** The scale of the lightning pose, as a share of that of the others: as wide as the crab is in those, so that it still fits beside the cannon. */
 const LIT_SCALE = 107 / 239;
@@ -19,6 +19,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
   let still = 0;
   let crab: Phaser.GameObjects.Image | null = null;
   let bush: Phaser.GameObjects.Image | null = null;
+  let fieldAway: (() => void) | null = null;
   let boltAt = 0;
   let seen: { x: number; y: number } | null = null;
 
@@ -29,6 +30,8 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     const near = Math.min(1, gone.displayHeight / (LAST_TALL * picture.scale));
     sfx.play((s, t) => s.vanish(t, near));
     crab = null;
+    fieldAway?.();
+    fieldAway = null;
     music.play('title');
     scene.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.destroy() });
     scene.time.delayedCall(250, () => crab || bush?.setVisible(false));
@@ -61,6 +64,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     if (ms < 0 || !scene.textures.exists(CRAB_KEY)) return;
     if (!crab) {
       crab = scene.add.image(0, 0, CRAB_KEY, CRAB_POSE.stand).setOrigin(0.5, 1).setDepth(depth).setName('dreaming-crab');
+      fieldAway = drawField(scene, picture);
       bush = (bush ?? drawBush(scene, picture))?.setDepth(depth).setVisible(true) ?? null;
       music.play('idle');
     }

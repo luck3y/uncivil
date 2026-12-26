@@ -26,11 +26,11 @@ export function strikeTip(scene: Phaser.Scene, x: number, y: number, tile: numbe
   const g = scene.add.graphics();
   g.fillStyle(0x000000, 0.35).fillRoundedRect(3, 4, W, H, 6);
   g.fillStyle(PAPER, 1).fillRoundedRect(0, 0, W, H, 6);
-  g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, W, H, 6);
+  g.lineStyle(2, 0x101c44, 1).strokeRoundedRect(0, 0, W, H, 6);
   // its health: what is left for certain, what may be lost, and what is lost for certain, striped
   const bar = W - 24;
   const at = (hp: number) => 12 + (bar * Math.max(0, Math.min(100, hp))) / 100;
-  g.fillStyle(0x3a3128, 1).fillRect(11, 31, bar + 2, 12);
+  g.fillStyle(0x101c44, 1).fillRect(11, 31, bar + 2, 12);
   g.fillStyle(0x3f7d3a, 1).fillRect(12, 32, at(health - most) - 12, 10);
   g.fillStyle(0xd9a02c, 1).fillRect(at(health - most), 32, at(health - least) - at(health - most), 10);
   g.fillStyle(0xb8321f, 1).fillRect(at(health - least), 32, at(health) - at(health - least), 10);

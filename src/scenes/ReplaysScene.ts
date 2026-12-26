@@ -23,7 +23,7 @@ import { findReplays, foughtUnder, outcome, played, titleOf, whenOf } from '../u
 
 const LIST = { x: 30, y: 80, w: 380, h: 560 };
 const BOX = { x: 424, y: 80, w: 826, h: 560 };
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 /** The latest battles, to be watched again: a list of them, and beside it what the one picked was like. */
 export class ReplaysScene extends Phaser.Scene {
@@ -223,7 +223,7 @@ export class ReplaysScene extends Phaser.Scene {
         const bh = rowH - (this.phone ? 8 : 4);
         const picked = i === this.picked;
         const box = this.add.rectangle(x + 14, by, rowW, bh).setOrigin(0).setInteractive({ useHandCursor: true });
-        const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : 0xe0d1a8, picked || over ? 1 : 0.55);
+        const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff0a0 : 0xd9e2f7, picked || over ? 1 : 0.55);
         fill(false);
         if (picked) box.setStrokeStyle(2, INK_NUM);
         box.on('pointerover', () => fill(true)).on('pointerout', () => fill(false));
@@ -270,7 +270,7 @@ export class ReplaysScene extends Phaser.Scene {
       // the ground it was fought on, and who was left on it
       const k = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
       drawTerrain(this, end).setScale(k).setPosition(tx - MAP_X * k, top - MAP_Y * k);
-      const g = this.add.graphics().lineStyle(2, 0x1b1712, 1);
+      const g = this.add.graphics().lineStyle(2, 0x101c44, 1);
       const mark = (side: Side, cx: number, cy: number) => {
         const s = Math.max(5, TILE * k * 0.32);
         g.fillStyle(SIDE_COLORS[side].main, 1);

@@ -11,7 +11,7 @@ import { enlarge, phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScre
 import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
-import { makeButton, makeScrollbar, panel, plaque } from '../ui/widgets';
+import { makeButton, markButton, makeScrollbar, panel, plaque } from '../ui/widgets';
 import { startOrAsk } from '../ui/giveUp';
 import { onAction, type Heard } from '../ui/controls';
 
@@ -23,7 +23,7 @@ import { search } from '../ui/search';
 const LIST = { x: 30, y: 80, w: 324, h: 560 };
 const BOX = { x: 366, y: 80, w: 884, h: 560 };
 const TABS_H = 54;
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 type Battle = (typeof MEDAL_BATTLES)[number];
 /** Whose medals are shown. */
@@ -169,7 +169,7 @@ export class AchievementsScene extends Phaser.Scene {
       const each = widths[i];
       const at = x + 17 + widths.slice(0, i).reduce((n, v) => n + v + gap, 0);
       makeButton(this, at, y + 15, each, tabH, side === 'all' ? 'All' : SIDE_COLORS[side].name, () => this.go({ side }), { look: side === 'all' ? undefined : side === 'union' ? 'blue' : 'red', fontSize: phone ? 24 : 15 });
-      if (side === this.side) this.add.rectangle(at + 3, y + 18, each - 6, tabH - 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+      if (side === this.side) markButton(this.add.graphics(), at, y + 15, each, tabH);
     });
     const plans = listFor(this.side);
     const top = y + (phone ? 94 : TABS_H);
@@ -203,7 +203,7 @@ export class AchievementsScene extends Phaser.Scene {
   private addPlan(plan: Plan, x: number, y: number, w: number, h: number, phone: boolean): Phaser.GameObjects.GameObject[] {
     const picked = plan.id === this.picked;
     const box = this.add.rectangle(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
-    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : 0xe0d1a8, picked || over ? 1 : 0.55);
+    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff0a0 : 0xd9e2f7, picked || over ? 1 : 0.55);
     fill(false);
     if (picked) box.setStrokeStyle(2, INK_NUM);
     box.on('pointerover', () => fill(true)).on('pointerout', () => fill(false));
@@ -253,7 +253,7 @@ export class AchievementsScene extends Phaser.Scene {
     // a tablet has the room for a larger one
     const scale = cellH > 330 && cellW > 270 ? 4 : 3;
     const flags = won.map((s, k) => makeSideMark(this, s, x - 30 * scale, y + 8 + k * 56));
-    const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - cellW / 2 + 3, y, cellW - 6, cellH - 4).setVisible(false);
+    const mark = this.add.graphics().lineStyle(4, 0xffc21a, 1).strokeRect(x - cellW / 2 + 3, y, cellW - 6, cellH - 4).setVisible(false);
     const medal = whole ? makeCampaignMedal(this, c.plan.id, c.side, earned, x, y + 34 * scale, scale) : makeMedal(this, c.id, earned, x, y + 34 * scale, scale);
     const name = this.add.text(x, y + cellH - 46, whole ? 'Campaign medal' : c.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
     name.setScale(Math.min(1, (cellW - 10) / name.width));

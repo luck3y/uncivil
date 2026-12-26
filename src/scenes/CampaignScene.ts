@@ -217,16 +217,16 @@ export class CampaignScene extends Phaser.Scene {
       const x = box.x + (i % cols) * (w + 12);
       const y = box.y + Math.floor(i / cols) * rowH;
       const on = m.id === shown;
-      const back = this.add.rectangle(x, y, w, rowH - gap, on ? 0xf0b92c : 0xe5d3ae, on ? 0.75 : 0.8).setOrigin(0).setStrokeStyle(2, on ? 0x26211a : 0xa8997a);
+      const back = this.add.rectangle(x, y, w, rowH - gap, on ? 0xffc21a : 0xe3eafa, on ? 0.75 : 0.8).setOrigin(0).setStrokeStyle(2, on ? 0x101c44 : 0x8a97bd);
       const mid = y + (rowH - gap) / 2;
       const title = this.text(x + size * 0.75, mid, m.label.split(',')[0], size, INK, 'bold').setOrigin(0, 0.5);
       const won = m.state === 'union' || m.state === 'confederate' ? m.state : null;
-      const says = this.text(x + w - (won ? size * 1.9 : size * 0.7), mid, won ? '★'.repeat(m.stars ?? 0) : m.state === 'closed' ? 'To come' : 'To fight', size - 2, won ? '#a0701a' : '#6b5d42').setOrigin(1, 0.5);
+      const says = this.text(x + w - (won ? size * 1.9 : size * 0.7), mid, won ? '★'.repeat(m.stars ?? 0) : m.state === 'closed' ? 'To come' : 'To fight', size - 2, won ? '#a0701a' : '#55607f').setOrigin(1, 0.5);
       title.setScale(Math.min(1, (w - says.width - size * 3.3) / title.width));
       if (won) sideBadge(this, x + w - size, mid, won, size - 1);
       if (!m.onClick) return;
       onTap(back.setInteractive({ useHandCursor: true }), m.onClick);
-      if (!this.phone) back.on('pointerover', () => back.setFillStyle(0xfff6d8, 1)).on('pointerout', () => back.setFillStyle(0xe5d3ae, 0.8));
+      if (!this.phone) back.on('pointerover', () => back.setFillStyle(0xfff0a0, 1)).on('pointerout', () => back.setFillStyle(0xe3eafa, 0.8));
     });
   }
 
@@ -234,10 +234,10 @@ export class CampaignScene extends Phaser.Scene {
   private askStartOver() {
     this.reading = true;
     const box = together(this, () => {
-      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.8).setOrigin(0).setInteractive();
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x0b1433, 0.8).setOrigin(0).setInteractive();
       panel(this, 290, 210, 700, 290);
       this.text(GAME_W / 2, 240, 'Start the campaign over?', 30, INK, 'bold').setOrigin(0.5, 0);
-      this.text(GAME_W / 2, 300, 'Its results and points are lost. Your medals are kept.', 21, '#6b5d42').setOrigin(0.5, 0);
+      this.text(GAME_W / 2, 300, 'Its results and points are lost. Your medals are kept.', 21, '#55607f').setOrigin(0.5, 0);
       makeButton(this, 320, 390, 310, 84, 'Start over', () => this.newCampaign(), { look: 'red', fontSize: 25 });
       makeButton(this, 650, 390, 310, 84, 'Keep going', () => {
         box.destroy();
@@ -281,7 +281,7 @@ export class CampaignScene extends Phaser.Scene {
     const says = this.text(x + 22, below + 42, withChoices(words, null), 15).setLineSpacing(1).setWordWrapWidth(w - 290);
     for (const size of [14, 13]) if (says.height > 66) says.setFontSize(lettering(size).fontSize);
     layer.add([
-      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.92).setOrigin(0).setInteractive(),
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x0b1433, 0.92).setOrigin(0).setInteractive(),
       makeMoment(this, moment, x, y, k),
       panel(this, x - 4, below, w + 8, 112),
       this.text(x + 22, below + 14, title, 20, INK, 'bold'),
@@ -337,13 +337,13 @@ export class CampaignScene extends Phaser.Scene {
     };
     const medal = make(GAME_W / 2, y + 170);
     layer.add([
-      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x14110d, 0.85).setOrigin(0).setInteractive(),
+      this.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x0b1433, 0.85).setOrigin(0).setInteractive(),
       panel(this, x, y, w, h),
       plaque(this, GAME_W / 2, y, title, side === 'union' ? 'blue' : 'red', { centred: true }),
       medal,
       ...(stars ? makeStars(this, stars, GAME_W / 2, y + 326, 3) : []),
       this.text(GAME_W / 2, y + (stars ? 354 : 340), says, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
-      this.text(GAME_W / 2, y + 408, note, 16, '#6b5d42').setOrigin(0.5, 0).setAlign('center').setLineSpacing(0).setWordWrapWidth(w - 60),
+      this.text(GAME_W / 2, y + 408, note, 16, '#55607f').setOrigin(0.5, 0).setAlign('center').setLineSpacing(0).setWordWrapWidth(w - 60),
       makeButton(this, GAME_W / 2 - 113, y + h - 74, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
     if (this.phone) enlarge(layer, 1.3);
@@ -358,7 +358,7 @@ export class CampaignScene extends Phaser.Scene {
 
   /** Make an area open the newspaper of a battle that has been fought. */
   private linkToPaper(c: Campaign, b: Scenario, x: number, y: number, w: number, h: number): Phaser.GameObjects.GameObject[] {
-    const glow = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h).setVisible(false);
+    const glow = this.add.graphics().lineStyle(4, 0xffc21a, 1).strokeRect(x, y, w, h).setVisible(false);
     const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => glow.setVisible(true));
     zone.on('pointerout', () => glow.setVisible(false));
@@ -494,9 +494,9 @@ export class CampaignScene extends Phaser.Scene {
     const ky = phone ? foot - 24 : mapBox.y + mapBox.h - 26;
     const keySize = phone ? 17 : 14;
     const sabers = this.textures.exists(MARKERS_KEY);
-    for (const [frame, color, text] of [[0, 0xf0b92c, 'Can be fought next'], [1, 0xa8a297, 'To come'], [2, 0x2f4e8c, 'Union won'], [3, 0x9a2f22, 'Confederates won']] as [number, number, string][]) {
+    for (const [frame, color, text] of [[0, 0xffc21a, 'Can be fought next'], [1, 0xa5abbd, 'To come'], [2, 0x2f4e8c, 'Union won'], [3, 0x9a2f22, 'Confederates won']] as [number, number, string][]) {
       if (sabers) this.add.image(kx, ky, MARKERS_KEY, frame).setScale(24 / MARKER_FRAME);
-      else this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
+      else this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x101c44);
       if (frame > 1) sideBadge(this, kx + 9, ky + 7, frame === 2 ? 'union' : 'confederate', 12);
       kx = this.text(kx + 14 + (frame > 1 ? 5 : 0), ky, text, keySize).setOrigin(0, 0.5).getBounds().right + 28;
     }
@@ -693,13 +693,13 @@ export class CampaignScene extends Phaser.Scene {
     const starX = x + 717;
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
       cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
-    const GREY = '#6b5d42';
+    const GREY = '#55607f';
     const head = this.phone ? 18 : 14;
     this.text((cols[4] + cols[5]) / 2, 164, 'Army left', head, GREY, 'bold').setOrigin(0.5);
     this.text((cols[6] + cols[7]) / 2, 164, 'Points', head, GREY, 'bold').setOrigin(0.5);
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], head, GREY, 'bold');
     if (c.side) this.text(starX, 184, 'Stars', head, GREY, 'bold').setOrigin(0.5);
-    const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
+    const rule = this.add.graphics().lineStyle(1.5, 0x8a97bd, 1);
     const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
     // fewer rows, and higher, for a finger
@@ -741,7 +741,7 @@ export class CampaignScene extends Phaser.Scene {
     showRows(0);
     if (soFar) bar.scrollTo(battles.length - shown); // the latest is at the bottom
     const y = 198 + shown * rowH + 15;
-    rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
+    rule.lineStyle(3, 0x101c44, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
     if (c.side && battles.length) this.text(starX, y, `${battles.reduce((n, b) => n + (starsIn(c, b.id) ?? 0), 0)} of ${battles.length * MAX_STARS}`, 18, INK, 'bold').setOrigin(0.5);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 

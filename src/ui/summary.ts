@@ -57,7 +57,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
         page.add(t);
         return t;
       };
-      const rule = (ry: number) => page.add(scene.add.rectangle(x + 24, ry, w - 48, 2, 0x8b7d5a).setOrigin(0));
+      const rule = (ry: number) => page.add(scene.add.rectangle(x + 24, ry, w - 48, 2, 0x8a97bd).setOrigin(0));
 
       const names = 230 * Math.min(g, 1.2); // the labels' column
       const colW = (w - 48 - names) / 2;
@@ -120,7 +120,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
               : 'no breakdown known';
         row('Of whom', { union: split(real.losses.union), confederate: split(real.losses.confederate) });
         top += 4;
-        const note = text(x + 24, top, real.note, 17, '#4a3f2c', w - 48);
+        const note = text(x + 24, top, real.note, 17, '#3a466e', w - 48);
         for (const { at, length, url } of sourcesOf(sc.id, PAPERS[sc.id]?.wikipedia)) linkWords(scene, page, note, at, length, `source ${url}`, () => openPage(url));
         top += note.height + 10;
       } else {
@@ -135,7 +135,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       const how = real
         ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle, and its health lost is their share of the army.`
         : `How the estimate is made: an infantry brigade is about 1,500 men, a cavalry brigade 900 and a battalion of guns 300. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken. The losses are divided as a typical Civil War battle's were.`;
-      const foot = text(x + 24, phone ? top : Math.min(top, y + h - 112), how, 16, '#6b5d42', w - 48);
+      const foot = text(x + 24, phone ? top : Math.min(top, y + h - 112), how, 16, '#55607f', w - 48);
       return foot.y + foot.height;
     };
     // the video shows only the numbers

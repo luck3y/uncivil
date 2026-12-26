@@ -20,11 +20,11 @@ import { crabSeen, getVolume } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { Finder } from '../ui/finder';
 import { search } from '../ui/search';
-import { buttonEnds, makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
+import { buttonEnds, makeButton, markButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
 import { onAction } from '../ui/controls';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 /** Where the portraits and the list of tunes go: how many, how large, and `k` times the size of the desktop's. */
 interface Layout {
@@ -212,7 +212,7 @@ class ShelfScene extends Phaser.Scene {
     const marks = this.add.graphics().setDepth(1);
     const mark = (i: number) => {
       this.tab = TABS[i][0];
-      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(tabs[i].x + 3, bar.y + 3, tabs[i].w - 6, bar.h - 6);
+      markButton(marks.clear(), tabs[i].x, bar.y, tabs[i].w, bar.h);
     };
     TABS.forEach(([tab], i) => {
       makeButton(this, tabs[i].x, bar.y, tabs[i].w, bar.h, tabs[i].label, () => {
@@ -286,7 +286,7 @@ class ShelfScene extends Phaser.Scene {
       const y = top + n * tuneH;
       const on = t.id === now;
       if (on) {
-        grid.add(this.add.rectangle(left, y, tuneW, tuneH - 6, 0xf0b92c, 0.28).setOrigin(0));
+        grid.add(this.add.rectangle(left, y, tuneW, tuneH - 6, 0xffc21a, 0.28).setOrigin(0));
         grid.add((this.progress = this.add.rectangle(left, y + tuneH - 10, tuneW, 4, 0xb8860b).setOrigin(0).setScale(0, 1)));
       }
       const seconds = Math.round(tuneLength(t));
@@ -302,7 +302,7 @@ class ShelfScene extends Phaser.Scene {
       ]);
     });
     if (big) return;
-    grid.add((this.foot = this.add.text(GAME_W / 2, GAME_H - 41, this.footText(), { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5)));
+    grid.add((this.foot = this.add.text(GAME_W / 2, GAME_H - 41, this.footText(), { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#101c44', 5)));
   }
 
   private footText() {
@@ -330,7 +330,7 @@ class ShelfScene extends Phaser.Scene {
     people.forEach((p, i) => {
       const x = left + (i % cols) * cellW + cellW / 2;
       const y = top + Math.floor(i / cols) * cellH;
-      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55 * k, y + 1, 110 * k, 138 * k).setVisible(false);
+      const mark = this.add.graphics().lineStyle(4, 0xffc21a, 1).strokeRect(x - 55 * k, y + 1, 110 * k, 138 * k).setVisible(false);
       const name = this.add
         .text(x, y + 143 * k, p.character.name, { ...lettering(this.phone ? 17 : 15, 'bold'), color: INK, align: 'center' })
         .setOrigin(0.5, 0)
@@ -353,7 +353,7 @@ class ShelfScene extends Phaser.Scene {
   }
 
   private count(grid: Phaser.GameObjects.Container, says: string) {
-    grid.add(this.add.text(GAME_W / 2, GAME_H - 41, says, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5));
+    grid.add(this.add.text(GAME_W / 2, GAME_H - 41, says, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#101c44', 5));
   }
 
   private showPlaces(grid: Phaser.GameObjects.Container) {
@@ -368,7 +368,7 @@ class ShelfScene extends Phaser.Scene {
     places.forEach((p, i) => {
       const x = left + (i % cols) * w + w / 2;
       const y = top + Math.floor(i / cols) * cellH;
-      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - pw / 2 - 4, y + 2, pw + 8, ph + 8).setVisible(false);
+      const mark = this.add.graphics().lineStyle(4, 0xffc21a, 1).strokeRect(x - pw / 2 - 4, y + 2, pw + 8, ph + 8).setVisible(false);
       const name = this.add.text(x, y + ph + 13, captionOf(p), { ...lettering(this.phone ? 19 : 15, 'bold'), color: INK }).setOrigin(0.5, 0);
       name.setScale(Math.min(1, (w - 8) / name.width));
       const zone = this.add.zone(x, y + cellH / 2, w - 6, cellH - 4).setInteractive({ useHandCursor: true });

@@ -16,7 +16,7 @@ import { sideBadge } from './warMap';
 import { makeButton, makeScrollbar, pointIn } from './widgets';
 
 const SIDES: Side[] = ['union', 'confederate'];
-const GRAY = '#6b5d42';
+const GRAY = '#55607f';
 
 interface Placed {
   row: TreeRow;
@@ -58,7 +58,7 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
     const show = (from: number) => {
       list.removeAll(true);
       // the lines of the tree lie under everything else
-      const tree = scene.add.graphics().lineStyle(1, 0x8b7d5a, 0.8);
+      const tree = scene.add.graphics().lineStyle(1, 0x8a97bd, 0.8);
       list.add(tree);
       for (const p of placed) if (p.at >= from && p.at + p.lines <= from + visible) drawRow(p, top + (p.at - from) * LINE, tree);
     };
@@ -106,7 +106,7 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
       const most = end - tx - health.width - (veteran ? veteran.width + 6 : 0) - 8;
       const men = scene.add.text(0, mid - px(8), row.men, { ...lettering(px(12)), color: GRAY }).setOrigin(0, 0.5);
       list.add(men);
-      const name = words(tx, mid - px(8), unit.name, 14, gone ? '#8a8069' : INK, most - men.width - 5, 'bold');
+      const name = words(tx, mid - px(8), unit.name, 14, gone ? '#6c7696' : INK, most - men.width - 5, 'bold');
       men.setX(tx + name.displayWidth + 5);
       const leader = words(tx, mid + px(8), unit.leader, 12, GRAY, most);
       if (row.person) link(leader, row.person.id, 0, unit.leader.length);
@@ -143,7 +143,7 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
   }
   const gap = 24;
   const half = Math.floor((w - gap) / 2);
-  into.add(scene.add.rectangle(x + w / 2 - 1, y, 2, h, 0x8b7d5a).setOrigin(0));
+  into.add(scene.add.rectangle(x + w / 2 - 1, y, 2, h, 0x8a97bd).setOrigin(0));
   // each side scrolls by itself, when the pointer is over it
   const right = () => pointIn(into, scene.input.activePointer).x >= x + w / 2;
   SIDES.forEach((side, n) => army(into, side, x + n * (half + gap), y, half, h, true, () => right() === !!n));

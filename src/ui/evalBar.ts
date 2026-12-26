@@ -19,7 +19,7 @@ const W = 8;
 export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook: Outlook, x: number, y: number, h: number, bottom: Side, depth: number) {
   const top: Side = bottom === 'union' ? 'confederate' : 'union';
   const g = scene.add.graphics().setDepth(depth);
-  const label = scene.add.text(x + W + 4, 0, '', { ...lettering(13, 'bold'), color: '#fff8e0' }).setStroke('#1b1712', 4).setDepth(depth);
+  const label = scene.add.text(x + W + 4, 0, '', { ...lettering(13, 'bold'), color: '#fff8e0' }).setStroke('#101c44', 4).setDepth(depth);
   let shown = 0.5; // the bottom side's share, as drawn
   let hover = false;
   let crabs = false; // the crab's bar is up instead
@@ -35,7 +35,7 @@ export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook
     if (!on) return;
     const split = y + h * (1 - shown);
     g.clear();
-    g.fillStyle(0x1b1712, 0.85).fillRect(x - 2, y - 2, W + 4, h + 4);
+    g.fillStyle(0x101c44, 0.85).fillRect(x - 2, y - 2, W + 4, h + 4);
     g.fillStyle(SIDE_COLORS[top].main, 1).fillRect(x, y, W, split - y);
     g.fillStyle(SIDE_COLORS[bottom].main, 1).fillRect(x, split, W, y + h - split);
     g.fillStyle(0xffffff, 0.18).fillRect(x, y, 3, h); // a little light down one side

@@ -48,7 +48,7 @@ const TABS = { map: 'The map', armies: 'Armies and commanders' } as const;
 /** The buttons that begin a battle as one side. */
 const COMMAND = { union: { label: 'Command the Union', look: 'blue' }, confederate: { label: 'Command the Confederacy', look: 'red' } } as const;
 const CHAIN = { y: 246, row: 36, rows: 6 };
-const PRESENCE: Record<Officer['presence'], string> = { present: '#2f6b2a', coming: '#8a5a12', offsite: '#8a8069' };
+const PRESENCE: Record<Officer['presence'], string> = { present: '#2f6b2a', coming: '#8a5a12', offsite: '#6c7696' };
 
 interface Row {
   box: Phaser.GameObjects.Rectangle;
@@ -151,7 +151,7 @@ export class SelectScene extends Phaser.Scene {
     this.finder.button(LIST.x + LIST.w - 44, 18, 44, 44);
     const under = ROW_Y + ROWS * ROW_H + 12;
     if (OFFERS_RANDOM) makeButton(this, ROW_X, under, LIST.w - 32, 44, 'Random battle', () => this.pick(BATTLES.length), { look: 'blue' });
-    this.randomMark = this.add.rectangle(ROW_X, under, LIST.w - 32, 44).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+    this.randomMark = this.add.rectangle(ROW_X, under, LIST.w - 32, 44).setOrigin(0).setStrokeStyle(4, 0xffc21a);
     makeButton(this, LIST.x, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     onAction(this, 'back', () => this.asking || (this.finder.open ? this.finder.close() : this.scene.start('title')));
 
@@ -202,13 +202,13 @@ export class SelectScene extends Phaser.Scene {
           const bx = x + 16 + (k % 2) * cell;
           const by = PHONE_TOP + 14 + Math.floor(k / 2) * rowH;
           const picked = i === this.picked;
-          const box = this.add.rectangle(bx, by, cell - 10, rowH - 9, picked ? 0xffd84a : 0xe0d1a8, picked ? 1 : 0.6).setOrigin(0).setStrokeStyle(2, INK_NUM, picked ? 1 : 0.35).setInteractive();
+          const box = this.add.rectangle(bx, by, cell - 10, rowH - 9, picked ? 0xffd84a : 0xd9e2f7, picked ? 1 : 0.6).setOrigin(0).setStrokeStyle(2, INK_NUM, picked ? 1 : 0.35).setInteractive();
           onTap(box, () => {
             sfx.play((s, t) => s.beep(t));
             this.pickPhone(i, phone);
           });
           const cy = by + (rowH - 9) / 2;
-          const date = this.add.text(bx + cell - 26, cy, monthOf(b.date), { ...lettering(19), color: '#6b5d42' }).setOrigin(1, 0.5);
+          const date = this.add.text(bx + cell - 26, cy, monthOf(b.date), { ...lettering(19), color: '#55607f' }).setOrigin(1, 0.5);
           const title = this.add.text(bx + 16, cy, rowTitle(i), { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
           title.setScale(Math.min(1, (cell - 60 - date.width) / title.width));
           shown.add([box, title, date]);
@@ -267,13 +267,13 @@ export class SelectScene extends Phaser.Scene {
         drawTerrain(this, game).setScale(k).setPosition(mx - MAP_X * k, my - MAP_Y * k);
         for (const o of battle.objectives) {
           if (game.terrain[o.y]?.[o.x] === 'objective') continue;
-          this.add.text(mx + (o.x + 0.5) * TILE * k, my + (o.y + 0.5) * TILE * k, '★', { ...lettering(30, 'bold'), color: '#f2d04b' }).setOrigin(0.5).setStroke('#2b2419', 5);
+          this.add.text(mx + (o.x + 0.5) * TILE * k, my + (o.y + 0.5) * TILE * k, '★', { ...lettering(30, 'bold'), color: '#f2d04b' }).setOrigin(0.5).setStroke('#101c44', 5);
         }
         const tx = mx + battle.width * TILE * k + 26;
         const tw = x + w - 24 - tx;
         const where = whereFought(battle.id);
         const facts = [battle.date, ...(random ? [Object.keys(this.custom).length ? 'A custom battle' : 'A random battle'] : []), ...(where ? [where.place] : [])];
-        const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(face ? tw - PICTURE.w * 0.75 - 20 : tw);
+        const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#55607f', lineSpacing: 3 }).setWordWrapWidth(face ? tw - PICTURE.w * 0.75 - 20 : tw);
         const ph = PICTURE.h * 0.75;
         if (face) placePicture(this, face, tx + tw - (PICTURE.w * 0.75) / 2 - 3, my + ph / 2 + 3, 0.75, open);
         const top = my + Math.max(head.height, face ? ph + 8 : 0) + 16;
@@ -324,7 +324,7 @@ export class SelectScene extends Phaser.Scene {
       const y = ROW_Y + k * ROW_H;
       const box = this.add.rectangle(ROW_X, y, ROW_W, ROW_H - 3).setOrigin(0);
       const title = this.add.text(ROW_X + 10, y + (ROW_H - 3) / 2, '', { ...lettering(16, 'bold'), color: INK }).setOrigin(0, 0.5);
-      const date = this.add.text(ROW_X + ROW_W - 10, y + (ROW_H - 3) / 2, '', { ...lettering(13), color: '#6b5d42' }).setOrigin(1, 0.5);
+      const date = this.add.text(ROW_X + ROW_W - 10, y + (ROW_H - 3) / 2, '', { ...lettering(13), color: '#55607f' }).setOrigin(1, 0.5);
       return { box, title, date };
     });
     this.bar = makeScrollbar(this, ROW_X + ROW_W + 6, ROW_Y, ROWS * ROW_H - 3, {
@@ -405,7 +405,7 @@ export class SelectScene extends Phaser.Scene {
   }
 
   /** What the list says when nothing fits. */
-  private nobody = (x: number, y: number, size: number) => this.add.text(x, y, 'No battle fits that.', { ...lettering(size), color: '#6b5d42' }).setOrigin(0.5);
+  private nobody = (x: number, y: number, size: number) => this.add.text(x, y, 'No battle fits that.', { ...lettering(size), color: '#55607f' }).setOrigin(0.5);
 
   private drawRows() {
     this.nothing?.setVisible(!this.list.length);
@@ -418,7 +418,7 @@ export class SelectScene extends Phaser.Scene {
       // the battles are in the order in which they were fought, so a number shows their place in the war
       title.setText(rowTitle(i)).setScale(this.nameScale);
       date.setText(monthOf(BATTLES[i].date));
-      box.setFillStyle(picked ? 0xffd84a : pointed ? 0xfff6d8 : 0xe0d1a8, picked || pointed ? 1 : 0.55);
+      box.setFillStyle(picked ? 0xffd84a : pointed ? 0xfff0a0 : 0xd9e2f7, picked || pointed ? 1 : 0.55);
       if (picked) box.setStrokeStyle(2, INK_NUM);
       else box.setStrokeStyle();
     });
@@ -465,7 +465,7 @@ export class SelectScene extends Phaser.Scene {
     for (const o of battle.objectives) {
       if (game.terrain[o.y]?.[o.x] === 'objective') continue;
       const star = this.add.text(x + (o.x + 0.5) * TILE * k, y + (o.y + 0.5) * TILE * k, '★', { ...lettering(22, 'bold'), color: '#f2d04b' });
-      layer.add(star.setOrigin(0.5).setStroke('#2b2419', 4));
+      layer.add(star.setOrigin(0.5).setStroke('#101c44', 4));
     }
     const tx = x + battle.width * TILE * k + 22;
     const tw = DETAIL.right - tx;
@@ -485,7 +485,7 @@ export class SelectScene extends Phaser.Scene {
     }
     const where = whereFought(battle.id);
     const facts = [random ? `${battle.date}  ·  a ${Object.keys(this.custom).length ? 'custom' : 'random'} battle` : battle.date, ...(where ? [where.place] : [])];
-    const below = this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }).setWordWrapWidth(face ? beside : tw);
+    const below = this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#55607f', lineSpacing: 2 }).setWordWrapWidth(face ? beside : tw);
     layer.add(below);
     const top = Math.max(below.y + below.height, face ? y + ph + 6 : 0) + 10;
     layer.add(this.describe(battle, tx, top, tw, DETAIL.bottom - top - (random ? 60 : 0), 16));
@@ -560,8 +560,8 @@ export class SelectScene extends Phaser.Scene {
         layer.add([pic, number]);
       });
       const words = army.kinds.map(({ type, count }) => `${count} ${nameOf(type, count)}`).join(', ');
-      layer.add(this.add.text(left, y + 58, words, { ...lettering(12), color: '#6b5d42' }).setWordWrapWidth(w));
-      layer.add(this.add.rectangle(left, CHAIN.y - 8, w, 1, 0x8b7d5a).setOrigin(0));
+      layer.add(this.add.text(left, y + 58, words, { ...lettering(12), color: '#55607f' }).setWordWrapWidth(w));
+      layer.add(this.add.rectangle(left, CHAIN.y - 8, w, 1, 0x8a97bd).setOrigin(0));
     });
     if (!armies.some((a) => a.officers.length)) return;
 
@@ -585,11 +585,11 @@ export class SelectScene extends Phaser.Scene {
           rows.add(makePortrait(this, o.person, from + px(13), at, px(33)).setAlpha(faint ? 0.55 : 1));
           const start = from + px(32);
           const room = left + w - there.width - 8 - start;
-          const name = this.add.text(start, at - px(8), o.name, { ...lettering(px(14), 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);
+          const name = this.add.text(start, at - px(8), o.name, { ...lettering(px(14), 'bold'), color: faint ? '#6c7696' : INK }).setOrigin(0, 0.5);
           name.setScale(Math.min(1, room / name.width));
           const stars = this.add.text(start, at + px(9), '★'.repeat(o.stars), { ...lettering(px(10)), color: '#b07d12' }).setOrigin(0, 0.5);
           const skip = o.stars ? stars.width + 5 : 0;
-          const post = this.add.text(start + skip, at + px(8), o.post, { ...lettering(px(12)), color: faint ? '#8a8069' : '#6b5d42' }).setOrigin(0, 0.5);
+          const post = this.add.text(start + skip, at + px(8), o.post, { ...lettering(px(12)), color: faint ? '#6c7696' : '#55607f' }).setOrigin(0, 0.5);
           post.setScale(Math.min(1, (room - skip) / post.width), 1);
           rows.add([name, stars, post, there]);
           const who = everyone().find((p) => p.character.id === o.person.id);

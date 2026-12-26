@@ -51,7 +51,7 @@ export function startGamepad(game: Phaser.Game) {
       arrow = document.createElement('div');
       arrow.id = 'pad-pointer';
       arrow.style.cssText = 'position:fixed;left:0;top:0;z-index:3000;pointer-events:none;width:26px;height:34px';
-      arrow.innerHTML = '<svg viewBox="0 0 13 17" width="26" height="34" shape-rendering="crispEdges"><path d="M0 0v14l3-3 3 6 3-1-3-6h5z" fill="#1b1712"/><path d="M1 2.5v9l2.3-2.3 3 6 1-.4-3-6h4z" fill="#ffd84a"/></svg>';
+      arrow.innerHTML = '<svg viewBox="0 0 13 17" width="26" height="34" shape-rendering="crispEdges"><path d="M0 0v14l3-3 3 6 3-1-3-6h5z" fill="#101c44"/><path d="M1 2.5v9l2.3-2.3 3 6 1-.4-3-6h4z" fill="#ffd84a"/></svg>';
       document.body.append(arrow);
     }
     if (arrow) {

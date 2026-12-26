@@ -86,7 +86,7 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
       if (over) {
         const r = size / 2;
         const tick = scene.add.graphics();
-        for (const [width, color] of [[5, 0xf6ecd2], [2.5, 0x2b2419]]) tick.lineStyle(width, color, 1).beginPath().moveTo(cx - r * 0.1, cy + r * 0.45).lineTo(cx + r * 0.25, cy + r * 0.8).lineTo(cx + r * 0.95, cy - r * 0.05).strokePath();
+        for (const [width, color] of [[5, 0xfffdf0], [2.5, 0x101c44]]) tick.lineStyle(width, color, 1).beginPath().moveTo(cx - r * 0.1, cy + r * 0.45).lineTo(cx + r * 0.25, cy + r * 0.8).lineTo(cx + r * 0.95, cy - r * 0.05).strokePath();
         layer.add(tick);
       }
       const zone = scene.add.zone(cx, cy, size + GAP, size + GAP).setInteractive({ useHandCursor: true });

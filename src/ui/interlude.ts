@@ -26,7 +26,7 @@ const K = 3;
 const LAND_Y = 184;
 /** How far outside the picture the largest of them is out of sight. */
 const EDGE = 90;
-const DARK = 0x14110d;
+const DARK = 0x0b1433;
 /** Chimneys and campfires, for the smoke, by place. */
 const CHIMNEYS: Partial<Record<Place, [number, number][]>> = { camp: [[176, 140], [300, 134]], winter: [[41, 110], [97, 98], [267, 107]], richmond: [[120, 114], [277, 97], [297, 94]] };
 const GUNS: Partial<Record<Place, [number, number][]>> = { bluff: [[166, 80], [228, 78], [276, 80]], mountains: [[118, 46], [210, 74], [270, 84]], harbor: [[52, 104], [300, 104], [170, 94]] };
@@ -95,7 +95,7 @@ function gunTeam(scene: Phaser.Scene, side: string): string | null {
     const beam = (x0: number, y0: number, x1: number, y1: number, color: string, thick = 2) => {
       const long = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
       for (const edge of [1, 0])
-        for (let i = 0; i <= long; i++) dot(x0 + ((x1 - x0) * i) / long - edge, y0 + ((y1 - y0) * i) / long - edge, edge ? '#120d09' : color, thick + 2 * edge, thick + 2 * edge);
+        for (let i = 0; i <= long; i++) dot(x0 + ((x1 - x0) * i) / long - edge, y0 + ((y1 - y0) * i) / long - edge, edge ? '#0b1433' : color, thick + 2 * edge, thick + 2 * edge);
     };
     const wheel = (cx: number, cy: number, turn: number) => {
       const R = 11;
@@ -107,9 +107,9 @@ function gunTeam(scene: Phaser.Scene, side: string): string | null {
         for (let x = -R - 1; x <= R + 1; x++) {
           const d = Math.hypot(x, y);
           if (d > R + 1.2 || d < R - 2.6) continue;
-          dot(cx + x, cy + y, d > R + 0.2 || d < R - 1.7 ? '#120d09' : '#8a6238');
+          dot(cx + x, cy + y, d > R + 0.2 || d < R - 1.7 ? '#0b1433' : '#8a6238');
         }
-      dot(cx - 2, cy - 2, '#120d09', 5, 5);
+      dot(cx - 2, cy - 2, '#0b1433', 5, 5);
       dot(cx - 1, cy - 1, '#9a8f80', 3, 3);
     };
     const axle = GUN.ground - 12;
@@ -121,15 +121,15 @@ function gunTeam(scene: Phaser.Scene, side: string): string | null {
     beam(16, axle - 3, 38, axle + 3, '#5d6b4a', 3);
     beam(3, axle - 7, 25, axle - 8, side === 'union' ? '#c9963a' : '#b07c34', 4);
     dot(3, axle - 7, '#f0c468', 21);
-    dot(1, axle - 9, '#120d09', 3, 8);
+    dot(1, axle - 9, '#0b1433', 3, 8);
     dot(2, axle - 8, '#c9963a', 1, 6);
     // the ammunition chest on the limber
     beam(38, axle - 1, 54, axle - 1, '#5d6b4a', 2);
-    dot(38, axle - 14, '#120d09', 17, 13);
+    dot(38, axle - 14, '#0b1433', 17, 13);
     dot(39, axle - 13, '#6f7f58', 15, 11);
     dot(39, axle - 13, '#8c9c70', 15, 2);
     dot(39, axle - 7, '#4b573a', 15);
-    dot(45, axle - 9, '#120d09', 3, 3);
+    dot(45, axle - 9, '#0b1433', 3, 3);
     wheel(17, axle, turn);
     wheel(46, axle, turn + 0.2);
     // the drivers rode; the second pair is not in step with the first

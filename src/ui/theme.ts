@@ -22,8 +22,8 @@ export const SIDE_COLORS: Record<Side, { main: number; dark: number; light: numb
   confederate: { main: 0xc23a2e, dark: 0x7c1d16, light: 0xf3c9b8, css: '#a32a20', name: 'Confederate', trim: 0xf2dc9a },
 };
 
-export const PAPER = 0xfaf0d7;
-export const PAPER_DARK = 0xe0d1a8;
-export const INK = '#2b2419';
-export const INK_NUM = 0x2b2419;
-export const BG = 0x1b1712;
+export const PAPER = 0xfffdf0;
+export const PAPER_DARK = 0xc9d5f2;
+export const INK = '#17264f';
+export const INK_NUM = 0x101c44;
+export const BG = 0x101c44;

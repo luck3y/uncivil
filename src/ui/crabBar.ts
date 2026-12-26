@@ -83,12 +83,12 @@ export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: numb
   const back = scene.add.graphics();
   const shell = scene.add.image(0, 0, shellPicture(scene, w, h)).setOrigin(0);
   const front = scene.add.graphics();
-  const words = (px: number, origin: number, color: string) => scene.add.text(px, h / 2, '', { ...lettering(22, 'bold'), color }).setStroke('#1b1712', 6).setOrigin(origin, 0.5);
+  const words = (px: number, origin: number, color: string) => scene.add.text(px, h / 2, '', { ...lettering(22, 'bold'), color }).setStroke('#101c44', 6).setOrigin(origin, 0.5);
   const crabWords = words(14, 0, '#ffe0c2');
   const restWords = words(w - 14, 1, '#fff8e0');
   // it walks along the bar, keeping the line
   const crab = scene.textures.exists(CRAB_KEY) ? scene.add.sprite(0, h / 2, CRAB_KEY, CRAB_POSE.stand).setScale(0.5) : null;
-  const badge = (letter: string) => scene.add.text(0, h / 2, letter, { ...lettering(16, 'bold'), color: '#fff8e0' }).setStroke('#1b1712', 4).setOrigin(0.5);
+  const badge = (letter: string) => scene.add.text(0, h / 2, letter, { ...lettering(16, 'bold'), color: '#fff8e0' }).setStroke('#101c44', 4).setOrigin(0.5);
   const letters = [badge('U'), badge('C')];
   layer.add([back, shell, front, ...letters, crabWords, restWords, ...(crab ? [crab] : [])]);
 
@@ -96,7 +96,7 @@ export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: numb
   const draw = () => {
     const split = Math.round(w * (1 - shown));
     const rest = w - split;
-    back.clear().fillStyle(0x1b1712, 1).fillRect(-3, -2, w + 6, h + 4);
+    back.clear().fillStyle(0x101c44, 1).fillRect(-3, -2, w + 6, h + 4);
     // everyone else: a band for each army
     back.fillStyle(SIDE_COLORS.union.main, 1).fillRect(split, 0, rest, h / 2);
     back.fillStyle(SIDE_COLORS.confederate.main, 1).fillRect(split, h / 2, rest, h / 2);
@@ -104,7 +104,7 @@ export function makeCrabBar(scene: Phaser.Scene, state: () => GameState, w: numb
     shell.setCrop(0, 0, split, h).setVisible(split > 0);
     front.clear().fillStyle(0xffffff, 0.14).fillRect(0, 0, split, 4).fillStyle(0x000000, 0.22).fillRect(0, h - 5, w, 5);
     front.fillStyle(0xfff8e0, 0.9).fillRect(w / 2 - 1, -2, 2, 6).fillRect(w / 2 - 1, h - 4, 2, 6); // even
-    front.fillStyle(0x1b1712, 1).fillRect(split - 2, 0, 4, h);
+    front.fillStyle(0x101c44, 1).fillRect(split - 2, 0, 4, h);
     letters.forEach((l, i) => l.setPosition(split + 46, h * (i ? 0.75 : 0.25)).setVisible(rest > 100).setScale(0.9));
     crab?.setX(Phaser.Math.Clamp(split, 30, w - 30));
     const pct = Math.round(shown * 100);

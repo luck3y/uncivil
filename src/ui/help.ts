@@ -24,19 +24,25 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     words.setText(inWords(text));
     const th = words.height + 20;
     box.clear();
-    box.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, width, th, 6);
+    box.fillStyle(0x101c44, 1).fillRoundedRect(4, 4, width, th, 6);
     box.fillStyle(PAPER, 1).fillRoundedRect(0, 0, width, th, 6);
-    box.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, width, th, 6);
+    box.lineStyle(2, 0x101c44, 1).strokeRoundedRect(0, 0, width, th, 6);
     const tx = Phaser.Math.Clamp(side === 'left' ? ax - width : ax, view.left + 8, view.right - width - 8);
     const ty = Phaser.Math.Clamp(cy - th / 2, view.top + 8, Math.max(view.top + 8, view.bottom - th - 8));
     tip.setPosition(tx, ty).setVisible(true);
   };
 
+  /** Show `text` with its lower left corner at (x, foot). */
+  const over = (x: number, foot: number, text: string) => {
+    show(x, 0, 'right', text);
+    tip.setY(foot - words.height - 20);
+  };
+
   /** An (i) at (cx, cy). Its description appears on `side`, starting `gap` pixels from the icon. */
   const info = (cx: number, cy: number, text: string, side: 'left' | 'right' = 'left', gap = 14) => {
     const dot = scene.add.graphics();
-    dot.fillStyle(0x2f4e8c, 1).fillCircle(cx, cy, 7.5);
-    dot.lineStyle(1.5, 0x2b2419, 1).strokeCircle(cx, cy, 7.5);
+    dot.fillStyle(0x2f6fe0, 1).fillCircle(cx, cy, 7.5);
+    dot.lineStyle(1.5, 0x101c44, 1).strokeCircle(cx, cy, 7.5);
     const i = scene.add.text(cx, cy, 'i', { ...lettering(13, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
     const size = touching() ? 34 : 22; // a finger needs more room than a pointer
     const zone = scene.add.zone(cx, cy, size, size).setInteractive({ cursor: 'help' });
@@ -55,5 +61,5 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     layer.remove(tip).add(tip);
   };
 
-  return { info, show, hide, raise };
+  return { info, show, over, hide, raise };
 }

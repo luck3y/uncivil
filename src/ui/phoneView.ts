@@ -18,7 +18,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { inWords } from './touch';
-import { makeButton, makeScrollbar, panel, picture, type Picture } from './widgets';
+import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
 /** The size of the screen in the game's pixels, which goes by the phone's shape (phoneSize.ts). */
 let H = GAME_H;
@@ -317,13 +317,13 @@ export class PhoneView {
     this.wings.fillStyle(0x000000, 0.55).fillRect(-400, 0, 400, GAME_H).fillRect(GAME_W, 0, 400, GAME_H).fillRect(-400, -400, GAME_W + 800, 400).fillRect(-400, GAME_H, GAME_W + 800, 400);
     const bar = (this.bar = scene.add.container(0, CHROME_Y));
     // it takes the taps between its buttons, so they don't fall through to the map
-    const back = scene.add.rectangle(0, 0, W, BAR, 0x2b2419, 1).setOrigin(0).setInteractive();
+    const back = scene.add.rectangle(0, 0, W, BAR, 0x101c44, 1).setOrigin(0).setInteractive();
     back.on('pointerdown', () => (this.showGoals = !this.showGoals));
     const h = BAR - 12;
     const from = this.left + 10;
-    this.title = scene.add.text(0, 6, '', { ...lettering(25, 'bold'), color: '#efe3c2' });
+    this.title = scene.add.text(0, 6, '', { ...lettering(25, 'bold'), color: '#fffdf0' });
     this.goalSaid = '';
-    this.aim = scene.add.text(0, 41, '', { ...lettering(21), color: '#cdbf98' });
+    this.aim = scene.add.text(0, 41, '', { ...lettering(21), color: '#b4c3ea' });
     this.dial = new TimeDial(scene, 0, 4).setScale(DIAL_ZOOM);
     this.weather = new WeatherTile(scene, 0, 5, true).setScale(DIAL_ZOOM);
     bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, from, 5, 150, h, 'Menu', () => this.openMenu(), { fontSize: 24 })]);
@@ -411,7 +411,7 @@ export class PhoneView {
     page.add([stripes, ...lines]);
     if (!rows.length) lines[0].setText('Nothing has happened yet.');
     const show = (from: number) => {
-      stripes.clear().fillStyle(0xe5d3ae, 1);
+      stripes.clear().fillStyle(0xe3eafa, 1);
       if (rows.length) lines.forEach((t, i) => t.setText(rows[from + i]?.s ?? ''));
       lines.forEach((_, i) => rows[from + i]?.odd && stripes.fillRect(x + 18, top + i * line, w - 100, line));
     };
@@ -588,13 +588,13 @@ export class PhoneView {
       c.camera.centerOn(c.from.x + c.from.w / 2, c.from.y + c.from.h / 2);
       const top = CHROME_Y + y;
       this.frames.fillStyle(0x000000, 0.35).fillRect(x - 4, top - 4, w + 14, h + 14);
-      this.frames.fillStyle(0x2b2419, 1).fillRect(x - 8, top - 8, w + 16, h + 16);
-      this.frames.fillStyle(0x6b4a2b, 1).fillRect(x - 5, top - 5, w + 10, h + 10);
+      this.frames.fillStyle(0x101c44, 1).fillRect(x - 8, top - 8, w + 16, h + 16);
+      this.frames.fillStyle(0x2f4f9e, 1).fillRect(x - 5, top - 5, w + 10, h + 10);
       if (c !== details || !host.brief()) continue;
       // a tab on it, to unfold the rest or fold it up again
       const [tx, tw, th] = [x + w - 70, 78, 34];
       const ty = c.high ? top + h + 8 : top - 8 - th;
-      this.frames.fillStyle(0x2b2419, 1).fillRect(tx, ty, tw, th).fillStyle(0xe8d7a8, 1);
+      this.frames.fillStyle(0x101c44, 1).fillRect(tx, ty, tw, th).fillStyle(0xffd21f, 1);
       const [mx, my, d] = [tx + tw / 2, ty + th / 2 + (c.high ? -2 : 2), this.wide || c.high ? -9 : 9];
       this.frames.fillTriangle(mx, my - d, mx - 14, my + d, mx + 14, my + d);
     }
@@ -805,7 +805,7 @@ export class PhoneView {
       this.arrows.push({ x, y, tile: t });
       const turn = Math.atan2(p.y - y, p.x - x);
       const at = (r: number, a: number) => ({ x: x + Math.cos(turn) * bob + Math.cos(turn + a) * r, y: CHROME_Y + y + Math.sin(turn) * bob + Math.sin(turn + a) * r });
-      for (const [r, color] of [[34, 0x2b2419], [24, 0xffd84a]]) {
+      for (const [r, color] of [[34, 0x101c44], [24, 0xffd84a]]) {
         const [a, b, c] = [at(r, 0), at(r, 2.3), at(r, -2.3)];
         g.fillStyle(color, 1).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
       }
@@ -960,7 +960,7 @@ export class PhoneView {
       // behind the buttons, so that a tap between two of them does nothing
       const behind = (x: number, y: number, dark: boolean) => {
         this.dockBox = { x, y, w: this.W - x, h: H - y, deeds: dark };
-        this.dock.addAt(scene.add.rectangle(x, y, this.W - x, H - this.foot - y, 0x1b1712, dark ? 0.72 : 0.001).setOrigin(0).setInteractive(), 0);
+        this.dock.addAt(scene.add.rectangle(x, y, this.W - x, H - this.foot - y, 0x101c44, dark ? 0.72 : 0.001).setOrigin(0).setInteractive(), 0);
       };
       const key = (x: number, y: number, w: number, label: string, go: () => void, look?: 'gold' | 'blue' | 'red', help?: string) => {
         const b = makeButton(scene, x, y, w, KEY, label, go, { fontSize: 25, look, onHold: help ? () => this.explain(label, help) : undefined });
@@ -982,7 +982,7 @@ export class PhoneView {
           const first = i === 0 && (d.label === 'Attack' || d.label === 'Capture');
           key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help);
         });
-        const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#efe3c2' }).setOrigin(1, 1);
+        const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#fffdf0' }).setOrigin(1, 1);
         this.dock.add(hint);
         behind(x0 - GAP, y0 - 34, true);
       } else {
@@ -1002,7 +1002,7 @@ export class PhoneView {
           if (sure) put(250, sure.label, sure.go, 'gold');
           if (end) {
             put(214, 'End Turn', () => host.endTurn(), left ? undefined : 'gold');
-            if (press) this.dock.add((this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(right - 217, y - 3, 220, KEY + 6)));
+            if (press) this.dock.add((this.glow = markButton(scene.add.graphics(), right - 214, y, 214, KEY)));
           }
           if (step) {
             this.arrowKey((x -= 104), y, 104, 1, left);
@@ -1032,9 +1032,9 @@ export class PhoneView {
     const b = makeButton(scene, x, y, w, KEY, '', () => this.host.step(by));
     const g = scene.add.graphics();
     const cx = count ? w / 2 + 16 : w / 2;
-    for (const [r, color] of [[19, 0x24170d], [14, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(cx + by * r, KEY / 2, cx - by * r * 0.7, KEY / 2 - r, cx - by * r * 0.7, KEY / 2 + r);
+    for (const [r, color] of [[19, 0x101c44], [14, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(cx + by * r, KEY / 2, cx - by * r * 0.7, KEY / 2 - r, cx - by * r * 0.7, KEY / 2 + r);
     b.add(g);
-    if (count) b.add(scene.add.text(cx - 20, KEY / 2, String(count), { ...lettering(23, 'bold'), color: '#fff8e0' }).setOrigin(1, 0.5).setStroke('#24170d', 5));
+    if (count) b.add(scene.add.text(cx - 20, KEY / 2, String(count), { ...lettering(23, 'bold'), color: '#fff8e0' }).setOrigin(1, 0.5).setStroke('#101c44', 5));
     this.dock.add(b);
   }
 
@@ -1043,8 +1043,8 @@ export class PhoneView {
     this.putTipAway();
     const { scene } = this;
     const w = 520;
-    const head = scene.add.text(24, 18, label, { ...lettering(24, 'bold'), color: '#2b2419' });
-    const words = scene.add.text(24, 56, inWords(text), { ...lettering(21), color: '#2b2419', lineSpacing: 2 }).setWordWrapWidth(w - 48);
+    const head = scene.add.text(24, 18, label, { ...lettering(24, 'bold'), color: '#101c44' });
+    const words = scene.add.text(24, 56, inWords(text), { ...lettering(21), color: '#101c44', lineSpacing: 2 }).setWordWrapWidth(w - 48);
     const h = words.y + words.height + 20;
     const x = Math.max(this.left + 14, (this.dockBox?.x ?? this.W) - w - 20);
     this.tip = scene.add.container(x, CHROME_Y + Math.max(this.top + 14, H - 14 - this.foot - h), [panel(scene, 0, 0, w, h), head, words]);

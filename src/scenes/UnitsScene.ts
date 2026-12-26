@@ -29,8 +29,8 @@ const DESKTOP_LIST = { x: 30, y: TOP, w: 290, h: HEIGHT, row: 36, visible: 15 };
 /** What a phone shows of a unit at a time. */
 const PARTS = ['Base stats', 'Damage', 'Use', 'Ground'] as const;
 const PAGE = { x: 334, w: 916 };
-const FAINT = '#6b5d42';
-const RULE = 0x8b7d5a;
+const FAINT = '#55607f';
+const RULE = 0x8a97bd;
 
 /** Percent of a full-strength defender's strength that a full-strength attacker takes off, lowest and highest luck. */
 function damageRange(attacker: UnitType, defender: UnitType): string {
@@ -100,7 +100,7 @@ export class UnitsScene extends Phaser.Scene {
     this.add
       .text(GAME_W / 2 + 152, GAME_H - 41, 'Every unit starts with 100 health, shown as 10. Damage shrinks as it loses health, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
       .setOrigin(0.5)
-      .setStroke('#1b1712', 4)
+      .setStroke('#101c44', 4)
       .setVisible(!phone);
     const step = (by: number) => this.choose(TYPES[(TYPES.indexOf(this.chosen) + by + TYPES.length) % TYPES.length]);
     onAction(this, 'up', () => step(-1));
@@ -133,7 +133,7 @@ export class UnitsScene extends Phaser.Scene {
         return;
       }
       const on = r.type === this.chosen;
-      const back = this.add.rectangle(x, y + 1, w, LIST.row - 2, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
+      const back = this.add.rectangle(x, y + 1, w, LIST.row - 2, 0xffc21a, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
       back.on('pointerover', () => on || back.setAlpha(0.25));
       back.on('pointerout', () => on || back.setAlpha(0.001));
       onTap(back, () => {

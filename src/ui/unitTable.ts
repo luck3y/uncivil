@@ -10,7 +10,7 @@ const URL_ = new URL('../assets/units/attributes.png', import.meta.url).href;
 const KEY = 'unit-attributes';
 const ICON = { w: 56, h: 32 };
 const HEAD = 24;
-const LINE = 0x8a7650;
+const LINE = 0x8a97bd;
 
 type Column = 'move' | 'health' | 'range' | 'both' | 'veteran' | 'supply';
 /** What each heading means, its letter if the pictures are missing, and how wide it is, of 256. The order is that of the pictures. */
@@ -60,7 +60,7 @@ export function drawUnitTable(scene: Phaser.Scene, into: Phaser.GameObjects.Cont
     zone.on('pointerover', () => {
       tip.removeAll(true);
       const says = text(x + 8, y - 8, medical ? MEDICAL : c.means, 14).setWordWrapWidth(w - 16).setOrigin(0, 1).setName('heading means'); // over the table, so that its values can still be read
-      const box = scene.add.rectangle(x, y - 2, w, says.height + 13, 0xfff6dc).setOrigin(0, 1).setStrokeStyle(2, INK_NUM);
+      const box = scene.add.rectangle(x, y - 2, w, says.height + 13, 0xfffdf0).setOrigin(0, 1).setStrokeStyle(2, INK_NUM);
       tip.add([box, says]).setVisible(true);
     });
     zone.on('pointerout', () => tip.setVisible(false));

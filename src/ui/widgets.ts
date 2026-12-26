@@ -16,41 +16,49 @@ const BAR_URL = new URL('../assets/menu/scrollbar.png', import.meta.url).href;
 const SLIDER = 'slider';
 const SLIDER_URL = new URL('../assets/menu/slider.png', import.meta.url).href;
 
-// ---- the wooden buttons and their pictures ----
-const WOOD = 'wood';
-const WOOD_URL = new URL('../assets/menu/buttons.png', import.meta.url).href;
+// ---- the small pictures on the buttons ----
 const PICTURES = 'menu-icons';
 const PICTURES_URL = new URL('../assets/menu/menu-icons.png', import.meta.url).href;
-/** The planks from the top, the size of one, and how much of each end and edge is not stretched. */
-const PLANKS = ['cream', 'gold', 'blue', 'red', 'pointed'];
-const PLANK = { w: 96, h: 32, end: 14, edge: 10 };
 /** What each picture shows, from the left. */
 const PICTURE_NAMES = ['sabers', 'kepi', 'medal', 'portrait', 'gear', 'spyglass', 'crate', 'satchel', 'quill', 'bugle', 'map', 'flag', 'cannon', 'back', 'magnifier', 'capture', 'watch', 'shield', 'boots', 'signpost', 'spade', 'glasses', 'bridge', 'torch', 'bandage', 'horse', 'stakes'] as const;
 export type Picture = (typeof PICTURE_NAMES)[number];
 
-function hasWood(scene: Phaser.Scene): boolean {
-  if (!scene.textures.exists(WOOD) || scene.renderer.type !== Phaser.WEBGL) return false;
-  const texture = scene.textures.get(WOOD);
-  if (!texture.has('cream')) {
-    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
-    PLANKS.forEach((name, i) => texture.add(name, 0, 0, i * PLANK.h, PLANK.w, PLANK.h));
-  }
-  return true;
+/** The dark blue around everything in the interface, and in its shadows. */
+export const EDGE = 0x101c44;
+
+/** How far the top of a button leans over to the right. */
+export const lean = (w: number, h: number) => Math.round(Math.min(h * 0.2, w * 0.12, 14));
+const border = (h: number) => (h >= 44 ? 4 : h >= 28 ? 3 : 2);
+
+/** What both ends of a button take from the room for its words. Words that are longer are made smaller. */
+export const buttonEnds = (w: number, h: number) => 2 * lean(w, h) + 2 * border(h) + (w < 60 ? 2 : 10);
+
+/** The outline of a leaning button with round corners, `inset` in from its edges and with `cut` off its foot. */
+function leaning(x: number, y: number, w: number, h: number, inset: number, cut = 0): Phaser.Math.Vector2[] {
+  const s = lean(w, h);
+  const [top, foot] = [inset, h - inset - cut];
+  const at = (down: number) => s * (1 - down / h);
+  const corners = [[at(top) + inset, top], [w - s + at(top) - inset, top], [w - s + at(foot) - inset, foot], [at(foot) + inset, foot]];
+  const r = Math.max(1, Math.min(6, h / 5) - inset * 0.6);
+  return corners.flatMap(([a, b], i) => {
+    const near = (to: number[]) => {
+      const far = Math.hypot(to[0] - a, to[1] - b) || 1;
+      return [a + ((to[0] - a) * r) / far, b + ((to[1] - b) * r) / far];
+    };
+    const [p, q] = [near(corners[(i + 3) % 4]), near(corners[(i + 1) % 4])];
+    const mid = [(p[0] + q[0]) / 4 + a / 2, (p[1] + q[1]) / 4 + b / 2];
+    return [p, mid, q].map(([u, v]) => new Phaser.Math.Vector2(x + u, y + v));
+  });
 }
 
-/** How much a plank is enlarged. A narrow one has no room for words between iron ends of twice their size, and a low one squashes their nails. Zero: too small for any. */
-const plankScale = (w: number, h: number) => (w >= 130 && h >= 56 ? 2 : w >= 34 && h >= 22 ? 1 : 0);
-
-/** What the wood at both ends of a button takes from the room for its words. Words that are longer are made smaller. */
-export const buttonEnds = (w: number, h: number) => (plankScale(w, h) === 2 ? 68 : w < 60 ? 10 : 34);
-
-/** A plank with its middle stretched to fit, and its top left corner at the start. Null without the art, or when it would be too small. */
-export function plank(scene: Phaser.Scene, look: 'cream' | 'gold' | 'blue' | 'red' | 'pointed', w: number, h: number): Phaser.GameObjects.NineSlice | null {
-  const { end, edge } = PLANK;
-  const k = plankScale(w, h);
-  if (!k || !hasWood(scene)) return null;
-  // a tall one is stretched below its nails, which are in the middle
-  return scene.add.nineslice(0, 0, WOOD, look, Math.round(w / k), Math.round(h / k), end, end, h > 32 * k ? 20 : edge, edge).setOrigin(0).setScale(k);
+/** Draw a button's shape: a leaning plate with a thick dark edge, a hard shadow, and a darker lip at its foot. */
+export function drawPlate(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, face: { fill: number; lip: number }) {
+  const b = border(h);
+  const drop = h >= 44 ? 5 : 3;
+  g.fillStyle(EDGE, 1).fillPoints(leaning(x + drop, y + drop, w, h, 0), true);
+  g.fillPoints(leaning(x, y, w, h, 0), true);
+  g.fillStyle(face.lip, 1).fillPoints(leaning(x, y, w, h, b), true);
+  g.fillStyle(face.fill, 1).fillPoints(leaning(x, y, w, h, b, Math.max(2, Math.round(h * 0.07))), true);
 }
 
 /** One of the menu's small pictures, centred on (x, y). Null if it isn't there. */
@@ -65,7 +73,6 @@ export function picture(scene: Phaser.Scene, name: Picture, x: number, y: number
 }
 
 export function loadInterface(scene: Phaser.Scene) {
-  if (!scene.textures.exists(WOOD)) scene.load.image(WOOD, WOOD_URL);
   if (!scene.textures.exists(PICTURES)) scene.load.image(PICTURES, PICTURES_URL);
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
   if (!scene.textures.exists(BAR)) scene.load.image(BAR, BAR_URL);
@@ -123,7 +130,7 @@ export function icon(scene: Phaser.Scene, name: keyof typeof ICONS, x: number, y
   return hasArt(scene) ? scene.add.image(Math.round(x), Math.round(y), SHEET, name) : null;
 }
 
-const PLAQUES = { blue: SIDE_COLORS.union.main, red: SIDE_COLORS.confederate.main, gold: 0xffd84a, brown: 0x5a4a34 };
+const PLAQUES = { blue: SIDE_COLORS.union.main, red: SIDE_COLORS.confederate.main, gold: 0xffd21f, brown: 0x2f4f9e };
 export type PlaqueLook = keyof typeof PLAQUES;
 
 /** The name of whoever is speaking, or the heading of a box, on a plate fixed across the box's top edge. `x` is its left side, or its middle if `centred`. `under` is a second line, in small. */
@@ -131,15 +138,15 @@ export function plaque(scene: Phaser.Scene, x: number, edge: number, label: stri
   const size = opts.size ?? 20;
   const t = scene.add.text(0, 0, label, { ...lettering(size, 'bold'), color: look === 'gold' ? INK : '#fff8e0' }).setOrigin(0.5);
   if (opts.max) t.setScale(Math.min(1, (opts.max - 36) / t.width));
-  const second = opts.under ? scene.add.text(0, 0, opts.under, { ...lettering(11), color: look === 'gold' ? INK : '#e0d3ae' }).setOrigin(0.5) : null;
+  const second = opts.under ? scene.add.text(0, 0, opts.under, { ...lettering(11), color: look === 'gold' ? INK : '#c9d7f5' }).setOrigin(0.5) : null;
   const w = Math.round(Math.max(t.displayWidth, second?.width ?? 0)) + 36;
   const h = Math.round(size * 1.5) + (second ? 13 : 6);
   const left = Math.round(opts.centred ? x - w / 2 : x);
   const top = Math.round(edge - h / 2);
   t.setPosition(left + w / 2, top + h / 2 - (second ? 6 : 0));
   second?.setPosition(left + w / 2, top + h - 12);
-  const shadow = scene.add.rectangle(left + 4, top + 4, w, h, 0x000000, 0.35).setOrigin(0);
-  const plate = stretched(scene, look, left, top, w, h) ?? scene.add.rectangle(left, top, w, h, PLAQUES[look]).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+  const shadow = scene.add.rectangle(left + 4, top + 4, w, h, EDGE).setOrigin(0);
+  const plate = stretched(scene, look, left, top, w, h) ?? scene.add.rectangle(left, top, w, h, PLAQUES[look]).setOrigin(0).setStrokeStyle(2, EDGE);
   const parts: Phaser.GameObjects.GameObject[] = [shadow, plate, t, ...(second ? [second] : [])];
   if (opts.open) {
     const { words, go } = opts.open;
@@ -160,19 +167,20 @@ export function plaque(scene: Phaser.Scene, x: number, edge: number, label: stri
   return Object.assign(scene.add.container(0, 0, parts), { right: left + w });
 }
 
-/** Colours a button can have, with the plain fill and the text that go with each. */
-const LOOKS = {
-  cream: { fill: PAPER, text: INK },
-  blue: { fill: SIDE_COLORS.union.light, text: INK },
-  red: { fill: SIDE_COLORS.confederate.light, text: INK },
-  gold: { fill: 0xffd84a, text: INK },
+/** The colors a button can have: its face, the lip at its foot, its face while it is pointed at, and its words. */
+export const LOOKS = {
+  cream: { fill: PAPER, lip: 0xd5dcf2, over: 0xffe88a, text: INK },
+  blue: { fill: 0x2f6fe0, lip: 0x2152b4, over: 0x4c88f2, text: '#ffffff' },
+  red: { fill: 0xe8432f, lip: 0xb82a1c, over: 0xf4604c, text: '#ffffff' },
+  gold: { fill: 0xffd21f, lip: 0xf0a818, over: 0xffe35e, text: INK },
 };
+const OFF = { fill: 0xc3c8d6, lip: 0xa5abbd };
 
 export interface Button extends Phaser.GameObjects.Container {
   setEnabled(on: boolean): Button;
 }
 
-/** A wooden button, or a paper one where it is too small for that. It can have a picture before its words, or over them with `under`. */
+/** A button. It can have a picture before its words, or over them with `under`. */
 export function makeButton(
   scene: Phaser.Scene,
   x: number,
@@ -181,60 +189,50 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; /** a picture of its own instead, at the size it should have */ icon?: Phaser.GameObjects.Image; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void; /** a finger held on it does this instead, such as saying what it is for */ onHold?: () => void } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; /** a picture of its own instead, at the size it should have */ icon?: Phaser.GameObjects.Image; under?: boolean; /** the words start at the left, after the picture, with a smaller line under them */ left?: boolean; note?: string; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void; /** a finger held on it does this instead, such as saying what it is for */ onHold?: () => void } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
   const look = opts.look ?? 'cream';
-  const board = plank(scene, look, w, h);
-  const wood = !!board;
-  const large = plankScale(w, h) === 2;
-  const art = board ?? stretched(scene, look, 0, 0, w, h);
-  const pointed = wood ? (look === 'cream' ? plank(scene, 'pointed', w, h)! : scene.add.rectangle(6, 6, w - 12, h - 12, 0xffffff, 0.16).setOrigin(0)) : art && (look === 'cream' ? stretched(scene, 'pointed', 0, 0, w, h)! : scene.add.rectangle(4, 4, w - 8, h - 8, 0xffffff, 0.16).setOrigin(0));
-  const gray = wood ? plank(scene, 'cream', w, h)!.setTint(0x8a8378) : art && stretched(scene, 'gray', 0, 0, w, h)!;
   let longer = 0;
   const draw = (hover: boolean, enabled: boolean) => {
-    g.clear();
-    if (art) {
-      g.fillStyle(0x000000, 0.3).fillRect(4, 4, w + longer, h);
-      art.setVisible(enabled);
-      pointed!.setVisible(enabled && hover);
-      gray!.setVisible(!enabled);
-      return;
-    }
-    g.fillStyle(0x000000, 0.3).fillRoundedRect(2, 3, w, h, 6);
-    g.fillStyle(enabled ? (hover ? 0xfff6d8 : LOOKS[look].fill) : PAPER_DARK, 1).fillRoundedRect(0, 0, w, h, 6);
-    g.lineStyle(2, 0x2b2419, enabled ? 1 : 0.4).strokeRoundedRect(0, 0, w, h, 6);
+    const { fill, lip, over } = LOOKS[look];
+    drawPlate(g.clear(), 0, 0, w + longer, h, enabled ? { fill: hover ? over : fill, lip } : OFF);
   };
   let enabled = true;
   draw(false, true);
-  const t = scene.add
-    .text(w / 2, h / 2, label, { ...lettering(opts.fontSize ?? 16, 'bold'), color: art && (look === 'blue' || look === 'red' || (wood && look !== 'gold')) ? '#fff8e0' : LOOKS[look].text, align: 'center' })
-    .setOrigin(0.5);
-  if (wood && look !== 'gold') t.setStroke('#24170d', large ? 5 : 4);
+  const t = scene.add.text(w / 2, h / 2, label, { ...lettering(opts.fontSize ?? 16, 'bold'), color: LOOKS[look].text, align: 'center' }).setOrigin(0.5);
+  if (look === 'blue' || look === 'red') t.setStroke('#101c44', h >= 56 ? 5 : 4);
   const tall = h >= 60; // room for a picture at twice its size
   const pic = opts.icon ?? (opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null);
-  const ends = large && pic ? 62 : wood ? buttonEnds(w, h) : 18;
+  const ends = buttonEnds(w, h);
+  const note = opts.note ? scene.add.text(0, 0, opts.note, { ...lettering(Math.round((opts.fontSize ?? 16) * 0.68)), color: LOOKS[look].text }).setOrigin(0.5) : null;
   if (pic && !label) pic.setPosition(w / 2, h / 2);
-  else if (pic && opts.under) {
+  else if (opts.left) {
+    const from = lean(w, h) + border(h) + 6;
+    const start = from + (pic ? (tall ? 74 : 44) : 6);
+    const put = (o: Phaser.GameObjects.Text, y: number) => o.setScale(Math.min(1, (w - start - lean(w, h) - 8) / o.width)).setPosition(start + o.displayWidth / 2, y);
+    put(t, note ? h * 0.36 : h / 2);
+    if (note) put(note, h * 0.7);
+    pic?.setPosition(from + (tall ? 34 : 18), h / 2);
+  } else if (pic && opts.under) {
     pic.setPosition(w / 2, h / 2 - 16);
-    t.setY(h - 25).setScale(Math.min(1, (w - 38) / t.width));
+    t.setY(h - 25).setScale(Math.min(1, (w - ends) / t.width));
   } else {
     const room = pic ? (tall ? 62 : 38) : 0;
     t.setScale(Math.min(1, (w - ends - room) / t.width)).setX((w + room) / 2);
     pic?.setPosition(t.x - t.displayWidth / 2 - (tall ? 36 : 22), h / 2);
   }
-  c.add([g, ...(art ? [art, pointed!, gray!] : []), ...(pic ? [pic] : []), t]);
+  c.add([g, ...(pic ? [pic] : []), t, ...(note ? [note] : [])]);
   c.setSize(w, h);
   // a finger that just misses it still counts
   const pad = touching() ? 5 : 0;
   const zone = scene.add.zone(w / 2, h / 2, w + 2 * pad, h + 2 * pad).setInteractive({ useHandCursor: true });
   c.add(zone);
   let over = false;
-  const boards = [art, pointed, gray].filter((o) => !!o).map((o) => ({ o, width: o.width }));
   const words = [t, ...(pic ? [pic] : [])].map((o) => ({ o, x: o.x }));
   const grow = (to: number) => {
-    if (!opts.stretch || !art) return;
+    if (!opts.stretch) return;
     const at = { v: longer };
     growing?.stop();
     growing = scene.tweens.add({
@@ -244,8 +242,7 @@ export function makeButton(
       ease: 'Cubic.Out',
       onUpdate: () => {
         longer = Math.round(at.v);
-        for (const { o, width } of boards) o.setSize(width + longer / o.scaleX, o.height);
-        for (const { o, x } of words) o.setX(x + Math.round(longer / 2));
+        if (!opts.left) for (const { o, x } of words) o.setX(x + Math.round(longer / 2));
         zone.setPosition((w + longer) / 2, h / 2).setSize(w + longer, h);
         draw(over, enabled);
       },
@@ -327,7 +324,7 @@ export function makeSlider(
 ): Slider {
   const c = scene.add.container(x, y) as Slider;
   const art = hasSliderArt(scene);
-  // a wooden groove that fills with gold up to a brass knob, or a plain bar
+  // a groove that fills with gold up to a knob, or a plain bar
   if (art) c.add(scene.add.nineslice(-6, -12, SLIDER, 'groove', w + 12, 24, 16, 16, 0, 0).setOrigin(0));
   const g = scene.add.graphics();
   c.add(g);
@@ -338,15 +335,15 @@ export function makeSlider(
     const dim = opts.dimmed?.() ?? false;
     g.clear();
     if (art) {
-      if (at > 8) g.fillStyle(dim ? 0x6b5d42 : 0xd9a520, 1).fillRect(8, -4, at - 8, 8).fillStyle(dim ? 0x8b7d5a : 0xffd84a, 1).fillRect(8, -4, at - 8, 2);
+      if (at > 8) g.fillStyle(dim ? 0x8a97bd : 0xf0a818, 1).fillRect(8, -4, at - 8, 8).fillStyle(dim ? 0xa9b5d8 : 0xffd21f, 1).fillRect(8, -4, at - 8, 2);
       knob?.setX(Math.round(at)).setAlpha(dim ? 0.6 : 1);
       return;
     }
     g.fillStyle(PAPER_DARK, 1).fillRoundedRect(0, -4, w, 8, 4);
-    if (at > 1) g.fillStyle(dim ? 0x8b7d5a : 0x2f4e8c, 1).fillRoundedRect(0, -4, at, 8, Math.min(4, at / 2));
-    g.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(0, -4, w, 8, 4);
+    if (at > 1) g.fillStyle(dim ? 0x8a97bd : 0x2f6fe0, 1).fillRoundedRect(0, -4, at, 8, Math.min(4, at / 2));
+    g.lineStyle(1.5, EDGE, 1).strokeRoundedRect(0, -4, w, 8, 4);
     if (knob) knob.setX(Math.round(at));
-    else g.fillStyle(PAPER, 1).fillCircle(at, 0, 9).lineStyle(2, 0x2b2419, 1).strokeCircle(at, 0, 9);
+    else g.fillStyle(PAPER, 1).fillCircle(at, 0, 9).lineStyle(2, EDGE, 1).strokeCircle(at, 0, 9);
   };
   let dragging = false;
   const follow = (p: Phaser.Input.Pointer) => {
@@ -414,10 +411,10 @@ export function makeScrollbar(
   const blockH = () => Math.max(art ? 64 : opts.bare ? 16 : opts.slim ? 28 : 40, Math.round((room * visible) / Math.max(total, visible)));
   const track = art
     ? scene.add.nineslice(0, W, BAR, 'track', W, h - 2 * W, 1, 1, 27, 27).setOrigin(0)
-    : scene.add.rectangle(3, end, W - 6, h - 2 * end, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+    : scene.add.rectangle(3, end, W - 6, h - 2 * end, 0xbccbf0).setOrigin(0).setStrokeStyle(2, EDGE);
   const trackZone = scene.add.zone(0, end, W, h - 2 * end).setOrigin(0).setInteractive({ useHandCursor: true });
   const block = scene.add.container(0, 0);
-  // a wooden button with its own arrow, or a plain button with a drawn one
+  // a button with its own arrow, or a plain button with a drawn one
   const arrowButton = (top: number, name: 'up' | 'down', by: number): [Phaser.GameObjects.GameObject & { setEnabled(on: boolean): unknown }, Phaser.GameObjects.Graphics | null] => {
     if (art) {
       const b = scene.add.image(0, top, BAR, name).setOrigin(0).setInteractive({ useHandCursor: true }) as Phaser.GameObjects.Image & { setEnabled(on: boolean): unknown };
@@ -437,7 +434,7 @@ export function makeScrollbar(
       b.on('pointerout', () => b.setFrame(name));
       return [b, null];
     }
-    const g = scene.add.graphics().fillStyle(0x2b2419, 1);
+    const g = scene.add.graphics().fillStyle(EDGE, 1);
     const dir = by < 0 ? 1 : -1;
     for (let i = 0; i < 4; i++) g.fillRect(W / 2 - 2 * (i + 1), top + W / 2 + dir * (3 - i * 2) * -1 - 1, 4 * (i + 1), 2);
     return [makeButton(scene, 0, top, W, W, '', () => c.scrollTo(row + by)), g];
@@ -463,8 +460,8 @@ export function makeScrollbar(
       block.add(scene.add.nineslice(0, 0, BAR, 'block', W, bh, 1, 1, 19, 20).setOrigin(0));
       block.add(scene.add.image(0, mid, BAR, 'grip').setOrigin(0, 0.5));
     } else {
-      block.add((opts.bare ? null : stretched(scene, 'brown', 0, 0, W, bh)) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
-      for (const d of opts.bare ? [-3, 1] : [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
+      block.add((opts.bare ? null : stretched(scene, 'gold', 0, 0, W, bh)) ?? scene.add.rectangle(0, 0, W, bh, 0xffd21f).setOrigin(0).setStrokeStyle(2, EDGE));
+      for (const d of opts.bare ? [-3, 1] : [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, EDGE).setOrigin(0));
     }
     place();
   };
@@ -553,19 +550,26 @@ export function makeScrollbar(
   return c;
 }
 
+/** A gold edge on a button that is chosen, for one that keeps its own color. */
+export const markButton = (g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) =>
+  g.lineStyle(5, 0xffd21f, 1).strokePoints(leaning(x, y, w, h, 2), true, true).lineStyle(2, EDGE, 1).strokePoints(leaning(x, y, w, h, 6), true, true);
+
+/** The hard shadow of a panel or a box. */
+const shade = (g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) => g.fillStyle(EDGE, 1).fillRoundedRect(x + 5, y + 5, w, h, 8);
+
 /** A sheet of paper for text and buttons. `marked` puts a gold line around it. */
 export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: number, alpha = 1, marked = false): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
   const c = scene.add.container(0, 0, [g]);
   const art = stretched(scene, h < 50 ? 'cream' : 'panel', x, y, w, h);
   if (art) {
-    g.fillStyle(0x000000, 0.35).fillRect(x + 4, y + 4, w, h);
+    shade(g, x, y, w, h);
     c.add(art);
   } else {
     g.fillStyle(0x000000, 0.35 * alpha).fillRoundedRect(x + 3, y + 4, w, h, 8);
     g.fillStyle(PAPER, alpha).fillRoundedRect(x, y, w, h, 8);
-    g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, w, h, 8);
-    g.lineStyle(1, 0x8b7d5a, 0.6).strokeRoundedRect(x + 5, y + 5, w - 10, h - 10, 5);
+    g.lineStyle(2, EDGE, 1).strokeRoundedRect(x, y, w, h, 8);
+    g.lineStyle(1, 0x8a97bd, 0.6).strokeRoundedRect(x + 5, y + 5, w - 10, h - 10, 5);
   }
   if (marked) c.add(scene.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h));
   return c;
@@ -575,11 +579,11 @@ export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: n
 function framed(scene: Phaser.Scene, piece: Piece, x: number, y: number, w: number, h: number, alpha: number): Phaser.GameObjects.Container {
   const art = stretched(scene, piece, x, y, w, h);
   if (!art) return panel(scene, x, y, w, h, alpha);
-  const shadow = scene.add.graphics().fillStyle(0x000000, 0.35).fillRect(x + 4, y + 4, w, h);
+  const shadow = shade(scene.add.graphics(), x, y, w, h);
   return scene.add.container(0, 0, [shadow, art]);
 }
 
-/** A dialog box: paper in a walnut frame. Keep what goes in it about 18 pixels from its edges. */
+/** A dialog box: paper in a blue frame. Keep what goes in it about 18 pixels from its edges. */
 export const dialogPanel = (scene: Phaser.Scene, x: number, y: number, w: number, h: number): Phaser.GameObjects.Container => framed(scene, 'frame', x, y, w, h, 1);
 
 /** A flat paper plate for a label, such as behind a checkbox. */

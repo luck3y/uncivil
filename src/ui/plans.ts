@@ -8,7 +8,7 @@ import type { GameState, Point } from '../engine/types';
 import { centerX, centerY } from './draw';
 import { TILE } from './theme';
 
-const EDGE = 0x1b1712;
+const EDGE = 0x101c44;
 const FILL = 0xfff2c0;
 
 /** Draw the arrows afresh. A plan that has been spoiled is not drawn. */

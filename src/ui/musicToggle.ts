@@ -62,7 +62,7 @@ import { hasTouch, inWords } from './touch';
 import { wanted as phoneLayout } from './phoneSize';
 import { PHONE_H } from './phoneMenu';
 import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
-import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
+import { dialogPanel, drawPlate, icon, LOOKS, makeButton, makeSlider, plaque } from './widgets';
 import { ACTIONS } from './actions';
 import { onAction } from './controls';
 import { openControlsBox } from './controlsBox';
@@ -75,19 +75,13 @@ const DEPTH = 110;
 /** A small button, optionally bound to an action with a key. Returns a redraw function. */
 export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
-  const art = (plank(scene, 'cream', BTN_W, BTN_H)?.setPosition(x, y) ?? stretched(scene, 'brown', x, y, BTN_W, BTN_H))?.setDepth(DEPTH);
   const label = scene.add
-    .text(x + BTN_W / 2, y + BTN_H / 2, '', { ...lettering(14, 'bold'), color: '#efe3c2' })
+    .text(x + BTN_W / 2, y + BTN_H / 2, '', { ...lettering(14, 'bold'), color: INK })
     .setOrigin(0.5)
-    .setStroke('#24170d', 4)
     .setDepth(DEPTH + 1);
   const draw = (hover = false) => {
-    g.clear();
-    label.setColor(hover ? '#ffd84a' : '#efe3c2');
-    if (!art) {
-      g.fillStyle(hover ? 0x5a4a34 : 0x3d3226, 1).fillRoundedRect(x, y, BTN_W, BTN_H, 6);
-      g.lineStyle(1.5, 0xcdbf98, 0.8).strokeRoundedRect(x, y, BTN_W, BTN_H, 6);
-    }
+    const { fill, lip, over } = LOOKS.cream;
+    drawPlate(g.clear(), x, y, BTN_W, BTN_H, { fill: hover ? over : fill, lip });
     label.setText(text());
   };
   draw();
@@ -156,7 +150,7 @@ export function addAudioControls(
   const caption = scene.add
     .text(captionX, captionY, '', { ...lettering(14), color: '#fff8e0' })
     .setOrigin(captionX > GAME_W / 2 ? 1 : 0, 0) // on the right it ends there, beside the Options button
-    .setStroke('#2b2419', 4)
+    .setStroke('#101c44', 4)
     .setDepth(95)
     .setVisible(!phoneLayout()) // there is no room to spare on a phone
     .setAlpha(0);
@@ -222,7 +216,7 @@ function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: n
     ticked?.setVisible(on);
     plain.clear();
     if (box) return;
-    plain.fillStyle(PAPER, 1).fillRect(cx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x2b2419, 1).strokeRect(cx - 9, cy - 9, 18, 18);
+    plain.fillStyle(PAPER, 1).fillRect(cx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x101c44, 1).strokeRect(cx - 9, cy - 9, 18, 18);
     if (on) plain.fillStyle(0x2f4e8c, 1).fillRect(cx - 5, cy - 5, 10, 10);
   };
   draw();
@@ -316,8 +310,8 @@ function openRules(scene: Phaser.Scene, right: number, y: number, changed: () =>
   for (const { head, list } of groups) {
     if (head) {
       const hy = cy - 4;
-      layer.add(scene.add.graphics().lineStyle(1.5, 0x8b7d5a, 1).lineBetween(x + 24, hy - 12, x + w - 24, hy - 12));
-      layer.add(scene.add.text(x + 28, hy + 6, head, { ...lettering(14, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      layer.add(scene.add.graphics().lineStyle(1.5, 0x8a97bd, 1).lineBetween(x + 24, hy - 12, x + w - 24, hy - 12));
+      layer.add(scene.add.text(x + 28, hy + 6, head, { ...lettering(14, 'bold'), color: '#55607f' }).setOrigin(0, 0.5));
       cy += headH;
     }
     for (const row of list) {
@@ -326,7 +320,7 @@ function openRules(scene: Phaser.Scene, right: number, y: number, changed: () =>
     }
   }
   if (locked) {
-    layer.add(scene.add.text(x + w / 2, y + h - 38, fixed.why, { ...lettering(13), color: '#6b5d42', align: 'center' }).setOrigin(0.5));
+    layer.add(scene.add.text(x + w / 2, y + h - 38, fixed.why, { ...lettering(13), color: '#55607f', align: 'center' }).setOrigin(0.5));
   }
   help.raise();
   return layer;
@@ -372,7 +366,7 @@ function pickWords<T>(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, 
       const on = get() === v;
       if (on) {
         pick.fillStyle(0x2f4e8c, 1).fillRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
-        pick.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
+        pick.lineStyle(1.5, 0x101c44, 1).strokeRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
       }
       t.setColor(on ? '#fff8e0' : INK);
     }
@@ -426,9 +420,9 @@ function optionRows(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, he
       state.setText(on ? 'on' : 'off');
       if (box) return;
       pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
-      pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
+      pill.lineStyle(1.5, 0x101c44, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
       pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
-      pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
+      pill.lineStyle(1.5, 0x101c44, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
     };
     draw();
     const parts = [label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state];
@@ -450,7 +444,7 @@ function optionRows(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, he
 
 /** The options panel: sounds, dialog, history and how the game plays, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks, fixed?: FixedRules, close?: () => void) {
-  // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
+  // the frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
   const sliderX = SLIDER_X;
   const sliderW = 118;
@@ -489,8 +483,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
   layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
-  for (const ly of lines) layer.add(scene.add.rectangle(x + 26, ly, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  const crabHead = scene.add.text(x + w / 2, lines[lines.length - 1], ' Crabs ', { ...lettering(12, 'bold'), color: '#6b5d42', backgroundColor: '#e8d8b0' }).setOrigin(0.5);
+  for (const ly of lines) layer.add(scene.add.rectangle(x + 26, ly, w - 52, 1, 0x8a97bd).setOrigin(0));
+  const crabHead = scene.add.text(x + w / 2, lines[lines.length - 1], ' Crabs ', { ...lettering(12, 'bold'), color: '#55607f', backgroundColor: '#fffdf0' }).setOrigin(0.5);
   layer.add(crabHead);
 
   const help = makeHelp(scene, layer);
@@ -668,7 +662,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   }
 
   // where the game lives, and which version this is
-  layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));
+  layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8a97bd).setOrigin(0));
   const link = scene.add
     .text(x + w / 2, fy + 18, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })
     .setOrigin(0.5)
@@ -680,7 +674,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ev.stopPropagation();
     window.open(REPO_URL, '_blank', 'noopener');
   });
-  const version = scene.add.text(x + w / 2, fy + 37, VERSION_LABEL, { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
+  const version = scene.add.text(x + w / 2, fy + 37, VERSION_LABEL, { ...lettering(13), color: '#55607f' }).setOrigin(0.5);
   layer.add([link, underline, version]);
   // the (i) icons sit inside the switches' rows: put them on top, so they get the pointer first
   help.raise();
@@ -743,7 +737,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     stop(zone);
     zone.on('pointerdown', () => explain(name, text));
     page.add([
-      scene.add.circle(ix, cy, 17, 0x5a4a34).setStrokeStyle(2, 0x2b2419),
+      scene.add.circle(ix, cy, 17, 0x2f4f9e).setStrokeStyle(2, 0x101c44),
       scene.add.text(ix, cy, 'i', { ...lettering(20, 'bold'), color: '#fff8e0' }).setOrigin(0.5),
       zone,
     ]);
@@ -890,11 +884,11 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       const { campaign } = ruleSections(fixed);
       const wide = (right - left - 2 * 34) / 3;
       const step = ruleStep();
-      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 34), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 34), y + 40, text, { ...lettering(20, 'bold'), color: '#55607f' }).setOrigin(0, 0.5));
       head(0, 'Every battle');
       if (campaign.length) head(2, 'Campaign only');
       const testing = campaign.length ? campaign.length + 1 : 0; // under its own heading, below those for campaigns
-      page.add(scene.add.text(left + 2 * (wide + 34), testing ? y + 92 + (testing - 0.8) * step : y + 40, 'Testing', { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      page.add(scene.add.text(left + 2 * (wide + 34), testing ? y + 92 + (testing - 0.8) * step : y + 40, 'Testing', { ...lettering(20, 'bold'), color: '#55607f' }).setOrigin(0, 0.5));
       ruleLists().forEach((list, n) =>
         list.forEach((r, i) => {
           if (!r) return;
@@ -905,7 +899,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
           tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: Math.min(48, Math.floor(step / K)) });
         }),
       );
-      if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + ruleCount() * step - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
+      if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + ruleCount() * step - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#55607f' }).setOrigin(0.5));
     },
     Extras: () => {
       const press = (cy: number, name: string, act: () => void) => {
@@ -923,7 +917,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       if (battle) press(row(2), 'End battle', battle.end);
       const foot = row(battle ? 3 : 2);
       page.add(makeButton(scene, left, foot - 32, 500, 64, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
-      page.add(scene.add.text(right, foot, VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(1, 0.5));
+      page.add(scene.add.text(right, foot, VERSION_LABEL, { ...lettering(20), color: '#55607f' }).setOrigin(1, 0.5));
     },
   };
 

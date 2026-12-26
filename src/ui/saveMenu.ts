@@ -11,7 +11,7 @@ import { wanted as onPhone } from './phoneSize';
 import { dialogPanel, makeButton, plaque } from './widgets';
 import { onAction } from './controls';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 
 /** Set before the main menu is drawn again, so that it opens this panel as soon as it appears. */
 let wanted = false;

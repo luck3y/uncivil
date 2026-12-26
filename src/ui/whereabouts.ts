@@ -142,7 +142,7 @@ export function drawUnitOutlines(g: Phaser.GameObjects.Graphics, units: Unit[], 
   for (const u of units) {
     const x = tileX(u.x) - 1;
     const y = tileY(u.y) - 1;
-    g.lineStyle(speaking ? 7 : 6, 0x2b2419, 0.9).strokeRoundedRect(x, y, TILE + 2, TILE + 2, 7);
+    g.lineStyle(speaking ? 7 : 6, 0x101c44, 0.9).strokeRoundedRect(x, y, TILE + 2, TILE + 2, 7);
     g.lineStyle(speaking ? 4 : 2.5, speaking ? 0xffd84a : 0xffffff, 1).strokeRoundedRect(x, y, TILE + 2, TILE + 2, 7);
   }
 }

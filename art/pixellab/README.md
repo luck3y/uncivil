@@ -106,7 +106,7 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 `newspapers-small-sheet.png` has 16 front pages of about 60x45 pixels, and `newspapers-large-sheet.png` has four of
 143x91. Both sheets are 344x192.
 
-`title-background-a.png` is the landscape behind the menus: `src/assets/menu/backdrop.png` is a copy of it. `-b.png` and `-c.png` were the other candidates, see [title-background-prompts.md](title-background-prompts.md). `title-background.png`, with a transparent sky, is the one before it.
+`title-background-a.png` is the landscape behind the menus: `src/assets/menu/field.png` is a copy of it. `-b.png` and `-c.png` were the other candidates, see [title-background-prompts.md](title-background-prompts.md). `title-background.png`, with a transparent sky, is the one before it.
 
 `interface-sheet.png` has four panels, eight buttons, two checkboxes, a knob and a star. `interface-2-sheet.png` is a second set in the same style: the game uses its walnut dialog frame, its flat label plate and its two checkboxes.
 

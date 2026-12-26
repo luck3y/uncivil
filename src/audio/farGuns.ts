@@ -1,4 +1,4 @@
-// Now and then on the menus, a cannon or a volley of muskets from the two armies across the field in the picture (backdrop.png).
+// Now and then on the menus, a cannon or a volley of muskets from the two armies across the field in the picture (field.png).
 // They follow the Sounds tick box and volume.
 
 import { music } from './music';

@@ -50,7 +50,7 @@ export function styleWindow<S extends string>(scene: Phaser.Scene, to: Phaser.Ga
   back.on('pointerdown', stop);
   const box = { x: LEFT + 26, y: y + 182 + 2 * taller, w: W - 52, h: 322 };
   const frame = scene.add.graphics();
-  frame.fillStyle(0x2b2419, 1).fillRoundedRect(box.x - 2, box.y - 2, box.w + 4, box.h + 4, 8);
+  frame.fillStyle(0x101c44, 1).fillRoundedRect(box.x - 2, box.y - 2, box.w + 4, box.h + 4, 8);
   layer.add([shade, back, dialogPanel(scene, LEFT, y, W, tall), plaque(scene, 640, y, title, 'brown', { size: 22, centred: true }), frame]);
 
   let page = scene.add.container(0, 0);
@@ -67,7 +67,7 @@ export function styleWindow<S extends string>(scene: Phaser.Scene, to: Phaser.Ga
       }, { look: s === choice.get() ? 'gold' : 'cream', fontSize: 17 });
       page.add(button);
     });
-    page.add(scene.add.text(640, y + 164 + 2 * taller, choice.notes[choice.get()], { ...lettering(17), color: '#6b5d42' }).setOrigin(0.5));
+    page.add(scene.add.text(640, y + 164 + 2 * taller, choice.notes[choice.get()], { ...lettering(17), color: '#55607f' }).setOrigin(0.5));
     show(page, box, again);
     page.add(makeButton(scene, LEFT + W - 208, y + tall - 78, 180, 54, 'Close', () => layer.destroy(), { look: 'blue', fontSize: 19 }));
   };

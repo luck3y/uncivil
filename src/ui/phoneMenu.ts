@@ -103,7 +103,7 @@ export function phoneBar(scene: Phaser.Scene, phone: PhoneScreen, title: string,
     x -= 12;
   }
   const at = phone.left + back.w + 32;
-  const name = scene.add.text(at, BAR / 2, title, { ...lettering(32, 'bold'), color: '#fff8e0' }).setOrigin(0, 0.5).setStroke('#1b1712', 7);
+  const name = scene.add.text(at, BAR / 2, title, { ...lettering(32, 'bold'), color: '#fff8e0' }).setOrigin(0, 0.5).setStroke('#101c44', 7);
   return name.setScale(Math.min(1, Math.max(1, x - at) / Math.max(1, name.width)));
 }
 

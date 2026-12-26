@@ -17,11 +17,11 @@ import { sideBadge } from './warMap';
 import { makeScrollbar, panel } from './widgets';
 import { cut, plainName, tellName } from './wrapName';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 const HEAD = '#8f2a1c';
-const PAPER = 0xf6ead0;
-const LINE = 0x8b7d5a;
-const GOLD = 0xf0b92c;
+const PAPER = 0xeef3fd;
+const LINE = 0x8a97bd;
+const GOLD = 0xffc21a;
 
 /** What the pictures borrow from the screen that they are on. */
 export interface Pen {
@@ -47,8 +47,8 @@ const shorter = (name: string) => name.replace(/\bDivision\b/, 'Div.');
 
 /** A sheet of paper to press, gold when it is the chosen one. */
 function paper(pen: Pen, into: Phaser.GameObjects.Container, { x, y, w, h }: Box, on: boolean, name: string, tap: () => void, fill = PAPER) {
-  const r = pen.scene.add.rectangle(x, y, w, h, on ? GOLD : fill).setOrigin(0).setStrokeStyle(on ? 3 : 1, on ? 0x2b2419 : LINE).setInteractive({ useHandCursor: true }).setName(name);
-  r.on('pointerover', () => on || r.setFillStyle(0xffe6a3)).on('pointerout', () => on || r.setFillStyle(fill));
+  const r = pen.scene.add.rectangle(x, y, w, h, on ? GOLD : fill).setOrigin(0).setStrokeStyle(on ? 3 : 1, on ? 0x101c44 : LINE).setInteractive({ useHandCursor: true }).setName(name);
+  r.on('pointerover', () => on || r.setFillStyle(0xfff0a0)).on('pointerout', () => on || r.setFillStyle(fill));
   onTap(r, tap);
   into.add(r);
   return r;
@@ -135,7 +135,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
 
   // the army and its commander that day
   const headH = big ? 78 : 62;
-  paper(pen, c, { x: left, y: box.y + 12, w: wide, h: headH }, chosen === army, `chart ${army.name}`, () => on.choose(army), 0xeadbb8);
+  paper(pen, c, { x: left, y: box.y + 12, w: wide, h: headH }, chosen === army, `chart ${army.name}`, () => on.choose(army), 0xdbe5fa);
   const scale = (headH - 4) / STANDARD.h;
   const flag = makeStandard(scene, army, left + 6, box.y + 14, scale, battle);
   if (flag) c.add(flag);
@@ -213,7 +213,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
         const { post } = lane;
         if (post) {
           const f = post.formation;
-          paper(pen, body, { x: left, y, w: laneW, h }, chosen === f, `chart ${f.full}`, () => on.choose(f), 0xeadbb8);
+          paper(pen, body, { x: left, y, w: laneW, h }, chosen === f, `chart ${f.full}`, () => on.choose(f), 0xdbe5fa);
           const who = personNamed(battle, f.side, post.leader);
           const p = big ? 42 : 32;
           if (who) body.add(makePortrait(scene, who.character, left + 5 + p / 2, y + (rowH - 5) / 2, p));
@@ -235,7 +235,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
         if (before?.lane !== row.lane || before.group !== row.group) {
           const f = group.post.formation;
           const h = seen.filter((r) => r.lane === row.lane && r.group === row.group).length * rowH - 5;
-          paper(pen, body, { x, y, w: groupW, h }, chosen === f, `chart ${f.full}`, () => on.choose(f), 0xf0e3c4);
+          paper(pen, body, { x, y, w: groupW, h }, chosen === f, `chart ${f.full}`, () => on.choose(f), 0xe4ebfb);
           write(pen, body, x + 7, y + (rowH - 5) * 0.3, firstFit(pen.fits(less + 1, groupW - 12, 'bold'), f.name, shorter(f.name)), less + 1, INK, groupW - 12, 'bold');
           write(pen, body, x + 7, y + (rowH - 5) * 0.72, plainName(group.post.leader), less, FAINT, groupW - 12);
         }
@@ -285,7 +285,7 @@ function drawLine(pen: Pen, { x, y, w, h }: Box, { army, days, at }: Chart, go: 
   runs.forEach(({ leader, from, to }, k) => {
     const rx = x + from * step + 1;
     const rw = (to - from + 1) * step - 2;
-    c.add(scene.add.rectangle(rx, y, rw, bandH, k % 2 ? 0xd9c79c : 0xeadbb8).setOrigin(0).setStrokeStyle(1, LINE));
+    c.add(scene.add.rectangle(rx, y, rw, bandH, k % 2 ? 0xc9d7f5 : 0xdbe5fa).setOrigin(0).setStrokeStyle(1, LINE));
     const who = person(from);
     const p = bandH - 4;
     const face = who && rw >= p + 6;
@@ -301,7 +301,7 @@ function drawLine(pen: Pen, { x, y, w, h }: Box, { army, days, at }: Chart, go: 
   days.forEach(({ battle }, i) => {
     const on = i === at;
     const r = on ? 9 : 6;
-    const dot = scene.add.rectangle(mid(i), ly, r * 2, r * 2, on ? GOLD : SIDE_COLORS[army.side].main).setAngle(45).setStrokeStyle(2, 0x2b2419);
+    const dot = scene.add.rectangle(mid(i), ly, r * 2, r * 2, on ? GOLD : SIDE_COLORS[army.side].main).setAngle(45).setStrokeStyle(2, 0x101c44);
     const area = scene.add.rectangle(x + i * step, y + bandH, step, h - bandH, 0xffffff, 0.001).setOrigin(0).setInteractive({ useHandCursor: true }).setName(`day ${battle.title}`);
     area.on('pointerover', () => on || dot.setScale(1.3)).on('pointerout', () => dot.setScale(1));
     onTap(area, () => go(i));

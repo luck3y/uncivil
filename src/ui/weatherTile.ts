@@ -6,7 +6,7 @@ import { timeOf } from '../engine/clock';
 import { lettering } from './theme';
 
 const H = 38;
-const [CLOUD, DARK_CLOUD, DROP, SUN, MOON, VANE] = [0xd8d8d0, 0x8d929a, 0x9cc8f0, 0xffd84a, 0xe8ecf6, 0xefe3c2];
+const [CLOUD, DARK_CLOUD, DROP, SUN, MOON, VANE] = [0xd8d8d0, 0x8d929a, 0x9cc8f0, 0xffd84a, 0xe8ecf6, 0xfffdf0];
 
 /** The weather now: a picture of it, a vane that points to where the wind comes from, and in words with the temperature. */
 export class WeatherTile extends GameObjects.Container {
@@ -21,8 +21,8 @@ export class WeatherTile extends GameObjects.Container {
   constructor(scene: Scene, x: number, y: number, private compact = false) {
     super(scene, x, y);
     this.art = scene.add.graphics();
-    this.top = scene.add.text(80, 3, '', { ...lettering(13, 'bold'), color: '#efe3c2' });
-    this.foot = scene.add.text(80, 19, '', { ...lettering(12), color: '#cdbf98' });
+    this.top = scene.add.text(80, 3, '', { ...lettering(13, 'bold'), color: '#fffdf0' });
+    this.foot = scene.add.text(80, 19, '', { ...lettering(12), color: '#b4c3ea' });
     this.add([this.art, this.top, this.foot]);
     this.setSize(WeatherTile.width(compact), H);
   }
@@ -46,7 +46,7 @@ export class WeatherTile extends GameObjects.Container {
     const room = WeatherTile.width(this.compact) - 86;
     for (const t of [this.top, this.foot]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     const g = this.art.clear();
-    g.fillStyle(0x3a3022, 1).fillRoundedRect(0, 0, this.width, H, 5).lineStyle(1.5, 0x8b7d5a, 1).strokeRoundedRect(0, 0, this.width, H, 5);
+    g.fillStyle(0x1c2f66, 1).fillRoundedRect(0, 0, this.width, H, 5).lineStyle(1.5, 0x8a97bd, 1).strokeRoundedRect(0, 0, this.width, H, 5);
     drawWeather(g, now, 21, H / 2, night, time?.phase);
     drawVane(g, 59, H / 2, sky.wind, sky.mph);
   }
@@ -56,7 +56,7 @@ export class WeatherTile extends GameObjects.Container {
 function drawWeather(g: GameObjects.Graphics, weather: Weather, x: number, y: number, night: boolean, phase = 0.5) {
   const orb = (ox: number, oy: number, r: number) => {
     if (night) {
-      drawMoon(g, ox, oy, r + 1, phase, MOON, 0x5a5142);
+      drawMoon(g, ox, oy, r + 1, phase, MOON, 0x4a5a90);
       return;
     }
     g.lineStyle(1.5, SUN, 1);
@@ -93,7 +93,7 @@ function drawWeather(g: GameObjects.Graphics, weather: Weather, x: number, y: nu
 
 /** A weather vane from above: the arrow points to where the wind comes from, over the four quarters with a mark at the north. */
 function drawVane(g: GameObjects.Graphics, x: number, y: number, wind: number, mph: number) {
-  g.lineStyle(1, 0x8b7d5a, 1).strokeCircle(x, y, 14);
+  g.lineStyle(1, 0x8a97bd, 1).strokeCircle(x, y, 14);
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2;
     g.lineBetween(x + Math.sin(a) * 11, y - Math.cos(a) * 11, x + Math.sin(a) * 14, y - Math.cos(a) * 14);

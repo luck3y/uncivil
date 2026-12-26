@@ -112,26 +112,26 @@ function details() {
 
 const CSS = `
 #bug-report { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #2b2419; }
-#bug-report form { background: #efe3c2; border: 4px solid #6b4527; box-shadow: 0 0 0 3px #2b2419, 0 8px 30px rgba(0,0,0,.6);
+  background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
+#bug-report form { background: #fffdf0; border: 4px solid #2f4f9e; box-shadow: 0 0 0 3px #101c44, 0 8px 30px rgba(0,0,0,.6);
   width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 18px 22px; box-sizing: border-box; }
 #bug-report h2 { margin: 0 0 4px; font-size: 34px; color: #8f2a1c; font-weight: normal; }
 #bug-report p { margin: 0 0 10px; font-size: 19px; line-height: 1.15; }
 #bug-report label { display: block; font-size: 21px; margin: 10px 0 3px; }
 #bug-report textarea, #bug-report input { width: 100%; box-sizing: border-box; font: 19px VT323, Georgia, serif;
-  background: #fbf5e4; color: #2b2419; border: 2px solid #8a6a45; padding: 6px 8px; }
+  background: #fffdf0; color: #101c44; border: 2px solid #8a97bd; padding: 6px 8px; }
 #bug-report textarea { height: 86px; resize: vertical; }
 #bug-report textarea.tall { height: 170px; }
 @media (max-height: 500px) { #bug-report textarea.tall { height: 64px; } }
 #bug-report details { margin: 10px 0 0; font-size: 17px; }
-#bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #e5d7b2;
+#bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #dbe5fa;
   padding: 6px 8px; margin: 4px 0 0; font: 15px/1.15 VT323, monospace; }
 #bug-report .buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; border: 3px solid #2b2419;
-  background: #d9c79c; color: #2b2419; }
+#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; border: 3px solid #101c44;
+  background: #c9d7f5; color: #101c44; }
 #bug-report button.send { background: #c99a2e; }
 #bug-report button:disabled { opacity: .5; cursor: default; }
-#bug-report a { color: #6b4527; font-size: 18px; align-self: center; }
+#bug-report a { color: #2f4f9e; font-size: 18px; align-self: center; }
 #bug-report .note { min-height: 22px; margin-top: 8px; font-size: 19px; color: #8f2a1c; }
 `;
 

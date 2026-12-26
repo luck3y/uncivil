@@ -15,7 +15,7 @@ import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { BATTLES } from '../scenario/index';
 
-const FAINT = '#6b5d42';
+const FAINT = '#55607f';
 /** The size of a front page as it is printed (ui/newspaper.ts). */
 const PAPER = { w: 860, h: 614 };
 
@@ -127,14 +127,14 @@ export class NewspapersScene extends Phaser.Scene {
     const k = Math.min((cell - 14) / PAPER.w, (rowH - 40) / PAPER.h);
     this.rows.slice(this.top, this.top + this.visible).forEach((row, r) => {
       const at = y + 14 + r * rowH;
-      if (r) c.add(this.add.rectangle(x + 16, at - 3, w - (big ? 80 : 58), 1, 0x8b7d5a).setOrigin(0));
+      if (r) c.add(this.add.rectangle(x + 16, at - 3, w - (big ? 80 : 58), 1, 0x8a97bd).setOrigin(0));
       const title = this.add.text(x + 20, at + 26, row.title, { ...lettering(big ? 24 : 20, 'bold'), color: INK, wordWrap: { width: names - 14 } });
       c.add([title, this.add.text(x + 20, title.y + title.height + 4, row.date, { ...lettering(big ? 18 : 14), color: FAINT, wordWrap: { width: names - 14 } })]);
       row.papers.forEach(({ caption, page }, i) => {
         const mid = x + names + 14 + (i + 0.5) * cell;
         c.add(this.add.text(mid, at + 14, caption, { ...lettering(big ? 18 : 14), color: FAINT }).setOrigin(0.5));
         const middle = at + 26 + (PAPER.h * k) / 2;
-        const zone = this.add.rectangle(mid, middle, PAPER.w * k, PAPER.h * k, 0xe9ddbd).setInteractive({ useHandCursor: true });
+        const zone = this.add.rectangle(mid, middle, PAPER.w * k, PAPER.h * k, 0xfffdf0).setInteractive({ useHandCursor: true });
         c.add(zone);
         onTap(zone, () => void this.read(page));
         // the papers come one after another, or scrolling would stick

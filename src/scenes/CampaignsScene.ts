@@ -22,10 +22,10 @@ import { GAME_H, GAME_W, INK, INK_NUM, lettering, SIDE_COLORS } from '../ui/them
 import { drawTimeline } from '../ui/timeline';
 import { onTap } from '../ui/touch';
 import { drawWarMap, loadMaps, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
-import { makeButton, panel } from '../ui/widgets';
+import { makeButton, markButton, panel } from '../ui/widgets';
 import { onAction, type Heard } from '../ui/controls';
 
-const GREY = '#6b5d42';
+const GREY = '#55607f';
 /** In place of the buttons, for a campaign that is not offered for now. */
 const SOON = "Coming soon: this campaign can't be played yet.";
 /** Whether a campaign can't be begun: not offered for now, or waiting for an earlier one. */
@@ -163,7 +163,7 @@ export class CampaignsScene extends Phaser.Scene {
     (['union', 'confederate'] as const).forEach((side, i) => {
       const at = x + i * (each + gap);
       makeButton(this, at, y, each, h, SIDE_COLORS[side].name, () => this.turnTo(phone, side), { look: side === 'union' ? 'blue' : 'red', fontSize: phone ? 26 : 15 });
-      if (side === this.side) this.add.rectangle(at + 3, y + 3, each - 6, h - 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+      if (side === this.side) markButton(this.add.graphics(), at, y, each, h);
     });
   }
 
@@ -187,8 +187,8 @@ export class CampaignsScene extends Phaser.Scene {
   private row(plan: Plan, x: number, y: number, w: number, h: number, size: number, pick: () => void) {
     const picked = plan.id === this.picked;
     const locked = closed(plan.id);
-    const plain = comingSoon(plan.id) ? 0xbdb39a : 0xe0d1a8;
-    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : plain, picked || over ? 1 : 0.55);
+    const plain = comingSoon(plan.id) ? 0xc3c8d6 : 0xd9e2f7;
+    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff0a0 : plain, picked || over ? 1 : 0.55);
     const box = this.add.rectangle(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     fill(false);
     if (picked) box.setStrokeStyle(2, INK_NUM);
@@ -384,7 +384,7 @@ export class CampaignsScene extends Phaser.Scene {
       const here = step?.plan === id && !comingSoon(WAR);
       const over = !!c && !nextBattle(c);
       const cy = y + head + (i + 0.5) * rowH;
-      const box = this.add.rectangle(x, y + head + i * rowH, w, rowH - 3, here ? 0xffd84a : 0xe0d1a8, here ? 1 : 0.55).setOrigin(0).setInteractive({ useHandCursor: true });
+      const box = this.add.rectangle(x, y + head + i * rowH, w, rowH - 3, here ? 0xffd84a : 0xd9e2f7, here ? 1 : 0.55).setOrigin(0).setInteractive({ useHandCursor: true });
       box.on('pointerover', () => box.setStrokeStyle(2, INK_NUM)).on('pointerout', () => box.setStrokeStyle());
       onTap(box, () => {
         sfx.play((s, t) => s.beep(t));
@@ -427,7 +427,7 @@ export class CampaignsScene extends Phaser.Scene {
       const top = y + (i % rows) * rowH;
       const winner = c?.results[b.id]?.winner;
       const next = open.includes(b);
-      this.add.rectangle(left, top, colW - (cols > 1 ? 6 : 0), rowH - 2, next ? 0xffd84a : 0xe0d1a8, next ? 1 : 0.55).setOrigin(0);
+      this.add.rectangle(left, top, colW - (cols > 1 ? 6 : 0), rowH - 2, next ? 0xffd84a : 0xd9e2f7, next ? 1 : 0.55).setOrigin(0);
       const color = closed(this.picked) ? GREY : INK;
       const cell = (at: number, words: string, room: number, style = '') => {
         const t = this.text(left + at * colW, top + rowH / 2 - 1, words, small, color, style).setOrigin(0, 0.5);
