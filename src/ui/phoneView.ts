@@ -731,10 +731,13 @@ export class PhoneView {
       if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
       else right = Math.min(right, c.x - 10);
     }
-    // clear of the orders: beside them or above them
-    const orders = !talk && this.dockBox?.deeds ? this.dockBox : null;
+    // clear of the buttons: beside them or above them
+    const dock = talk ? null : this.dockBox;
     const pane = { left, right, top: this.top, foot };
-    const panes = orders ? [{ ...pane, right: Math.min(right, orders.x - 10) }, { ...pane, foot: Math.min(foot, orders.y) }] : [pane];
+    const panes = dock ? [{ ...pane, foot: Math.min(foot, dock.y) }] : [pane];
+    // the map goes on past its right edge for the orders only, so what is near that edge has to go above the other buttons
+    const edge = MAP_X + this.host.size.width * TILE + 8;
+    if (dock && (dock.deeds || this.W - (edge - b.x - b.w) * this.zoom <= dock.x - 10)) panes.unshift({ ...pane, right: Math.min(right, dock.x - 10) });
     // from where it is going already
     return leastMove(b, panes, this.goal ?? { x: this.cx, y: this.cy }, { x: this.W / 2, y: (this.top + H) / 2 }, this.zoom);
   }

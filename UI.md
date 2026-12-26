@@ -180,7 +180,7 @@ here changes, change it here in the same commit.
 - Buttons side by side have one size of lettering: give the longest word the widest button instead of shrinking it.
 - As the turn comes, the view goes to where most of the army is, and units with an enemy beside them count most. A unit sent somewhere is shown
   with two tiles on every side, before it is told what to do there.
-- Nothing lies over what the player is about to tap. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
+- Nothing lies over what the player is about to tap. Whatever the game itself brings into view on a phone stops clear of the buttons at the bottom right. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
   about it goes in the corner where it hides least (`src/ui/cardPlace.ts`). The menu of orders on a computer opens on the
   unit's right, and elsewhere only when it would hide a target or a place to work on.
 - The menu of orders has one order for every kind of unit (`src/ui/orderMenu.ts`): an enemy to attack or a place to capture first, then
