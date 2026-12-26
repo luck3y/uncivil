@@ -41,7 +41,7 @@ interface Layout {
   /** Pictures of places in a row. */
   placeCols: number;
 }
-const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 180, left: 48, top: 88, k: 1, tuneW: 1140, tuneH: 68, tuneRows: 8, placeCols: 5 };
+const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 180, left: 36, top: 88, k: 1, tuneW: 1140, tuneH: 68, tuneRows: 8, placeCols: 5 };
 /** As many portraits to a row as the phone is wide enough for, a little larger. */
 function phoneLayout(phone: PhoneScreen): Layout {
   const w = phone.w - 100;
@@ -334,8 +334,8 @@ class ShelfScene extends Phaser.Scene {
       const name = this.add
         .text(x, y + 143 * k, p.character.name, { ...lettering(this.phone ? 17 : 15, 'bold'), color: INK, align: 'center' })
         .setOrigin(0.5, 0)
-        .setWordWrapWidth(this.phone ? 0 : cellW - 6);
-      if (this.phone) name.setScale(Math.min(1, (cellW - 8) / name.width));
+        .setWordWrapWidth(this.phone ? 0 : cellW - 12);
+      if (this.phone) name.setScale(Math.min(1, (cellW - 18) / name.width));
       const zone = this.add.zone(x, y + cellH / 2, cellW - 6, cellH - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
       zone.on('pointerout', () => mark.setVisible(false));

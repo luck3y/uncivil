@@ -166,13 +166,14 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
   const laneW = big ? 190 : 172;
   const groupW = big ? 170 : 142;
   const chipLeast = big ? 170 : 138;
-  const lay = (barW: number) => {
+  const lay = (barW: number, least = chipLeast) => {
     const room = wide - laneW - 8 - barW;
-    const each = Math.max(1, Math.floor((room - groupW - 6) / chipLeast));
-    const wideOnes = Math.max(1, Math.floor(room / chipLeast));
+    const each = Math.max(1, Math.floor((room - groupW - 6) / least));
+    const wideOnes = Math.max(1, Math.floor(room / least));
     return { room, each, wideOnes, rows: rowsOf(lanes, each, wideOnes) };
   };
-  let laid = lay(0);
+  // a small army has room for longer names
+  let laid = [2, 1.5, 1.2].map((k) => lay(0, k * chipLeast)).find((l) => l.rows.length <= visible) ?? lay(0);
   if (laid.rows.length > visible) laid = lay(big ? 50 : 42);
   const { room, each, wideOnes, rows } = laid;
 

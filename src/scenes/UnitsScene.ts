@@ -164,7 +164,7 @@ export class UnitsScene extends Phaser.Scene {
     };
     const y0 = PHONE_TOP + 14;
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
-      const fig = this.add.container(left + 50 + k * 112, y0 + 62, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
+      const fig = this.add.container(left + 50 + k * 112, y0 + 92, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
       addSideTag(this, fig, side);
       c.add(fig.setScale(2.1));
     });
@@ -294,10 +294,10 @@ export class UnitsScene extends Phaser.Scene {
     };
 
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
-      const fig = this.add.container(left + 54 + k * 112, TOP + 66, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
+      const fig = this.add.container(left + 54 + k * 112, TOP + 94, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
       addSideTag(this, fig, side);
       c.add(fig.setScale(2));
-      put(left + 54 + k * 112, TOP + 116, SIDE_COLORS[side].name, 13, FAINT).setOrigin(0.5, 0);
+      put(left + 54 + k * 112, TOP + 134, SIDE_COLORS[side].name, 13, FAINT).setOrigin(0.5, 0);
     });
     put(left + 240, TOP + 22, s.label, 30, INK, 'bold');
     put(left + 240, TOP + 62, [s.description, UNIT_NOTES[type].also].filter(Boolean).join(' '), 17).setWordWrapWidth(right - left - 240);
