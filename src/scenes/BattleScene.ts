@@ -1856,7 +1856,8 @@ export class BattleScene extends Phaser.Scene {
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     layer.add(shade);
     const w = 1140;
-    const h = 446;
+    const tall = this.phone.active ? 70 : 50; // the buttons, in a row under the picture
+    const h = 36 + SCENE_H * 2 + 16 + tall + 24;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     layer.setData(ROOM, { w: w + 24, h: h + 60 });
@@ -1865,26 +1866,27 @@ export class BattleScene extends Phaser.Scene {
     layer.add(makeMoment(this, lost ? 'defeat' : `${res.winner}-victory`, x + 28, y + 36, 2));
     const rx = x + 28 + SCENE_W * 2 + 24;
     const rw = x + w - 28 - rx;
-    const bottom = y + 36 + SCENE_H * 2 + 4;
     if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${inTime(res.detail)}`;
     if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: ${lost ? 'no harm done.' : human.length === 1 ? 'you won, but there is no medal for it.' : 'nothing is won or lost by it.'}${this.campaign ? ' The campaign goes on as if it had not been fought, so you can fight it again.' : ''}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
-    const half = (rw - 12) / 2;
-    const button = (i: number, y2: number, w2: number, words: string, go: () => void) => layer.add(makeButton(this, rx + i * (half + 12), y2, w2, 46, words, go));
     const saved = this.campaign && getCampaign();
     // the last battle of a campaign leads to the end of the war
     const finale = !!unfinished && !!saved && !nextBattle(saved);
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
     const replay = this.recorder?.replay;
     const leave = () => this.scene.start(next, { ending: finale });
-    button(0, bottom - 102, half, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again));
-    button(1, bottom - 102, half, 'Battle summary', () => void showSummary(this, this.state, true, veterans));
+    const buttons: [string, () => void][] = [
+      [this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)],
+      ['Battle summary', () => void showSummary(this, this.state, true, veterans)],
+    ];
     // the tutorial has no replay
-    if (replay) button(0, bottom - 48, half, 'Watch replay', () => watchReplay(this, replay, { scene: next, data: { ending: finale }, label }));
-    button(replay ? 1 : 0, bottom - 48, replay ? half : rw, label, leave);
+    if (replay) buttons.push(['Watch replay', () => watchReplay(this, replay, { scene: next, data: { ending: finale }, label })]);
+    buttons.push([label, leave]);
+    const each = (w - 56 - 12 * (buttons.length - 1)) / buttons.length;
+    buttons.forEach(([words, go], i) => layer.add(makeButton(this, x + 28 + i * (each + 12), y + h - 24 - tall, each, tall, words, go, { look: go === leave ? 'gold' : undefined, fontSize: this.phone.active ? 24 : 20 })));
   }
 
   /** Which tally a balance test adds to: the same battle, played the same way, against the same computer. */
@@ -5329,7 +5331,7 @@ export class BattleScene extends Phaser.Scene {
     const half = (rw - 12) / 2;
     layer.add(makeButton(this, rx, y + h - 82, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const [label, next] = this.campaign ? ['Back to campaign', 'campaign'] : ['Main menu', 'title'];
-    layer.add(makeButton(this, rx + half + 12, y + h - 82, half, 46, label, () => this.scene.start(next)));
+    layer.add(makeButton(this, rx + half + 12, y + h - 82, half, 46, label, () => this.scene.start(next), { look: 'gold' }));
   }
 
   /**

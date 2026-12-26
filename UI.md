@@ -119,6 +119,7 @@ here changes, change it here in the same commit.
 - Places, roads and units that a line names are marked on the map while it is up.
 - Lines wait for a click, unless Auto dialog is on. A first click finishes the typing, the second goes on. **Skip dialog** leaves conversations out, but not
   orders, reinforcements or how the battle ended.
+- After a battle the picture and the result stand side by side, with every button in one row under them, and the way on last and in gold.
 - The orders before a battle have the goal, then VICTORY and DEFEAT as whole sentences, and scroll if they are long.
 
 ## Units and people

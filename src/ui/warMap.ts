@@ -191,7 +191,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     });
   };
   let layer: Phaser.GameObjects.GameObject[] = [];
-  const tall = lens ? 42 : 30; // the buttons
+  const tall = lens ? Math.round(Math.min(70, 70 / lens.zoom)) : 30; // the buttons: on a phone, a fingertip
+  const zoomWide = lens ? tall + 6 : 48;
   /** On a touch screen, the battle whose name the last tap showed: another tap on it chooses it. */
   let named = '';
 
@@ -320,8 +321,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       ...spots.map((p) => ({ x0: p.x - R, y0: p.y - R, x1: p.x + R, y1: p.y + R })),
       ...spots.filter((_, k) => sets[k].length === 1 && markers[sets[k][0]].stars).map((p) => ({ x0: p.x - 21, y0: starsAt(p) - 8, x1: p.x + 21, y1: starsAt(p) + 8 })),
       ...names.map((n) => n.getBounds()).map((b) => ({ x0: b.left - 12, y0: b.top, x1: b.right + 12, y1: b.bottom })),
-      { x0: left, y0: top, x1: left + (area?.ids ? 190 : 224), y1: top + 14 + tall },
-      { x0: left + MAP_W - (lens ? 70 : 60), y0: top + MAP_H - 2 * tall - 20, x1: left + MAP_W, y1: top + MAP_H },
+      { x0: left, y0: top, x1: left + (area?.ids ? 190 : 224) * (lens ? 1.25 : 1), y1: top + 14 + tall },
+      { x0: left + MAP_W - zoomWide - 12, y0: top + MAP_H - 2 * tall - 20, x1: left + MAP_W, y1: top + MAP_H },
     ];
     const write = (t: Phaser.GameObjects.Text): boolean => {
       const b = t.getBounds();
@@ -564,16 +565,20 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
 
   // buttons: zoom in the bottom right corner, views in the top left
   const button = (bx: number, by: number, w: number, label: string, act: () => void) => {
-    const b = makeButton(scene, bx, by, w, tall, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
+    const b = makeButton(scene, bx, by, w, tall, label, act, { fontSize: lens ? (label.length > 2 ? 18 : 28) : label.length > 2 ? 14 : 20 }).setDepth(30);
     made.push(b);
   };
-  button(left + MAP_W - (lens ? 66 : 56), top + MAP_H - 2 * tall - 14, lens ? 58 : 48, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
-  button(left + MAP_W - (lens ? 66 : 56), top + MAP_H - tall - 8, lens ? 58 : 48, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
-  button(left + 8, top + 8, 66, 'All', () => show());
-  if (area?.ids) button(left + 80, top + 8, 104, 'Campaign', showArea);
-  else {
-    button(left + 80, top + 8, 66, 'West', () => show('West'));
-    button(left + 152, top + 8, 66, 'East', () => show('East'));
+  const right = left + MAP_W - zoomWide - 8;
+  button(right, top + MAP_H - 2 * tall - 14, zoomWide, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
+  button(right, top + MAP_H - tall - 8, zoomWide, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  const views: [string, number, () => void][] = [['All', 66, () => show()]];
+  if (area?.ids) views.push(['Campaign', 104, showArea]);
+  else views.push(['West', 66, () => show('West')], ['East', 66, () => show('East')]);
+  let vx = left + 8;
+  for (const [label, usual, act] of views) {
+    const w = Math.round(usual * (lens ? 1.25 : 1));
+    button(vx, top + 8, w, label, act);
+    vx += w + 6;
   }
 
   if (area && area.key !== viewOf) {
