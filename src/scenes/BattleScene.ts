@@ -1794,6 +1794,7 @@ export class BattleScene extends Phaser.Scene {
     if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, this.state.scenario.exit?.did ? 'Past!' : 'Got away!', '#f2d98c');
     if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
+    if (this.watching && this.hover) this.drawOverlay(); // whoever was boxed under the pointer may have marched off
     this.refreshPanel();
     await this.playEvents(outcome.events);
     if (this.state.result) await this.gameOver();
@@ -2157,7 +2158,7 @@ export class BattleScene extends Phaser.Scene {
 
   private pointAt(t: Point | null) {
     if ((t?.x ?? -1) === this.hover?.x && (t?.y ?? -1) === this.hover?.y) return;
-    this.hover = t;
+    this.hover = t && { x: t.x, y: t.y }; // the tile, not the unit on it, which may march off
     this.drawOverlay();
     this.refreshInfo();
   }
