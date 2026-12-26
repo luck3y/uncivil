@@ -147,6 +147,9 @@ here changes, change it here in the same commit.
 - What is tapped often is at least 70 high there, which is a fingertip (44 points) on a small phone, with 12 between two of them. The least
   lettering is 17.
 - The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
+- What a click will do is shown before the click: the way, the tile, the forecast. A mouse and a finger give orders in the same way, and what
+  one has the other gets too.
+- What is used all the time is a button with a key; what is used now and then is in a menu.
 - An order that can't be taken back takes two taps, or can be undone.
 - With a finger, a tap acts when it lifts, so that a slide can scroll instead (`onTap`).
 

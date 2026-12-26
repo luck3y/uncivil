@@ -106,6 +106,8 @@ export interface PhoneHost {
   drawn(done: boolean): void;
   dismiss(): void;
   options(right: number, top: number): void;
+  /** Whether the ground that the enemy can strike is shown, and to change that. */
+  threats(): { on: boolean; go: () => void } | null;
   leave(): void;
   /** What the bar along the bottom shows in a replay. */
   played(): Played | null;
@@ -347,8 +349,10 @@ export class PhoneView {
     const { scene, host } = this;
     if (this.menu || this.overlaid) return;
     const replay = host.replay();
+    const threats = host.threats();
     const items: [string, Picture, () => void][] = [
       ['Objectives', 'flag', () => (this.showGoals = true)],
+      ...(threats ? ([[threats.on ? 'Hide the enemy\'s reach' : 'Show the enemy\'s reach', 'glasses', threats.go]] as [string, Picture, () => void][]) : []),
       ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
       ...(replay ? ([[replay.speed, 'spyglass', () => replay.faster()], [replay.dialog, 'quill', () => replay.talk()]] as [string, Picture, () => void][]) : []),
       [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],

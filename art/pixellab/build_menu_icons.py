@@ -73,6 +73,11 @@ for number, count in ((1, 8), (2, 6)):
 
 # made later, by itself and at its own size
 icons.append(Image.open(HERE / 'menu-icon-magnifier.png').convert('RGBA'))
+# those of the orders in a battle
+for name in ['capture', 'watch', 'shield', 'boots', 'signpost', 'spade', 'glasses', 'bridge', 'torch', 'bandage', 'horse', 'stakes']:
+    cell = Image.open(HERE / 'orders' / f'{name}.png').convert('RGBA')
+    cell.putalpha(cell.getchannel('A').point(lambda a: 255 if a > 127 else 0))
+    icons.append(cell)
 
 row = Image.new('RGBA', (CELL * len(icons), CELL))
 for i, cell in enumerate(icons):

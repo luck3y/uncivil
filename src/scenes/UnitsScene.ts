@@ -222,30 +222,42 @@ export class UnitsScene extends Phaser.Scene {
         made.forEach((t) => t.destroy());
       }
     } else {
-      const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
-      const cols = 3;
-      const rows = Math.ceil(ground.length / cols);
-      const cw = (w - (cols - 1) * 40) / cols;
-      const rowH = (room - 30) / rows;
-      for (let n = 0; n < cols; n++) {
-        const x = left + n * (cw + 40);
-        put(x + cw - 70, top - 4, 'cover', 17, FAINT).setOrigin(1, 0);
-        put(x + cw, top - 4, 'cost', 17, FAINT).setOrigin(1, 0);
-        ground.slice(n * rows, (n + 1) * rows).forEach((t, i) => {
-          const y = top + 28 + (i + 0.5) * rowH;
-          const info = TERRAIN[t];
-          const cost = info.cost[type];
-          const can = Number.isFinite(cost);
-          const skulls = info.trap ? skullsWidth(info.trap) + 3 : 0;
-          const stars = put(x + cw - 70 - skulls, y, info.trap ? '-' : info.defense ? '★'.repeat(info.defense) : '–', 19, info.trap ? '#b01c10' : '#a0701a').setOrigin(1, 0.5);
-          if (info.trap) c.add(drawSkulls(this, x + cw - 70 - skulls + 3, y, info.trap));
-          const name = put(x, y, info.label, 20, can ? INK : FAINT).setOrigin(0, 0.5);
-          name.setScale(Math.min(1, (cw - 80 - stars.width - skulls) / name.width));
-          put(x + cw, y, can ? String(cost) : 'no', 20, can ? INK : FAINT, can ? 'bold' : '').setOrigin(1, 0.5);
-        });
-      }
+      this.showGround(c, left, top, w, room);
     }
     c.addAt(together(this, () => panel(this, left - 24, PHONE_TOP, w + 48, PHONE_BOTTOM - PHONE_TOP)), 0);
+  }
+
+  /** Every kind of ground: how it covers, and what it costs this unit to go there. */
+  private showGround(c: Phaser.GameObjects.Container, left: number, top: number, w: number, room: number) {
+    const type = this.chosen;
+    const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
+    const cols = 3;
+    const big = this.phone ? 20 : 17;
+    const put = (x: number, y: number, label: string, size: number, color = INK, style = '') => {
+      const t = this.text(x, y, label, size, color, style);
+      c.add(t);
+      return t;
+    };
+    const rows = Math.ceil(ground.length / cols);
+    const cw = (w - (cols - 1) * 40) / cols;
+    const rowH = (room - 30) / rows;
+    for (let n = 0; n < cols; n++) {
+      const x = left + n * (cw + 40);
+      put(x + cw - 70, top - 4, 'cover', big - 3, FAINT).setOrigin(1, 0);
+      put(x + cw, top - 4, 'cost', big - 3, FAINT).setOrigin(1, 0);
+      ground.slice(n * rows, (n + 1) * rows).forEach((t, i) => {
+        const y = top + 28 + (i + 0.5) * rowH;
+        const info = TERRAIN[t];
+        const cost = info.cost[type];
+        const can = Number.isFinite(cost);
+        const skulls = info.trap ? skullsWidth(info.trap) + 3 : 0;
+        const stars = put(x + cw - 70 - skulls, y, info.trap ? '-' : info.defense ? '★'.repeat(info.defense) : '–', big - 1, info.trap ? '#b01c10' : '#a0701a').setOrigin(1, 0.5);
+        if (info.trap) c.add(drawSkulls(this, x + cw - 70 - skulls + 3, y, info.trap));
+        const name = put(x, y, info.label, big, can ? INK : FAINT).setOrigin(0, 0.5);
+        name.setScale(Math.min(1, (cw - 80 - stars.width - skulls) / name.width));
+        put(x + cw, y, can ? String(cost) : 'no', big, can ? INK : FAINT, can ? 'bold' : '').setOrigin(1, 0.5);
+      });
+    }
   }
 
   /** A unit's numbers, by name. */
@@ -290,60 +302,51 @@ export class UnitsScene extends Phaser.Scene {
     put(left + 240, TOP + 22, s.label, 30, INK, 'bold');
     put(left + 240, TOP + 62, [s.description, UNIT_NOTES[type].also].filter(Boolean).join(' '), 17).setWordWrapWidth(right - left - 240);
 
-    // --- its numbers ---
+    // --- one part of the rest at a time ---
+    const ground = this.part === 'Ground';
+    ['In battle', 'Ground'].forEach((label, i) =>
+      c.add(
+        makeButton(this, right - 300 + i * 154, TOP + 16, 146, 40, label, () => {
+          this.part = i ? 'Ground' : 'Base stats';
+          this.time.delayedCall(0, () => this.showPage());
+        }, { look: ground === !!i ? 'gold' : 'cream', fontSize: 17 }),
+      ),
+    );
     const y0 = TOP + 150;
-    heading(left, y0, 260, 'Base stats');
+    if (ground) {
+      c.add(this.add.rectangle(left, y0 - 6, right - left, 1, RULE).setOrigin(0));
+      return this.showGround(c, left, y0 + 8, right - left, HEIGHT - 180);
+    }
+
+    // --- its numbers ---
+    heading(left, y0, 270, 'Base stats');
     this.facts(type).forEach(([name, value], i) => {
-      put(left, y0 + 32 + i * 23, name, 15, FAINT);
-      put(left + 260, y0 + 32 + i * 23, value, 15, INK, 'bold').setOrigin(1, 0);
+      put(left, y0 + 34 + i * 27, name, 16, FAINT);
+      put(left + 270, y0 + 34 + i * 27, value, 16, INK, 'bold').setOrigin(1, 0);
     });
-    heading(left, y0 + 164, 260, 'Where you meet it');
-    put(left, y0 + 194, seenIn(type), 15).setWordWrapWidth(260);
+    heading(left, y0 + 194, 270, 'Where you meet it');
+    put(left, y0 + 226, seenIn(type), 16).setWordWrapWidth(270);
 
     // --- damage both ways ---
-    const dx = left + 296;
-    heading(dx, y0, 280, 'Damage in the open');
-    put(dx + 210, y0 + 3, 'does', 13, FAINT).setOrigin(1, 0);
-    put(dx + 280, y0 + 3, 'takes', 13, FAINT).setOrigin(1, 0);
-    const gy = TOP + 434; // where the part about the ground starts
-    const step = Math.min(19, (gy - 6 - y0 - 28) / TYPES.length);
+    const dx = left + 306;
+    heading(dx, y0, 290, 'Damage in the open');
+    put(dx + 220, y0 + 3, 'does', 13, FAINT).setOrigin(1, 0);
+    put(dx + 290, y0 + 3, 'takes', 13, FAINT).setOrigin(1, 0);
+    const step = Math.min(25, (HEIGHT - 150 - 32 - 12) / TYPES.length);
     TYPES.forEach((other, i) => {
-      const y = y0 + 28 + i * step;
-      put(dx, y, UNIT_STATS[other].label, 14);
-      put(dx + 210, y, damageRange(type, other), 14, INK, 'bold').setOrigin(1, 0);
-      put(dx + 280, y, damageRange(other, type), 14, INK, 'bold').setOrigin(1, 0);
+      const y = y0 + 32 + i * step;
+      put(dx, y, UNIT_STATS[other].label, 16);
+      put(dx + 220, y, damageRange(type, other), 16, INK, 'bold').setOrigin(1, 0);
+      put(dx + 290, y, damageRange(other, type), 16, INK, 'bold').setOrigin(1, 0);
     });
 
     // --- how to use it ---
-    const tx = dx + 316;
+    const tx = dx + 326;
     heading(tx, y0, right - tx, 'How to use it');
     let ty = y0 + 32;
     for (const tip of UNIT_NOTES[type].tips) {
-      put(tx, ty, '•', 15);
-      ty += put(tx + 14, ty, tip, 15).setWordWrapWidth(right - tx - 14).height + 7;
+      put(tx, ty, '•', 16);
+      ty += put(tx + 14, ty, tip, 16).setWordWrapWidth(right - tx - 14).height + 9;
     }
-
-    // --- the ground ---
-    heading(left, gy, right - left, 'Ground');
-    const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
-    const col = (right - left - 96) / ground.length;
-    put(left, gy + 66, 'Cover', 14, FAINT);
-    put(left, gy + 88, 'Cost to enter', 14, FAINT);
-    ground.forEach((t, i) => {
-      const cx = left + 96 + i * col + col / 2;
-      const info = TERRAIN[t];
-      const cost = info.cost[type];
-      const can = Number.isFinite(cost);
-      // all as high as each other: every second name stands lower, so that each has twice the room
-      const name = put(cx, gy + (i % 2 ? 46 : 28), info.label, 11, can ? INK : FAINT, 'bold').setOrigin(0.5, 0);
-      name.setScale(Math.min(1, (2 * col - 5) / name.width), 1);
-      if (i % 2 === 0) c.add(this.add.rectangle(cx, gy + 44, 1, 20, RULE, 0.5).setOrigin(0.5, 0));
-      if (info.trap) {
-        const w = skullsWidth(info.trap, 1);
-        put(cx - w / 2 + 2, gy + 66, '-', 14, '#b01c10').setOrigin(1, 0);
-        c.add(drawSkulls(this, cx - w / 2 + 3, gy + 74, info.trap, 1));
-      } else put(cx, gy + 66, info.defense ? '★'.repeat(info.defense) : '–', info.defense > 2 ? 11 : 14, '#a0701a').setOrigin(0.5, 0);
-      put(cx, gy + 88, can ? String(cost) : 'no', 15, can ? INK : FAINT, can ? 'bold' : '').setOrigin(0.5, 0);
-    });
   }
 }

@@ -204,24 +204,27 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   /** The campaign's battles by name, to tap instead of the marks on the map: as many as there is room for, around the one that is open. */
-  private rollOf(markers: MapMarker[], box: { x: number; y: number; w: number; h: number }, shown: string) {
+  private rollOf(markers: MapMarker[], box: { x: number; y: number; w: number; h: number }, shown: string, { cols, high, size } = { cols: 2, high: 78, size: 21 }) {
     const all = getAdvanced().includes('allbattles') ? markers : markers.filter((m) => m.state !== 'closed');
-    const cols = 2;
-    const rows = Math.max(1, Math.min(Math.ceil(all.length / cols), Math.floor(box.h / 66)));
-    const rowH = Math.min(78, box.h / rows);
-    const w = (box.w - 12) / cols;
+    const gap = Math.round(high / 10);
+    const rows = Math.max(1, Math.min(Math.ceil(all.length / cols), Math.floor(box.h / (high * 0.85))));
+    const rowH = Math.min(high, box.h / rows);
+    const w = (box.w - 12 * (cols - 1)) / cols;
     const from = Phaser.Math.Clamp(Math.floor(all.findIndex((m) => m.id === shown) / cols) - rows + 2, 0, Math.max(0, Math.ceil(all.length / cols) - rows)) * cols;
     all.slice(from, from + rows * cols).forEach((m, i) => {
       const x = box.x + (i % cols) * (w + 12);
       const y = box.y + Math.floor(i / cols) * rowH;
       const on = m.id === shown;
-      const back = this.add.rectangle(x, y, w, rowH - 8, on ? 0xf0b92c : 0xe5d3ae, on ? 0.75 : 0.8).setOrigin(0).setStrokeStyle(2, on ? 0x26211a : 0xa8997a);
-      const title = this.text(x + 16, y + (rowH - 8) / 2, m.label.split(',')[0], 21, INK, 'bold').setOrigin(0, 0.5);
+      const back = this.add.rectangle(x, y, w, rowH - gap, on ? 0xf0b92c : 0xe5d3ae, on ? 0.75 : 0.8).setOrigin(0).setStrokeStyle(2, on ? 0x26211a : 0xa8997a);
+      const mid = y + (rowH - gap) / 2;
+      const title = this.text(x + size * 0.75, mid, m.label.split(',')[0], size, INK, 'bold').setOrigin(0, 0.5);
       const won = m.state === 'union' || m.state === 'confederate' ? m.state : null;
-      const says = this.text(x + w - (won ? 40 : 14), y + (rowH - 8) / 2, won ? '★'.repeat(m.stars ?? 0) : 'To fight', 18, won ? '#a0701a' : '#6b5d42').setOrigin(1, 0.5);
-      title.setScale(Math.min(1, (w - says.width - 70) / title.width));
-      if (won) sideBadge(this, x + w - 22, y + (rowH - 8) / 2, won, 20);
-      if (m.onClick) onTap(back.setInteractive({ useHandCursor: true }), m.onClick);
+      const says = this.text(x + w - (won ? size * 1.9 : size * 0.7), mid, won ? '★'.repeat(m.stars ?? 0) : m.state === 'closed' ? 'To come' : 'To fight', size - 2, won ? '#a0701a' : '#6b5d42').setOrigin(1, 0.5);
+      title.setScale(Math.min(1, (w - says.width - size * 3.3) / title.width));
+      if (won) sideBadge(this, x + w - size, mid, won, size - 1);
+      if (!m.onClick) return;
+      onTap(back.setInteractive({ useHandCursor: true }), m.onClick);
+      if (!this.phone) back.on('pointerover', () => back.setFillStyle(0xfff6d8, 1)).on('pointerout', () => back.setFillStyle(0xe5d3ae, 0.8));
     });
   }
 
@@ -468,7 +471,21 @@ export class CampaignScene extends Phaser.Scene {
     };
     drawMap();
     if (roll) this.rollOf(markers, roll, shown.id);
-    const unwatch = watchRules(drawMap);
+    let listed: Phaser.GameObjects.Container | null = null;
+    const list = () => {
+      if (phone) return;
+      listed?.destroy();
+      const y = mapBox.y + mapBox.h + 6;
+      listed = together(this, () => {
+        panel(this, mapBox.x, y, mapBox.w, GAME_H - 74 - y);
+        this.rollOf(markers, { x: mapBox.x + 16, y: y + 12, w: mapBox.w - 32, h: GAME_H - 74 - y - 20 }, shown.id, { cols: 3, high: 35, size: 15 });
+      });
+    };
+    list();
+    const unwatch = watchRules(() => {
+      drawMap();
+      list();
+    });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, unwatch);
     // the key under the map
     let kx = phone ? phone.left + 44 : mapBox.x + 30;
@@ -485,8 +502,6 @@ export class CampaignScene extends Phaser.Scene {
       this.add.circle(kx, ky, 9, 0xfff8e0, 0.55).setStrokeStyle(2, LAST);
       this.text(kx + 14, ky, 'Just fought', keySize).setOrigin(0, 0.5);
     }
-    const hint = `Scroll or use + and − to zoom, and drag to move the map.${battlesOf(c).some((b) => c.results[b.id]) ? ' Click a finished battle to read about it or fight it again. The lines follow the war from battle to battle.' : ''}`;
-    if (!phone) this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, inWords(hint), 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
 
     const SX = phone ? phone.right - side - 10 : mapBox.x + mapBox.w + 16;
     const SW = phone ? side : GAME_W - SX - 30;

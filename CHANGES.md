@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.13.0
+
+- With a unit chosen, point at an enemy it can reach: the map shows the way, the tile it would strike from, and what the attack would do to both. Click, and it goes there and takes aim.
+- The field glasses over End Turn (or T) show all the ground that the enemy could strike on its next turn. On a phone they are in the battle's menu.
+- The orders beside a unit have pictures, and number keys.
+
 ## 0.12.0
 
 - Phones and tablets have new controls. The buttons of a battle are at the bottom right, under the thumb: End Turn, the next unit that can act, Back, Undo, and a unit's orders after its move. Hold an order to read what it does.
