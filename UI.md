@@ -181,6 +181,7 @@ here changes, change it here in the same commit.
 
 ## Replays
 
+- On a tablet a replay's map is as wide as its page has room for, with the words in two columns under it. Elsewhere they stand beside it.
 - Beside the list each says whether it was part of a campaign, which bonus unit was there, and which advanced rules were in use, also when there were none.
 - A bar along the foot of the map shows how far it has come, with a mark for each turn. Click or drag to go anywhere. With a mouse on it, it says which turn a click goes to. Pause, speed and dialog are beside it. It is higher on a phone or tablet, for a finger, and solid: nothing of the map shows through it. The box of whoever speaks stands above it, and never over it.
 - Units can be clicked and looked at, as in a battle.

@@ -266,11 +266,19 @@ export class ReplaysScene extends Phaser.Scene {
     this.add.text(x + w - 24, y + 24, whenOf(r), { ...lettering(phone ? 20 : 16), color: FAINT }).setOrigin(1, 0);
     const top = y + (phone ? 60 : 62);
     let tx = x + 24;
+    let tw = w - 48;
+    let from = top; // where the words begin
+    const bottom = by - (this.says ? 32 : 8);
     const under = foughtUnder(r).join('\n');
     let told = false;
     if (end && sc) {
       // the ground it was fought on, and who was left on it
-      const k = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
+      const beside = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
+      // a tablet is high enough for a larger map, with the words in two columns under it
+      const above = Math.min((w - 48) / (sc.width * TILE), (by - top - 280) / (sc.height * TILE));
+      const tall = phone && above > beside * 1.2;
+      const k = tall ? above : beside;
+      if (tall) tx = x + (w - sc.width * TILE * k) / 2;
       drawTerrain(this, end).setScale(k).setPosition(tx - MAP_X * k, top - MAP_Y * k);
       const g = this.add.graphics().lineStyle(2, 0x101c44, 1);
       const mark = (side: Side, cx: number, cy: number) => {
@@ -283,7 +291,7 @@ export class ReplaysScene extends Phaser.Scene {
       for (const u of end.units) mark(u.side, tx + (u.x + 0.5) * TILE * k, top + (u.y + 0.5) * TILE * k);
       const ky = top + sc.height * TILE * k + (phone ? 20 : 18);
       const key = { ...lettering(phone ? 19 : 16), color: FAINT };
-      if (!phone || !this.says) { // a phone has room for one line there
+      if (!phone || tall || !this.says) { // a phone has room for one line there
         const a = this.add.text(tx, ky, 'At the end:', key).setOrigin(0, 0.5);
         mark('union', tx + a.width + 18, ky);
         const b = this.add.text(tx + a.width + 32, ky, 'Union', key).setOrigin(0, 0.5);
@@ -291,17 +299,20 @@ export class ReplaysScene extends Phaser.Scene {
         this.add.text(b.x + b.width + 32, ky, 'Confederate', key).setOrigin(0, 0.5);
       }
       // a phone has the rules under the map if they fit there, which leaves the other words large
-      if (phone && !this.says) {
-        const t = this.add.text(tx, ky + 18, under, { ...lettering(20), color: INK, lineSpacing: 1 }).setWordWrapWidth(sc.width * TILE * k);
-        told = [24, 23, 22, 21, 20, 19, 18].some((size) => t.setFontSize(lettering(size).fontSize).height <= by - 8 - t.y);
+      if (tall) [tx, tw, from] = [x + 24, (w - 72) / 2, ky + 24];
+      if (phone && (tall || !this.says)) {
+        const t = this.add.text(tall ? tx + tw + 24 : tx, tall ? from : ky + 18, under, { ...lettering(20), color: INK, lineSpacing: 1 }).setWordWrapWidth(tall ? tw : sc.width * TILE * k);
+        told = (tall ? [20, 19, 18] : [24, 23, 22, 21, 20, 19, 18]).some((size) => t.setFontSize(lettering(size).fontSize).height <= bottom - t.y);
         if (!told) t.destroy();
       }
-      tx += sc.width * TILE * k + 24;
+      if (!tall) {
+        tx += sc.width * TILE * k + 24;
+        tw = x + w - 24 - tx;
+      }
     }
-    const tw = x + w - 24 - tx;
     const words: { t: Phaser.GameObjects.Text; size: number; space: number }[] = [];
     const text = (s: string, size: number, color = INK, style = '', space = 10) => {
-      words.push({ t: this.add.text(tx, top, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw), size, space });
+      words.push({ t: this.add.text(tx, from, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw), size, space });
     };
     const [large, plain, small] = phone ? [28, 21, 19] : [28, 20, 18];
     text(outcome(r), large, r.result ? SIDE_COLORS[r.result.winner].css : FAINT, 'bold', 4);
@@ -315,9 +326,8 @@ export class ReplaysScene extends Phaser.Scene {
     if (sc?.oldMap) text('Fought on an older version of the map.', small, FAINT);
     if (!end) text('This version of the game cannot show it.', small, '#8f2a1c');
     // a little smaller where there is much to say, and larger on a phone or a tablet with room for it
-    const bottom = by - (this.says ? 32 : 8);
     for (const less of [...(phone ? [-4, -3, -2, -1] : []), 0, 1, 2, 3, 4]) {
-      let ty = top;
+      let ty = from;
       for (const { t, size, space } of words) {
         t.setFontSize(lettering(size - less).fontSize).setY(ty);
         ty += t.height + space - Math.max(0, less);
