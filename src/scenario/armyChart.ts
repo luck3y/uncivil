@@ -61,10 +61,13 @@ export function sizeOf(posts: Post[]): { units: number; men: number | null } {
 
 export const said = ({ units, men }: { units: number; men: number | null }): string => (men ? `about ${(men >= 1000 ? Math.round(men / 100) * 100 : Math.round(men)).toLocaleString('en-US')} men` : `${units} unit${units === 1 ? '' : 's'}`);
 
-/** A unit's name where there is little room, and its corps and its commander stand beside it: "Guns" of "First Corps Guns". */
-export function shortName(name: string, lane: Post | null, fits: (s: string) => boolean): string {
+/** A unit's name where there is little room, and its corps, its division and its commander stand beside it: "Guns" of "First Corps Guns", "2nd Brigade" of "Casey's 2nd Brigade". */
+export function shortName(name: string, lane: Post | null, fits: (s: string) => boolean, division: Post | null = null): string {
   const bare = name.replace(/\s*\([^)]*\)\s*$/, '');
-  const own = lane ? bare.replace(/^(\w+ Corps|[IVX]+ Corps) (?=(Guns|Artillery|Ambulances|Wagons|Reserve)$)/, '') : bare;
+  let own = lane ? bare.replace(/^(\w+ Corps|[IVX]+ Corps) (?=(Guns|Artillery|Ambulances|Wagons|Reserve)$)/, '') : bare;
+  // "Smith's Brigade" stays: it may be another Smith's
+  const whose = /^(\S+?)'s? (?=\d|Guns$|Artillery$|Regulars$|Cavalry$|Horse Artillery$)/.exec(own);
+  if (whose && division && [division.formation.name, division.leader].some((n) => n.replace(/'s? .*$/, '').split(' ').at(-1) === whose[1])) own = own.slice(whose[0].length);
   return fits(own) ? own : own.replace(/\bBrigade\b/, 'Brig.').replace(/\bDivision\b/, 'Div.').replace(/\bBattery\b/, 'Bty.').replace(/\bAmbulances\b/, 'Amb.');
 }
 

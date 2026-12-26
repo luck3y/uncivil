@@ -55,3 +55,7 @@ export function tellName(name: string, fits: (s: string) => boolean, fitsSmall: 
   const { first, more } = wrapName(main, fits, fitsSmall);
   return { first, more: common ? [...more, common] : more };
 }
+
+/** At the head of a page: whole where it fits, and otherwise "Cumberland" over "Army of the", never "Army of the" over "Cumberland". */
+export const titleName = (name: string, fits: (s: string) => boolean, fitsSmall: (s: string) => boolean): { first: string; more: string[] } =>
+  fits(name) || name.includes(', ') ? wrapName(name, fits, fitsSmall) : tellName(name, fits, fitsSmall);

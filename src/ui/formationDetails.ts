@@ -18,7 +18,7 @@ import { makePortrait } from './portraits';
 import { badgeSaid, flagSaid, makeStandard, STANDARD, whenStandards } from './standards';
 import { INK, lettering, SIDE_COLORS } from './theme';
 import { makeScrollbar } from './widgets';
-import { cut, plainName, wrapName } from './wrapName';
+import { cut, plainName, titleName, wrapName } from './wrapName';
 
 const FAINT = '#6b5d42';
 const HEAD = '#8f2a1c';
@@ -132,7 +132,7 @@ export function formationDetails(scene: Phaser.Scene, c: Phaser.GameObjects.Cont
   const most = x + w - 20 - tx - (o.corner ?? 0);
   // the same sizes for every name, as in the lists: large, and small for what is wrapped
   const [large, less, largeH, lessH] = big ? [26, 19, 32, 24] : [20, 14, 25, 18];
-  const { first: named, more } = wrapName(f.full, fits(large, most, 'bold'), fits(less, most));
+  const { first: named, more } = titleName(f.full, fits(large, most, 'bold'), fits(less, most));
   words(tx, top + largeH / 2, named, large, SIDE_COLORS[f.side].css, most, 'bold');
   more.forEach((line, i) => words(tx, top + largeH + (i + 0.5) * lessH, line, less, SIDE_COLORS[f.side].css, most));
   let under = top + largeH + more.length * lessH;

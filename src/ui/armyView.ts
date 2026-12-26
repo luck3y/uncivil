@@ -41,6 +41,10 @@ const write = (pen: Pen, into: Phaser.GameObjects.Container, x: number, y: numbe
   return t;
 };
 
+/** The first of these that fits, or the last, which is then cut. */
+const firstFit = (fits: (s: string) => boolean, ...names: string[]) => names.find(fits) ?? names.at(-1)!;
+const shorter = (name: string) => name.replace(/\bDivision\b/, 'Div.');
+
 /** A sheet of paper to press, gold when it is the chosen one. */
 function paper(pen: Pen, into: Phaser.GameObjects.Container, { x, y, w, h }: Box, on: boolean, name: string, tap: () => void, fill = PAPER) {
   const r = pen.scene.add.rectangle(x, y, w, h, on ? GOLD : fill).setOrigin(0).setStrokeStyle(on ? 3 : 1, on ? 0x2b2419 : LINE).setInteractive({ useHandCursor: true }).setName(name);
@@ -107,7 +111,7 @@ export function drawWall(pen: Pen, box: Box, armies: Formation[], days: (f: Form
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** "Jul 63", of "July 1-3, 1863". */
-export const monthOf = (b: Pick<Scenario, 'date' | 'id'>): string => `${MONTHS.find((m) => b.date.includes(m))?.slice(0, 3) ?? ''} ${b.id.slice(-2)}`.trim();
+export const monthOf = (b: Pick<Scenario, 'date' | 'id'>): string => `${MONTHS.map((m) => m.slice(0, 3)).filter((m) => b.date.includes(m)).sort((m, n) => b.date.indexOf(m) - b.date.indexOf(n))[0] ?? ''} ${b.id.slice(-2)}`.trim();
 
 export interface Chart {
   army: Formation;
@@ -147,7 +151,8 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
   write(pen, c, tx, box.y + 12 + headH * 0.8, `${whole.units} units in the game${whole.men ? `, ${said(whole)}` : ''}`, less, FAINT, rx - tx - 10);
   if (face.who) c.add(makePortrait(scene, face.who.character, rx + faceW / 2, box.y + 12 + headH / 2, faceW));
   const fx = rx + (face.who ? faceW + 8 : 0);
-  write(pen, c, fx, box.y + 12 + headH * 0.34, face.who?.character.name ?? face.name, size, INK, left + wide - fx - 6, 'bold');
+  const called = face.who?.character.name ?? face.name;
+  write(pen, c, fx, box.y + 12 + headH * 0.34, firstFit(pen.fits(size, left + wide - fx - 6, 'bold'), called, called.replace(/^(\w)[a-z]+ /, '$1. ')), size, INK, left + wide - fx - 6, 'bold');
   write(pen, c, fx, box.y + 12 + headH * 0.7, day.away ? 'not on the field' : 'commanding', less, FAINT, left + wide - fx - 6);
 
   const lanes = lanesOf(day);
@@ -231,12 +236,12 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
           const f = group.post.formation;
           const h = seen.filter((r) => r.lane === row.lane && r.group === row.group).length * rowH - 5;
           paper(pen, body, { x, y, w: groupW, h }, chosen === f, `chart ${f.full}`, () => on.choose(f), 0xf0e3c4);
-          write(pen, body, x + 7, y + (rowH - 5) * 0.3, f.name, less + 1, INK, groupW - 12, 'bold');
+          write(pen, body, x + 7, y + (rowH - 5) * 0.3, firstFit(pen.fits(less + 1, groupW - 12, 'bold'), f.name, shorter(f.name)), less + 1, INK, groupW - 12, 'bold');
           write(pen, body, x + 7, y + (rowH - 5) * 0.72, plainName(group.post.leader), less, FAINT, groupW - 12);
         }
         x += groupW + 6;
       }
-      row.units.forEach((post, k) => chip(pen, body, post, lane.post, { x: x + k * w, y, w: w - 5, h: rowH - 5 }, chosen === post.formation, () => on.choose(post.formation)));
+      row.units.forEach((post, k) => chip(pen, body, post, lane.post, group.post, { x: x + k * w, y, w: w - 5, h: rowH - 5 }, chosen === post.formation, () => on.choose(post.formation)));
     });
   };
   const bar = makeScrollbar(scene, box.x + box.w - (big ? 50 : 46), rowsY, visible * rowH - 4, { total: rows.length, visible, drag: box.w, onScroll: show, paused: () => pen.busy(box.x, box.w) });
@@ -249,7 +254,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
 }
 
 /** A brigade, a battery or a ship: its picture, its name, its commander and its men. */
-function chip(pen: Pen, into: Phaser.GameObjects.Container, post: Post, lane: Post | null, box: Box, on: boolean, tap: () => void) {
+function chip(pen: Pen, into: Phaser.GameObjects.Container, post: Post, lane: Post | null, division: Post | null, box: Box, on: boolean, tap: () => void) {
   const { scene, big } = pen;
   const { x, y, w, h } = box;
   const u = post.units[0];
@@ -258,7 +263,7 @@ function chip(pen: Pen, into: Phaser.GameObjects.Container, post: Post, lane: Po
   into.add(makeUnitIcon(scene, u as Unit, x + 5 + pic / 2, y + h / 2, pic));
   const tx = x + pic + 10;
   const most = x + w - 4 - tx;
-  write(pen, into, tx, y + h * 0.3, shortName(u.name, lane, pen.fits(big ? 16 : 12, most, 'bold')), big ? 16 : 12, INK, most, 'bold');
+  write(pen, into, tx, y + h * 0.3, shortName(u.name, lane, pen.fits(big ? 16 : 12, most, 'bold'), division), big ? 16 : 12, INK, most, 'bold');
   const men = menShort(post.battle.id, u);
   // some have only a description, "Sharpshooters of two brigades"
   const last = plainName(u.leader).split(' ').at(-1)!;

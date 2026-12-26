@@ -83,7 +83,7 @@ export class FormationsScene extends Phaser.Scene {
     this.box = phone ? { x: phone.left + 10, y: PHONE_TOP, w: phone.w - 20, h: PHONE_BOTTOM - PHONE_TOP } : { x: 30, y: 76, w: 1220, h: 568 };
     drawBackdrop(this, phone);
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 40, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     const home = () => this.scene.start('title');
     if (phone) {
@@ -164,17 +164,25 @@ export class FormationsScene extends Phaser.Scene {
     const [sx, sw] = p ? [p.left + 172, 280] : [30, 250];
     this.tabs.add(makeButton(this, sx, this.topBar().y, sw, this.topBar().h, `${this.level}  ▼`, () => (this.menu ? this.closeMenu() : this.openMenu(sx, sw)), { fontSize: size }));
     const bar = this.topBar();
-    const w = bar.w / SIDES.length;
-    SIDES.forEach(([side, name], i) => {
-      const on = side === this.side;
+    const tabs = SIDES.map(([side, name]) => {
       const n = this.level === 'Armies' ? wallOf(days).filter((f) => !side || f.side === side).length : ofLevel(this.level, side).length;
-      this.tabs.add(makeButton(this, bar.x + i * w, bar.y, w - 8, bar.h, `${name} (${n})`, () => {
+      return { side, label: p ? `${name} ${n}` : `${name} (${n})` };
+    });
+    // a phone gives each as much as its words need, so that all three have one size of lettering
+    const weights = tabs.map(({ label }) => (p ? label.length + 5 : 1));
+    const sum = weights.reduce((a, b) => a + b, 0);
+    let x = bar.x;
+    tabs.forEach(({ side, label }, i) => {
+      const w = (bar.w * weights[i]) / sum;
+      const on = side === this.side;
+      this.tabs.add(makeButton(this, x, bar.y, w - 8, bar.h, label, () => {
         this.side = side;
         this.fromTheTop();
         this.later(() => this.drawTop());
       }, { look: on ? 'gold' : 'cream', fontSize: size }));
       // and a line in the one that is open, for those who can't tell the colors apart
-      if (on) this.tabs.add(this.add.rectangle(bar.x + i * w + 24, bar.y + bar.h - 10, w - 56, 3, 0x8f2a1c).setOrigin(0));
+      if (on) this.tabs.add(this.add.rectangle(x + 24, bar.y + bar.h - 10, w - 56, 3, 0x8f2a1c).setOrigin(0));
+      x += w;
     });
   }
 

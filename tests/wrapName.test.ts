@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cut, plainName, tell, tellName, wrapName } from '../src/ui/wrapName';
+import { cut, plainName, tell, tellName, titleName, wrapName } from '../src/ui/wrapName';
 
 const upTo = (n: number) => (s: string) => s.length <= n;
 
@@ -34,5 +34,18 @@ describe('the telling word of a name', () => {
 
   it('stays where it is when it comes first', () => {
     for (const name of ['River Defense Fleet', "Hood's Division", 'II Corps', 'Western Army']) expect(tell(name)).toEqual({ main: name, common: '' });
+  });
+});
+
+describe('the name at the head of a page', () => {
+  const short = (s: string) => s.length < 15;
+
+  it('is whole where it fits, and never breaks off at "Army of the"', () => {
+    expect(titleName('Army of the Cumberland', () => true, () => true)).toEqual({ first: 'Army of the Cumberland', more: [] });
+    expect(titleName('Army of the Cumberland', short, () => true)).toEqual({ first: 'Cumberland', more: ['Army of the'] });
+  });
+
+  it('puts a corps over its army', () => {
+    expect(titleName('Cavalry Corps, Army of the Ohio', short, () => true)).toEqual({ first: 'Cavalry Corps', more: ['Army of the Ohio'] });
   });
 });

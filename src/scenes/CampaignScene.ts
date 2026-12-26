@@ -210,7 +210,9 @@ export class CampaignScene extends Phaser.Scene {
     const rows = Math.max(1, Math.min(Math.ceil(all.length / cols), Math.floor(box.h / (high * 0.85))));
     const rowH = Math.min(high, box.h / rows);
     const w = (box.w - 12 * (cols - 1)) / cols;
-    const from = Phaser.Math.Clamp(Math.floor(all.findIndex((m) => m.id === shown) / cols) - rows + 2, 0, Math.max(0, Math.ceil(all.length / cols) - rows)) * cols;
+    const at = all.findIndex((m) => m.id === shown);
+    // a single row has the one before it and the one after it
+    const from = rows === 1 ? Phaser.Math.Clamp(at - 1, 0, Math.max(0, all.length - cols)) : Phaser.Math.Clamp(Math.floor(at / cols) - rows + 2, 0, Math.max(0, Math.ceil(all.length / cols) - rows)) * cols;
     all.slice(from, from + rows * cols).forEach((m, i) => {
       const x = box.x + (i % cols) * (w + 12);
       const y = box.y + Math.floor(i / cols) * rowH;
@@ -430,8 +432,8 @@ export class CampaignScene extends Phaser.Scene {
       const mh = Math.round(MAP_H * zoom);
       panel(this, x, PHONE_TOP, w, PHONE_BOTTOM - PHONE_TOP);
       foot = PHONE_TOP + 10 + mh + 48;
-      // a tablet has room under it for the battles by name
-      if (PHONE_BOTTOM - foot >= 150) roll = { x: x + 16, y: foot + 6, w: w - 32, h: PHONE_BOTTOM - foot - 20 };
+      // many phones and every tablet have room under it for the battles by name, three of them or more
+      if (PHONE_BOTTOM - foot >= 100) roll = { x: x + 16, y: foot + 6, w: w - 32, h: PHONE_BOTTOM - foot - 20 };
       else foot = PHONE_BOTTOM;
       this.lens = this.cameras.add(x - phone.left + (w - mw) / 2, PHONE_TOP + 10, mw, mh).setZoom(zoom).centerOn(MAP_W / 2, FAR + MAP_H / 2);
     } else panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
@@ -470,7 +472,7 @@ export class CampaignScene extends Phaser.Scene {
       onMap = this.lens ? drawWarMap(this, 0, FAR, some, routes, this.lens, area) : drawWarMap(this, mapBox.x + 14, mapBox.y + 14, some, routes, undefined, area);
     };
     drawMap();
-    if (roll) this.rollOf(markers, roll, shown.id);
+    if (roll) this.rollOf(markers, roll, shown.id, roll.h < 130 ? { cols: 3, high: 78, size: 19 } : undefined);
     let listed: Phaser.GameObjects.Container | null = null;
     const list = () => {
       if (phone) return;
