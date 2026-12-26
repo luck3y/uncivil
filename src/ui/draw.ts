@@ -4,6 +4,7 @@ import * as Phaser from 'phaser';
 import { displayHp, type Arrival } from '../engine/rules';
 import type { GameState, Side, Unit } from '../engine/types';
 import { makeCorpsFlag } from './corps';
+import { turnGray } from './gray';
 import { addSideTag, counterImage, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
 import { isArmySet } from './armySets';
@@ -114,13 +115,13 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
 export type CorpsMark = { color: number; mark: string };
 
 /**
- * A unit on the map in the chosen style. `dimIfActed` dims it once it has acted; `ready` marks it with a yellow !
- * while it still has to act, for the side whose turn it is. `stars`: its veteran stars, along the bottom.
+ * A unit on the map in the chosen style. `grayIfActed` takes its colors once it has acted; `ready` puts a pin
+ * with a ! over it while it waits for orders. `stars`: its veteran stars, along the bottom.
  * `volleys`: what it has left under the Ammunition rule, marked once it is down to its last.
  * `spent`: it has fired back this turn and cannot again (the One reprisal rule). `firm`: it fires back at everyone all the same.
  */
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false, volleys: number | null = null): Phaser.GameObjects.Container {
-  const c = getUnitStyle() === 'traditional' ? makeTraditionalUnit(scene, u, dimIfActed) : makeModernUnit(scene, u, dimIfActed);
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false, volleys: number | null = null): Phaser.GameObjects.Container {
+  const c = getUnitStyle() === 'traditional' ? makeTraditionalUnit(scene, u, grayIfActed) : makeModernUnit(scene, u, grayIfActed);
   // the figures of the larger sets have their faces where the flag would be: it goes lower, unless the cartridge is there
   const low = isArmySet(getUnitStyle()) && (volleys === null || volleys >= 2);
   if (corps) c.add(makeCorpsFlag(scene, 22, low ? 1 : -14, corps, 'right'));
@@ -143,11 +144,13 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     g.fillStyle(0x1a1a1a, 1).fillRoundedRect(-23, -24, 14, 16, 2);
     g.fillStyle(0xfff8e0, 1).fillRect(-20, -22, 8, 2).fillRect(-20, -22, 2, 12).fillRect(-20, -12, 8, 2).fillRect(-14, -16, 2, 6).fillRect(-16, -16, 4, 2);
     c.add(g);
-  } else if (ready && !u.acted) {
-    // a chunky pixel !, yellow on a dark edge, so it reads at the map's size
-    const g = scene.add.graphics();
-    g.fillStyle(0x1a1a1a, 1).fillRoundedRect(-21, -24, 7, 17, 2);
-    g.fillStyle(0xffd23c, 1).fillRect(-19, -22, 3, 8).fillRect(-19, -12, 3, 3);
+  }
+  if (ready && !u.acted) {
+    // a gold pin over its head; in the top row it hangs lower, so that the edge of the map doesn't cut it, and a star keeps its place beside it
+    const g = scene.add.graphics({ x: key ? -13 : 0, y: u.y ? 0 : 8 }).setName(PIN);
+    g.fillStyle(0x101c44, 1).fillCircle(0, -32, 11.5).fillTriangle(-7, -24, 7, -24, 0, -14);
+    g.fillStyle(0xffd21f, 1).fillCircle(0, -32, 9).fillTriangle(-4.5, -25, 4.5, -25, 0, -18.5);
+    g.fillStyle(0x101c44, 1).fillRect(-2, -38.5, 4, 8).fillRect(-2, -28.5, 4, 4);
     c.add(g);
   }
   if (spent) {
@@ -300,6 +303,7 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
 }
 
 const FRONT = 'front';
+const PIN = 'pin';
 const IN_FRONT = 'in front';
 /** Put something in front of the figure of a unit, but behind its letter and its health. */
 export function putInFront(unit: Phaser.GameObjects.Container, thing: Phaser.GameObjects.Sprite) {
@@ -313,20 +317,26 @@ export function clearFront(unit: Phaser.GameObjects.Container) {
 /**
  * Moves all that is drawn over the figure of a unit (its letter, its strength, its flag and the rest) to `layer`, which is
  * above every unit, so that a tall figure on the next tile never hides them. They go where the unit goes: call the
- * function that comes back before each frame.
+ * function that comes back before each frame. `pinned`: whether its pin shows just now.
  */
-export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.GameObjects.Container): () => void {
+export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.GameObjects.Container, pinned: () => boolean = () => true): () => void {
   const marks = unit.scene.add.container(unit.x, unit.y, unit.list.slice(unit.getData(FRONT) as number));
   layer.add(marks);
   unit.once('destroy', () => marks.destroy());
-  return () => marks.setPosition(unit.x, unit.y).setScale(unit.scaleX, unit.scaleY).setAlpha(unit.alpha).setVisible(unit.visible);
+  const pin = marks.getByName(PIN) as Phaser.GameObjects.Graphics | null;
+  return () => {
+    pin?.setVisible(pinned());
+    marks.setPosition(unit.x, unit.y).setScale(unit.scaleX, unit.scaleY).setAlpha(unit.alpha).setVisible(unit.visible);
+  };
 }
 
-function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
+function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   // the PixelLab counter; the drawn one below stands in if it did not load
   const art = counterImage(scene, u.type, u.side);
   const g = scene.add.graphics();
+  const gray = u.acted && grayIfActed;
+  if (art && gray) turnGray(art);
   if (art) c.add(art);
   else drawCounter(g, u);
   c.add(g);
@@ -340,14 +350,15 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
       .setStroke('#000000', 3);
     c.add(t);
   }
-  if (u.acted && dimIfActed) c.setAlpha(0.65);
+  if (gray && !art) g.setAlpha(0.65);
   return c;
 }
 
 /** Every style but the counters: a figure on the ground, strength badge in the corner. One that has acted stands still. */
-function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
+function makeModernUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
-  c.add(makeUnitFigure(scene, u.type, u.side, u.id, { moves: !(u.acted && dimIfActed) }));
+  const gray = u.acted && grayIfActed;
+  c.add(makeUnitFigure(scene, u.type, u.side, u.id, { moves: !gray, gray }));
   c.setData(FRONT, c.length);
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
@@ -362,6 +373,5 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phas
         .setOrigin(0.5),
     );
   }
-  if (u.acted && dimIfActed) c.setAlpha(0.65);
   return c;
 }

@@ -1340,14 +1340,16 @@ export class BattleScene extends Phaser.Scene {
     this.warned = ready;
     this.refreshPanel();
 
-    const g = this.add.graphics().setDepth(30);
+    // under the soldiers, so that they and their pins stay in full view
+    const g = this.add.graphics();
+    this.unitLayer.addAt(g, 0);
     for (const u of ready) {
       const x = tileX(u.x);
       const y = tileY(u.y);
-      g.lineStyle(6, 0x101c44, 0.9).strokeRoundedRect(x, y, TILE, TILE, 6);
-      g.lineStyle(3, 0xffd84a, 1).strokeRoundedRect(x, y, TILE, TILE, 6);
+      g.fillStyle(0xffd21f, 0.75).fillRoundedRect(x, y, TILE, TILE, 6);
+      g.lineStyle(8, 0x101c44, 1).strokeRoundedRect(x, y, TILE, TILE, 6);
+      g.lineStyle(4, 0xffd21f, 1).strokeRoundedRect(x, y, TILE, TILE, 6);
     }
-    breathe(this, g);
 
     // Over the lower side panel, so it never hides a highlighted unit.
     const x = PANEL_X;
@@ -3095,15 +3097,17 @@ export class BattleScene extends Phaser.Scene {
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
     this.followMarks = [];
+    const commands = !this.player && this.controllers[this.state.active] === 'human';
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
-      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u), volleysLeft(this.state, u));
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), commands && awaitsOrders(this.state, u), veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u), volleysLeft(this.state, u));
       this.unitLayer.add(v);
-      this.followMarks.push(liftMarks(v, this.markLayer));
+      this.followMarks.push(liftMarks(v, this.markLayer, () => u !== this.selected));
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
     this.unitLayer.sort('y'); // the larger figures reach into the tile above: whoever is nearer stands in front
+    this.markLayer.sort('y').reverse(); // but its pin goes behind the strength and the stars of whoever stands there
     this.clearLabels();
     this.drawArrivals();
     const still = this.testing || this.instant();

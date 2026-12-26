@@ -5,6 +5,7 @@
 
 import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
+import { turnGray } from './gray';
 import { keepApart } from './sheets';
 import { inkOn, labelColor } from './labelColors';
 import { isArmySet, SET_CELL, SET_COLUMNS, setColumn, type ArmySet } from './armySets';
@@ -146,10 +147,11 @@ function setFigure(scene: Phaser.Scene, set: ArmySet, type: UnitType, side: Side
   return sprite;
 }
 
-/** How a figure is shown: `moves` if its set does, and `boxed` in a square as large as a tile, for lists and icons. */
+/** How a figure is shown: `moves` if its set does, `boxed` in a square as large as a tile, for lists and icons, and `gray` once it has acted. */
 export interface FigureLook {
   moves?: boolean;
   boxed?: boolean;
+  gray?: boolean;
 }
 
 /**
@@ -429,7 +431,9 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
     const show = () => {
       const shadow = scene.add.graphics();
       if (!how.boxed) shadow.fillStyle(0x000000, 0.3).fillEllipse(0, 14, 40, 9);
-      c.add([shadow, setFigure(scene, style, type, side, id, how)]);
+      const figure = setFigure(scene, style, type, side, id, how);
+      if (how.gray) turnGray(figure);
+      c.add([shadow, figure]);
     };
     if (scene.textures.exists(setKey(style))) {
       show();
@@ -447,6 +451,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
     // the figure stands on the ground itself, with only a shadow under it
     const shadow = scene.add.graphics();
     shadow.fillStyle(0x000000, 0.35).fillEllipse(0, 14, 30, 9);
+    if (how.gray) turnGray(sprite);
     c.add([shadow, sprite]);
     return c;
   }
@@ -467,5 +472,6 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
   const k = type === 'cavalry' ? 0.81 : 1.03;
   g.setScale(side === 'union' ? -k : k, k).setY(-1);
   c.add(g);
+  if (how.gray) for (const part of [tile, g]) part.setAlpha(0.65);
   return c;
 }
