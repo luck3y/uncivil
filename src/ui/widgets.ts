@@ -214,6 +214,8 @@ export function makeButton(
     const from = lean(w, h) + border(h) + 6;
     const start = from + (pic ? (tall ? 74 : 44) : 6);
     const put = (o: Phaser.GameObjects.Text, y: number) => o.setScale(Math.min(1, (w - start - lean(w, h) - 8) / o.width)).setPosition(start + o.displayWidth / 2, y);
+    // two words on two lines, rather than in small letters
+    if (tall && !note && t.width * 0.85 > w - start - lean(w, h) - 8) t.setText(label.replace(' ', '\n')).setAlign('left').setLineSpacing(-4);
     put(t, note ? h * 0.36 : h / 2);
     if (note) put(note, h * 0.7);
     pic?.setPosition(from + (tall ? 34 : 18), h / 2);

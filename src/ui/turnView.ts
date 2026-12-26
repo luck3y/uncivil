@@ -57,6 +57,14 @@ export function wholeMap(map: { w: number; h: number }, screen: { w: number; h: 
   return off >= least ? { zoom: off, clear: true, above } : { zoom: all, clear: false, above };
 }
 
+/** The orders in rows along the foot of a tablet, under the map: how many in a row and how wide each is. One row if they are no narrower than `least` in it. */
+export function inStrip(count: number, room: number, gap: number, least: number, most: number): { perRow: number; w: number } {
+  const perRow = Math.min(count, Math.max(1, Math.floor((room + gap) / (least + gap))));
+  // even rows, rather than one full and one nearly empty
+  const even = Math.ceil(count / Math.ceil(count / perRow));
+  return { perRow: even, w: Math.min(most, Math.floor((room - (even - 1) * gap) / even)) };
+}
+
 export interface Pane { left: number; right: number; top: number; foot: number }
 interface Box { x: number; y: number; w: number; h: number }
 

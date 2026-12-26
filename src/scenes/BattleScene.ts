@@ -182,6 +182,8 @@ import { strikeTip } from '../ui/strikeTip';
 import { actionsOf, onAction, type Place as PadPlace } from '../ui/controls';
 import type { Grid } from '../ui/gamepad';
 
+const canStillAct = (count: number) => `${count} unit${count === 1 ? '' : 's'} can still act`;
+
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
 
@@ -1392,8 +1394,7 @@ export class BattleScene extends Phaser.Scene {
     // keeps clicks from reaching the buttons underneath
     layer.add(this.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive());
     layer.add(dialogPanel(this, x, y, w, h));
-    const count = ready.length === 1 ? '1 unit can still act' : `${ready.length} units can still act`;
-    layer.add(plaque(this, x + w / 2, y, count, 'gold', { size: 18, centred: true }));
+    layer.add(plaque(this, x + w / 2, y, canStillAct(ready.length), 'gold', { size: 18, centred: true }));
     layer.add(
       this.add
         .text(x + w / 2, y + 56, inWords('Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.'), { ...lettering(14), color: INK, align: 'center' })
@@ -2280,6 +2281,7 @@ export class BattleScene extends Phaser.Scene {
         return { keep: this.mode === 'menu' ? [this.dest ?? u, this.pendingMarch].filter((p) => !!p) : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
       },
       note: () => {
+        if (this.mode === 'endWarning' && this.phone.hasStrip) return null;
         if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224, asks: true, left: emptierSide(this.warned.map((u) => u.x), this.state.scenario.width) === 'left' };
         if (this.historyNote?.visible) return this.historyBox;
         return this.hintText?.text ? { x: PANEL_X + 6, y: MAP_Y + 436, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 436) } : null;
@@ -2300,6 +2302,7 @@ export class BattleScene extends Phaser.Scene {
         const at = this.mode === 'targeting' && !this.dialogResolve ? this.aim : null;
         return at && { label: this.working ? WORK_LABEL[this.working.kind] : 'Attack', go: () => this.onTile(at, true) };
       },
+      asks: () => (this.mode === 'endWarning' ? { title: canStillAct(this.warned.length), text: 'Highlighted on the map. Click one to give it orders.', yes: { label: 'End turn anyway', go: () => this.tryEndTurn() }, no: { label: 'Keep playing', go: () => this.cancel() } } : null),
       waiting: () => this.state.units.filter((u) => awaitsOrders(this.state, u)).length,
       pace: () => (this.watching && !this.player ? { label: `Moves: ${getTurnSpeed()}`, go: () => setTurnSpeed(getTurnSpeed() === 'normal' ? 'fast' : getTurnSpeed() === 'fast' ? 'instant' : 'normal') } : null),
       corps: () => (this.lesson ? [] : this.corpsHere().flatMap(({ side, rows }) => rows.map((e) => {

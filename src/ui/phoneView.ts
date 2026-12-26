@@ -22,7 +22,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { getSideLetters, inTime, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
-import { acrossMap, leastMove, mostOf, uncovering, wholeMap, type Pane } from './turnView';
+import { acrossMap, inStrip, leastMove, mostOf, uncovering, wholeMap, type Pane } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -99,6 +99,8 @@ export interface PhoneHost {
   actions(): Deed[] | null;
   /** What a second tap on the target would do. */
   confirm(): { label: string; go: () => void } | null;
+  /** The question before the turn ends while units can still act, for where it is put under the map: elsewhere it is a card (`note`). */
+  asks(): { title: string; text: string; yes: { label: string; go: () => void }; no: { label: string; go: () => void } } | null;
   /** How many units still wait for orders. */
   waiting(): number;
   /** While the computer moves its units: how fast, and to change that. */
@@ -332,6 +334,10 @@ export class PhoneView {
     const { width, height } = this.host.size;
     const map = { w: width * TILE + PIN + 8, h: height * TILE + 16 + HEAD };
     return wholeMap(map, { w: this.W, h: H - BAR }, { w: BUTTONS + this.right, h: KEY + GAP + 14 }, WHOLE_CSS / (TILE * this.scale));
+  }
+  /** Whether there is a strip under the whole map, as on a tablet, for the orders and a question. */
+  get hasStrip() {
+    return this.on && this.whole().above;
   }
   private leastZoom = () => this.whole().zoom;
 
@@ -1053,8 +1059,9 @@ export class PhoneView {
     const press = end && host.pressEnd();
     const left = step || end ? host.waiting() : 0;
     const threats = step || end ? host.threats() : null;
+    const ask = hidden || !this.hasStrip ? null : host.asks();
     const corps = !hidden && this.showGoals ? host.corps() : [];
-    const says = hidden ? 'hidden' : [corps.map((c) => `${c.name}${c.on}`).join(),threats?.on,deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
+    const says = hidden ? 'hidden' : [corps.map((c) => `${c.name}${c.on}`).join(),threats?.on,deeds?.map((d) => d.label), ask?.title, sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
     if (says !== this.dockKey) {
       this.dockKey = says;
       this.putTipAway();
@@ -1073,7 +1080,31 @@ export class PhoneView {
         this.dock.add(b);
         return b;
       };
-      if (deeds) {
+      // along the foot, over what there is of the map there
+      const strip = (y: number) => {
+        this.dock.addAt(scene.add.rectangle(0, y, this.W, H - this.foot - y, 0x0b1433, 0.85).setOrigin(0), 0);
+        behind(0, y, false);
+      };
+      if (ask) {
+        const y = foot - KEY;
+        key(right - 214, y, 214, ask.no.label, ask.no.go); // where End Turn was, so that a second tap there does not end the turn
+        key(right - 214 - GAP - 270, y, 270, ask.yes.label, ask.yes.go);
+        const x = this.left + 24;
+        this.dock.add(scene.add.text(x, y + 6, ask.title, { ...lettering(26, 'bold'), color: '#ffd84a' }));
+        const more = scene.add.text(x, y + 44, inWords(ask.text), { ...lettering(20), color: '#fffdf0' });
+        this.dock.add(more.setScale(Math.min(1, (right - 214 - 270 - 3 * GAP - x) / more.width)));
+        strip(y - GAP);
+      } else if (deeds && this.hasStrip) {
+        const { perRow, w } = inStrip(deeds.length, right - this.left - 14, GAP, 190, 232);
+        const rows = Math.ceil(deeds.length / perRow);
+        const x0 = right - perRow * (w + GAP) + GAP;
+        const y0 = foot - rows * (KEY + GAP) + GAP;
+        deeds.forEach((d, i) => key(x0 + (i % perRow) * (w + GAP), y0 + Math.floor(i / perRow) * (KEY + GAP), w, d.label, d.fn, !i && ['Attack', 'Capture', 'March'].includes(d.label) ? 'gold' : undefined, d.help, d.picture));
+        const hint = scene.add.text(x0 - 16, foot - KEY / 2, 'Hold one to see\nwhat it does', { ...lettering(18), color: '#fffdf0', align: 'right' }).setOrigin(1, 0.5);
+        if (hint.x - hint.width > this.left + 14) this.dock.add(hint);
+        else hint.destroy();
+        strip(y0 - GAP);
+      } else if (deeds) {
         const w = 232;
         const cells = menuCells(deeds);
         const rows = Math.max(...cells.map((c) => c.row)) + 1;

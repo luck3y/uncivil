@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { CHANTILLY } from '../src/scenario/chantilly';
-import { acrossMap, armyTiles, leastMove, mostOf, uncovering, wholeMap } from '../src/ui/turnView';
+import { acrossMap, armyTiles, inStrip, leastMove, mostOf, uncovering, wholeMap } from '../src/ui/turnView';
 
 test('a unit with an enemy beside it draws the view more than two that stand idle', () => {
   const s = createGame(CHANTILLY, 1);
@@ -86,4 +86,12 @@ test('the whole map is above or beside the buttons, unless it would be too small
   expect(wholeMap({ w: 1000, h: 700 }, { w: 1000, h: 560 }, buttons, 0.7)).toEqual({ zoom: 0.8, clear: false, above: false });
   // room to spare for a small map
   expect(wholeMap({ w: 400, h: 300 }, { w: 800, h: 1000 }, buttons, 0.8)).toEqual({ zoom: 2, clear: true, above: true });
+});
+
+test('the orders under the map are in one row, or in even rows where there are too many for one', () => {
+  expect(inStrip(3, 1250, 12, 190, 232)).toEqual({ perRow: 3, w: 232 }); // no wider than they need to be
+  expect(inStrip(6, 1250, 12, 190, 232)).toEqual({ perRow: 6, w: 198 });
+  expect(inStrip(8, 1250, 12, 190, 232)).toEqual({ perRow: 4, w: 232 }); // four and four, not six and two
+  const { perRow, w } = inStrip(7, 1250, 12, 190, 232);
+  expect(perRow * w + (perRow - 1) * 12).toBeLessThanOrEqual(1250);
 });
