@@ -395,7 +395,7 @@ Choose how characters talk with **Dialog voices** in the Options window, or pres
 
 - **Mumbling** (default): a short burst of made-up language, synthesized live. Each character has their own pitch, size, speed and gravel.
 - **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead, as they do for a line that the browser took but never began to read, or was done with too soon to have read. Such a voice is not used again, and Apple's voices that sing and ring never are.
-  An iPhone or iPad speaks only after a tap has started speech once, so the first taps do that.
+  An iPhone or iPad speaks only after a tap has started speech once, so the first taps do that. It also mutes speech, and only speech, while its ringer is off: the options say so there when Speech is chosen.
 - **Off:** nobody is heard. The lines are still shown.
 
 Where the browser has no English voice, as in many Linux browsers, there is no Speech to choose, and those who chose it hear mumbling. It appears if the browser's voices load later, and a saved choice of speech comes back with them.

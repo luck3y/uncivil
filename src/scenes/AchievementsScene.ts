@@ -288,7 +288,7 @@ export class AchievementsScene extends Phaser.Scene {
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
     layer.add(makeMedalBox(this, x + 150, y + 150, 4));
     layer.add(this.add.text(x + 150, y + 290, 'War medals', { ...lettering(24, 'bold'), color: INK }).setOrigin(0.5));
-    layer.add(this.add.text(x + 150, y + 320, "Win the whole war, or every campaign of your side's armies, to earn its medal.", { ...lettering(16), color: FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(240));
+    layer.add(this.add.text(x + 150, y + 320, "Win the whole war, or every campaign of your side's armies, to earn its medal.", { ...lettering(17), color: INK, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(260));
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
       const cx = x + 450 + k * 330;
       const honor = honorFor(side);

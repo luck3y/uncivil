@@ -59,7 +59,7 @@ import { openTerrainStyle } from './terrainStyle';
 import { TERRAIN_NAMES } from './terrainStyles';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
-import { hasTouch, inWords } from './touch';
+import { appleTouch, hasTouch, inWords } from './touch';
 import { wanted as phoneLayout } from './phoneSize';
 import { PHONE_H } from './phoneMenu';
 import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
@@ -179,13 +179,17 @@ const TIME_CHOICES: [TimeFormat, string][] = [['24', '24H'], ['12', '12H']];
 /** Whether dialog is typed out, and what that is called. */
 const DIALOG_STYLES: [boolean, string][] = [[true, 'Typewriter'], [false, 'Instant']];
 
+/** An iPhone mutes a page's spoken voice with its ringer, and nothing else of the game's: said where Speech is chosen, or it looks broken. */
+const RINGER = 'On an iPhone or iPad, Speech is heard only with the ringer on. With Silent Mode on, or the switch on its side set to silent, the phone mutes it. Music, sounds and mumbling play either way.';
+let toldRinger = false;
+
 /** What each option does, shown when the pointer is over its (i) icon. */
 const LETTERS = 'Label units with Union(U) or Confederate(C)';
 const HELP: Record<string, string> = {
   Music: 'Tick to play music (or press {music}), and slide to set how loud it plays.',
   Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press {sounds}), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
-  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Off: the lines are only shown. Press {voices} in a battle to switch.',
+  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Off: the lines are only shown. Press {voices} in a battle to switch.' + (appleTouch ? ` ${RINGER}` : ''),
   'Army style': 'How the units of both armies look: the original figures, eleven other sets from realistic to comical, or wargame counters with NATO-style symbols. Click to see every unit in each of them.',
   'Terrain style': 'How the ground looks: the original, or one of fourteen others, most of them made to go with an army style. Click to see a small map in each of them.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
@@ -833,6 +837,9 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         refresh();
         sampleSpeech();
         battle?.refresh();
+        // once: whoever hears nothing now should know why
+        if (v === 'speech' && appleTouch && !toldRinger) explain('Speech on an iPhone', RINGER);
+        toldRinger ||= v === 'speech';
       });
     },
     Dialog: () => {

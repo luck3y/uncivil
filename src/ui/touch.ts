@@ -24,6 +24,8 @@ for (const type of ['pointerdown', 'pointermove'] as const) {
 
 /** Whether the device has a touch screen at all. */
 export const hasTouch = navigator.maxTouchPoints > 0;
+/** An iPhone or iPad. iPads say they are Macs, but Macs have no touch screens. */
+export const appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 /** Whether the player is using a touch screen just now. A laptop with both can change from one to the other. */
 export const touching = (): boolean => finger;
