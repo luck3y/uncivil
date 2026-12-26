@@ -208,7 +208,7 @@ export class SelectScene extends Phaser.Scene {
             this.pickPhone(i, phone);
           });
           const cy = by + (rowH - 9) / 2;
-          const date = this.add.text(bx + cell - 26, cy, monthOf(b.date), { ...lettering(19), color: '#55607f' }).setOrigin(1, 0.5);
+          const date = this.add.text(bx + cell - 26, cy, monthOf(b.date), { ...lettering(22), color: '#55607f' }).setOrigin(1, 0.5);
           const title = this.add.text(bx + 16, cy, rowTitle(i), { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
           title.setScale(Math.min(1, (cell - 60 - date.width) / title.width));
           shown.add([box, title, date]);

@@ -194,7 +194,7 @@ export class ReplaysScene extends Phaser.Scene {
     const { phone } = this;
     if (phone) {
       const h = PHONE_BOTTOM - PHONE_TOP;
-      this.drawList(phone.left + 10, PHONE_TOP, 470, h, 5);
+      this.drawList(phone.left + 10, PHONE_TOP, 470, h, Math.max(5, Math.floor((h - 28) / 100))); // more on a tablet
       this.drawDetail(phone.left + 490, PHONE_TOP, phone.w - 500, h);
     } else {
       this.drawList(LIST.x, LIST.y, LIST.w, LIST.h, 10);
@@ -266,6 +266,8 @@ export class ReplaysScene extends Phaser.Scene {
     this.add.text(x + w - 24, y + 24, whenOf(r), { ...lettering(phone ? 20 : 16), color: FAINT }).setOrigin(1, 0);
     const top = y + (phone ? 60 : 62);
     let tx = x + 24;
+    const under = foughtUnder(r).join('\n');
+    let told = false;
     if (end && sc) {
       // the ground it was fought on, and who was left on it
       const k = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
@@ -288,6 +290,12 @@ export class ReplaysScene extends Phaser.Scene {
         mark('confederate', b.x + b.width + 18, ky);
         this.add.text(b.x + b.width + 32, ky, 'Confederate', key).setOrigin(0, 0.5);
       }
+      // a phone has the rules under the map if they fit there, which leaves the other words large
+      if (phone && !this.says) {
+        const t = this.add.text(tx, ky + 18, under, { ...lettering(20), color: INK, lineSpacing: 1 }).setWordWrapWidth(sc.width * TILE * k);
+        told = [24, 23, 22, 21, 20, 19, 18].some((size) => t.setFontSize(lettering(size).fontSize).height <= by - 8 - t.y);
+        if (!told) t.destroy();
+      }
       tx += sc.width * TILE * k + 24;
     }
     const tw = x + w - 24 - tx;
@@ -303,16 +311,16 @@ export class ReplaysScene extends Phaser.Scene {
       text(`${left('union')}\n${left('confederate')}`, plain);
     }
     text(`${played(r)}.`, plain);
-    text(foughtUnder(r).join('\n'), small);
+    if (!told) text(under, small);
     if (sc?.oldMap) text('Fought on an older version of the map.', small, FAINT);
     if (!end) text('This version of the game cannot show it.', small, '#8f2a1c');
-    // a little smaller where there is much to say
+    // a little smaller where there is much to say, and larger on a phone or a tablet with room for it
     const bottom = by - (this.says ? 32 : 8);
-    for (const less of [0, 1, 2, 3, 4]) {
+    for (const less of [...(phone ? [-4, -3, -2, -1] : []), 0, 1, 2, 3, 4]) {
       let ty = top;
       for (const { t, size, space } of words) {
         t.setFontSize(lettering(size - less).fontSize).setY(ty);
-        ty += t.height + space - less;
+        ty += t.height + space - Math.max(0, less);
       }
       if (ty <= bottom) break;
     }
