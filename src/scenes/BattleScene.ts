@@ -3762,7 +3762,14 @@ export class BattleScene extends Phaser.Scene {
     if (this.timeDial) this.tipUnder(time.x, time.w, () => this.timeWords());
     this.momentText = this.testing ? null : this.add.text(DATE_X, PLATE_Y + 12, '', { ...lettering(14, 'bold'), color: '#fffdf0' }).setOrigin(0, 0.5);
     this.dateText = this.testing ? null : this.add.text(DATE_X, PLATE_Y + 26, '', { ...lettering(13), color: '#b4c3ea' }).setOrigin(0, 0.5);
-    const under = this.testing ? '' : this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
+    // a video has the game's address: over the side panel, or under the name where that is left out
+    const address = this.film?.options.address ? 'uncivil.zaptillion.net' : '';
+    const beside = !!address && this.film!.options.panel;
+    if (beside) {
+      drawInfoPlate(this.add.graphics(), PANEL_X, PLATE_Y, PANEL_W, PLATE_H);
+      this.add.text(PANEL_X + PANEL_W / 2, PLATE_Y + PLATE_H / 2, address, { ...lettering(18), color: '#fffdf0' }).setOrigin(0.5);
+    }
+    const under = this.testing ? '' : this.film ? (beside ? '' : address) : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
     const title = this.state.scenario.title;
     if (this.testing) {
       // in a balance test the count follows the battle's name

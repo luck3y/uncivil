@@ -12,7 +12,7 @@ import { unbroken } from './logLines';
 import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import { drawBar, drawInfoPlate } from './topBar';
-import type { Moment } from '../engine/clock';
+import { momentInWords, type Moment } from '../engine/clock';
 import type { GameState, Side } from '../engine/types';
 import { makeCorpsFlag } from './corps';
 import { enlargement } from './screenSize';
@@ -20,7 +20,7 @@ import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
-import { getSideLetters, onPhoneLayout } from './settings';
+import { getSideLetters, inTime, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
 import { leastMove, mostOf } from './turnView';
 import { inWords } from './touch';
@@ -395,10 +395,20 @@ export class PhoneView {
     const row = Math.min(88, Math.floor(540 / items.length));
     const h = items.length * row - 12;
     const x = (GAME_W - w) / 2;
-    const y = (GAME_H - h) / 2;
+    // the bar has no room for what battle this is and when, so it is said over the buttons
+    const [pw, ph] = [640, 84];
+    const y = (GAME_H - h + ph + 16) / 2;
+    const about = y - ph - 16;
     const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.4).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeMenu());
-    this.menu = scene.add.container(0, 0, [shade]).setDepth(240);
+    const plate = scene.add.graphics();
+    drawInfoPlate(plate, (GAME_W - pw) / 2, about, pw, ph);
+    const { state } = host.headline();
+    const words = (dy: number, said: string, size: number, color: string, bold = false) => {
+      const t = scene.add.text(GAME_W / 2, about + dy, said, { ...lettering(size, bold ? 'bold' : ''), color }).setOrigin(0.5);
+      return t.setScale(Math.min(1, (pw - 60) / t.width));
+    };
+    this.menu = scene.add.container(0, 0, [shade, plate, words(29, state.scenario.title, 30, '#ffe27a', true), words(60, inTime(momentInWords(state).filter(Boolean).join(', ')), 20, '#b4c3ea')]).setDepth(240);
     items.forEach(([label, pic, act], i) =>
       this.menu!.add(
         makeButton(scene, x, y + i * row, w, row - 12, label, () => {
