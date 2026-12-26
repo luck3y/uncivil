@@ -3339,6 +3339,8 @@ export class BattleScene extends Phaser.Scene {
     this.drawGhosts();
     this.showChain();
     this.showBlocked();
+    // or they would hide the names of its commanders, and whom it could attack
+    this.tollMarks?.setVisible(this.mode !== 'selected');
     const g = this.overlay;
     g.clear();
     this.aimLayer.clear();
