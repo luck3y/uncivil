@@ -268,7 +268,7 @@ export class ReplaysScene extends Phaser.Scene {
     let tx = x + 24;
     if (end && sc) {
       // the ground it was fought on, and who was left on it
-      const k = Math.min((w * 0.52) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
+      const k = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
       drawTerrain(this, end).setScale(k).setPosition(tx - MAP_X * k, top - MAP_Y * k);
       const g = this.add.graphics().lineStyle(2, 0x1b1712, 1);
       const mark = (side: Side, cx: number, cy: number) => {
@@ -317,18 +317,19 @@ export class ReplaysScene extends Phaser.Scene {
     note(by - 6);
 
     // a phone is too slow at making videos, and shows the battle in another way
-    const third = phone ? (w - 48 - 24) / 4 : (w - 48 - 36) / 5;
+    const buttons = phone ? 3 : 5; // the video has one on a computer, and there the first is as wide as two
+    const each = (w - 48 - (phone ? 24 : 36)) / buttons;
     const font = phone ? 22 : 17;
-    const at = (n: number) => x + 24 + (phone ? n + 1 : n + 2) * third + (phone ? n : n + 1) * 12;
-    if (!phone) makeButton(this, at(0), by, third, bh, 'Save as video', () => void this.saveVideo(), { fontSize: font }).setEnabled(!!end);
-    makeButton(this, x + 24, by, third * 2, bh, 'Watch it', () => this.watch(), { look: 'gold', fontSize: font + 3 }).setEnabled(!!end);
-    makeButton(this, at(1), by, third, bh, 'Save to a file', () => {
+    const at = (n: number) => x + 24 + (phone ? n * (each + 12) : (n + 2) * each + (n + 1) * 12);
+    if (!phone) makeButton(this, at(0), by, each, bh, 'Save as video', () => void this.saveVideo(), { fontSize: font }).setEnabled(!!end);
+    makeButton(this, x + 24, by, phone ? each : each * 2, bh, 'Watch it', () => this.watch(), { look: 'gold', fontSize: phone ? font : font + 3 }).setEnabled(!!end);
+    makeButton(this, at(1), by, each, bh, 'Save to a file', () => {
       const { name, text: body } = replayFile(r);
       download(name, body);
       this.says = 'Saved.';
       this.time.delayedCall(0, () => this.draw());
     }, { fontSize: font });
-    makeButton(this, at(2), by, third, bh, this.sure ? 'Really delete?' : 'Delete', () => {
+    makeButton(this, at(2), by, each, bh, this.sure ? 'Really delete?' : 'Delete', () => {
       if (this.sure) {
         dropReplay(r);
         this.list = findReplays(replays(), this.finder.typed);

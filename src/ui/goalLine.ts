@@ -13,4 +13,6 @@ export const shortGoal = (line: string): string =>
     .replace(/Hold out: you win in/, 'You win in')
     .replace(/Confederates win in/, 'C wins in')
     .replace(/Union wins in/, 'U wins in')
-    .replace(/ in (\d+)\/\d+ turns/, (_, n: string) => ` in ${n} turn${n === '1' ? '' : 's'}`);
+    .replace(/ in (\d+)\/\d+ turns/, (_, n: string) => ` in ${n} turn${n === '1' ? '' : 's'}`)
+    .replace(/(burned|scattered): (\d+) of (\d+) \((?:Union|Confederate) wins\)/, '$1 $2/$3')
+    .replace(/ {2,}★/g, ' ★');
