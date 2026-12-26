@@ -111,8 +111,8 @@ describe('what is told about them', () => {
   });
 
   it('knows the badges of the corps, and the color of a division', () => {
-    expect(badgeOf(the('II Corps', 'union'))).toEqual({ badge: 'trefoil', division: 0 });
-    expect(badgeOf(the('2nd Division, II Corps', 'union'))).toEqual({ badge: 'trefoil', division: 2 });
+    expect(badgeOf(the('II Corps', 'union'))).toMatchObject({ badge: 'trefoil', division: 0 });
+    expect(badgeOf(the('2nd Division, II Corps', 'union'))).toMatchObject({ badge: 'trefoil', division: 2 });
     expect(badgeOf(the('I Corps', 'union', 'Army of Virginia'))).toBeNull();
     expect(ofLevel('Corps', 'confederate').some(badgeOf)).toBe(false);
   });

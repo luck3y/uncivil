@@ -14,4 +14,11 @@ standard-blank.png        Completely blank plain white cloth headquarters flag
 standard-palmetto.png     State flag of South Carolina of 1861: plain dark blue, one white palmetto tree, a small white crescent in the upper left corner
 standard-eagle.png        Emblem, 56x56: a golden American eagle with spread wings inside a round silver laurel wreath. draw_standards.py puts it on Meade's flag
 
-Drawn by draw_standards.py, not by PixelLab, so that the patterns are right: hardee, polk, vandorn, potomac.
+standard-goldeagle.png    Emblem, 64x48: a golden American eagle with spread wings, a striped shield, an olive branch and arrows. For the Army of the Cumberland and the XXI Corps
+standard-bears.png        Emblem, 56x48: the arms of Missouri in gold, two bears holding a round shield. For the Missouri State Guard
+standard-sabers.png       Emblem, 48x48: two crossed white cavalry sabers. For Custer's and Wilson's flags
+standard-arms.png         Emblem, 64x52: a brown American eagle with the shield of the United States over a red ribbon. For the blue flag of a regiment
+
+All others are drawn by draw_standards.py, not by PixelLab, so that the patterns are right. The names are in DESIGNS there, and
+who had which, and from when, is in src/scenario/flags.ts. Two are simpler than the real ones: Wilson's had a carbine over its
+sabers, and the battle flag of Bragg's corps had stars with six points.

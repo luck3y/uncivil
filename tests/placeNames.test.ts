@@ -1,7 +1,7 @@
 // Which places the names in a text stand for, for the links to their pages on the Places screen.
 import { describe, expect, it } from 'vitest';
 import { BATTLES, findBattle } from '../src/scenario';
-import { linksIn, placesNamedIn } from '../src/scenario/placeNames';
+import { isFormation, isPerson, linksIn, placesNamedIn } from '../src/scenario/placeNames';
 import { everyPlace } from '../src/scenario/places';
 
 const ids = (text: string, battle?: string) => placesNamedIn(text, battle ? findBattle(battle) : null).map((n) => [text.slice(n.from, n.to), n.place.id]);
@@ -47,7 +47,7 @@ describe('places named in a text', () => {
       for (const l of linksIn(text, b)) {
         expect(l.from, b.title).toBeGreaterThanOrEqual(end);
         end = l.to;
-        if (!('character' in l.who)) expect(pages.has(l.who)).toBe(true);
+        if (!isPerson(l.who) && !isFormation(l.who)) expect(pages.has(l.who)).toBe(true);
       }
     }
   });

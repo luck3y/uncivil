@@ -40,6 +40,8 @@ here changes, change it here in the same commit.
 - On a menu screen, **Main menu** is at the bottom left, **Options** at the top right, and the name of the screen at the top left, with its tabs and
   the magnifying glass after it.
 - Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own, but for the sound, the colors and the keys, which all share. The advanced rules are there too.
+- A box with a list opens with one click and stays open until something is picked, or a click beside it. Nothing needs the mouse button held down.
+- What marks the open tab stays inside the border of its button.
 - Anything that can't be undone asks first, or needs a second click.
 - Screens come back as they were left: the tab, the place in the list, and what was picked.
 
@@ -69,9 +71,10 @@ here changes, change it here in the same commit.
 - A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
 - Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a page or a newspaper. A new box that is only read does the same.
 - In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.
-- **Names are links.** Anybody on the People screen and any place on the Places screen named in any text is blue and underlined, and a click opens the page over the screen.
+- **Names are links.** Anybody on the People screen, any place on the Places screen and any formation on the Units screen named in any text is blue and underlined, and a click opens the page over the screen.
   The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
-  Closing it goes back to the same line of the same text (`linkNames`). A name that may be two people or two places stays plain. A place is a link only the first time a text names it, so that the text is not all links.
+  Closing it goes back to the same line of the same text (`linkNames`). A name that may be two people or two places stays plain. A place or a formation is a link only the first time a text names it, so that the text is not all links.
+  A formation is the one of that battle and of the side that speaks. Where that doesn't settle it, numbers after the name are the links, "First Corps ([1] or [2])": lay out `withChoices(text, battle)` before `linkNames` (`src/scenario/formationNames.ts`).
 - A newspaper comes in the first time like in an old film, in one of four ways at random (`src/ui/paperEntrances.ts`), in a second or two, with **Read more on Wikipedia** and the button onward under it. Pages come back without it.
 - Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes slowly and evenly, and lightning
   is only a sky that grows lighter. What should catch the eye uses `breathe` (`src/ui/breathe.ts`), which never goes fully dark.
@@ -117,8 +120,8 @@ here changes, change it here in the same commit.
 
 - A new kind of unit goes on the Unit types screen and in the tutorial, and a new person on the People screen, in the same commit.
 - A list whose rows have something under them opens it in another list to its right, with a "›" on such rows, and the details of the last one chosen are at the far right. It opens on a wall of armies, a card each; an army fills the screen as it stood at one battle, from the battle's own order of battle, never from all battles thrown together. **←** and **→** go along its battles, and **Esc** goes back a step at a time. In the lists, **Esc** closes the last one. The largest thing is on the left: armies, then corps, and so on down.
-- On a card and in a list, the word that tells a name from the others is large, and what many have in common is small under it: "Mississippi" over "Army of the", "II Corps" over "1st Division" (`tellName`). In running text and in the details the name is whole.
-- People, places and units lead to each other: a person's card to the units they led, a place's page to the armies at each of its battles, and a unit's text to its people and places. Not from a battle, which would be left behind.
+- On a card and in a list, the word that tells a name from the others is large, and what many have in common is small under it: "Mississippi" over "Army of the", "II Corps" over "1st Division" (`tellName`). The armies are in alphabetical order by that word. In running text and in the details the name is whole.
+- People, places and units lead to each other: a person's card to the units they led, a place's page to the armies at each of its battles, and a unit's text to its people and places. From a battle or a story their pages open as cards over it, without the way to the Units screen, which would leave it behind.
 - A number of men is never made up: "approx" for a count, "perhaps" for an estimate, a range where the sources differ, or "unknown". A flag is a formation's own only where its pattern is known.
 - Rows of one list have one letter size, never shrunk to fit. What is too long wraps, at its first comma if it has one, and all wrapped lines have one smaller size (`src/ui/wrapName.ts`).
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.

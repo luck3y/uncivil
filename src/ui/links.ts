@@ -2,10 +2,8 @@
 
 import type * as Phaser from 'phaser';
 import type { Scenario } from '../engine/types';
-import type { Person } from '../scenario/people';
-import { linksIn } from '../scenario/placeNames';
-import type { Place } from '../scenario/places';
-
+import type { About } from '../scenario/formationNames';
+import { isFormation, isPerson, linksIn, type Page } from '../scenario/placeNames';
 import { onTap } from './touch';
 
 export const LINK = '#1f4a8a';
@@ -91,12 +89,30 @@ export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
 }
 
 /** What the link to a page is called, for the tests. */
-const idOf = (who: Person | Place) => ('character' in who ? who.character.id : who.id);
+export const idOf = (who: Page) => (isPerson(who) ? who.character.id : isFormation(who) ? who.full : who.id);
 
 /**
- * Links the people and the places named in a text about `battle` to their pages: for any text a player reads.
+ * Links the people, the places and the formations named in a text about `battle` to their pages: for any text a player reads.
+ * Lay out `withChoices(text, battle, about)`, with the same `about`, or a name that several had is no link.
  * A text that scrolls shows only some of its lines, `rows`; call it again, with an empty `into`, when it has moved.
  */
-export function linkNames(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, battle: Scenario | null, open: (who: Person | Place) => void, rows?: [from: number, to: number]): void {
-  for (const { who, from, to } of linksIn(t.text, battle)) linkWords(scene, into, t, from, to - from, `link to ${idOf(who)}`, () => open(who), rows);
+export function linkNames(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, battle: Scenario | null, open: (who: Page) => void, rows?: [from: number, to: number], about?: About): void {
+  for (const { who, from, to } of linksIn(t.text, battle, about)) linkWords(scene, into, t, from, to - from, `link to ${idOf(who)}`, () => open(who), rows);
+}
+
+/** The lines of a text that can be seen between `top` and `bottom`, whole. */
+export function rowsBetween(t: Phaser.GameObjects.Text, top: number, bottom: number): [from: number, to: number] {
+  const step = t.height / t.getWrappedText(t.text).length;
+  return [Math.max(0, Math.ceil((top - t.y) / step - 0.2)), Math.floor((bottom - t.y) / step + 0.2)];
+}
+
+/** Links the formations named in the texts of a card, as far as they can be seen between `top` and `bottom`: again after every move. */
+export function linkFormations(scene: Phaser.Scene, into: Phaser.GameObjects.Container, items: Phaser.GameObjects.GameObject[], top: number, bottom: number, battleOf: (text: string) => Scenario | null, open: (who: Page) => void, about?: About): void {
+  into.removeAll(true);
+  for (const o of items) {
+    if (o.type !== 'Text') continue;
+    const t = o as Phaser.GameObjects.Text;
+    if (!t.text || !t.visible) continue;
+    for (const { who, from, to } of linksIn(t.text, battleOf(t.text), about)) if (isFormation(who)) linkWords(scene, into, t, from, to - from, `link to ${idOf(who)}`, () => open(who), rowsBetween(t, top, bottom));
+  }
 }

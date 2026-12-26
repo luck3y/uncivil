@@ -352,6 +352,22 @@ export function daysOf(army: Formation): Day[] {
   });
 }
 
+let chains: Map<Formation, { battle: Scenario; over: Formation[] }[]> | null = null;
+/** Everything that a formation was in, battle by battle, the nearest first and the army last. */
+export function chainsOf(f: Formation): { battle: Scenario; over: Formation[] }[] {
+  if (!chains) {
+    formations();
+    const made = (chains = new Map());
+    const walk = (p: Post, over: Formation[]) => {
+      const its = made.get(p.formation) ?? [];
+      if (!its.some((c: { battle: Scenario }) => c.battle === p.battle)) made.set(p.formation, [...its, { battle: p.battle, over }]);
+      for (const u of p.under) walk(u, [p.formation, ...over]);
+    };
+    for (const roots of posts.values()) for (const { post, army } of roots) walk(post, army ? [army] : []);
+  }
+  return chains.get(f) ?? [];
+}
+
 /** Whether it was under nobody in any battle. */
 export const aloneIn = (f: Formation): boolean => [...posts.values()].some((roots) => roots.some((r) => r.post.formation === f && !r.army));
 

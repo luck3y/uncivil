@@ -13,6 +13,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
 import { CARD_MIDDLE, crabPerson, drawnTag, personCard } from '../ui/personCard';
+import { popPage } from '../ui/personPopup';
 import { placeCard } from '../ui/placeCard';
 import { PICTURE, placePicture } from '../ui/placePictures';
 import { crabSeen, getVolume } from '../ui/settings';
@@ -207,7 +208,7 @@ class ShelfScene extends Phaser.Scene {
     const marks = this.add.graphics().setDepth(1);
     const mark = (i: number) => {
       this.tab = TABS[i][0];
-      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(tabs[i].x, bar.y, tabs[i].w, bar.h);
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(tabs[i].x + 3, bar.y + 3, tabs[i].w - 6, bar.h - 6);
     };
     TABS.forEach(([tab], i) => {
       makeButton(this, tabs[i].x, bar.y, tabs[i].w, bar.h, tabs[i].label, () => {
@@ -405,7 +406,7 @@ class ShelfScene extends Phaser.Scene {
     this.closeDetail();
     this.finder.leave();
     if (!('character' in p)) {
-      this.detail = placeCard(this, p, { close: () => this.closeDetail(), turn: (by) => this.turnDetail(by) });
+      this.detail = placeCard(this, p, { close: () => this.closeDetail(), open: (who) => popPage(this, who), turn: (by) => this.turnDetail(by) });
       if (this.phone) enlarge(this.detail, 1.25, CARD_MIDDLE);
       return;
     }
@@ -413,6 +414,7 @@ class ShelfScene extends Phaser.Scene {
     if (p.character.id === CRAB_SPEAKER) music.play('crab');
     this.detail = personCard(this, p, {
       close: () => this.closeDetail(),
+      open: (who) => popPage(this, who),
       turn: (by) => this.turnDetail(by),
       sing: () => {
         this.song = brevetSong(this, p.character, () => this.closeSong());

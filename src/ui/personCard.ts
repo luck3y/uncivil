@@ -5,14 +5,17 @@ import * as Phaser from 'phaser';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { commandsOf } from '../scenario/commands';
 import { leadsInBattle } from '../scenario/forces';
+import { withChoices } from '../scenario/formationNames';
+import { BATTLES } from '../scenario';
 import type { Person } from '../scenario/people';
+import type { Page } from '../scenario/placeNames';
 import type { Story } from '../scenario/stories';
 import { CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from './crab';
 import { openPage } from './newspaper';
 import { isDrawn, makePortrait } from './portraits';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
 import { clipped, endOf } from './clipped';
-import { linkWords } from './links';
+import { linkFormations, linkWords } from './links';
 import { canShowUnits, showUnits } from './showUnits';
 import { makeButton, panel } from './widgets';
 
@@ -24,11 +27,16 @@ let lastBio = -1;
 
 export interface CardActions {
   close: () => void;
+  /** A click on the name of a formation. */
+  open: (who: Page) => void;
   /** Chamberlain's own button. */
   sing: () => void;
   /** To the next person or the one before, where there is a list of them. */
   turn?: (by: number) => void;
 }
+
+/** Which battle a line about somebody begins with: "Gettysburg: Commanding the II Corps". */
+const battleOf = (s: string) => BATTLES.find((b) => s.startsWith(`${b.title}: `)) ?? null;
 
 /** The crab, for as long as anybody has seen it. */
 export function crabPerson(): Person {
@@ -114,13 +122,14 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
   const top = y + 132;
   const bottom = by - 12;
   // everything below the headings scrolls, if it runs past the buttons
+  const speaks = { side: ch.side === 'neutral' ? undefined : ch.side, led: commandsOf(ch.id) };
   const lay = (narrow: number) => {
     const items: Phaser.GameObjects.GameObject[] = [];
     const wrap = (t: Phaser.GameObjects.Text) => (items.push(t.setWordWrapWidth(tw - narrow)), t);
     let ty = top;
     const bonus = commander ? bonusOfCharacter(ch) : undefined;
     if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field${bonus.firm ? '. Stands firm: with the rule One reprisal a turn, they still fire back at every attacker' : ''}`, 16, '#8a5a00', 'bold')).height + 8;
-    for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
+    for (const s of about) ty += wrap(text(ty, crab ? s : withChoices(s, battleOf(s), speaks), 16, INK)).height + 6;
     if (story) items.push(...addStory(scene, story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
     return items;
   };
@@ -129,8 +138,11 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
     body.forEach((o) => o.destroy());
     body = lay(44);
   }
-  layer.add(body);
-  const bar = clipped(scene, body, top, bottom, x + w - 62, w - 80);
+  const names = scene.add.container(0, 0);
+  layer.add([...body, names]);
+  const link = () => crab || linkFormations(scene, names, body, top, bottom, battleOf, on.open, speaks);
+  const bar = clipped(scene, body, top, bottom, x + w - 62, w - 80, link);
+  if (!bar) link();
   if (bar) layer.add(bar);
 
   const { turn } = on;

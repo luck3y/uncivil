@@ -3,10 +3,11 @@
 
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
-import type { Person } from '../scenario/people';
-import type { Place as Somewhere } from '../scenario/places';
+import { withChoices } from '../scenario/formationNames';
+import { isFormation, isPerson, type Page } from '../scenario/placeNames';
 import { OPENINGS, type Column, type Extra, type Place, type Shot } from '../scenario/openings';
 import { hasEffects } from './effects';
+import { formationCard } from './formationCard';
 import { linkNames } from './links';
 import { CARD_MIDDLE, personCard } from './personCard';
 import { enlarge, type PhoneScreen } from './phoneMenu';
@@ -211,11 +212,12 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
       card?.destroy();
       card = null;
     };
-    const openCard = (p: Person | Somewhere) => {
+    const openCard = (p: Page) => {
       if (card) return;
       sfx.play((s, t) => s.beep(t));
       // nobody named in these scenes sings
-      card = ('character' in p ? personCard(scene, p, { close: closeCard, sing: () => {} }) : placeCard(scene, p, { close: closeCard })).setDepth(6500);
+      const on = { close: closeCard, open: (who: Page) => (closeCard(), openCard(who)) };
+      card = (isPerson(p) ? personCard(scene, p, { ...on, sing: () => {} }) : isFormation(p) ? formationCard(scene, p, on) : placeCard(scene, p, on)).setDepth(6500);
       if (phone) enlarge(card, 1.25, CARD_MIDDLE);
     };
     const tick = (_: number, dt: number) => card || update((time += dt / 1000), dt / 1000);
@@ -254,7 +256,7 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
       update = made.update;
       update(0, 0);
       pictures.add(stage);
-      words.setText(shots[shot].text).setAlpha(0);
+      words.setText(withChoices(shots[shot].text, null)).setAlpha(0);
       for (const size of sizes) if (words.setFontSize(size).height <= 90) break;
       links?.destroy();
       layer.add((links = scene.add.container(0, 0).setAlpha(0)));

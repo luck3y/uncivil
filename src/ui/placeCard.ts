@@ -1,9 +1,12 @@
 // The page of a place: its picture, where it is, the battles it was in, and what happened there.
 
 import type * as Phaser from 'phaser';
+import { withChoices } from '../scenario/formationNames';
+import { findBattle } from '../scenario';
+import type { Page } from '../scenario/placeNames';
 import type { Place } from '../scenario/places';
 import { clipped, endOf } from './clipped';
-import { linkWords } from './links';
+import { linkFormations, linkWords } from './links';
 import { openPage } from './newspaper';
 import { CARD_MIDDLE } from './personCard';
 import { PICTURE, placePicture } from './placePictures';
@@ -13,7 +16,7 @@ import { makeButton, panel } from './widgets';
 
 const FAINT = '#6b5d42';
 
-export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void; /** To the next place or the one before, where there is a list of them. */ turn?: (by: number) => void }): Phaser.GameObjects.Container {
+export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void; /** A click on the name of a formation. */ open: (who: Page) => void; /** To the next place or the one before, where there is a list of them. */ turn?: (by: number) => void }): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(50).setName(p.id);
   const [w, h] = [820, 560];
   const x = (GAME_W - w) / 2;
@@ -42,17 +45,21 @@ export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void
     if (canShowUnits(scene)) linkWords(scene, layer, t, 0, b.title.length, `armies at ${b.id}`, () => showUnits(scene, { battle: b.id }));
   }
 
+  const battle = p.battles.length === 1 ? findBattle(p.battles[0].id) ?? null : null;
   const by = y + h - 72;
   const top = y + 32 + ph + 20;
   const bottom = by - 12;
-  const lay = (narrow: number) => [scene.add.text(x + 32, top, p.about, { ...lettering(19), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 64 - narrow)];
+  const lay = (narrow: number) => [scene.add.text(x + 32, top, withChoices(p.about, battle), { ...lettering(19), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 64 - narrow)];
   let body = lay(0);
   if (endOf(body) > bottom) {
     body.forEach((t) => t.destroy());
     body = lay(44);
   }
-  layer.add(body);
-  const bar = clipped(scene, body, top, bottom, x + w - 62, w - 80);
+  const names = scene.add.container(0, 0);
+  layer.add([...body, names]);
+  const link = () => linkFormations(scene, names, body, top, bottom, () => battle, on.open);
+  const bar = clipped(scene, body, top, bottom, x + w - 62, w - 80, link);
+  if (!bar) link();
   if (bar) layer.add(bar);
 
   const { turn } = on;

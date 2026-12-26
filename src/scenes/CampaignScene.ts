@@ -24,6 +24,7 @@ import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../
 import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { withChoices } from '../scenario/formationNames';
 import { linkNames, linkWords } from '../ui/links';
 import { flowAround } from '../ui/flow';
 import { PICTURE, placePicture } from '../ui/placePictures';
@@ -243,7 +244,7 @@ export class CampaignScene extends Phaser.Scene {
       layer.destroy();
       then();
     };
-    const says = this.text(x + 22, below + 42, words, 15).setLineSpacing(1).setWordWrapWidth(w - 290);
+    const says = this.text(x + 22, below + 42, withChoices(words, null), 15).setLineSpacing(1).setWordWrapWidth(w - 290);
     for (const size of [14, 13]) if (says.height > 66) says.setFontSize(lettering(size).fontSize);
     layer.add([
       this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.92).setOrigin(0).setInteractive(),
@@ -495,7 +496,7 @@ export class CampaignScene extends Phaser.Scene {
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
     if (past) body = [lookBack(past, c.side, c.results[past.id].winner), c.side ? CAMPAIGN_STORY[past.id][c.side] : past.blurb, `Conditions and Weather: ${conditions(past)}`, `${c.side ? 'You can fight it again.' : 'You can watch it again.'} ${this.againNote(c, past)}`];
-    const story = this.text(SX + 26, TOP, body.join('\n\n'), 18);
+    const story = this.text(SX + 26, TOP, withChoices(body.join('\n\n'), shown, { side: c.side ?? undefined }), 18);
     // the picture of the place in the corner, and the text around it
     const k = phone ? 0.9 : 0.75;
     const [pw, ph] = [PICTURE.w * k, PICTURE.h * k];
@@ -508,7 +509,7 @@ export class CampaignScene extends Phaser.Scene {
     const names = this.add.container(0, 0);
     const link = (rows?: [number, number]) => {
       names.removeAll(true);
-      linkNames(this, names, story, shown, (p) => this.reading || popPage(this, p), rows);
+      linkNames(this, names, story, shown, (p) => this.reading || popPage(this, p), rows, { side: c.side ?? undefined });
     };
     // with more to say than fits at a readable size, it scrolls
     if (story.height <= ROOM) link();

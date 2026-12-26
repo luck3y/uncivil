@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { withChoices } from '../scenario/formationNames';
 import { linkNames, linkWords } from '../ui/links';
 import { PICTURE, placePicture } from '../ui/placePictures';
 import { popPage, popPlace, popupOpen } from '../ui/personPopup';
@@ -515,7 +516,7 @@ export class SelectScene extends Phaser.Scene {
 
   /** What a battle was about and the conditions it is fought in, always in the same size of letters: a text too long for its room scrolls. */
   private describe(battle: Scenario, x: number, y: number, w: number, room: number, size: number): Phaser.GameObjects.GameObject[] {
-    const text = this.add.text(x, y, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(size), color: INK, lineSpacing: 3 }).setWordWrapWidth(w);
+    const text = this.add.text(x, y, withChoices([battle.blurb, conditions(battle)].join('\n\n'), battle), { ...lettering(size), color: INK, lineSpacing: 3 }).setWordWrapWidth(w);
     const names = this.add.container(0, 0);
     const link = () => {
       names.removeAll(true);

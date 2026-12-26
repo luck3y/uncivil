@@ -283,15 +283,20 @@ export const honorsOf = (f: Formation): string[] => HONORS[told(HONORS, f) ?? ''
 export const FACT_KEYS = [...Object.keys(FACTS), ...Object.keys(HONORS)];
 export const factKeysOf = (f: Formation): string[] => [told(FACTS, f), told(HONORS, f)].flatMap((k) => k ?? []);
 
-/** The badge that the men of a Union corps wore on their caps, from the spring of 1863 on. */
-export type Badge = 'sphere' | 'trefoil' | 'diamond' | 'triangle' | 'maltese' | 'cross' | 'shield' | 'crescent' | 'star' | 'acorn' | 'box' | 'arrow' | 'heart' | 'square';
-export const BADGES: Record<string, Badge> = { I: 'sphere', II: 'trefoil', III: 'diamond', IV: 'triangle', V: 'maltese', VI: 'cross', IX: 'shield', XI: 'crescent', XII: 'star', XIV: 'acorn', XV: 'box', XVII: 'arrow', XX: 'star', XXIII: 'shield', XXIV: 'heart', XXV: 'square' };
+/** The badge that the men of a Union corps wore on their caps. */
+export type Badge = 'sphere' | 'trefoil' | 'diamond' | 'triangle' | 'maltese' | 'cross' | 'shield' | 'crescent' | 'star' | 'acorn' | 'box' | 'arrow' | 'heart' | 'square' | 'sixstar' | 'wheel' | 'leaves' | 'fan' | 'sabers';
+/** Each corps' badge, and when it got it: in the spring of 1863 in the Army of the Potomac, and later elsewhere. */
+export const BADGES: Record<string, [Badge, from: number]> = {
+  I: ['sphere', 1863.2], II: ['trefoil', 1863.2], III: ['diamond', 1863.2], IV: ['triangle', 1864.2], V: ['maltese', 1863.2], VI: ['cross', 1863.2], VIII: ['sixstar', 1864.4], IX: ['shield', 1864.2], XI: ['crescent', 1863.2], XII: ['star', 1863.2],
+  XIV: ['acorn', 1864.2], XV: ['box', 1864.9], XVI: ['wheel', 1864.4], XVII: ['arrow', 1864.9], XVIII: ['leaves', 1864.4], XIX: ['fan', 1864.8], XX: ['star', 1864.2], XXIII: ['shield', 1864.4], XXIV: ['heart', 1865.1], XXV: ['square', 1865.1],
+};
 
-/** The badge of a Union corps, or of a division in it, whose number gives the color: red, white, blue and green. */
-export function badgeOf(f: Formation): { badge: Badge; division: number } | null {
+/** The badge of a Union corps, or of a division in it, whose number gives the color. No color is known for a fifth division or a later one. */
+export function badgeOf(f: Pick<Formation, 'side' | 'full' | 'army'>): { badge: Badge; division: number; corps: string; from: number } | null {
   if (f.side !== 'union') return null;
-  const m = /^(?:(\d)(?:st|nd|rd|th) Division, )?([IVXL]+) Corps$/.exec(f.full);
-  const badge = m && BADGES[m[2]];
-  if (!badge || /Virginia|Ohio/.test(f.army) && /^(I|II|III)$/.test(m[2]) || (m[2] === 'IV' && f.army === 'Army of the Potomac')) return null;
-  return { badge, division: Number(m[1] ?? 0) };
+  const m = /^(?:(\d+)(?:st|nd|rd|th) Division, )?([IVXL]+) Corps$/.exec(f.full);
+  const known = m && BADGES[m[2]];
+  const division = Number(m?.[1] ?? 0);
+  if (!known || division > 4 || (/Virginia|Ohio/.test(f.army) && /^(I|II|III)$/.test(m[2])) || (m[2] === 'IV' && f.army === 'Army of the Potomac')) return null;
+  return { badge: known[0], division, corps: m[2], from: known[1] };
 }

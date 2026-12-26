@@ -169,7 +169,7 @@ export class AchievementsScene extends Phaser.Scene {
       const each = widths[i];
       const at = x + 17 + widths.slice(0, i).reduce((n, v) => n + v + gap, 0);
       makeButton(this, at, y + 15, each, tabH, side === 'all' ? 'All' : SIDE_COLORS[side].name, () => this.go({ side }), { look: side === 'all' ? undefined : side === 'union' ? 'blue' : 'red', fontSize: phone ? 24 : 15 });
-      if (side === this.side) this.add.rectangle(at - 3, y + 12, each + 6, tabH + 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+      if (side === this.side) this.add.rectangle(at + 3, y + 18, each - 6, tabH - 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     });
     const plans = listFor(this.side);
     const top = y + (phone ? 94 : TABS_H);

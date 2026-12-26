@@ -1,49 +1,30 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { UNIT_STATS } from '../engine/data';
-import { lineageOf } from '../engine/veterans';
-import type { Scenario, Side, Unit } from '../engine/types';
+import type { Side, Unit } from '../engine/types';
 import { commandsOf, type UnitsShown } from '../scenario/commands';
-import { factsOf, honorsOf } from '../scenario/formationFacts';
-import { pageOf } from '../scenario/formationPages';
-import { menOf, menSaid, totalSaid } from '../scenario/men';
 import { wallOf } from '../scenario/armyChart';
-import { below, daysOf, leadersOf, LEVELS, ofLevel, strengthOf, type Day, type Formation, type Level } from '../scenario/orderOfBattle';
-import { personNamed } from '../scenario/people';
+import { below, daysOf, formations, leadersOf, LEVELS, ofLevel, type Day, type Formation, type Level } from '../scenario/orderOfBattle';
+import { isFormation } from '../scenario/placeNames';
 import { onAction, type Heard } from '../ui/controls';
 import { drawChart, drawWall } from '../ui/armyView';
-import { openPage } from '../ui/newspaper';
 import { makeUnitIcon } from '../ui/draw';
 import { Finder } from '../ui/finder';
-import { linkNames, linkWords } from '../ui/links';
+import { fits, formationDetails, oneLine } from '../ui/formationDetails';
 import { drawBackdrop } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { popPage, popPerson, popupOpen } from '../ui/personPopup';
+import { popPage, popupOpen } from '../ui/personPopup';
 import { phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
-import { makePortrait } from '../ui/portraits';
-import { badgeSaid, flagSaid, loadStandards, makeStandard, STANDARD } from '../ui/standards';
-import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from '../ui/theme';
+import { loadStandards } from '../ui/standards';
+import { GAME_H, GAME_W, INK, lettering } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { sideBadge } from '../ui/warMap';
 import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui/widgets';
-import { cut, plainName, tellName, wrapName } from '../ui/wrapName';
+import { plainName, tell, tellName, wrapName } from '../ui/wrapName';
 
 const FAINT = '#6b5d42';
 const HEAD = '#8f2a1c';
 const SIDES: [Side | null, string][] = [[null, 'All'], ['union', 'Union'], ['confederate', 'Confederate']];
-
-/** A line of the details: its words, how they look, and whom they may name. */
-interface Line {
-  text: string;
-  head?: boolean;
-  /** The battle that settles which Hill or Johnston is meant; null for any. */
-  battle?: Scenario | null;
-  side?: Side;
-  leader?: string;
-  /** The page that the whole line opens. */
-  url?: string;
-}
 
 /** The days of each army, found once. */
 const found = new Map<Formation, Day[]>();
@@ -52,6 +33,9 @@ const days = (f: Formation): Day[] => {
   found.set(f, its);
   return its;
 };
+
+/** By the name as it is shown, "Mississippi" for the Army of the Mississippi. */
+const byName = (list: Formation[]): Formation[] => [...list].sort((a, b) => tell(a.name).main.localeCompare(tell(b.name).main, 'en', { numeric: true }) || a.side.localeCompare(b.side));
 
 /** Every army, corps, division, brigade and unit in the game. It opens on a wall of armies, and each army is shown as it stood at each of its battles. The other levels are lists: a choice opens what it was made up of in a list beside it, down to the single unit, with details about the last one chosen on the right. */
 export class FormationsScene extends Phaser.Scene {
@@ -152,6 +136,13 @@ export class FormationsScene extends Phaser.Scene {
       this.path = commandsOf(wanted.led).slice(0, 1);
       return;
     }
+    if ('formation' in wanted) {
+      const f = formations().find((g) => g.key === wanted.formation);
+      const place = f && this.placeOf(f);
+      if (place) this.chart = { ...place, chosen: f, top: 0 };
+      else if (f) this.find(f);
+      return;
+    }
     // the army that had the most units there
     const [army] = wallOf(days).flatMap((f) => {
       const at = days(f).findIndex((d) => d.battle.id === wanted.battle);
@@ -182,8 +173,8 @@ export class FormationsScene extends Phaser.Scene {
         this.fromTheTop();
         this.later(() => this.drawTop());
       }, { look: on ? 'gold' : 'cream', fontSize: size }));
-      // and a line under the one that is open, for those who can't tell the colors apart
-      if (on) this.tabs.add(this.add.rectangle(bar.x + i * w + 8, bar.y + bar.h + 1, w - 24, 4, 0xf0b92c).setOrigin(0));
+      // and a line in the one that is open, for those who can't tell the colors apart
+      if (on) this.tabs.add(this.add.rectangle(bar.x + i * w + 24, bar.y + bar.h - 10, w - 56, 3, 0x8f2a1c).setOrigin(0));
     });
   }
 
@@ -197,7 +188,8 @@ export class FormationsScene extends Phaser.Scene {
     const y = this.topBar().y + this.topBar().h + 4;
     const c = (this.menu = this.add.container(0, 0).setDepth(50));
     const shade = this.add.rectangle(0, 0, GAME_W * 2, GAME_H * 2, 0x000000, 0.001).setInteractive();
-    shade.on('pointerup', () => this.closeMenu());
+    // not when the mouse lifts: that would be the end of the click that opened it
+    onTap(shade, () => this.closeMenu());
     c.add([shade, panel(this, x, y, w, LEVELS.length * rowH + 20)]);
     LEVELS.forEach((level, i) => {
       const on = level === this.level;
@@ -227,7 +219,7 @@ export class FormationsScene extends Phaser.Scene {
     if (this.led) return commandsOf(this.led.id);
     const typed = this.finder.typed.trim().toLowerCase();
     // from the wall of armies the search goes through everything
-    const list = this.level === 'Armies' ? LEVELS.flatMap((level) => ofLevel(level, this.side)) : ofLevel(this.level, this.side);
+    const list = this.level === 'Armies' ? LEVELS.flatMap((level) => (level === 'Armies' ? byName(ofLevel(level, this.side)) : ofLevel(level, this.side))) : ofLevel(this.level, this.side);
     return typed ? list.filter((f) => [f.full, f.army, ...f.outings.flatMap((o) => [o.leader, o.battle.title])].some((s) => s.toLowerCase().includes(typed))) : list;
   }
 
@@ -289,6 +281,26 @@ export class FormationsScene extends Phaser.Scene {
     return null;
   }
 
+  /** To one that a text names: on the day that is open if it was there, and else where it is first seen in its army. */
+  private visit(f: Formation) {
+    const { chart } = this;
+    if (chart && f.outings.some((o) => o.battle === days(chart.army)[chart.at].battle && o.units.every((u) => days(chart.army)[chart.at].units.includes(u)))) return this.pick(f);
+    const place = this.placeOf(f);
+    if (place) return this.open(place.army, place.at, f);
+    sfx.play((snd, t) => snd.beep(t));
+    this.find(f);
+    this.later(() => this.draw());
+  }
+
+  /** One that is in no army, in the list of its level. */
+  private find(f: Formation) {
+    this.chart = this.led = this.side = null;
+    this.level = f.level;
+    this.path = [f];
+    this.tops = [Math.max(0, ofLevel(f.level, null).indexOf(f) - 2)];
+    this.later(() => this.drawTop());
+  }
+
   private choose(list: number, f: Formation) {
     sfx.play((s, t) => s.beep(t));
     this.path = [...this.path.slice(0, list), f];
@@ -321,9 +333,9 @@ export class FormationsScene extends Phaser.Scene {
     this.bars = [];
     const c = (this.shown = this.add.container(0, 0));
     const big = !!this.phone;
-    const pen = { scene: this, c, big, fits: this.fits.bind(this), busy: (x: number, w: number) => !!this.menu || popupOpen() || !this.over(c, x, w) };
+    const pen = { scene: this, c, big, fits, busy: (x: number, w: number) => !!this.menu || popupOpen() || !this.over(c, x, w) };
     if (this.wall()) {
-      drawWall(pen, this.box, wallOf(days).filter((f) => !this.side || f.side === this.side), days, this.wallTop, (f) => this.open(f), (top) => (this.wallTop = top));
+      drawWall(pen, this.box, byName(wallOf(days).filter((f) => !this.side || f.side === this.side)), days, this.wallTop, (f) => this.open(f), (top) => (this.wallTop = top));
       return;
     }
     if (this.chart) {
@@ -350,22 +362,8 @@ export class FormationsScene extends Phaser.Scene {
     this.drawDetails(c, left, x + w - left, this.path.at(-1), from > 0 ? () => this.goUp() : null);
   }
 
-  /** A line that always has the size it is given: too long, it is cut short. */
   private words(c: Phaser.GameObjects.Container, x: number, y: number, s: string, size: number, color: string, most: number, style = '') {
-    const t = this.add.text(x, y, cut(s, this.fits(size, most, style)), { ...lettering(size, style), color }).setOrigin(0, 0.5);
-    c.add(t);
-    return t;
-  }
-
-  private ruler = document.createElement('canvas').getContext('2d')!;
-
-  /** Whether words of this size are no wider than `most`. */
-  private fits(size: number, most: number, style = '') {
-    const l = lettering(size, style);
-    return (s: string) => {
-      this.ruler.font = `${l.fontStyle} ${l.fontSize} ${l.fontFamily}`;
-      return this.ruler.measureText(s).width <= most;
-    };
+    return oneLine(this, c, x, y, s, size, color, most, style);
   }
 
   private over(c: Phaser.GameObjects.Container, x: number, w: number) {
@@ -384,11 +382,11 @@ export class FormationsScene extends Phaser.Scene {
     if (!n) for (const f of list) twins.set(f.full, (twins.get(f.full) ?? 0) + 1);
     const lay = (bar: number) => {
       const most = w - 24 - bar - pic - 34; // up to the "›"
-      const [fits, fitsSmall] = [this.fits(size, most, 'bold'), this.fits(small, most)];
+      const [large, less] = [fits(size, most, 'bold'), fits(small, most)];
       const names = list.map((f) => {
-        const name = n ? wrapName(f.name, fits, fitsSmall) : tellName(f.full, fits, fitsSmall);
+        const name = n ? wrapName(f.name, large, less) : tellName(f.full, large, less);
         // three armies had a I Corps
-        return (twins.get(f.full) ?? 0) > 1 && f.army !== f.name && !name.more.length ? { ...name, more: wrapName(f.army, fitsSmall, fitsSmall, 1) } : name;
+        return (twins.get(f.full) ?? 0) > 1 && f.army !== f.name && !name.more.length ? { ...name, more: wrapName(f.army, less, less, 1) } : name;
       }).map(({ first, more }) => ({ first, more: Array.isArray(more) ? more : [more.first, ...more.more] }));
       const lines = names.reduce((k, name) => Math.max(k, name.more.length), 0) + 1;
       const rowH = sizeH + lines * smallH + (big ? 12 : 8);
@@ -446,135 +444,28 @@ export class FormationsScene extends Phaser.Scene {
     show(top);
   }
 
-  /** Everything there is to say about it, a paragraph each. */
-  private lines(f: Formation): Line[] {
-    const out: Line[] = [];
-    const facts = factsOf(f);
-    const badge = facts.some((t) => t.includes('badge')) ? null : badgeSaid(f);
-    const flag = facts.some((t) => /\bflags?\b/.test(t)) ? null : flagSaid(f);
-    const url = pageOf(f);
-    if (facts.length || badge || flag || url) out.push({ text: 'History', head: true }, ...facts.map((text) => ({ text })));
-    if (badge) out.push({ text: badge });
-    if (flag) out.push({ text: flag });
-    if (url) out.push({ text: 'Find out more on Wikipedia', url });
-    const honors = honorsOf(f);
-    if (honors.length) out.push({ text: 'Honors', head: true }, ...honors.map((text) => ({ text })));
-    const { unit } = f;
-    if (unit) {
-      const s = UNIT_STATS[unit.type];
-      const range = s.maxRange > 1 ? `${s.minRange}-${s.maxRange}` : `${s.maxRange}`;
-      out.push({ text: 'In the game', head: true }, { text: `${s.label}: moves ${s.move}, range ${s.maxRange ? range : 'none'}. ${s.description}` });
-      if (lineageOf(unit) && f.outings.length > 1) out.push({ text: 'It fights in more than one battle, so it can earn veteran stars in a campaign.' });
-    } else {
-      const most = [...f.outings].sort((a, b) => b.units.length - a.units.length)[0];
-      const parts = LEVELS.flatMap((level) => {
-        const n = below(f).filter((b) => b.level === level).length;
-        const name = level === 'Fleets and ships' ? 'ships' : level.toLowerCase();
-        return n ? [`${n} ${n > 1 ? name : name.replace(/ies$/, n === 1 && name !== 'others' ? 'y' : 'ies').replace(/(?<!p)s$/, '')}`] : [];
-      });
-      out.push({ text: 'In the game', head: true });
-      if (parts.length) out.push({ text: `Directly under it, over all its battles: ${parts.join(', ')}.` });
-      out.push({ text: `Largest at ${most.battle.title}: ${most.units.length} unit${most.units.length === 1 ? '' : 's'}.`, battle: most.battle });
-      const men = strengthOf(f);
-      if (men) out.push({ text: `${men.rough ? 'Perhaps' : 'About'} ${(Math.round(men.men / 100) * 100 || men.men).toLocaleString('en-US')} men at ${men.battle.title}${men.known < men.of ? `, counting the ${men.known} of its ${men.of} fighting units there whose numbers are known` : ''}.`, battle: men.battle });
-    }
-    const leaders = leadersOf(f);
-    out.push({ text: leaders.length > 1 ? 'Commanders' : 'Commander', head: true }, ...leaders.map(({ name, battle }) => ({ text: `${personNamed(battle, f.side, name)?.character.name ?? name}, from ${battle.title}`, leader: name, battle, side: f.side })));
-    out.push({ text: f.outings.length > 1 ? `${f.outings.length} battles` : 'Battle', head: true });
-    for (const { battle, units } of f.outings) {
-      const u = units[0];
-      const more = !unit ? `${units.length} unit${units.length === 1 ? '' : 's'}` : [menOf(battle.id, u) ? menSaid(battle.id, u).slice(1, -1) : 'number of men unknown', (u.hp ?? 100) < 100 ? `starts at ${Math.max(1, Math.round((u.hp ?? 100) / 10))}/10${u.under ? `: ${u.under}` : ''}` : ''].filter(Boolean).join(', ');
-      const total = f.level === 'Armies' ? totalSaid(battle.id, f.side) : null;
-      out.push({ text: `${battle.title}, ${battle.date}: ${more}.${total ? ` The whole side had ${total}.` : ''}`, battle });
-    }
-    return out;
-  }
-
   private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number, f: Formation | undefined, back: (() => void) | null) {
     const { y, h } = this.box;
     const big = !!this.phone;
-    const hidden = !!back;
-    const left = x + 20;
     if (!f) {
       const hint = this.add.text(x + w / 2, y + h / 2, 'Choose one on the left to see what it was made up of, and to read about it here.', { ...lettering(big ? 24 : 18), color: FAINT, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 80);
       c.add(hint);
       return;
     }
-    let top = y + 18;
     const place = !this.chart && !big ? this.placeOf(f) : null;
     if (place) c.add(makeButton(this, 320, GAME_H - 64, 250, 46, 'See it in its army', () => this.open(place.army, place.at, f), { fontSize: 18 }));
     const backW = 110;
-    if (back) {
-      c.add(makeButton(this, big ? x + w - 20 - backW : 200, big ? top : GAME_H - 64, backW, big ? 56 : 46, 'Back', () => this.later(() => back()), { fontSize: big ? 21 : 18 }));
-    }
-    // on a phone Back needs the room, and the chart beside it has the flag
-    const flag = big && hidden ? null : makeStandard(this, f, left - 4, top, 1);
-    if (flag) c.add(flag);
-    const tx = left + (flag ? STANDARD.w + 12 : 0);
-    const most = x + w - 20 - tx - (hidden && big ? backW + 10 : 0);
-    // the same sizes for every name, as in the lists: large, and small for what is wrapped
-    const [large, less, largeH, lessH] = big ? [26, 19, 32, 24] : [20, 14, 25, 18];
-    const { first: named, more } = wrapName(f.full, this.fits(large, most, 'bold'), this.fits(less, most));
-    this.words(c, tx, top + largeH / 2, named, large, SIDE_COLORS[f.side].css, most, 'bold');
-    more.forEach((line, i) => this.words(c, tx, top + largeH + (i + 0.5) * lessH, line, less, SIDE_COLORS[f.side].css, most));
-    let under = top + largeH + more.length * lessH;
-    const kind = f.unit ? UNIT_STATS[f.unit.type].label : f.level === 'Corps' ? 'Corps' : f.level === 'Armies' ? 'Army' : f.level === 'Fleets and ships' ? 'Fleet' : f.level.slice(0, -1);
-    const about = wrapName(`${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, this.fits(big ? 18 : 13, most), this.fits(big ? 18 : 13, most));
-    for (const line of [about.first, ...about.more]) {
-      this.words(c, tx, under + 9, line, big ? 18 : 13, FAINT, most);
-      under += big ? 22 : 17;
-    }
-    // its commander's face, or the first of them
+    if (back) c.add(makeButton(this, big ? x + w - 20 - backW : 200, big ? y + 18 : GAME_H - 64, backW, big ? 56 : 46, 'Back', () => this.later(() => back()), { fontSize: big ? 21 : 18 }));
     const now = this.chart && days(this.chart.army)[this.chart.at];
-    const that = now && (f === this.chart?.army ? now : f.outings.find((o) => o.battle === now.battle));
-    const first = that ? { name: that.leader, battle: that.battle } : leadersOf(f)[0];
-    const who = personNamed(first.battle, f.side, first.name);
-    if (who) {
-      const size = 44;
-      const py = under + 5 + size / 2;
-      const face = makePortrait(this, who.character, tx + size / 2, py, size);
-      c.add(face);
-      const name = this.words(c, tx + size + 8, py, this.fits(big ? 20 : 15, most - size - 8, 'bold')(who.character.name) ? who.character.name : plainName(first.name), big ? 20 : 15, INK, most - size - 8, 'bold');
-      linkWords(this, c, name, 0, name.text.length, `link to ${who.character.id}`, () => popPerson(this, who));
-    }
-    top += Math.max(STANDARD.h, under - top + (who ? 52 : 0)) + 10;
-    c.add(this.add.rectangle(left, top - 4, w - 40, 1, 0x8b7d5a).setOrigin(0));
-
-    // the rest in lines of one height, so that it can scroll
-    const size = big ? 20 : 15;
-    const lineH = big ? 26 : 20;
-    const visible = Math.floor((y + h - 14 - top) / lineH);
-    const ruler = this.add.text(0, 0, '', lettering(size)).setVisible(false);
-    const width = w - 40 - (big ? 52 : 44);
-    const rows: { text: string; line: Line; start: boolean }[] = [];
-    this.lines(f).forEach((line, i) => {
-      if (line.head && i) rows.push({ text: '', line, start: false });
-      ruler.setStyle(lettering(size, line.head ? 'bold' : '')).setWordWrapWidth(width - (line.head ? 0 : 14));
-      ruler.getWrappedText(line.text).forEach((text, k) => rows.push({ text: text.trim(), line, start: !k }));
+    formationDetails(this, c, { x, y, w, h }, f, {
+      big,
+      battle: now?.battle,
+      leader: now && f === this.chart?.army ? now.leader : undefined,
+      // on a phone Back needs the room, and the chart beside it has the flag
+      flag: !(big && back),
+      corner: back && big ? backW + 10 : 0,
+      paused: () => !!this.menu || popupOpen() || !this.over(c, x, w),
+      open: (who) => (isFormation(who) ? this.visit(who) : popPage(this, who)),
     });
-    ruler.destroy();
-    const body = this.add.container(0, 0);
-    c.add(body);
-    const show = (from: number) => {
-      body.removeAll(true);
-      rows.slice(from, from + visible).forEach(({ text, line, start }, i) => {
-        if (!text) return;
-        const ry = top + 4 + i * lineH;
-        if (!line.head && start) body.add(this.add.text(left, ry, '•', { ...lettering(size), color: FAINT }));
-        const t = this.add.text(left + (line.head ? 0 : 14), ry, text, { ...lettering(size, line.head ? 'bold' : ''), color: line.head ? HEAD : INK });
-        body.add(t);
-        if (line.head) return;
-        if (line.url) {
-          linkWords(this, body, t, 0, text.length, `page of ${f.full}`, () => openPage(line.url!));
-          return;
-        }
-        const leader = line.leader && start ? personNamed(line.battle!, line.side!, line.leader) : null;
-        if (leader && text.startsWith(leader.character.name)) linkWords(this, body, t, 0, leader.character.name.length, `link to ${leader.character.id}`, () => popPerson(this, leader));
-        else if (!line.leader) linkNames(this, body, t, line.battle ?? null, (p) => popPage(this, p));
-      });
-    };
-    show(0);
-    const bar = makeScrollbar(this, x + w - (big ? 50 : 42), top + 2, visible * lineH, { total: rows.length, visible, drag: w, onScroll: show, paused: () => !!this.menu || popupOpen() || !this.over(c, x, w) });
-    c.add(bar);
   }
 }

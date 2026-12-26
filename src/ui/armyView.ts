@@ -132,7 +132,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
   const headH = big ? 78 : 62;
   paper(pen, c, { x: left, y: box.y + 12, w: wide, h: headH }, chosen === army, `chart ${army.name}`, () => on.choose(army), 0xeadbb8);
   const scale = (headH - 4) / STANDARD.h;
-  const flag = makeStandard(scene, army, left + 6, box.y + 14, scale);
+  const flag = makeStandard(scene, army, left + 6, box.y + 14, scale, battle);
   if (flag) c.add(flag);
   const tx = left + 14 + STANDARD.w * scale;
   const face = faces(army, battle, army.side, day.leader);
@@ -216,7 +216,7 @@ export function drawChart(pen: Pen, box: Box, chart: Chart, on: { choose: (f: Fo
           write(pen, body, nx, y + (rowH - 5) * 0.3, f.name, size, INK, most, 'bold');
           write(pen, body, nx, y + (rowH - 5) * 0.72, who ? who.character.name.split(' ').at(-1)! : plainName(post.leader), less, FAINT, most);
           if (n > 1) write(pen, body, left + 8, y + rowH + 3, said(sizeOf([post])), less, FAINT, laneW - 14);
-          const badge = n > 1 && makeStandard(scene, f, left + laneW - STANDARD.w * 0.36 - 4, y + h - STANDARD.h * 0.36 - 2, 0.36);
+          const badge = n > 1 && makeStandard(scene, f, left + laneW - STANDARD.w * 0.36 - 4, y + h - STANDARD.h * 0.36 - 2, 0.36, battle);
           if (badge) body.add(badge);
           if (n > 1 && lane.over) write(pen, body, left + 8, y + rowH + (big ? 24 : 19), lane.over.formation.name, less, HEAD, laneW - 60);
         } else write(pen, body, left + 8, y + (rowH - 5) / 2, lanes.length > 1 ? 'Under the army itself' : 'The army', less, FAINT, laneW - 14);

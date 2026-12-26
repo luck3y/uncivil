@@ -215,4 +215,5 @@ newspaper reporter, farmer, freedwoman, freedman.
 their edges. It needs Python with Pillow.
 
 `standard-*.png` are the flags of the Units screen. `build_standards.py` puts them side by side in `src/assets/flags/standards.png`; the prompts are in
-`standards.txt`. `draw_standards.py` draws those with a known pattern on the cloth of `standard-blank.png`: Hardee's, Polk's, Van Dorn's and Meade's.
+`standards.txt`. `draw_standards.py` draws those with a known pattern on the cloth of `standard-blank.png` (`DESIGNS` there), and puts the emblems
+made with PixelLab on some of them (`EMBLEMS`). Run it first.

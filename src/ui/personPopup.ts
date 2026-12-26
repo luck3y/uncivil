@@ -1,12 +1,14 @@
-// The page of a person or a place, over whatever is on the screen, opened by a click on the name or the picture.
+// The page of a person, a place or a formation, over whatever is on the screen, opened by a click on the name or the picture.
 
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import type { Person } from '../scenario/people';
+import { isFormation, isPerson, type Page } from '../scenario/placeNames';
 import type { Place } from '../scenario/places';
 import { brevetSong } from './brevetSong';
 import { holdActions, onAction } from './controls';
+import { formationCard } from './formationCard';
 import { CARD_MIDDLE, personCard } from './personCard';
 import { placeCard } from './placeCard';
 import { enlarge } from './phoneMenu';
@@ -36,11 +38,21 @@ const depthIn = (scene: Phaser.Scene) => (scene.scene.key === 'battle' ? 245 : 6
 
 /** Show a place's page. */
 export function popPlace(scene: Phaser.Scene, p: Place) {
-  if (!card) pop(scene, (close) => placeCard(scene, p, { close }));
+  if (!card) pop(scene, (close) => placeCard(scene, p, { close, open: turnTo(scene) }));
 }
 
 /** Show the page of whoever or whatever a link names. */
-export const popPage = (scene: Phaser.Scene, who: Person | Place) => ('character' in who ? popPerson(scene, who) : popPlace(scene, who));
+export function popPage(scene: Phaser.Scene, who: Page) {
+  if (isPerson(who)) popPerson(scene, who);
+  else if (!isFormation(who)) popPlace(scene, who);
+  else if (!card) pop(scene, (close) => formationCard(scene, who, { close, open: turnTo(scene) }));
+}
+
+/** From a name on one page to its own, in place of it. */
+const turnTo = (scene: Phaser.Scene) => (who: Page) => {
+  card?.destroy();
+  popPage(scene, who);
+};
 
 /** Show somebody's page. A battle that is going on has its own way to do this, which stops the clock too. */
 export function popPerson(scene: Phaser.Scene, p: Person, depth?: number) {
@@ -59,6 +71,7 @@ export function popPerson(scene: Phaser.Scene, p: Person, depth?: number) {
   };
   pop(scene, () => personCard(scene, p, {
     close,
+    open: turnTo(scene),
     sing: () => {
       song = brevetSong(scene, p.character, close, battle ? () => {} : undefined).setDepth((depth ?? depthIn(scene)) + 1);
       if (onPhone() && !battle) enlarge(song, 1.19, CARD_MIDDLE);

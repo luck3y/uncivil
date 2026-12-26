@@ -18,5 +18,5 @@ export function commandsOf(id: string): Formation[] {
   return led.get(id) ?? [];
 }
 
-/** What the Units screen opens with: what a person led, or the armies as they stood at a battle. */
-export type UnitsShown = { led: string; name: string } | { battle: string };
+/** What the Units screen opens with: what a person led, the armies as they stood at a battle, or one formation in its army. */
+export type UnitsShown = { led: string; name: string } | { battle: string } | { formation: string };

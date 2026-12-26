@@ -142,8 +142,10 @@ import { WeatherTile } from '../ui/weatherTile';
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
 import { placeCard } from '../ui/placeCard';
-import type { Place as Somewhere } from '../scenario/places';
 import { brevetSong } from '../ui/brevetSong';
+import { withChoices } from '../scenario/formationNames';
+import { isFormation, isPerson, type Page } from '../scenario/placeNames';
+import { formationCard } from '../ui/formationCard';
 import { linkNames, linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
@@ -828,14 +830,21 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Somebody's page from the People screen, over the battle, which waits until it is closed. */
-  private showPage(who: Person | Somewhere) {
-    if ('character' in who) return this.showPerson(who);
+  private showPage(who: Page) {
+    if (isPerson(who)) return this.showPerson(who);
     if (this.leaving) return;
     sfx.play((s, t) => s.beep(t));
     this.tweens.pauseAll();
     this.time.paused = true;
-    this.leaving = placeCard(this, who, { close: () => this.stay() }).setDepth(245);
+    const on = { close: () => this.stay(), open: this.turnTo };
+    this.leaving = (isFormation(who) ? formationCard(this, who, on, this.state.scenario) : placeCard(this, who, on)).setDepth(245);
   }
+
+  /** From a name on one page to its own, in place of it. */
+  private turnTo = (who: Page) => {
+    this.stay();
+    this.showPage(who);
+  };
 
   private showPerson(p: Person) {
     if (this.leaving) return;
@@ -844,6 +853,7 @@ export class BattleScene extends Phaser.Scene {
     this.time.paused = true;
     this.leaving = personCard(this, p, {
       close: () => this.stay(),
+      open: this.turnTo,
       sing: () => (this.song = brevetSong(this, p.character, () => this.hushSong(), () => this.playMusic()).setDepth(246)),
     }).setDepth(245);
   }
@@ -4455,8 +4465,10 @@ export class BattleScene extends Phaser.Scene {
     const open = !newspaper && !this.note && crabAlive(this.state) ? cutOutMouth(this, portrait, ch.face ?? ch.id, CROP) : null;
     if (open) this.flapping = { open, text: line.text, ms: 0 };
     if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 28, ch.title, { ...lettering(13), color: '#6b5d42' }));
+    const voice = { side: ch.side === 'neutral' ? undefined : ch.side };
+    const said = this.film ? line.text : withChoices(line.text, this.state.scenario, voice);
     const body = this.add
-      .text(x + 152, y + (ch.title ? 48 : 34), line.text, { ...lettering(20), color: INK, lineSpacing: 1 })
+      .text(x + 152, y + (ch.title ? 48 : 34), said, { ...lettering(20), color: INK, lineSpacing: 1 })
       .setWordWrapWidth(w - 177);
     // long speeches in smaller letters
     for (const size of [23, 21, 20]) if (body.setFontSize(size).y + body.height + (line.aside ? 16 : 0) <= y + h - 38) break;
@@ -4469,10 +4481,10 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(arrow);
     this.linePulses.push(breathe(this, arrow));
     // whoever is named and has a page on the People screen
-    const link = () => this.film || linkNames(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPage(p));
+    const link = () => this.film || linkNames(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPage(p), undefined, voice);
     if (getTypeDialog()) {
       // break the lines first, so that no word jumps to the next one half typed
-      const full = body.getWrappedText(line.text).join('\n');
+      const full = body.getWrappedText(said).join('\n');
       body.setWordWrapWidth(null).setText('');
       aside?.setVisible(false);
       arrow.setVisible(false);
@@ -4656,7 +4668,7 @@ export class BattleScene extends Phaser.Scene {
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
       const orderPage = (page: Phaser.GameObjects.Container) => {
-        const text = withNights(this.state.scenario, side).map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
+        const text = withChoices(withNights(this.state.scenario, side).map((l) => `•  ${this.forPhone(l)}`).join('\n\n'), this.state.scenario, { side });
         const other = otherSide(side);
         const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
         const top = y + 50;
@@ -4666,7 +4678,7 @@ export class BattleScene extends Phaser.Scene {
         const names = this.add.container(0, 0);
         const link = (rows?: [number, number]) => {
           names.removeAll(true);
-          linkNames(this, names, orders, this.state.scenario, (p) => this.showPage(p), rows);
+          linkNames(this, names, orders, this.state.scenario, (p) => this.showPage(p), rows, { side });
         };
         page.add([orders, names]);
         if (orders.height <= room) link();

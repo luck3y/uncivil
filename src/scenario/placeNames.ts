@@ -2,7 +2,9 @@
 // battle a name means the place on that battle's map. Anywhere else only a name that means one place in the whole war counts.
 
 import type { Scenario } from '../engine/types';
+import { formationsNamedIn, type About } from './formationNames';
 import { namedIn } from './named';
+import type { Formation } from './orderOfBattle';
 import type { Person } from './people';
 import { everyPlace, type Place } from './places';
 
@@ -80,18 +82,26 @@ export function placesNamedIn(text: string, battle?: Scenario | null): { place: 
   return found;
 }
 
+/** Whatever has a page: somebody, somewhere, or a corps. */
+export type Page = Person | Place | Formation;
+export const isPerson = (p: Page): p is Person => 'character' in p;
+export const isFormation = (p: Page): p is Formation => 'outings' in p;
+
 export interface Linked {
-  who: Person | Place;
+  who: Page;
   from: number;
   to: number;
 }
 
-/** Everyone and everywhere with a page named in `text`, in order. Where a person's name is part of a place's, such as Henry House Hill, it is the place. */
-export function linksIn(text: string, battle?: Scenario | null): Linked[] {
+/** Everyone, everywhere and every formation with a page named in `text`, in order. Where a person's name is part of a place's, such as Henry House Hill, it is the place, and Hancock's corps is the corps. */
+export function linksIn(text: string, battle?: Scenario | null, about?: About): Linked[] {
   const people = namedIn(text, battle).map(({ person, from, to }): Linked => ({ who: person, from, to }));
   const places = placesNamedIn(text, battle).map(({ place, from, to }): Linked => ({ who: place, from, to }));
   const over = (a: Linked, b: Linked) => a.from < b.to && b.from < a.to;
   const long = (l: Linked) => l.to - l.from;
   const kept = places.filter((p) => !people.some((q) => over(p, q) && long(q) >= long(p)));
-  return [...people.filter((q) => !kept.some((p) => over(p, q))), ...kept].sort((a, b) => a.from - b.from);
+  const known = [...people.filter((q) => !kept.some((p) => over(p, q))), ...kept];
+  // Fort Moultrie is a place before it is a garrison
+  const named = formationsNamedIn(text, battle ?? null, about).map(({ formation, from, to }): Linked => ({ who: formation, from, to })).filter((f) => !known.some((k) => over(f, k) && long(k) >= long(f)));
+  return [...known.filter((k) => !named.some((f) => over(f, k))), ...named].sort((a, b) => a.from - b.from);
 }

@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { withChoices } from '../scenario/formationNames';
 import { linkNames } from '../ui/links';
 import { popPage } from '../ui/personPopup';
 import { music } from '../audio/music';
@@ -162,7 +163,7 @@ export class CampaignsScene extends Phaser.Scene {
     (['union', 'confederate'] as const).forEach((side, i) => {
       const at = x + i * (each + gap);
       makeButton(this, at, y, each, h, SIDE_COLORS[side].name, () => this.turnTo(phone, side), { look: side === 'union' ? 'blue' : 'red', fontSize: phone ? 26 : 15 });
-      if (side === this.side) this.add.rectangle(at - 3, y - 3, each + 6, h + 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+      if (side === this.side) this.add.rectangle(at + 3, y + 3, each - 6, h - 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     });
   }
 
@@ -351,7 +352,7 @@ export class CampaignsScene extends Phaser.Scene {
     else drawTimeline(this, MAP.x, MAP.y, BOX.w - 34, MAP_H, this.side, this.picked, (id) => this.go(null, { plan: id }));
 
     const under = MAP.y + MAP_H + 9;
-    linkNames(this, this.add.container(0, 0), this.text(MAP.x, under, plan.about, 16).setWordWrapWidth(BOX.w - 34), null, (p) => popPage(this, p));
+    linkNames(this, this.add.container(0, 0), this.text(MAP.x, under, withChoices(plan.about, null), 16).setWordWrapWidth(BOX.w - 34), null, (p) => popPage(this, p));
     const y = BOX.y + BOX.h - 60;
     const after = lockedBy(this.picked);
     const shut = comingSoon(this.picked) ? SOON : after && `Locked: this opens once you have finished ${planOf(after).name}.`;
@@ -498,7 +499,7 @@ export class CampaignsScene extends Phaser.Scene {
     const actions = this.actions();
     const after = lockedBy(this.picked);
     const [span, count, ...rest] = this.facts();
-    const words = [`${span}, ${count}`, plan.about, ...rest, ...(comingSoon(this.picked) ? [SOON] : after ? [`Locked: this opens once you have finished ${planOf(after).name}.`] : [])].join('\n\n');
+    const words = [`${span}, ${count}`, withChoices(plan.about, null), ...rest, ...(comingSoon(this.picked) ? [SOON] : after ? [`Locked: this opens once you have finished ${planOf(after).name}.`] : [])].join('\n\n');
     const room = h - 36 - actions.length * 88;
     const t = this.text(sx + 24, PHONE_TOP + 20, words, 25).setWordWrapWidth(SW - 48);
     for (const size of [24, 23, 22, 21, 20, 19, 18]) if (t.height > room) t.setFontSize(lettering(size).fontSize);
