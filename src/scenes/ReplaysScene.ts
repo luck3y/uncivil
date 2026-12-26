@@ -271,6 +271,7 @@ export class ReplaysScene extends Phaser.Scene {
     const bottom = by - (this.says ? 32 : 8);
     const under = foughtUnder(r).join('\n');
     let told = false;
+    let second: Phaser.GameObjects.Text | null = null; // the words of the right column
     if (end && sc) {
       // the ground it was fought on, and who was left on it
       const beside = Math.min((w * (phone ? 0.58 : 0.52)) / (sc.width * TILE), (by - top - (phone ? 50 : 60)) / (sc.height * TILE));
@@ -304,6 +305,7 @@ export class ReplaysScene extends Phaser.Scene {
         const t = this.add.text(tall ? tx + tw + 24 : tx, tall ? from : ky + 18, under, { ...lettering(20), color: INK, lineSpacing: 1 }).setWordWrapWidth(tall ? tw : sc.width * TILE * k);
         told = (tall ? [20, 19, 18] : [24, 23, 22, 21, 20, 19, 18]).some((size) => t.setFontSize(lettering(size).fontSize).height <= bottom - t.y);
         if (!told) t.destroy();
+        else if (tall) second = t;
       }
       if (!tall) {
         tx += sc.width * TILE * k + 24;
@@ -332,7 +334,9 @@ export class ReplaysScene extends Phaser.Scene {
         t.setFontSize(lettering(size - less).fontSize).setY(ty);
         ty += t.height + space - Math.max(0, less);
       }
-      if (ty <= bottom) break;
+      // both columns in letters of one size
+      second?.setFontSize(lettering(plain - less).fontSize);
+      if (ty <= bottom && (!second || second.y + second.height <= bottom)) break;
     }
     note(by - 6);
 

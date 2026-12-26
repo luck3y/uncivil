@@ -741,7 +741,11 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   /** A name on the left of a row, with the (i) after it. */
   const label = (cy: number, name: string, text = HELP[name], from = left, max = 290, alpha = 1) => {
     const t = scene.add.text(from, cy, name, { ...lettering(23, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(alpha);
-    if (t.width > max * 1.4) t.setFontSize(20).setWordWrapWidth(max); // on two lines
+    if (t.width > max * 1.4) {
+      // on two lines, as large as they can be
+      t.setWordWrapWidth(max).setLineSpacing(-3);
+      for (const size of [26, 25, 24, 23, 22, 21, 20]) if (t.setFontSize(size).getWrappedText().length <= 2) break;
+    }
     t.setScale(Math.min(1, max / t.width));
     page.add(t);
     if (!text) return;
