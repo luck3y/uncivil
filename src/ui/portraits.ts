@@ -885,6 +885,8 @@ const SKIN_SHADE = 0xcf9670;
 /** A face's color, and its shaded side. */
 const skinOf = (look: Look): [number, number] => (look.skin === 'brown' ? [0x8a5a3c, 0x6b432b] : [SKIN, SKIN_SHADE]);
 const GOLD = 0xd9a520;
+/** The frame round a portrait, as round every paper panel, and the thin line inside it. */
+const [FRAME, FRAME_LINE] = [0x101c44, 0xfffdf0];
 const BLACK = 0x1c1a18;
 
 const COATS = {
@@ -1172,9 +1174,9 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   const frame = scene.add.graphics();
   c.add(frame);
   // square, with a step at each corner
-  frame.fillStyle(INK, 1).fillRect(-50, -66, 100, 3).fillRect(-50, 63, 100, 3).fillRect(-52, -64, 3, 128).fillRect(49, -64, 3, 128);
-  frame.fillStyle(GOLD, 1).fillRect(-49, -63, 98, 2).fillRect(-49, 61, 98, 2).fillRect(-49, -63, 2, 126).fillRect(47, -63, 2, 126);
-  frame.fillStyle(INK, 1);
+  frame.fillStyle(FRAME, 1).fillRect(-50, -66, 100, 3).fillRect(-50, 63, 100, 3).fillRect(-52, -64, 3, 128).fillRect(49, -64, 3, 128);
+  frame.fillStyle(FRAME_LINE, 1).fillRect(-49, -63, 98, 2).fillRect(-49, 61, 98, 2).fillRect(-49, -63, 2, 126).fillRect(47, -63, 2, 126);
+  frame.fillStyle(FRAME, 1);
   for (const [cx, cy] of [[-49, -63], [45, -63], [-49, 59], [45, 59]]) frame.fillRect(cx, cy, 4, 4);
   return c.setScale(height / 132);
 }

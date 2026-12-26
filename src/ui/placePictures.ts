@@ -28,7 +28,8 @@ function load(scene: Phaser.Scene, p: Place): Promise<boolean> {
 
 /** How far the frame and its shadow stand out from the picture. */
 const EDGE = 3;
-const [GOLD, BRIGHT] = [0xc99a2e, 0xffe27a];
+/** The frame, the thin line inside it, and that line while the pointer is on it. */
+const [FRAME, LINE, BRIGHT] = [0x101c44, 0xfffdf0, 0xffd21f];
 
 export interface PlacePicture extends Phaser.GameObjects.Container {
   /** Hide this much of its top, frame included: it scrolls with a text. */
@@ -40,8 +41,8 @@ export function placePicture(scene: Phaser.Scene, p: Place, x: number, y: number
   const [w, h] = [PICTURE.w * k, PICTURE.h * k];
   const c = scene.add.container(x, y) as PlacePicture;
   const box = (dx: number, dy: number, more: number, color: number, alpha = 1) => ({ dy, high: h + more, shape: scene.add.rectangle(dx, dy, w + more, h + more, color, alpha) });
-  const frame = box(0, 0, EDGE * 2, 0x2b2419);
-  const rim = box(0, 0, 2, GOLD);
+  const frame = box(0, 0, EDGE * 2, FRAME);
+  const rim = box(0, 0, 2, LINE);
   const parts = [box(3, 4, EDGE * 2, 0x000000, 0.25), frame, rim, box(0, 0, 0, 0xb7a67a)];
   c.add(parts.map((b) => b.shape));
   let image: Phaser.GameObjects.Image | null = null;
@@ -61,7 +62,7 @@ export function placePicture(scene: Phaser.Scene, p: Place, x: number, y: number
   if (open) {
     const { shape } = frame;
     shape.setInteractive({ useHandCursor: true }).setName(`picture of ${p.id}`);
-    shape.on('pointerover', () => rim.shape.setFillStyle(BRIGHT)).on('pointerout', () => rim.shape.setFillStyle(GOLD));
+    shape.on('pointerover', () => rim.shape.setFillStyle(BRIGHT)).on('pointerout', () => rim.shape.setFillStyle(LINE));
     onTap(shape, open);
   }
   void load(scene, p).then((there) => {

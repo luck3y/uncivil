@@ -22,7 +22,7 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
   g.lineStyle(1, 0x000000, 0.09);
   for (let x = 0; x <= width; x++) g.lineBetween(tileX(x), MAP_Y, tileX(x), tileY(height));
   for (let y = 0; y <= height; y++) g.lineBetween(MAP_X, tileY(y), tileX(width), tileY(y));
-  g.lineStyle(3, 0x2b2419, 1).strokeRect(MAP_X, MAP_Y, width * TILE, height * TILE);
+  g.lineStyle(3, 0x101c44, 1).strokeRect(MAP_X, MAP_Y, width * TILE, height * TILE);
   return scene.add.container(0, 0, [addMap(scene, state), g]);
 }
 

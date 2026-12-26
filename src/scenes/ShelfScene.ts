@@ -370,7 +370,7 @@ class ShelfScene extends Phaser.Scene {
       const y = top + Math.floor(i / cols) * cellH;
       const mark = this.add.graphics().lineStyle(4, 0xffc21a, 1).strokeRect(x - pw / 2 - 4, y + 2, pw + 8, ph + 8).setVisible(false);
       const name = this.add.text(x, y + ph + 13, captionOf(p), { ...lettering(this.phone ? 19 : 15, 'bold'), color: INK }).setOrigin(0.5, 0);
-      name.setScale(Math.min(1, (w - 8) / name.width));
+      name.setScale(Math.min(1, (w - 22) / name.width));
       const zone = this.add.zone(x, y + cellH / 2, w - 6, cellH - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
       zone.on('pointerout', () => mark.setVisible(false));
