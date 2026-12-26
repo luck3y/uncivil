@@ -3412,9 +3412,17 @@ export class BattleScene extends Phaser.Scene {
           }
       }
     }
-    // the chosen unit stands on gold
+    // the chosen unit stands on gold, with gold corners over it: a large figure hides its tile
     const own = this.selected && ['selected', 'menu', 'targeting'].includes(this.mode) ? (this.dest ?? this.selected) : null;
-    if (own) fillTile(own.x, own.y, 0xffd21f, 0.8);
+    if (own) {
+      fillTile(own.x, own.y, 0xffd21f, 0.8);
+      const [l, t, r, b] = [tileX(own.x) + 1, tileY(own.y) + 1, tileX(own.x) + TILE - 1, tileY(own.y) + TILE - 1];
+      for (const [w, color, long] of [[7, 0x101c44, 13], [3.5, 0xffd21f, 11.5]])
+        for (const [x, y, dx, dy] of [[l, t, long, long], [r, t, -long, long], [l, b, long, -long], [r, b, -long, -long]])
+          this.aimLayer.lineStyle(w, color, 1).beginPath().moveTo(x + dx, y).lineTo(x, y).lineTo(x, y + dy).strokePath();
+      const view = this.selected && this.views.get(this.selected.id);
+      if (view) this.unitLayer.bringToTop(view);
+    }
     for (const t of this.menuTargets()) this.boxEnemy(t);
     if (this.mode === 'targeting') {
       for (const t of this.targets) this.boxEnemy(t);

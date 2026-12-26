@@ -105,7 +105,16 @@ export function phoneBar(scene: Phaser.Scene, phone: PhoneScreen, title: string,
   }
   const at = phone.left + back.w + 32;
   const name = scene.add.text(at, BAR / 2, title, { ...lettering(32, 'bold'), color: '#fff8e0' }).setOrigin(0, 0.5).setStroke('#101c44', 7);
-  return name.setScale(Math.min(1, Math.max(1, x - at) / Math.max(1, name.width)));
+  const fits = () => Math.min(1, Math.max(1, x - at) / Math.max(1, name.width), h / Math.max(1, name.height));
+  const one = fits();
+  // a long name is larger in two lines, broken where they are most alike
+  const breaks = [...title.matchAll(/ /g)].map((m) => m.index);
+  if (one < 0.85 && breaks.length) {
+    const middle = breaks.reduce((a, b) => (Math.abs(b - title.length / 2) < Math.abs(a - title.length / 2) ? b : a));
+    name.setLineSpacing(-6).setText(`${title.slice(0, middle)}\n${title.slice(middle + 1)}`);
+    if (fits() <= one) name.setText(title);
+  }
+  return name.setScale(fits());
 }
 
 /** Make a box laid out for the desktop `k` times as large as it is there, with `middle`, its middle, in the middle of the screen, or `below` that. */
