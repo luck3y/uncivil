@@ -11,6 +11,7 @@ import { TimeDial } from './timeDial';
 import { unbroken } from './logLines';
 import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
+import { drawBar, drawInfoPlate } from './topBar';
 import type { Moment } from '../engine/clock';
 import type { GameState, Side } from '../engine/types';
 import { makeCorpsFlag } from './corps';
@@ -184,6 +185,9 @@ export class PhoneView {
   private cards!: { details: Card; note: Card; goals: Card; log: Card };
   private bar!: Phaser.GameObjects.Container;
   private dial!: TimeDial;
+  /** Under the words of the bar, and the place and size it was drawn at. */
+  private plate!: Phaser.GameObjects.Graphics;
+  private plated = '';
   private weather!: WeatherTile;
   private frames!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
@@ -329,7 +333,11 @@ export class PhoneView {
     this.wings.fillStyle(0x000000, 0.55).fillRect(-400, 0, 400, GAME_H).fillRect(GAME_W, 0, 400, GAME_H).fillRect(-400, -400, GAME_W + 800, 400).fillRect(-400, GAME_H, GAME_W + 800, 400);
     const bar = (this.bar = scene.add.container(0, CHROME_Y));
     // it takes the taps between its buttons, so they don't fall through to the map
-    const back = scene.add.rectangle(0, 0, W, BAR, 0x101c44, 1).setOrigin(0).setInteractive();
+    const back = scene.add.zone(0, 0, W, BAR).setOrigin(0).setInteractive();
+    const ground = scene.add.graphics();
+    drawBar(ground, W, BAR);
+    this.plate = scene.add.graphics();
+    this.plated = '';
     back.on('pointerdown', () => (this.showGoals = !this.showGoals));
     const h = BAR - 12;
     const from = this.left + 10;
@@ -338,7 +346,7 @@ export class PhoneView {
     this.aim = scene.add.text(0, 41, '', { ...lettering(21), color: '#b4c3ea' });
     this.dial = new TimeDial(scene, 0, 4).setScale(DIAL_ZOOM);
     this.weather = new WeatherTile(scene, 0, 5, true).setScale(DIAL_ZOOM);
-    bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, from, 5, 150, h, 'Menu', () => this.openMenu(), { fontSize: 24 })]);
+    bar.add([ground, back, this.plate, this.dial, this.weather, this.title, this.aim, makeButton(scene, from, 5, 150, h, 'Menu', () => this.openMenu(), { fontSize: 24 })]);
     this.dock = scene.add.container(0, CHROME_Y);
     const played = host.played();
     this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true).setScale(PLAY_ZOOM);
@@ -534,10 +542,16 @@ export class PhoneView {
     this.dial.setX(x + (TimeDial.WIDTH * DIAL_ZOOM) / 2);
     if (time) x += TimeDial.WIDTH * DIAL_ZOOM + 8;
     this.weather.setX(x);
-    if (state.sky) x += this.weather.width * DIAL_ZOOM + 12;
+    if (state.sky) x += this.weather.width * DIAL_ZOOM + 8;
+    const end = W - this.right - 10;
+    if (this.plated !== `${x} ${end}`) {
+      this.plated = `${x} ${end}`;
+      drawInfoPlate(this.plate.clear(), x, 5, end - x, BAR - 14);
+    }
+    x += 20;
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);
-    const room = W - this.right - 14 - x;
+    const room = end - 18 - x;
     if (this.goalSaid !== `${goal} ${room}`) {
       this.goalSaid = `${goal} ${room}`;
       if (this.aim.setText(goal).width > room) this.aim.setText(shortGoal(goal, getSideLetters()));

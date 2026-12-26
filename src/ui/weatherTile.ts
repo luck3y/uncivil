@@ -4,8 +4,12 @@ import type { GameState, Weather } from '../engine/types';
 import { temperature, WEATHER, weatherNow, windFrom } from '../engine/weather';
 import { timeOf } from '../engine/clock';
 import { lettering } from './theme';
+import { drawInfoPlate, PLATE_H, PLATES } from './topBar';
 
-const H = 38;
+const H = PLATE_H;
+/** Where the picture, the vane and the words beside each are: over the whole plate, or close together on a phone. */
+const WIDE = { picture: 34, words: 62, room: 118, vane: 210, wind: 236 };
+const CLOSE = { picture: 27, words: 85, room: 48, vane: 63, wind: 85 };
 const [CLOUD, DARK_CLOUD, DROP, SUN, MOON, VANE] = [0xd8d8d0, 0x8d929a, 0x9cc8f0, 0xffd84a, 0xe8ecf6, 0xfffdf0];
 
 /** The weather now: a picture of it, a vane that points to where the wind comes from, and in words with the temperature. */
@@ -13,17 +17,25 @@ export class WeatherTile extends GameObjects.Container {
   private art: GameObjects.Graphics;
   private top: GameObjects.Text;
   private foot: GameObjects.Text;
+  private wind: GameObjects.Text;
+  private speed: GameObjects.Text;
   private shown = '';
 
-  static width = (compact: boolean) => (compact ? 142 : 200);
+  static width = (compact: boolean) => (compact ? 146 : PLATES.weather.w);
+
+  private readonly at: typeof WIDE;
 
   /** `x` and `y` are its top left corner. `compact`: figures only, for the phone. */
   constructor(scene: Scene, x: number, y: number, private compact = false) {
     super(scene, x, y);
     this.art = scene.add.graphics();
-    this.top = scene.add.text(80, 3, '', { ...lettering(13, 'bold'), color: '#fffdf0' });
-    this.foot = scene.add.text(80, 19, '', { ...lettering(12), color: '#b4c3ea' });
-    this.add([this.art, this.top, this.foot]);
+    this.at = compact ? CLOSE : WIDE;
+    const line = (x: number, y: number, bold: boolean) => scene.add.text(x, y, '', { ...lettering(bold ? 14 : 13, bold ? 'bold' : ''), color: bold ? '#fffdf0' : '#b4c3ea' }).setOrigin(0, 0.5);
+    this.top = line(this.at.words, 12, true);
+    this.foot = line(this.at.words, 26, false);
+    this.wind = line(this.at.wind, 12, true).setVisible(!compact);
+    this.speed = line(this.at.wind, 26, false).setVisible(!compact);
+    this.add([this.art, this.top, this.foot, this.wind, this.speed]);
     this.setSize(WeatherTile.width(compact), H);
   }
 
@@ -42,13 +54,14 @@ export class WeatherTile extends GameObjects.Container {
     this.shown = key;
     const wind = sky.mph ? `${windFrom(sky)} ${sky.mph}` : 'Calm';
     this.top.setText(this.compact ? `${about}${warm}°F` : WEATHER[now].name);
-    this.foot.setText(this.compact ? wind : `${about}${warm}°F  ·  ${wind}${sky.mph ? ' mph' : ''}`);
-    const room = WeatherTile.width(this.compact) - 86;
-    for (const t of [this.top, this.foot]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
+    this.foot.setText(this.compact ? wind : `${about}${warm}°F`);
+    this.wind.setText(sky.mph ? `${windFrom(sky)} wind` : 'No wind');
+    this.speed.setText(sky.mph ? `${sky.mph} mph` : 'Calm');
+    for (const t of [this.top, this.foot]) t.setScale(Math.min(1, this.at.room / Math.max(1, t.width)));
     const g = this.art.clear();
-    g.fillStyle(0x1c2f66, 1).fillRoundedRect(0, 0, this.width, H, 5).lineStyle(1.5, 0x8a97bd, 1).strokeRoundedRect(0, 0, this.width, H, 5);
-    drawWeather(g, now, 21, H / 2, night, time?.phase);
-    drawVane(g, 59, H / 2, sky.wind, sky.mph);
+    drawInfoPlate(g, 0, 0, this.width, H);
+    drawWeather(g, now, this.at.picture, H / 2, night, time?.phase);
+    drawVane(g, this.at.vane, H / 2 + 1, sky.wind, sky.mph);
   }
 }
 

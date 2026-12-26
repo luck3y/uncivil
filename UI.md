@@ -98,8 +98,11 @@ here changes, change it here in the same commit.
 
 ## In a battle
 
-- **The top bar** has the time dial and then the time and date in words on the left, the battle's name on a plate in the middle, and the weather
-  tile with its vane to the right of it. The arrow points the way the wind blows. The hand of the dial goes with the sun.
+- **The top bar** is striped blue, as the menus are, with three navy plates over the map (`src/ui/topBar.ts`): the time dial with the time over the
+  date, the battle's name in gold over the middle of the map, and the weather with its vane. They have the same place and size in every battle,
+  and a long name is made smaller. **Main menu** and **Options** are over the side panel. A plate is flat, since it is only read; a button is
+  raised. A phone has the same bar, with the turn and the goals on the last plate. The arrow points to where the wind comes from, as the
+  words under it say when it is pointed at. The hand of the dial goes with the sun.
 - **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.

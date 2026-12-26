@@ -70,23 +70,24 @@ import { openControlsBox } from './controlsBox';
 
 export const BTN_W = 118;
 const BTN_H = 28;
+const SMALL = { w: BTN_W, h: BTN_H, font: 14 };
 /** Above the dialog box (100), so the controls work while someone is talking. */
 const DEPTH = 110;
 
 /** A small button, optionally bound to an action with a key. Returns a redraw function. */
-export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
+export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void, { w, h, font } = SMALL): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
   const label = scene.add
-    .text(x + BTN_W / 2, y + BTN_H / 2, '', { ...lettering(14, 'bold'), color: INK })
+    .text(x + w / 2, y + h / 2, '', { ...lettering(font, 'bold'), color: INK })
     .setOrigin(0.5)
     .setDepth(DEPTH + 1);
   const draw = (hover = false) => {
     const { fill, lip, over } = LOOKS.cream;
-    drawPlate(g.clear(), x, y, BTN_W, BTN_H, { fill: hover ? over : fill, lip });
+    drawPlate(g.clear(), x, y, w, h, { fill: hover ? over : fill, lip });
     label.setText(text());
   };
   draw();
-  const zone = scene.add.zone(x + BTN_W / 2, y + BTN_H / 2, BTN_W, BTN_H).setInteractive({ useHandCursor: true }).setDepth(DEPTH + 2);
+  const zone = scene.add.zone(x + w / 2, y + h / 2, w, h).setInteractive({ useHandCursor: true }).setDepth(DEPTH + 2);
   zone.on('pointerover', () => draw(true));
   zone.on('pointerout', () => draw(false));
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
@@ -122,7 +123,7 @@ export function addAudioControls(
   captionY: number,
   sampleSpeech: () => void,
   battle?: BattleHooks,
-  opts: { button?: boolean; fixed?: FixedRules } = {},
+  opts: { button?: boolean; size?: typeof SMALL; fixed?: FixedRules } = {},
 ): (() => boolean) & { toggle(right: number, top: number): void } {
   let options: ReturnType<typeof openOptions> | null = null;
   const closeOptions = () => {
@@ -136,7 +137,7 @@ export function addAudioControls(
       ? openPhoneOptions(scene, sampleSpeech, closeOptions, battle, battle ?? opts.fixed, phonePage)
       : openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed, closeOptions);
   };
-  if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
+  if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + (opts.size ?? SMALL).w, y + (opts.size ?? SMALL).h + 22), opts.size);
   onAction(scene, 'music', () => music.toggle()); // the options redraw when the music changes
   onAction(scene, 'sounds', () => {
     sfx.toggle();

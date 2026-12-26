@@ -116,7 +116,8 @@ import { FLAME_IN_FRONT, flameSize, flamesOn } from '../ui/flames';
 import { makeFlags, makeSideFlag, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
-import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
+import { addAudioControls, addToggle } from '../ui/musicToggle';
+import { BAR_H, drawBar, drawInfoPlate, PLATE_H, PLATE_Y, PLATES } from '../ui/topBar';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
 import { centerX, centerY, clearFront, drawTerrain, drawUnitBoxes, liftMarks, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, putInFront, tileX, tileY } from '../ui/draw';
 import { frontPages, REALLY, type FrontPage } from '../ui/frontPages';
@@ -290,12 +291,11 @@ interface Shooter {
 /** With both armies below this share of their strength, it was a costly battle: about one in five, played by the computer. */
 const COSTLY = 0.2;
 
-/** Where the date and the hour are at the top, right of the time dial, and the room for them. */
-const DATE_X = 4 + TimeDial.WIDTH + 6;
-/** The room that the time over the date needs. */
-const MOMENT_W = 250;
-/** Where the weather is, right of the middle: clear of nearly every battle's name. */
-const WEATHER_X = 116;
+/** Where the hour and the date are at the top, right of the time dial, and the room for them. */
+const DATE_X = PLATES.time.x + TimeDial.WIDTH + 14;
+const MOMENT_W = PLATES.time.x + PLATES.time.w - 16 - DATE_X;
+/** The buttons at the top, over the side panel. */
+const TOP_BUTTON = { w: (PANEL_W - 10) / 2, h: PLATE_H, font: 17 };
 
 /** The numbers that rise from a unit: what it lost or won back. */
 const NUMBER = { ...lettering(16, 'bold'), backgroundColor: '#101c44', padding: { x: 5, y: 2 } };
@@ -731,7 +731,7 @@ export class BattleScene extends Phaser.Scene {
       const usual = this.outlook ? makeEvalBar(this, () => this.state, this.outlook, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
       // a giant crab has one of its own, rule or no rule: all of the top bar as far as the buttons
       this.crabBarUp = false;
-      this.crabBarWidth = GAME_W - 134 - (this.player ? 1 : 2) * (BTN_W + 8) - 12 - CRAB_BAR.x - (touching() ? 118 : 0);
+      this.crabBarWidth = PANEL_X - 8 - CRAB_BAR.x - (touching() ? 118 : 0);
       const crabs = makeCrabBar(this, () => this.state, this.crabBarWidth, 46);
       this.updateEvalBar = () => {
         this.crabBarUp = crabs();
@@ -3722,21 +3722,20 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private momentText: Phaser.GameObjects.Text | null = null;
+  private dateText: Phaser.GameObjects.Text | null = null;
   private timeDial: TimeDial | null = null;
 
-  /** How wide the words beside the dial can be, up to the plate with the battle's name. */
-  private momentRoom = MOMENT_W;
-
-  /** The dial, and beside it the time and the date: on one line if that fits on every turn, or else on two. */
+  /** The dial, and beside it the time over the date. When nobody can say the time there is only the date. */
   private tellTime() {
     const now = timeOf(this.state);
     this.timeDial?.show(now);
-    const t = this.momentText;
-    if (!t) return;
-    const longest = t.setScale(1).setText(inTime('Around 12:45 PM late in the afternoon - September 30th 1865')).width;
+    const [t, d] = [this.momentText, this.dateText];
+    if (!t || !d) return;
     const [time, date] = momentInWords(this.state);
-    t.setText([inTime(time), date].filter(Boolean).join(longest <= this.momentRoom ? ' - ' : '\n')).setX(now ? DATE_X : 14);
-    t.setScale(Math.min(1, this.momentRoom / t.width));
+    const x = now ? DATE_X : PLATES.time.x + 20;
+    t.setText(inTime(time)).setX(x);
+    d.setText(date).setPosition(x, PLATE_Y + (time ? 26 : PLATE_H / 2));
+    for (const words of [t, d]) words.setScale(Math.min(1, MOMENT_W / Math.max(1, words.width)));
   }
 
   private topBar = new Set<Phaser.GameObjects.GameObject>();
@@ -3749,37 +3748,39 @@ export class BattleScene extends Phaser.Scene {
 
   private fillTopBar() {
     // the heads of the soldiers in the map's top row reach over it
-    this.children.moveBelow(this.add.rectangle(0, 0, GAME_W, 44, 0x101c44).setOrigin(0), this.unitLayer);
+    const back = this.add.graphics();
+    drawBar(back, GAME_W, BAR_H);
+    this.children.moveBelow(back, this.unitLayer);
     this.tallyText = null;
-    // from the left: the dial, the time and the date, both kept current by refreshPanel, the battle's name in the middle, and the weather
-    this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1));
-    if (this.timeDial) this.tipUnder(4, TimeDial.WIDTH, () => this.timeWords());
-    this.momentText = this.testing ? null : this.add.text(DATE_X, 23, '', { ...lettering(16), color: '#b4c3ea', lineSpacing: 1 }).setOrigin(0, 0.5);
-    const under = this.testing || this.film ? '' : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
+    // from the left: the dial with the time and the date, both kept current by refreshPanel, the battle's name over the middle of the map, and the weather
+    const { time, name, weather } = PLATES;
+    if (!this.testing) {
+      const plates = this.add.graphics();
+      for (const p of [time, name, ...(this.state.sky ? [] : [weather])]) drawInfoPlate(plates, p.x, PLATE_Y, p.w, PLATE_H);
+    }
+    this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, time.x + 8 + TimeDial.WIDTH / 2, -1));
+    if (this.timeDial) this.tipUnder(time.x, time.w, () => this.timeWords());
+    this.momentText = this.testing ? null : this.add.text(DATE_X, PLATE_Y + 12, '', { ...lettering(14, 'bold'), color: '#fffdf0' }).setOrigin(0, 0.5);
+    this.dateText = this.testing ? null : this.add.text(DATE_X, PLATE_Y + 26, '', { ...lettering(13), color: '#b4c3ea' }).setOrigin(0, 0.5);
+    const under = this.testing ? '' : this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
     const title = this.state.scenario.title;
-    const middle = this.film?.middle ?? GAME_W / 2;
-    let nameEnd: number;
     if (this.testing) {
       // in a balance test the count follows the battle's name
-      const name = this.add.text(14, 11, `${title}  ·  `, { ...lettering(20, 'bold'), color: '#fffdf0' });
-      nameEnd = name.x + name.width;
-      this.buildTally(nameEnd, name.y + 1);
-    } else nameEnd = plaque(this, middle, 21, title, 'brown', { size: under ? 17 : 19, centred: true, max: 2 * (middle - DATE_X - MOMENT_W - 10), under }).right;
-    this.momentRoom = 2 * middle - nameEnd - DATE_X - 14;
-    this.tellTime();
-    const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
-    // the weather is in the same place in every battle, but for one with a very long name
-    const weatherX = Math.max(middle + WEATHER_X, nameEnd + 12);
-    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(weatherX, 3);
-    if (this.film?.options.address) {
-      const address = this.add.text(right, 22, 'uncivil.zaptillion.net', { ...lettering(20), color: '#b4c3ea' }).setOrigin(1, 0.5);
-      address.setScale(Math.min(1, (right - weatherX - (this.weatherTile ? this.weatherTile.width + 14 : 0)) / address.width));
+      const words = this.add.text(14, 11, `${title}  ·  `, { ...lettering(20, 'bold'), color: '#fffdf0' });
+      this.buildTally(words.x + words.width, words.y + 1);
+    } else {
+      const middle = name.x + name.w / 2;
+      const words = this.add.text(middle, PLATE_Y + (under ? 13 : PLATE_H / 2), title, { ...lettering(under ? 18 : 22, 'bold'), color: '#ffe27a' }).setOrigin(0.5);
+      words.setScale(Math.min(1, (name.w - 36) / words.width));
+      if (under) this.add.text(middle, PLATE_Y + 28, under, { ...lettering(12), color: '#b4c3ea' }).setOrigin(0.5);
     }
-    this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
+    this.tellTime();
+    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(weather.x, PLATE_Y);
+    this.backBtn = makeButton(this, weather.x + weather.w - 120, PLATE_Y, 120, PLATE_H, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
     if (this.film) return;
-    if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
-    else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
+    if (this.player) addToggle(this, PANEL_X, PLATE_Y, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk(), TOP_BUTTON);
+    else addToggle(this, PANEL_X, PLATE_Y, null, () => 'Main menu', () => this.askToLeave(), TOP_BUTTON);
   }
 
   /** What the dial says when it is pointed at. */
@@ -3828,7 +3829,7 @@ export class BattleScene extends Phaser.Scene {
     this.playMusic();
     // the tune's name goes below the eval bar's figure, clear of it
     const bar = hasRule(this.state, 'evalbar');
-    const controls = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
+    const controls = addAudioControls(this, PANEL_X + TOP_BUTTON.w + 10, PLATE_Y, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
     }, {
       rules: () => this.state.scenario.advanced ?? [],
@@ -3841,7 +3842,7 @@ export class BattleScene extends Phaser.Scene {
       },
       end: () => this.askToEnd(),
       labels: () => labelKinds(this.ownSide, this.state),
-    }, { button: !this.film });
+    }, { button: !this.film, size: TOP_BUTTON });
     this.optionsOpen = controls;
     this.showOptions = (right, top) => controls.toggle(right, top);
   }

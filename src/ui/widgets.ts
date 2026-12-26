@@ -35,7 +35,7 @@ const border = (h: number) => (h >= 44 ? 4 : h >= 28 ? 3 : 2);
 export const buttonEnds = (w: number, h: number) => 2 * lean(w, h) + 2 * border(h) + (w < 60 ? 2 : 10);
 
 /** The outline of a leaning button with round corners, `inset` in from its edges and with `cut` off its foot. */
-function leaning(x: number, y: number, w: number, h: number, inset: number, cut = 0): Phaser.Math.Vector2[] {
+export function leaning(x: number, y: number, w: number, h: number, inset: number, cut = 0): Phaser.Math.Vector2[] {
   const s = lean(w, h);
   const [top, foot] = [inset, h - inset - cut];
   const at = (down: number) => s * (1 - down / h);
