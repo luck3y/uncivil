@@ -9,7 +9,7 @@ import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from './theme';
 import { TimeDial } from './timeDial';
 import { unbroken } from './logLines';
-import { PlayBar, type Played } from './playBar';
+import { PlayBar, TALL_FULL, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import { drawBar, drawInfoPlate } from './topBar';
 import { momentInWords, type Moment } from '../engine/clock';
@@ -350,7 +350,7 @@ export class PhoneView {
     this.dock = scene.add.container(0, CHROME_Y);
     const played = host.played();
     this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true).setScale(PLAY_ZOOM);
-    this.foot = played ? 40 * PLAY_ZOOM : 0;
+    this.foot = played ? TALL_FULL * PLAY_ZOOM : 0;
     if (this.playBar) bar.add(this.playBar);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {

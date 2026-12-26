@@ -5,9 +5,12 @@ import { lettering } from './theme';
 import { touching } from './touch';
 
 const TALL = 40;
+/** Its height where it is always in full, for a finger. */
+export const TALL_FULL = 48;
 const SLIM = 8;
 /** The two buttons, a turn back and a turn on, and the room for the words at the other end. */
 const BUTTON = 40;
+const BUTTON_FULL = 48;
 const WORDS = 150;
 
 export interface Played {
@@ -33,21 +36,27 @@ export class PlayBar extends GameObjects.Container {
   /** Where a drag has come to. */
   private want: number | null = null;
   private drawn = '';
+  private tall: number;
+  private button: number;
+  private from: number;
 
   /** `x` and `bottom`: its lower left corner. */
   constructor(scene: Scene, x: number, bottom: number, private long: number, private played: Played, private full = false) {
     super(scene, x, bottom);
+    this.tall = full ? TALL_FULL : TALL;
+    this.button = full ? BUTTON_FULL : BUTTON;
+    this.from = 2 * this.button + 14;
     this.g = scene.add.graphics();
-    this.words = scene.add.text(long - 12, -TALL / 2, '', { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(1, 0.5);
-    this.zone = scene.add.zone(0, -TALL, long, TALL).setOrigin(0).setInteractive({ useHandCursor: true });
+    this.words = scene.add.text(long - 12, -this.tall / 2, '', { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(1, 0.5);
+    this.zone = scene.add.zone(0, -this.tall, long, this.tall).setOrigin(0).setInteractive({ useHandCursor: true });
     this.add([this.g, this.words, this.zone]);
     this.zone.on('pointerdown', (p: Input.Pointer, _x: number, _y: number, ev: Types.Input.EventData) => {
       if (!this.open && !this.near(p)) return; // on the map above the thin line
       ev.stopPropagation();
       const at = this.along(p);
-      if (at < 2 * BUTTON) {
+      if (at < 2 * this.button) {
         sfx.play((s, t) => s.beep(t));
-        return this.turn(at < BUTTON ? -1 : 1);
+        return this.turn(at < this.button ? -1 : 1);
       }
       this.want = this.stepAt(p);
     });
@@ -70,7 +79,6 @@ export class PlayBar extends GameObjects.Container {
     seek(turnOver(turns, steps, at(), by));
   }
 
-  private from = 2 * BUTTON + 14;
   private get track() {
     return this.long - WORDS - this.from;
   }
@@ -86,7 +94,7 @@ export class PlayBar extends GameObjects.Container {
   covers = (p: Input.Pointer): boolean => this.visible && this.open && this.near(p);
 
   private near(p: Input.Pointer): boolean {
-    return p.x >= this.x && p.x <= this.x + this.long && p.y >= this.y - (this.open ? TALL + 4 : SLIM + 4);
+    return p.x >= this.x && p.x <= this.x + this.long * this.scaleX && p.y >= this.y - (this.open ? this.tall + 4 : SLIM + 4) * this.scaleY;
   }
 
   /** The step that a click would go to, with a mouse on the track. */
@@ -117,11 +125,13 @@ export class PlayBar extends GameObjects.Container {
       g.fillStyle(0xffd84a, 1).fillRect(0, -SLIM + 2, this.long * part(step), SLIM - 4);
       return;
     }
-    const mid = -TALL / 2;
-    g.fillStyle(0x101c44, 0.95).fillRect(0, -TALL, this.long, TALL).lineStyle(1.5, 0x8a97bd, 1).lineBetween(0, -TALL, this.long, -TALL);
+    const { tall, button } = this;
+    const mid = -tall / 2;
+    // solid, so that the map doesn't show between its marks
+    g.fillStyle(0x101c44, 1).fillRect(0, -tall, this.long, tall).lineStyle(1.5, 0x6fa0ea, 1).lineBetween(0, -tall, this.long, -tall);
     // a turn back, a turn on: an arrow against a line
     for (const by of [-1, 1]) {
-      const x = by < 0 ? BUTTON / 2 : BUTTON * 1.5;
+      const x = by < 0 ? button / 2 : button * 1.5;
       g.fillStyle(0xfffdf0, 1).fillTriangle(x + by * 6, mid, x - by * 7, mid - 9, x - by * 7, mid + 9);
       g.fillRect(x + by * 8 - 1.5, mid - 9, 3, 18);
     }
