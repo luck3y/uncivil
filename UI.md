@@ -99,6 +99,9 @@ here changes, change it here in the same commit.
   tile with its vane to the right of it. The arrow points the way the wind blows. The hand of the dial goes with the sun.
 - **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
+- A place that a battle is fought over until dark (Malvern Hill's crest) is marked on the map like an objective: a box, and a pole with its
+  holder's flag and letter. While nobody holds it the box is gold, the pole bare, and a star stands for the letter. The letter has a gold rim
+  and is drawn over the units: they crowd round such a place until the rest of the marker is hidden.
 - The objective says who has to do what and by when. Turns left are **hold out** if time is on the player's side and
   **time to win** if not. Units and places it is about have a gold star or a dotted outline on the map.
 - **What a click will do is shown before it is done:** blue tiles to move to, boxes for a longer march with the turn it arrives, red for

@@ -134,6 +134,7 @@ import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
 import { breathe } from '../ui/breathe';
+import { heldPlaces } from '../ui/heldPlaces';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type Marker, type Place } from '../ui/whereabouts';
 import { hazeNow, isHarsh, mire, weatherNow, weatherWords, wetPowder } from '../engine/weather';
 import { withClimate } from '../scenario/climate';
@@ -3055,15 +3056,15 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** How high each objective's flag is drawn now, and whose it is. */
-  private flagsShown = new Map<string, { owner: Side; height: number }>();
+  private flagsShown = new Map<string, { owner: Side | null; height: number }>();
   private flagTween: Phaser.Tweens.Tween | null = null;
 
   /** Slide each objective's flag to where it belongs: down as it is taken, up as it is won back, and a new owner's up from the foot. */
   private raiseFlags() {
     this.flagTween?.stop();
     this.flagTween = null;
-    const moves = this.state.objectives.map((o) => {
-      const to = o.owner === o.capturedBy ? 1 : o.capturePoints / 20;
+    const moves = heldPlaces(this.state).map((o) => {
+      const to = o.height;
       const was = this.flagsShown.get(o.id);
       const from = !was ? to : was.owner === o.owner ? was.height : 0;
       this.flagsShown.set(o.id, { owner: o.owner, height: from });
@@ -3085,7 +3086,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private drawFlags() {
-    this.showFlags(this.state.objectives.map((o) => {
+    this.showFlags(heldPlaces(this.state).map((o) => {
       const { owner, height } = this.flagsShown.get(o.id)!;
       // on the right, unless that is off the map or a unit there would hide it and none would on the left
       const open = (x: number) => x >= 0 && x < this.state.scenario.width && !unitAt(this.state, x, o.y);
@@ -4060,7 +4061,9 @@ export class BattleScene extends Phaser.Scene {
       const t = terrainAt(this.state, h.x, h.y);
       const info = TERRAIN[t];
       const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
-      const name = obj ? obj.name : `${this.state.scenario.terrainNames?.[t] ?? info.label}${t === 'woods' && this.state.scenario.dryWoods ? ' (dry)' : ''}`;
+      const { contest, annihilation } = this.state.scenario;
+      const fought = contest && !annihilation && contest.x === h.x && contest.y === h.y ? contest.name.replace(/^the /, 'The ') : undefined;
+      const name = obj?.name ?? fought ?? `${this.state.scenario.terrainNames?.[t] ?? info.label}${t === 'woods' && this.state.scenario.dryWoods ? ' (dry)' : ''}`;
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       if (info.trap) {
         // the skulls are drawn over the room left for them

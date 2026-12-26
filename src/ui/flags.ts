@@ -61,28 +61,35 @@ export function makeSideFlag(scene: Phaser.Scene, side: Side, x: number, y: numb
 export interface ShownFlag {
   x: number;
   y: number;
-  owner: Side;
+  /** Null while nobody holds the place: a bare pole. */
+  owner: Side | null;
   height: number;
   right: boolean;
 }
 
-/** A square U or a round C on top of each pole, so that nobody needs to tell blue from red to see who holds a place. */
+/** Over the figures, which may be packed round the place until neither its box nor its flag can be seen. */
+const BADGE_DEPTH = 5.2;
+
+/**
+ * A square U or a round C on top of each pole, so that nobody needs to tell blue from red to see who holds a place, or a star if nobody does.
+ * Its gold rim tells it from the letters of the units.
+ */
 function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
-  const g = scene.add.graphics();
+  const g = scene.add.graphics().setDepth(BADGE_DEPTH);
   const letters: Phaser.GameObjects.Text[] = [];
   return (flags) => {
     g.clear();
     flags.forEach((f, i) => {
       const x = poleX(f);
-      const y = Math.max(MAP_Y + 1, tileY(f.y) - 12);
-      const own = labelColor(f.owner, 'side', SIDE_COLORS[f.owner].dark);
-      for (const [r, color] of [[8, 0xffffff], [6.5, own]]) {
+      const y = Math.max(MAP_Y + 4, tileY(f.y) - 12);
+      const own = f.owner ? labelColor(f.owner, 'side', SIDE_COLORS[f.owner].dark) : 0xffd21f;
+      for (const [r, color] of [[11, 0x101c44], [9.5, 0xffd21f], [7, own]]) {
         g.fillStyle(color, 1);
         if (f.owner === 'union') g.fillRect(x - r, y - r, r * 2, r * 2);
         else g.fillCircle(x, y, r + 0.5);
       }
-      letters[i] ??= scene.add.text(0, 0, '', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5);
-      letters[i].setText(f.owner === 'union' ? 'U' : 'C').setColor(inkOn(own)).setPosition(x, y);
+      letters[i] ??= scene.add.text(0, 0, '', { fontFamily: 'Arial, sans-serif', fontSize: '12px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setDepth(BADGE_DEPTH);
+      letters[i].setText(!f.owner ? '★' : f.owner === 'union' ? 'U' : 'C').setColor(inkOn(own)).setPosition(x, y);
     });
   };
 }
@@ -120,12 +127,15 @@ export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
       drawObjectiveBox(g, f.x, f.y, f.owner);
       const v = (views[i] ??= {
         pole: scene.add.image(0, 0, BIG, 'pole').setOrigin(0.5, 1).setScale(SCALE),
-        cloth: scene.add.image(0, 0, BIG, `${f.owner}0`).setScale(SCALE),
-        owner: f.owner,
+        cloth: scene.add.image(0, 0, BIG, `${f.owner ?? 'union'}0`).setScale(SCALE),
+        owner: f.owner ?? 'union',
       });
       if (!v.pole.parentContainer) layer.add([v.pole, v.cloth]);
-      if (v.owner !== f.owner) v.cloth.setFrame(`${f.owner}${wave}`);
-      v.owner = f.owner;
+      v.cloth.setVisible(!!f.owner);
+      if (f.owner && v.owner !== f.owner) {
+        v.cloth.setFrame(`${f.owner}${wave}`);
+        v.owner = f.owner;
+      }
       const px = poleX(f);
       // taller than its tile, so in the top row it stands a little lower
       const foot = tileY(f.y) + TILE + (f.y > 0 ? 0 : 10);

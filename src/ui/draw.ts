@@ -26,17 +26,17 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
   return scene.add.container(0, 0, [addMap(scene, state), g]);
 }
 
-/** The box around an objective, in the color of the side that holds it: both flags are red, white and blue. */
-export function drawObjectiveBox(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side) {
+/** The box around an objective, in the color of the side that holds it: both flags are red, white and blue. Gold if nobody does. */
+export function drawObjectiveBox(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side | null) {
   g.lineStyle(6, 0xfff8e0, 1).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
-  g.lineStyle(4, SIDE_COLORS[owner].main, 1).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+  g.lineStyle(4, owner ? SIDE_COLORS[owner].main : 0xf0a818, 1).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
 }
 
 /**
  * An objective: a box around its tile in its owner's color, and beside it a flagpole with its owner's flag. The flag slides down the
  * pole as the enemy takes the place (`height` 1 at the top, 0 at the foot). `right` is the side of the tile it stands on.
  */
-export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side, height: number, right: boolean) {
+export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side | null, height: number, right: boolean) {
   drawObjectiveBox(g, x, y, owner);
   const way = right ? 1 : -1;
   const px = right ? tileX(x) + TILE + 5 : tileX(x) - 5;
@@ -46,6 +46,7 @@ export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: 
   g.fillStyle(0x2b2419, 1).fillRect(px - 5, foot - 3, 10, 4).fillRect(px - 2.5, top, 5, foot - top);
   g.fillStyle(0xe8dcb8, 1).fillRect(px - 1, top + 1, 2, foot - top - 4);
   g.fillStyle(0x2b2419, 1).fillCircle(px, top - 1, 4).fillStyle(0xf0b92c, 1).fillCircle(px, top - 1, 2.8);
+  if (!owner) return; // a bare pole
   const W = 25;
   const H = 15;
   const fy = top + 5 + (foot - 5 - H - (top + 5)) * (1 - Phaser.Math.Clamp(height, 0, 1));
