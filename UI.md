@@ -153,7 +153,7 @@ here changes, change it here in the same commit.
   orders, reinforcements or how the battle ended.
 - After a battle the picture and the result stand side by side, with every button in one row under them, and the way on last and in gold.
 - The box at the end of a battle says how it ended, the medal, and in two lines what it cost each side. So does the one at the end of a replay, without the medal. The rest is in the battle summary.
-- The orders before a battle have the goal, then VICTORY and DEFEAT as whole sentences, and scroll if they are long. On a phone the button to begin is on the lower edge of their box, so that more of them is seen at once.
+- The orders before a battle have the goal, then VICTORY and DEFEAT as whole sentences, and scroll if they are long. The button to begin is on the lower edge of their box, as **Close** is on the battle summary's, so that more is seen at once.
 
 ## Units and people
 

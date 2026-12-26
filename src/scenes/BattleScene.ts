@@ -5286,8 +5286,8 @@ export class BattleScene extends Phaser.Scene {
       const x = (GAME_W - w) / 2;
       const y = (GAME_H - h) / 2 + (tutorial ? 0 : 20); // the tabs stand on top of it
       if (phone) layer.setData(ROOM, phone);
-      // a phone has the button on the lower edge of the box, as the title is on the upper one, and more room for what there is to read
-      const less = phone ? 54 : 0;
+      // the button is on the lower edge of the box, as the title is on the upper one: more room for what there is to read
+      const less = 54;
       layer.add(dialogPanel(this, x, y, w, h));
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
@@ -5320,7 +5320,7 @@ export class BattleScene extends Phaser.Scene {
           page.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
         }
         // beside the button
-        page.add(this.add.text(x + 34, y + h - (phone ? 25 : 72), vs, { ...lettering(phone ? 14 : 17), color: '#55607f' }).setOrigin(0, 0.5).setWordWrapWidth(w / 2 - (phone ? 146 : 160)));
+        page.add(this.add.text(x + 34, y + h - 25, vs, { ...lettering(14), color: '#55607f' }).setOrigin(0, 0.5).setWordWrapWidth(w / 2 - 146));
       };
       if (tutorial) orderPage(layer);
       else {

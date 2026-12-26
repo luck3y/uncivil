@@ -36,17 +36,17 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     const tall = h >= 700; // a tablet has room for both on one page
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2 + 12;
-    layer.setData(ROOM, { w: w + 24, h: h + 70 });
+    layer.setData(ROOM, { w: w + 24, h: h + 90 });
     layer.add(panel(scene, x, y, w, h));
     layer.add(plaque(scene, GAME_W / 2 + (phone ? 200 : 0), y, `Battle summary: ${sc.title}`, 'brown', { size: 28, centred: true }));
 
     type Part = 'both' | 'game' | 'real';
-    /** The page in the largest letters that fit it: on a phone, larger than on a computer. */
+    /** The page in the largest letters that fit it. */
     const battlePage = (page: Phaser.GameObjects.Container, part: Part = 'both') => {
-      if (!phone) return void drawPage(page, part, 1);
+      if (!button) return void drawPage(page, part, 1);
       for (const g of [1.3, 1.25, 1.2, 1.15, 1.1, 1.05, 1]) {
         page.removeAll(true);
-        if (drawPage(page, part, g) <= y + h - 76) break;
+        if (drawPage(page, part, g) <= y + h - 32) break;
       }
     };
     /** `g`: how much larger than usual. Returns where it ends. */
@@ -135,16 +135,16 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       const how = real
         ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle, and its health lost is their share of the army.`
         : `How the estimate is made: an infantry brigade is about 1,500 men, a cavalry brigade 900 and a battalion of guns 300. About ${Math.round(HIT_SHARE * 100)}% of lost health counts as men hit or missing; the rest is men scattered or shaken. The losses are divided as a typical Civil War battle's were.`;
-      const foot = text(x + 24, phone ? top : Math.min(top, y + h - 112), how, 16, '#55607f', w - 48);
+      const foot = text(x + 24, button ? top : Math.min(top, y + h - 90), how, 16, '#55607f', w - 48);
       return foot.y + foot.height;
     };
     // the video shows only the numbers
     if (!button) battlePage(layer);
     else {
       makeTabs(scene, layer, x + 20, y, [
-        { label: phone && !tall ? 'This one' : 'Battle', picture: 'sabers', page: (page) => battlePage(page, phone && !tall ? 'game' : 'both') },
-        ...(phone && !tall ? [{ label: 'Real one', picture: 'quill' as const, page: (page: Phaser.GameObjects.Container) => battlePage(page, 'real') }] : []),
-        { label: 'Units', picture: 'kepi', page: (page) => drawUnits(scene, page, state, x + 28, y + 44, w - 56, h - 118, (p) => popPerson(scene, p, 301), popupOpen, veterans) },
+        { label: 'Battle', picture: 'sabers', page: (page) => battlePage(page, phone && !tall ? 'game' : 'both') },
+        ...(phone && !tall ? [{ label: 'History', picture: 'quill' as const, page: (page: Phaser.GameObjects.Container) => battlePage(page, 'real') }] : []),
+        { label: 'Units', picture: 'kepi', page: (page) => drawUnits(scene, page, state, x + 28, y + 44, w - 56, h - 78, (p) => popPerson(scene, p, 301), popupOpen, veterans) },
       ]);
     }
 
@@ -154,7 +154,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       resolve();
     };
     const deaf = onAction(scene, 'back', close);
-    if (button) layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 62, 220, 46, 'Close', close, { fontSize: 18 }));
+    if (button) layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 24, 220, 46, 'Close', close, { fontSize: 18 }));
     if (button) fitPhone(scene, layer);
   });
 }
