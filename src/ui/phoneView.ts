@@ -750,6 +750,13 @@ export class PhoneView {
     return best;
   }
 
+  /** Whether all these tiles can be seen at once, clear of the dialog. */
+  hasRoomFor(tiles: { x: number; y: number }[]) {
+    const [w, h] = [tiles.map((t) => t.x), tiles.map((t) => t.y)].map((v) => (Math.max(...v) - Math.min(...v) + 1) * TILE * this.zoom);
+    const talk = this.host.dialog();
+    return tiles.length > 0 && w <= this.W && h <= H - this.top - (talk ? this.talkHeight(talk.box) : 0);
+  }
+
   /** Bring tiles into view, with a little of what is around them. */
   revealTiles(tiles: { x: number; y: number }[], margin = 1, lesson = false) {
     if (!this.on || !tiles.length) return;

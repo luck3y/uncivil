@@ -4821,7 +4821,10 @@ export class BattleScene extends Phaser.Scene {
     const marksFrom = this.dialogLayer.length;
     this.pointOut(about, this.phone.active ? { y: -1000, h: 0 } : { y: y - PLATE, h: h + bar + PLATE });
     for (const o of this.dialogLayer.list.slice(marksFrom)) this.dialogMarks.add(o);
-    this.phone.revealTiles((this.balloon?.tiles ?? spots).filter((p) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height), 0);
+    const onMap = (p: Point) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height;
+    // the whole of a place that is outlined, if there is room for it over the box
+    const all = [...spots, ...about.places.flatMap((p) => p.tiles ?? [])].filter(onMap);
+    this.phone.revealTiles(this.balloon ? this.balloon.tiles.filter(onMap) : this.phone.hasRoomFor(all) ? all : spots.filter(onMap), 0);
     this.dialogLayer.add(dialogPanel(this, x, y, w, h));
     const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
     this.dialogLayer.add(plate);
