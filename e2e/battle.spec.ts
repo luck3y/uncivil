@@ -94,6 +94,13 @@ test('a battle saves itself: it is taken up again after the page is closed, and 
   expect((await game.unit(KERBER.id))?.acted).toBe(true);
   const kept = await now();
 
+  // starting over is asked about first
+  await game.press('Main menu');
+  await game.press('Start this battle over');
+  await game.sees('Start this battle over?');
+  await game.press('Keep fighting');
+  expect(same(await now())).toEqual(same(kept));
+
   await game.press('Main menu');
   await game.sees('Go back to the main menu?');
   await game.press('Main menu');

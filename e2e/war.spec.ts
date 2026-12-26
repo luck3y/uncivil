@@ -34,7 +34,7 @@ const theWar = async (game: Game) => {
   await game.sees(/The Whole War: campaign 2 of 10/);
   // and it goes on from the main menu
   await game.open();
-  await game.press('Continue');
+  await game.press('Continue campaign');
   await game.at('campaign');
   await game.sees(/The Whole War: campaign 2 of 10/);
 };
@@ -62,7 +62,7 @@ test('a campaign that is coming soon can be looked at, but not begun', async ({ 
 test('a campaign begun before it was closed is not offered on the main menu', async ({ game }) => {
   await finished(game, { 'far-west': ['wilsons-creek-1861'] });
   await game.sees('Play game');
-  expect(await game.shows('Continue')).toBe(false);
+  expect(await game.shows('Continue campaign')).toBe(false);
 });
 
 test('the Battles tab lists every battle of a campaign, also of one that is coming soon', async ({ game }) => {

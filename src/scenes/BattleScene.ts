@@ -827,7 +827,12 @@ export class BattleScene extends Phaser.Scene {
   private askToLeave() {
     if (this.player) return this.leaveReplay();
     if (this.state.result) return void this.scene.start('title'); // nothing left to come back to
-    this.ask('Go back to the main menu?', this.state.scenario.tutorial ? 'The tutorial will wait for you until you start a battle or close the game.' : 'The battle is saved as you play. You can resume it from the main menu, today or another day, until you start another one.', 'Main menu', () => this.scene.switch('title'));
+    this.ask('Go back to the main menu?', this.state.scenario.tutorial ? 'The tutorial will wait for you until you start a battle or close the game.' : 'The battle is saved as you play. You can resume it from the main menu, today or another day, until you start another one.', 'Main menu', () => this.scene.switch('title'), 'Keep fighting', ['Start this battle over', () => this.askToRestart()]);
+  }
+
+  private askToRestart() {
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
+    this.ask('Start this battle over?', 'It begins again at turn 1, and what has happened in it so far is lost.', 'Start over', () => this.scene.restart(again));
   }
 
   /** End battle, in the options: give it up without a result, and go back to the screen it was chosen on. */
@@ -847,7 +852,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Stop everything and ask before leaving. */
-  private ask(question: string, about: string, yes: string, leave: () => void, no = 'Keep fighting') {
+  private ask(question: string, about: string, yes: string, leave: () => void, no = 'Keep fighting', also?: [label: string, act: () => void]) {
     if (this.leaving) return;
     this.tweens.pauseAll();
     this.time.paused = true;
@@ -855,7 +860,7 @@ export class BattleScene extends Phaser.Scene {
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
     const w = 560;
-    const h = 220;
+    const h = also ? 280 : 220;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     const title = plaque(this, GAME_W / 2, y, question, 'brown', { size: 26, centred: true });
@@ -869,6 +874,13 @@ export class BattleScene extends Phaser.Scene {
       leave();
     }, { fontSize: 18 });
     layer.add([shade, dialogPanel(this, x, y, w, h), text, title, stay, go]);
+    if (also) {
+      const [label, act] = also;
+      layer.add(makeButton(this, x + 30, y + h - 130, w - 60, 48, label, () => {
+        this.stay();
+        act();
+      }, { fontSize: 18 }));
+    }
   }
 
   /** Chamberlain singing, over his page. */

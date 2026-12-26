@@ -243,7 +243,7 @@ export class TitleScene extends Phaser.Scene {
     }
     const wide = items.findIndex((item) => item.label === 'Play game' || item.label === 'Custom battle') + 1; // it, and Resume battle and Continue before it
     const main = items.slice(0, wide);
-    const full = main.map((item) => (item.label.startsWith('Resume') ? 560 : 360));
+    const full = main.map((item) => (item.label.startsWith('Resume') ? 560 : item.label.startsWith('Continue') ? 440 : 360));
     const fit = Math.min(1, (phone.w - 40 - 24 * (main.length - 1)) / full.reduce((a, b) => a + b, 0));
     const widths = full.map((v) => v * fit);
     let x = (GAME_W - widths.reduce((a, b) => a + b + 24, -24)) / 2;
@@ -310,7 +310,7 @@ export class TitleScene extends Phaser.Scene {
       const next = c && nextBattle(c);
       if (c && next) {
         items.push({
-          label: 'Continue',
+          label: this.phone ? `Continue campaign\n${next.title}` : 'Continue campaign',
           picture: 'map',
           hint: `Carry on with ${inMarch(c.plan) ? 'the whole war. You are in the campaign' : 'your campaign,'} ${planOf(c.plan).name}. Next is ${next.title}.`,
           go: () => start('campaign'),
@@ -322,7 +322,7 @@ export class TitleScene extends Phaser.Scene {
       const step = !next && war && c && inMarch(c.plan) ? warStep(war.side) : null;
       if (war && step)
         items.push({
-          label: 'Continue',
+          label: 'Continue campaign',
           picture: 'map',
           hint: `Carry on with the whole war. The next campaign is ${planOf(step.plan).name}.`,
           go: () => {

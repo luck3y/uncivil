@@ -70,7 +70,7 @@ test('a battle of a campaign is fought from its map, and the campaign goes on to
   // it goes on from the main menu, with the next battle
   await game.open();
   expect(await game.shows('Resume battle')).toBe(false);
-  await game.press('Continue');
+  await game.press('Continue campaign');
   await game.at('campaign');
   await game.press('March to battle');
   await game.at('battle');

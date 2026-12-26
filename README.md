@@ -144,7 +144,7 @@ Other commands:
 
 ## Ways to play
 
-The main menu is a column of buttons in two groups. First **Continue** (when a campaign is in progress), **Play game** (then called **Custom battle**) and **Options**.
+The main menu is a column of buttons in two groups. First **Continue campaign** (when a campaign is in progress), **Play game** (then called **Custom battle**) and **Options**.
 Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug**, **Feedback** (it goes to the same Google Form, marked `[FEEDBACK]`), **Get Crabby** (once the crab has been called) and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
 It opens a second column with **Tutorial**, **Campaigns** and **Select battle**, and **Intel** one with **Units**, **Unit types**, **People**, **Places**, **Music**, **Newspapers** and **Replays**;
 **Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
@@ -326,7 +326,7 @@ historical mode. Clicking a unit still draws the gold line to where it really we
 a watched battle still follows the real movements, just without stopping to explain them.
 
 **End battle**, last in the Options window during a battle, gives the battle up after asking once more, and goes
-back to where it was chosen: the campaign or the battle list. It counts for nothing. (**Main menu**, at the top, leaves it waiting instead.)
+back to where it was chosen: the campaign or the battle list. It counts for nothing. (**Main menu**, at the top, leaves it waiting instead, or starts it over.)
 
 **Balance test** (off, at the bottom of the **Advanced rules** list) is for
 checking how even a battle is. Battles run with no briefings, dialog, music or screen shake. The
