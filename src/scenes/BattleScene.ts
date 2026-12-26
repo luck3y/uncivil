@@ -173,7 +173,7 @@ import { makeFog, type Fog } from '../ui/fog';
 import { emptierSide, inSight, sideBySide } from '../ui/mapView';
 import { whyNot } from '../ui/whyNot';
 import { wanted as onPhone } from '../ui/phoneSize';
-import { shownLines } from '../ui/logLines';
+import { shownLines, unbroken } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
 import { PhoneView, type Deed } from '../ui/phoneView';
 import { strikeTip } from '../ui/strikeTip';
@@ -518,6 +518,12 @@ export class BattleScene extends Phaser.Scene {
     this.undoBtn = null;
     this.rosterLayer = null;
     this.rosterKey = '';
+    // or the list of units would leave room for whoever was looked at in the battle before
+    this.plateKey = '';
+    this.headKey = '';
+    this.tableKey = '';
+    this.tableH = 0;
+    this.said = null;
     this.kept = null;
     this.nameLinks = null;
     this.linksKey = '';
@@ -2094,7 +2100,7 @@ export class BattleScene extends Phaser.Scene {
       if (this.drawing) this.drawLine(t);
       else if (this.finger?.id === p.id && this.finger.tile && this.canDraw && !isTile(this.finger.tile, t)) this.drawLine(t, this.finger.tile);
     }
-    this.pointAt(t);
+    this.pointAt(this.playBar?.covers(p) ? null : t);
   }
 
   /** The work the player can draw a line of now, by dragging over the map. */
@@ -4829,7 +4835,7 @@ export class BattleScene extends Phaser.Scene {
     const old = this.logWrapped;
     const before = this.logLines().length;
     // an undo or a replay can also take messages away
-    this.logWrapped = log.map((entry, i) => (old[i]?.entry === entry ? old[i] : { entry, lines: this.logText.getWrappedText(inWords(entry)) }));
+    this.logWrapped = log.map((entry, i) => (old[i]?.entry === entry ? old[i] : { entry, lines: this.logText.getWrappedText(unbroken(inWords(entry))) }));
     const now = `${turn} ${active}`;
     if (old.length === log.length && old.every((m, i) => m === this.logWrapped[i]) && now === this.logTurn) return;
     const atEnd = this.logTop + this.logRoom >= before || now !== this.logTurn;

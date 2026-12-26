@@ -16,3 +16,6 @@ export function shownLines(messages: string[][], top: number, room: number): str
   }
   return shown;
 }
+
+/** A message whose loss stays on the line of the word before it. */
+export const unbroken = (message: string): string => message.replace(/ (?=-\d)/g, '\u00a0');

@@ -82,8 +82,19 @@ export class PlayBar extends GameObjects.Container {
     return Math.round(PhaserMath.Clamp((this.along(p) - this.from) / this.track, 0, 1) * this.played.steps);
   }
 
+  /** Whether the pointer is on it, and not on the map behind it. */
+  covers = (p: Input.Pointer): boolean => this.visible && this.open && this.near(p);
+
   private near(p: Input.Pointer): boolean {
     return p.x >= this.x && p.x <= this.x + this.long && p.y >= this.y - (this.open ? TALL + 4 : SLIM + 4);
+  }
+
+  /** The step that a click would go to, with a mouse on the track. */
+  private aimed(): number | null {
+    const p = this.scene.input.activePointer;
+    if (!this.open || this.want !== null || p.wasTouch || p.isDown || !this.near(p)) return null;
+    const at = this.along(p);
+    return at >= this.from - 8 && at <= this.from + this.track + 8 ? this.stepAt(p) : null;
   }
 
   /** Each frame. */
@@ -91,12 +102,13 @@ export class PlayBar extends GameObjects.Container {
     this.open = this.full || touching() || this.want !== null || this.near(this.scene.input.activePointer);
     const { turns, steps, at } = this.played;
     const step = this.want ?? at();
-    const key = `${this.open} ${step}`;
+    const aim = this.aimed();
+    const key = `${this.open} ${step} ${aim}`;
     if (key === this.drawn) return;
     this.drawn = key;
     const part = (n: number) => n / Math.max(1, steps);
     const g = this.g.clear();
-    this.words.setVisible(this.open).setText(`Turn ${turnAt(turns, step)} of ${turns.length}`);
+    this.words.setVisible(this.open).setText(aim === null ? `Turn ${turnAt(turns, step)} of ${turns.length}` : `Go to turn ${turnAt(turns, aim)}`);
     // a hand only where a press does something
     if (this.zone.input) this.zone.input.cursor = this.open ? 'pointer' : 'default';
     if (!this.open) {
@@ -117,6 +129,7 @@ export class PlayBar extends GameObjects.Container {
     g.fillStyle(0x55607f, 1).fillRect(this.from, mid - 4, this.track, 8);
     g.fillStyle(0xffd84a, 1).fillRect(this.from, mid - 4, this.track * part(step), 8);
     for (const t of turns.slice(1)) g.fillStyle(t <= step ? 0x5a3e1c : 0xb4c3ea, 1).fillRect(x(t) - 1, mid - 8, 2, 16);
+    if (aim !== null) g.lineStyle(2, 0xfffdf0, 1).strokeCircle(x(aim), mid, 7);
     g.fillStyle(0x101c44, 1).fillCircle(x(step), mid, 10).fillStyle(0xffd21f, 1).fillCircle(x(step), mid, 8);
   }
 }

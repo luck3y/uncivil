@@ -8,6 +8,7 @@
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from './theme';
 import { TimeDial } from './timeDial';
+import { unbroken } from './logLines';
 import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
@@ -416,7 +417,7 @@ export class PhoneView {
     const room = Math.floor((h - 92 - 20) / line);
     const stripes = scene.add.graphics();
     const text = scene.add.text(0, 0, '', { ...lettering(21), color: INK }).setWordWrapWidth(w - 120);
-    const rows = host.log().flatMap((m, i) => text.getWrappedText(inWords(m)).map((s) => ({ s, odd: i % 2 === 1 })));
+    const rows = host.log().flatMap((m, i) => text.getWrappedText(unbroken(inWords(m))).map((s) => ({ s, odd: i % 2 === 1 })));
     text.destroy();
     const lines = Array.from({ length: room }, (_, i) => scene.add.text(x + 28, top + (i + 0.5) * line, '', { ...lettering(21), color: INK }).setOrigin(0, 0.5));
     page.add([stripes, ...lines]);

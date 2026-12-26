@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shownLines } from '../src/ui/logLines';
+import { shownLines, unbroken } from '../src/ui/logLines';
 
 describe('the battle log in the side panel', () => {
   const log = [['a1', 'a2'], ['b1', 'b2'], ['c1', 'c2']];
@@ -14,4 +14,8 @@ describe('the battle log in the side panel', () => {
     expect(shownLines([['a'], ['b1', 'b2', 'b3', 'b4']], 2, 3)).toEqual(['b2', 'b3', 'b4']);
     expect(shownLines([], 0, 3)).toEqual([]);
   });
+});
+
+it('keeps a loss on the line of the word before it', () => {
+  expect(unbroken('Wright attacks Sykes: -6, counter -7')).toBe('Wright attacks Sykes:\u00a0-6, counter\u00a0-7');
 });
