@@ -43,7 +43,7 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
     ui.close();
   };
   const ui = openBox('Controls', close);
-  ui.box.style.width = 'min(980px, 96vw)';
+  ui.box.style.width = 'min(1120px, 96vw)';
   add(ui.box, 'p', 'Click a key, then press the one you want in its place. Every action can have two, and in the third column a button of a controller. There, the left stick and the D-pad move the pointer, and the right stick scrolls.');
   const parts = add(ui.box, 'div', '', 'parts wide');
   for (const group of new Set(actions.map((a) => a.group))) {

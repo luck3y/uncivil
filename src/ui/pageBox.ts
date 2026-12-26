@@ -32,10 +32,14 @@ const CSS = `
 #page-box .parts.wide { grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr)); }
 #page-box .keys { display: flex; align-items: center; gap: 6px; min-height: 31px; }
 #page-box .keys > span { flex: 1; }
-#page-box .keys button { font-size: 18px; padding: 1px 4px; width: 78px; flex: none; }
+#page-box .keys button { font-size: 18px; min-height: 27px; padding: 1px 4px; width: 78px; flex: none; }
 #page-box .keys button:last-child { width: 28px; }
 #page-box .keys button:last-child::before { opacity: 0; }
-#page-box .color button { font-size: 18px; padding: 1px 8px; }
+#page-box .color button { font-size: 18px; min-height: 27px; padding: 1px 8px; }
+/* a phone held sideways: more of the list, and rows for a finger */
+@media (max-height: 480px) { #page-box .box { width: min(820px, 96vw); padding: 6px 16px 8px; } #page-box h2 { font-size: 26px; } #page-box p { font-size: 17px; line-height: 1.05; margin-bottom: 4px; }
+  #page-box .color, #page-box label { min-height: 42px; } #page-box select { min-height: 36px; font-size: 21px; } #page-box .color input { width: 72px; height: 36px; } #page-box .color button { min-height: 36px; padding: 1px 12px; }
+  #page-box .buttons { margin-top: 5px; } #page-box .buttons button { min-height: 42px; font-size: 24px; } }
 ${boxLook('#page-box .box', '.yes')}`;
 
 type Tag = keyof HTMLElementTagNameMap;
