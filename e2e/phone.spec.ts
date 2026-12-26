@@ -30,6 +30,18 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.sees(/you win in 12\/13 turns/);
 });
 
+test('the battle log has a page of its own in the menu', async ({ game }) => {
+  await game.start(/Glorieta/, 'Command the Union');
+  await game.press('To battle');
+  await game.listen();
+  await game.battle((b) => void b.state.log.push('A shot is heard.'));
+  await game.press('Menu');
+  await game.press('Battle log');
+  await game.sees('A shot is heard.');
+  await game.press('Close');
+  await game.sees(/^Turn 1 of 13 · Union to move/);
+});
+
 test.describe('with a finger', () => {
   test.use({ hasTouch: true });
 

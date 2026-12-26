@@ -2200,6 +2200,7 @@ export class BattleScene extends Phaser.Scene {
       played: () => (this.player && !this.film ? this.played() : null),
       replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster(), dialog: `Dialog: ${this.replayTalk ? 'on' : 'off'}`, talk: () => this.toggleTalk() } : null),
       leave: () => this.askToLeave(),
+      log: () => this.state.log,
     });
   }
 

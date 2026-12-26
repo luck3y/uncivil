@@ -83,6 +83,15 @@ export interface BarButton {
   picture?: Picture;
 }
 
+/** How much of each end of the bar `phoneEnds` takes, with the space beside it. */
+export const PHONE_END = 114;
+
+/** The bar's two ends where the tabs need the rest of it: an arrow for the way back, and a gear for the options. */
+export function phoneEnds(scene: Phaser.Scene, phone: PhoneScreen, back: () => void, options: () => void) {
+  makeButton(scene, phone.left + 10, 7, PHONE_END - 22, BAR - 14, '', back, { picture: 'back' });
+  makeButton(scene, phone.right + 12 - PHONE_END, 7, PHONE_END - 22, BAR - 14, '', options, { picture: 'gear' });
+}
+
 /** The bar on top: the way back on the left, the menu's name, and its buttons from the right. Returns the name. */
 export function phoneBar(scene: Phaser.Scene, phone: PhoneScreen, title: string, back: BarButton, buttons: BarButton[]): Phaser.GameObjects.Text {
   const h = BAR - 14;

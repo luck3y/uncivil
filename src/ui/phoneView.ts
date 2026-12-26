@@ -6,7 +6,7 @@
 // done just now, and nothing else.
 
 import * as Phaser from 'phaser';
-import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
+import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
 import { TimeDial } from './timeDial';
 import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
@@ -18,7 +18,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { inWords } from './touch';
-import { makeButton, panel, picture, type Picture } from './widgets';
+import { makeButton, makeScrollbar, panel, picture, type Picture } from './widgets';
 
 /** The size of the screen in the game's pixels, which goes by the phone's shape (phoneSize.ts). */
 let H = GAME_H;
@@ -113,6 +113,8 @@ export interface PhoneHost {
   /** Whether the ground that the enemy can strike is shown, and to change that. */
   threats(): { on: boolean; go: () => void } | null;
   leave(): void;
+  /** Everything that has happened, the latest last. */
+  log(): string[];
   /** What the bar along the bottom shows in a replay. */
   played(): Played | null;
   /** While a replay is shown: what End Turn says and does instead, its speed, and whether it has the dialog. */
@@ -362,13 +364,14 @@ export class PhoneView {
     const replay = host.replay();
     const items: [string, Picture, () => void][] = [
       ['Objectives', 'flag', () => (this.showGoals = true)],
+      ['Battle log', 'quill', () => this.openLog()],
       ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
       ...(replay ? ([[replay.speed, 'spyglass', () => replay.faster()], [replay.dialog, 'quill', () => replay.talk()]] as [string, Picture, () => void][]) : []),
       [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],
       [replay ? 'Back to the replay' : 'Back to the battle', 'cannon', () => {}],
     ];
     const w = 420;
-    const row = 88;
+    const row = Math.min(88, Math.floor(540 / items.length));
     const h = items.length * row - 12;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
@@ -377,12 +380,45 @@ export class PhoneView {
     this.menu = scene.add.container(0, 0, [shade]).setDepth(240);
     items.forEach(([label, pic, act], i) =>
       this.menu!.add(
-        makeButton(scene, x, y + i * row, w, 76, label, () => {
+        makeButton(scene, x, y + i * row, w, row - 12, label, () => {
           this.closeMenu();
           act();
         }, { fontSize: 25, picture: pic, look: i === items.length - 1 ? 'gold' : undefined }),
       ),
     );
+  }
+
+  /** The whole battle log, large enough to read, open at its end. A stripe behind every other message tells them apart. */
+  private openLog() {
+    const { scene, host } = this;
+    const [w, h] = [1000, 560];
+    const [x, y] = [(GAME_W - w) / 2, (GAME_H - h) / 2];
+    const shade = scene.add.rectangle(-400, -400, GAME_W + 800, GAME_H + 800, 0x000000, 0.4).setOrigin(0).setInteractive();
+    shade.on('pointerdown', () => this.closeMenu());
+    const board = panel(scene, x, y, w, h);
+    const page = (this.menu = scene.add.container(0, 0, [shade, board, scene.add.zone(x, y, w, h).setOrigin(0).setInteractive()]).setDepth(240).setName('phone log'));
+    page.setData(ROOM, { w, h });
+    page.add(scene.add.text(x + 28, y + 40, 'Battle log', { ...lettering(30, 'bold'), color: INK }).setOrigin(0, 0.5));
+    page.add(makeButton(scene, x + w - 250, y + 14, 230, 62, 'Close', () => this.closeMenu(), { fontSize: 24, look: 'gold' }));
+    const top = y + 92;
+    const line = 32;
+    const room = Math.floor((h - 92 - 20) / line);
+    const stripes = scene.add.graphics();
+    const text = scene.add.text(0, 0, '', { ...lettering(21), color: INK }).setWordWrapWidth(w - 120);
+    const rows = host.log().flatMap((m, i) => text.getWrappedText(inWords(m)).map((s) => ({ s, odd: i % 2 === 1 })));
+    text.destroy();
+    const lines = Array.from({ length: room }, (_, i) => scene.add.text(x + 28, top + (i + 0.5) * line, '', { ...lettering(21), color: INK }).setOrigin(0, 0.5));
+    page.add([stripes, ...lines]);
+    if (!rows.length) lines[0].setText('Nothing has happened yet.');
+    const show = (from: number) => {
+      stripes.clear().fillStyle(0xe5d3ae, 1);
+      if (rows.length) lines.forEach((t, i) => t.setText(rows[from + i]?.s ?? ''));
+      lines.forEach((_, i) => rows[from + i]?.odd && stripes.fillRect(x + 18, top + i * line, w - 100, line));
+    };
+    show(0);
+    const bar = makeScrollbar(scene, x + w - 66, top, room * line, { total: rows.length, visible: room, drag: w - 80, onScroll: show });
+    page.add(bar);
+    bar.scrollTo(rows.length);
   }
 
   // ---------------------------------------------------------------------------

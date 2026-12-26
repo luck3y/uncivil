@@ -141,7 +141,7 @@ here changes, change it here in the same commit.
 - Screens listen for actions, not keys (`onAction`), so that every key can be changed and a controller works. Text that names a key uses the
   one the player has set.
 - **Esc goes back a step** everywhere. Space or Enter goes on.
-- A phone or tablet held sideways has layouts of its own (`phoneScreen`): a bar on top with Menu, the search and Options. A new screen
+- A phone or tablet held sideways has layouts of its own (`phoneScreen`): a bar on top with Menu, the search and Options, or only an arrow and a gear where tabs need the room (`phoneEnds`). A new screen
   needs both.
 - There the screen is 620 to 960 high, by its shape, and not 720: lay it out from `PHONE_TOP`, `PHONE_BOTTOM` and `PHONE_H`, in as many
   whole rows as fit. A box over the screen says how large it is (`ROOM`) and is drawn as large as fits (`fitPhone`).

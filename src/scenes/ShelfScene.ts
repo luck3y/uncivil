@@ -8,7 +8,7 @@ import { sfx } from '../audio/sfx';
 import { everyone, type Person, type Tab } from '../scenario/people';
 import { everyPlace, type Place, captionOf } from '../scenario/places';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { enlarge, phoneScreen, PHONE_BOTTOM, PHONE_TOP, phoneBar, type PhoneScreen } from '../ui/phoneMenu';
+import { enlarge, PHONE_END, phoneEnds, phoneScreen, PHONE_BOTTOM, PHONE_TOP, phoneBar, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
@@ -187,11 +187,11 @@ class ShelfScene extends Phaser.Scene {
   private drawTabs(phone: PhoneScreen | null, options: ReturnType<typeof addAudioControls>) {
     // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
     const glass = phone ? 78 : 52;
-    const bar = phone ? { x: phone.left + 172, y: 7, w: phone.w - 172 - 180 - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
+    const bar = phone ? { x: phone.left + PHONE_END, y: 7, w: phone.w - 2 * PHONE_END - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
     let labels = TABS.map(([tab, name]) => `${name} (${tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
     // All in letters of one size, the largest that lets every label fit, and each tab as wide as its words need.
     const ruler = this.add.text(0, 0, '').setVisible(false);
-    let size = phone ? 21 : 15;
+    let size = phone ? 23 : 15;
     let tabs: { label: string; x: number; w: number }[] = [];
     for (; ; size--) {
       // where the numbers would make the names too small to read on a phone, they go
@@ -207,10 +207,7 @@ class ShelfScene extends Phaser.Scene {
       if (size <= 9 || tabs.every((t, i) => words[i] <= t.w - buttonEnds(t.w, bar.h))) break;
     }
     ruler.destroy();
-    if (phone) {
-      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', () => this.scene.start('title'), { fontSize: 23 });
-      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
-    }
+    if (phone) phoneEnds(this, phone, () => this.scene.start('title'), () => options.toggle(0, 0));
 
     const marks = this.add.graphics().setDepth(1);
     const mark = (i: number) => {

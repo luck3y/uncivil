@@ -14,7 +14,7 @@ import { fits, formationDetails, oneLine } from '../ui/formationDetails';
 import { drawBackdrop } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { popPage, popupOpen } from '../ui/personPopup';
-import { phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
+import { PHONE_END, phoneEnds, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { loadStandards } from '../ui/standards';
 import { GAME_H, GAME_W, INK, lettering } from '../ui/theme';
 import { onTap } from '../ui/touch';
@@ -86,10 +86,8 @@ export class FormationsScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 40, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     const home = () => this.scene.start('title');
-    if (phone) {
-      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', home, { fontSize: 23 });
-      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
-    } else makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', home);
+    if (phone) phoneEnds(this, phone, home, () => options.toggle(0, 0));
+    else makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', home);
     this.tabs = this.add.container(0, 0);
     const bar = this.topBar();
     this.finder = new Finder(this, {
@@ -98,7 +96,7 @@ export class FormationsScene extends Phaser.Scene {
       heading: () => this.tabs,
       changed: () => this.fromTheTop(),
     });
-    this.finder.button(bar.x + bar.w + 8, bar.y, phone ? 70 : 44, bar.h);
+    this.finder.button(bar.x + bar.w + 8, bar.y, phone ? 70 : 44, bar.h, phone ? 2 : 1);
     this.show();
     this.drawTop();
     onAction(this, 'back', () => {
@@ -154,14 +152,14 @@ export class FormationsScene extends Phaser.Scene {
   /** Where the tabs for the sides go, after the select box. */
   private topBar() {
     const p = this.phone;
-    return p ? { x: p.left + 172 + 290, y: 7, w: p.w - 172 - 290 - 180 - 86, h: 70 } : { x: 290, y: 18, w: 760, h: 44 };
+    return p ? { x: p.left + PHONE_END + 290, y: 7, w: p.w - 2 * PHONE_END - 290 - 80, h: 70 } : { x: 290, y: 18, w: 760, h: 44 };
   }
 
   private drawTop() {
     this.tabs.removeAll(true);
     const p = this.phone;
     const size = p ? 21 : 17;
-    const [sx, sw] = p ? [p.left + 172, 280] : [30, 250];
+    const [sx, sw] = p ? [p.left + PHONE_END, 280] : [30, 250];
     this.tabs.add(makeButton(this, sx, this.topBar().y, sw, this.topBar().h, `${this.level}  ▼`, () => (this.menu ? this.closeMenu() : this.openMenu(sx, sw)), { fontSize: size }));
     const bar = this.topBar();
     const tabs = SIDES.map(([side, name]) => {
