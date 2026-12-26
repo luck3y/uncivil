@@ -22,7 +22,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { getSideLetters, inTime, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
-import { leastMove, mostOf } from './turnView';
+import { leastMove, mostOf, uncovering, type Pane } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -111,6 +111,8 @@ export interface PhoneHost {
   myTurn(): boolean;
   /** Where the player's units stand. */
   army(): { x: number; y: number }[];
+  /** The objectives' tiles, but for a lesson, which shows what it is about itself. */
+  objectives(): { x: number; y: number }[];
   /** What a computer has over the map, which the phone's own bar replaces. */
   topBar: Set<Phaser.GameObjects.GameObject>;
   endTurn(): void;
@@ -176,6 +178,8 @@ export class PhoneView {
   private seek: { box: Box; frames: number; lesson: boolean; whole?: boolean } | null = null;
   private saved: { x: number; y: number } | null = null;
   private wasMine = false;
+  /** The player's turn has just begun, and it is still to be seen whether the buttons lie on an objective. */
+  private checkObjectives = false;
   /** Whether the player has touched the map yet: until then the view is not theirs to keep. */
   private used = false;
   private overlaid = false;
@@ -509,6 +513,7 @@ export class PhoneView {
       if (this.saved) this.goal = this.saved;
       else this.revealTiles(mostOf(host.army(), W / this.zoom / TILE - 3, (H - this.top - 100) / this.zoom / TILE - 2));
     }
+    if (this.wasMine !== mine) this.checkObjectives = mine;
     this.wasMine = mine;
 
     // the banner, as wide as the screen
@@ -577,6 +582,7 @@ export class PhoneView {
     for (const t of [this.title, this.aim]) t.setX(x).setScale(Math.min(1, room / Math.max(1, t.width)));
 
     this.setDock(!!talk);
+    this.clearObjectives();
     this.slideCards(!!talk);
     this.keepInSight(mine && !talk && !overlaid && !this.menu);
   };
@@ -761,7 +767,13 @@ export class PhoneView {
   private isTall = (c: Card) => H - this.cardHeight(c) < this.top + 0.3 * (H - this.top);
 
   /** `whole`: it matters more than the card about the unit, which can go elsewhere, but no button may lie on it. */
-  private aimAt(b: Box, whole = false) {
+  private aimAt = (b: Box, whole = false) => this.moveInto(b, this.panesFor(b, whole));
+
+  /** From where the map is going already. */
+  private moveInto = (b: Box, panes: Pane[]) => leastMove(b, panes, this.goal ?? { x: this.cx, y: this.cy }, { x: this.W / 2, y: (this.top + H) / 2 }, this.zoom);
+
+  /** The parts of the screen that nothing covers. */
+  private panesFor(b: Box, whole: boolean): Pane[] {
     const talk = this.host.dialog();
     const cards = talk ? [] : Object.values(this.cards).filter((c) => c.want && !(whole && c === this.cards.details));
     // the details at the top cover only their own corner, and were put where they hide least
@@ -780,8 +792,29 @@ export class PhoneView {
     // the map goes on past its right edge for the orders only, so what is near that edge has to go above the other buttons
     const edge = MAP_X + this.host.size.width * TILE + 8;
     if (dock && (dock.deeds || this.W - (edge - b.x - b.w) * this.zoom <= dock.x - 10)) panes.unshift({ ...pane, right: Math.min(right, dock.x - 10) });
-    // from where it is going already
-    return leastMove(b, panes, this.goal ?? { x: this.cx, y: this.cy }, { x: this.W / 2, y: (this.top + H) / 2 }, this.zoom);
+    return panes;
+  }
+
+  /** Once at the start of the player's turn: an objective that the buttons lie on comes out from under them, if nothing else goes out of view for it. */
+  private clearObjectives() {
+    if (!this.checkObjectives || !this.dockBox || this.seek || this.goal || this.host.dialog()) return;
+    this.checkObjectives = false;
+    if (this.held) return;
+    const goals = this.host.objectives();
+    const here = { x: this.cx, y: this.cy };
+    const seen = (t: { x: number; y: number }, at: { x: number; y: number }) => {
+      [this.cx, this.cy] = [at.x, at.y];
+      const clear = !this.hiding(t);
+      [this.cx, this.cy] = [here.x, here.y];
+      return clear;
+    };
+    const covered = goals.filter((t) => this.hiding(t, true) === 'card');
+    // with its badge, and a little of what is around it
+    const movesFor = (t: { x: number; y: number }) => {
+      const box = { x: MAP_X + (t.x - 0.25) * TILE, y: MAP_Y + (t.y - 0.75) * TILE, w: 1.5 * TILE, h: 2 * TILE };
+      return this.panesFor(box, false).map((p) => this.moveInto(box, [p]));
+    };
+    this.goal = uncovering(covered, [...this.host.army(), ...goals], here, movesFor, seen);
   }
 
   /** Whether all these tiles can be seen at once, clear of the dialog. */

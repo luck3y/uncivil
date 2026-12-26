@@ -2320,6 +2320,7 @@ export class BattleScene extends Phaser.Scene {
       pressEnd: waiting,
       myTurn: () => mine() && this.mode !== 'busy' && this.mode !== 'over',
       army: () => armyTiles(this.state),
+      objectives: () => (this.lesson ? [] : this.state.objectives.map(({ x, y }) => ({ x, y }))),
       topBar: this.topBar,
       endTurn: () => this.tryEndTurn(),
       back: () => this.cancel(),

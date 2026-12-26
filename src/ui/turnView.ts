@@ -22,6 +22,16 @@ export function mostOf(tiles: Point[], w: number, h: number): Point[] {
   return best;
 }
 
+/**
+ * The move that brings one of the `covered` places of an objective out from under the buttons, and leaves in view all of `others` that are in view now;
+ * or null if there is none. `movesFor` has the ways to do it, of which the shortest that will do is taken; `seen` tells whether a place would be in view with the map's middle at a point.
+ */
+export function uncovering(covered: Point[], others: Point[], from: Point, movesFor: (t: Point) => Point[], seen: (t: Point, at: Point) => boolean): Point | null {
+  const now = others.filter((t) => seen(t, from));
+  const far = (p: Point) => Math.hypot(p.x - from.x, p.y - from.y);
+  return covered.flatMap((t) => movesFor(t).filter((at) => seen(t, at) && now.every((o) => seen(o, at)))).sort((a, b) => far(a) - far(b))[0] ?? null;
+}
+
 export interface Pane { left: number; right: number; top: number; foot: number }
 interface Box { x: number; y: number; w: number; h: number }
 

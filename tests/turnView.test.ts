@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { CHANTILLY } from '../src/scenario/chantilly';
-import { armyTiles, leastMove, mostOf } from '../src/ui/turnView';
+import { armyTiles, leastMove, mostOf, uncovering } from '../src/ui/turnView';
 
 test('a unit with an enemy beside it draws the view more than two that stand idle', () => {
   const s = createGame(CHANTILLY, 1);
@@ -39,4 +39,19 @@ test('it moves the shorter way out from under the orders', () => {
 test('what does not fit above the orders goes beside them, and what fits nowhere is shown from its middle', () => {
   expect(look({ x: 850, y: 50, w: 100, h: 500 })).toEqual({ x: 850, y: 300 });
   expect(look({ x: 0, y: 0, w: 2000, h: 900 })).toEqual({ x: 1200, y: 450 });
+});
+
+test('an objective comes out from under the buttons unless a unit would go out of view for it', () => {
+  // ten tiles are in view along a line, the last three of them under the buttons
+  const seen = (t: { x: number }, at: { x: number }) => t.x >= at.x && t.x < at.x + 7;
+  const movesFor = (t: { x: number }) => [{ x: t.x - 6, y: 0 }];
+  const from = { x: 0, y: 0 };
+  const goal = { x: 8, y: 0 };
+  expect(uncovering([goal], [{ x: 3, y: 0 }], from, movesFor, seen)).toEqual({ x: 2, y: 0 });
+  expect(uncovering([goal], [{ x: 1, y: 0 }], from, movesFor, seen)).toBeNull();
+  expect(uncovering([goal], [{ x: -4, y: 0 }], from, movesFor, seen)).toEqual({ x: 2, y: 0 }); // that one was out of view already
+  expect(uncovering([], [], from, movesFor, seen)).toBeNull();
+  // where the shortest way would lose a unit, the next is taken
+  const tall = (t: { x: number; y: number }, at: { x: number; y: number }) => seen(t, at) || at.y > 0;
+  expect(uncovering([goal], [{ x: 1, y: 0 }], from, (t) => [{ x: 0, y: 5 }, ...movesFor(t)], tall)).toEqual({ x: 0, y: 5 });
 });
