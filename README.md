@@ -377,8 +377,8 @@ together, from the foot. Hovering over it gives the chances ("Everyone else 55% 
 crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/evalBar.ts`).
 The crab is too rude to be skipped: its lines, and the commanders' remarks about it, play even with
 Skip dialog on, and then the commanders often complain about its manners.
-Pressed on the title screen, the crab rises in front of the generals, or as often in the distance (it is not small, it is just far away), to its boss music and growls a
-warning. Leave the main menu alone for two and a half minutes and the generals give way to a field with two armies, where it comes by itself, over the top of the far hills and down through the smoke, swaying to Beautiful Dreamer, with a flicker of lightning now and then, and nearer all the time, until you touch something and it is gone with a zap and a scuttle (`src/ui/crabDream.ts`). From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
+Pressed on the title screen, the crab rises in front of the generals, or as often on top of the game's name (it is not small, it is just far away), to its boss music and growls a
+warning. Leave the main menu alone for two and a half minutes and it climbs up on the game's name by itself and walks back and forth over MOST to Beautiful Dreamer, with a flicker of lightning now and then, until you touch something and it is gone with a zap and a scuttle (`src/ui/crabDream.ts`). From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
 (`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, after a false start, one box at a time, gurgling every syllable of it. Balance tests never get one.
 
 ## Keys and controllers
@@ -1009,7 +1009,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums. A replay leaves out those for turns and reinforcements |
 
-On the menus the two armies across the field fire now and then: a cannon or two, which the other side may answer, or a volley of muskets (`src/audio/farGuns.ts`). Each comes from its own side of the picture. The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
+On the menus two armies in the distance fire now and then: a cannon or two, which the other side may answer, or a volley of muskets (`src/audio/farGuns.ts`). Each comes from its own side. The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
 ## Tests
 

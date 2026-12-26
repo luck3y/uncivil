@@ -5,15 +5,12 @@ import { PHONE_H } from './phoneMenu';
 import { lettering, GAME_H, GAME_W } from './theme';
 
 /** The quiet stripes behind every menu screen, the bright ones and the two generals of the main menu, and the game's name. */
-const ART = { backdrop: 'menu-backdrop', stripes: 'menu-stripes', generals: 'menu-generals', logo: 'menu-logo', field: 'menu-field', bush: 'menu-field-bush' };
+const ART = { backdrop: 'menu-backdrop', stripes: 'menu-stripes', generals: 'menu-generals', logo: 'menu-logo' };
 const URLS: Record<keyof typeof ART, string> = {
   backdrop: new URL('../assets/menu/backdrop.png', import.meta.url).href,
   stripes: new URL('../assets/menu/stripes.png', import.meta.url).href,
   generals: new URL('../assets/menu/generals.png', import.meta.url).href,
   logo: new URL('../assets/menu/logo.png', import.meta.url).href,
-  // a field with two armies on it, for a visitor (crabDream.ts), and the bush at its right once more, by itself, in the same place on a clear picture
-  field: new URL('../assets/menu/field.png', import.meta.url).href,
-  bush: new URL('../assets/menu/field-bush.png', import.meta.url).href,
 };
 
 export function loadBackdrop(scene: Phaser.Scene) {
@@ -21,7 +18,7 @@ export function loadBackdrop(scene: Phaser.Scene) {
 }
 
 /** Where a picture of the desktop's shape is on the screen, and at what scale. A phone's screen is wider: fill it, and lose a little at the top and bottom. */
-export function backdropPlace(phone?: { full: number } | null): { left: number; top: number; scale: number } {
+function backdropPlace(phone?: { full: number } | null): { left: number; top: number; scale: number } {
   if (!phone) return { left: 0, top: 0, scale: 1 };
   const scale = Math.max(phone.full / GAME_W, PHONE_H / GAME_H);
   return { left: (GAME_W - GAME_W * scale) / 2, top: (PHONE_H - GAME_H * scale) / 2, scale };
@@ -37,24 +34,10 @@ function art(scene: Phaser.Scene, name: keyof typeof ART): Phaser.GameObjects.Im
 const wide = (scene: Phaser.Scene, name: keyof typeof ART, at: { left: number; top: number; scale: number }) =>
   art(scene, name)?.setPosition(at.left, at.top).setDisplaySize(GAME_W * at.scale, GAME_H * at.scale) ?? null;
 
-/** The field with the two armies comes slowly over the generals. Returns what takes it away again. */
-export function drawField(scene: Phaser.Scene, at: { left: number; top: number; scale: number }): () => void {
-  const field = wide(scene, 'field', at)?.setDepth(-1.5).setAlpha(0);
-  if (!field) return () => {};
-  scene.tweens.add({ targets: field, alpha: 1, duration: 1500 });
-  return () => {
-    scene.tweens.killTweensOf(field);
-    scene.tweens.add({ targets: field, alpha: 0, duration: 400, onComplete: () => field.destroy() });
-  };
-}
-
-/** The bush in that picture, to go in front of something that stands behind it. */
-export const drawBush = (scene: Phaser.Scene, at: { left: number; top: number; scale: number }) => wide(scene, 'bush', at);
-
 /** The stripes behind a menu screen, or plain blue if they did not load. */
 export function drawBackdrop(scene: Phaser.Scene, phone?: { full: number } | null, name: 'backdrop' | 'stripes' = 'backdrop') {
   const image = wide(scene, name, backdropPlace(phone)) ?? scene.add.rectangle(-400, 0, GAME_W + 800, 960, 0x2a83d6).setOrigin(0);
-  image.setDepth(-2); // with room in front of it for a visitor (crabDream.ts)
+  image.setDepth(-2);
 }
 
 /** The two generals, as tall as that, with their right side at `right` and cut off at `foot`. */

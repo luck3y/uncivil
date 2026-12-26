@@ -28,7 +28,7 @@ import { loadCrabBar } from '../ui/crabBar';
 import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
-import { backdropPlace, drawBackdrop, drawGenerals, drawTitle, loadBackdrop, LOGO } from '../ui/menu';
+import { drawBackdrop, drawGenerals, drawTitle, loadBackdrop, LOGO } from '../ui/menu';
 import { PHONE_H, phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
@@ -100,7 +100,8 @@ export class TitleScene extends Phaser.Scene {
     // on a phone the menu needs the left half, and on a tablet the generals would stand over it
     drawGenerals(this, right, foot + 12, phone ? Math.min(foot - 36, (right - left) * 0.46) : 618);
     const k = (this.logo = phone ? Math.min(1.5, (foot * 0.3) / LOGO.h) : 1.5);
-    drawTitle(this, left + (phone ? 24 : 40), phone ? 10 : 18, k);
+    const logo = { left: left + (phone ? 24 : 40), top: phone ? 10 : 18, scale: k };
+    drawTitle(this, logo.left, logo.top, k);
     this.add
       .text(right - (phone ? 24 : 22), 12, 'Battles of the American Civil War', { ...lettering(phone ? 24 : 21), color: '#fffdf0' })
       .setOrigin(1, 0)
@@ -122,10 +123,10 @@ export class TitleScene extends Phaser.Scene {
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => {
       if (this.menu === 'main') this.showMenu('main'); // from now on it has a button of its own
-      crabCameo(this, backdropPlace(phone));
+      crabCameo(this, logo);
     });
-    // left alone for a while, it plays Beautiful Dreamer, and far away something sways to it
-    dreamWhenIdle(this, backdropPlace(phone), -1, () => this.menu === 'main' && this.input.enabled && !this.asking && !cameoShown() && !this.options?.());
+    // left alone for a while, it plays Beautiful Dreamer, and something walks over the game's name to it
+    dreamWhenIdle(this, logo, () => this.menu === 'main' && this.input.enabled && !this.asking && !cameoShown() && !this.options?.());
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

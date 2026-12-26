@@ -1,4 +1,4 @@
-// Now and then on the menus, a cannon or a volley of muskets from the two armies across the field in the picture (field.png).
+// Now and then on the menus, a cannon or a volley of muskets from two armies somewhere across a field.
 // They follow the Sounds tick box and volume.
 
 import { music } from './music';
@@ -11,7 +11,7 @@ const VOLLEY = 0.55;
 const VOLLEYS = 0.3;
 /** How often the other army answers a battery. */
 const ANSWERS = 0.45;
-/** Where the two armies stand in the picture, from -1 on the left to 1 on the right. */
+/** Where the two armies stand, from -1 on the left to 1 on the right. */
 const ARMIES = [-0.2, 0.55];
 
 /** Seconds of quiet before the next one. */

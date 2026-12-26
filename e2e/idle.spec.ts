@@ -1,4 +1,4 @@
-// The main menu left alone: Beautiful Dreamer, and the crab swaying to it from far away.
+// The main menu left alone: Beautiful Dreamer, and the crab walking over the game's name to it.
 
 import { expect, test, type Game } from './game';
 
@@ -12,7 +12,10 @@ async function leftAlone(game: Game) {
   expect(await crab(game)).toBeNull();
   await speed(game, 200);
   await expect.poll(() => crab(game), { message: 'it is there', timeout: 30_000 }).not.toBeNull();
-  await expect.poll(() => crab(game), { message: 'it comes closer', timeout: 30_000 }).toBeGreaterThan(100);
+  const at = () => game.page.evaluate(() => (window.__game!.scene.getScene('title').children.getByName('dreaming-crab') as { x: number } | null)?.x ?? 0);
+  await speed(game, 3);
+  const first = await at();
+  await expect.poll(at, { message: 'it walks to the other end', timeout: 30_000 }).toBeLessThan(first - 100);
   await game.sees(/Beautiful Dreamer/);
   await speed(game, 1);
   // the first touch sends it away, with a zap that starts at 2637 Hz (sfx.ts), and the menu works as before
@@ -34,4 +37,4 @@ async function leftAlone(game: Game) {
   expect(await crab(game)).toBeNull();
 }
 
-test('a main menu left alone has a far-off visitor, until it is touched', async ({ game }) => leftAlone(game));
+test('a main menu left alone has a visitor, until it is touched', async ({ game }) => leftAlone(game));
