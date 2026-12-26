@@ -86,7 +86,7 @@ export const MALVERN_HILL: Scenario = {
     { id: 'u_griffin', side: 'union', type: 'infantry', name: "Morell's 2nd Brigade (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 8, y: 8, order: at(8, 8, 1) },
     { id: 'u_martindale', side: 'union', type: 'infantry', name: "Morell's 1st Brigade (Martindale)", leader: 'Brig. Gen. John Martindale', x: 7, y: 9, order: at(8, 9, 1) },
     { id: 'u_butterfield', side: 'union', type: 'infantry', name: "Morell's 3rd Brigade (Butterfield)", leader: 'Brig. Gen. Daniel Butterfield', x: 10, y: 9, order: at(10, 8, 1) },
-    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: 'Col. Hiram Berdan', x: 8, y: 6, hp: 60, order: at(7, 8, 1) },
+    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: 'Col. Hiram Berdan', x: 2, y: 7, order: at(2, 7, 1) },
     { id: 'u_ames', side: 'union', type: 'artillery', name: "Morell's Guns (Ames)", leader: 'Lt. Adelbert Ames', x: 9, y: 8, order: at(9, 8, 0) },
     { id: 'u_weeden', side: 'union', type: 'artillery', name: "Sykes's and Weeden's Guns", leader: 'Capt. William Weeden', x: 6, y: 8, order: at(6, 8, 0) },
     // ---- Union: Couch's division, east of the road ----
@@ -101,14 +101,14 @@ export const MALVERN_HILL: Scenario = {
     // ---- Confederate: Huger's men, who got here without Huger ----
     { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 4th Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 8, y: 3, order: wait(3) },
     { id: 'c_wright', side: 'confederate', type: 'infantry', name: "Huger's 3rd Brigade (Wright)", leader: 'Brig. Gen. Ambrose Wright', x: 6, y: 2, order: wait(5) },
-    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Guns of the Right (Pegram)', leader: 'Capt. William Pegram', x: 7, y: 3, order: at(7, 4, 1) },
+    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Guns of the Right (Pegram)', leader: 'Capt. William Pegram', x: 7, y: 3, order: at(7, 4, 1, 6) },
     // ---- Confederate: D. H. Hill, listening for a yell ----
     { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Gordon)", leader: 'Col. John B. Gordon', x: 10, y: 2, order: wait(6) },
     { id: 'c_tew', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Tew)", leader: 'Col. Charles Tew', x: 12, y: 1, order: wait(6) },
     { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 13, y: 2, order: wait(6) },
     { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "D. H. Hill's 4th Brigade (Colquitt)", leader: 'Col. Alfred Colquitt', x: 14, y: 1, order: wait(6) },
     { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 12, y: 3, hp: 80, under: 'badly hurt in the battles of the last week', order: wait(6) },
-    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Guns of the Left (Poague)', leader: 'Capt. William Poague', x: 16, y: 3, order: at(16, 4, 1) },
+    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Guns of the Left (Poague)', leader: 'Capt. William Poague', x: 16, y: 3, order: at(16, 4, 1, 6) },
     { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Malvern Hill', leader: 'Signal officers for the navy', x: 9, y: 9, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 9, y: 11, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Richmond Ambulance Committee', leader: 'Volunteers from the city', x: 7, y: 1, order: { kind: 'hold', radius: 2 } },
@@ -245,8 +245,8 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!unit(s, 'c_armistead'),
       lines: [
-        { speaker: 'armistead', text: 'The Union skirmishers are too close to our cannon. Three regiments, push them back!' },
-        { speaker: 'armistead', text: 'That went well. What comes next is Malvern Hill, with a hundred Union cannon on it, and I would welcome suggestions.', places: ['Malvern Hill'] },
+        { speaker: 'armistead', text: 'The Union sharpshooters at the Crew house are too close to our cannon. Three regiments, push them back!' },
+        { speaker: 'armistead', text: 'Behind them is Malvern Hill, with a hundred Union cannon on it, and I would welcome suggestions.', places: ['Malvern Hill'] },
       ],
     },
     {
