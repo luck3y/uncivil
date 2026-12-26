@@ -16,6 +16,7 @@ import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, trapped, UNIT_STATS } from '../engin
 import {
   holdsAll,
   attackRange,
+  blockedShots,
   canFireAt,
   darkness,
   isNight,
@@ -131,6 +132,7 @@ import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, charg
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
 import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
+import { drawBlocked } from '../ui/blocked';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
 import { breathe } from '../ui/breathe';
@@ -580,6 +582,7 @@ export class BattleScene extends Phaser.Scene {
     this.pinned = null;
     this.chainUnit = null;
     this.chainLayer = null;
+    this.blockedLayer = null;
     this.historyLayer = null;
     this.historyNote = null;
     this.note = null;
@@ -2344,6 +2347,14 @@ export class BattleScene extends Phaser.Scene {
         // a click on an enemy within reach is enough: it goes to the best place for that, and the next click attacks
         const spot = other && !this.lesson && !goal && !this.via.length && this.strikeSpots().get(other.id);
         if (spot) return void this.chooseDestination(spot, other);
+        const wall = other && this.blocked().find((b) => b.target === other)?.by[0];
+        if (wall) {
+          // say why, and keep the unit chosen
+          this.hover = t;
+          this.drawOverlay();
+          const ground = terrainAt(this.state, wall.x, wall.y);
+          return this.popText(centerX(wall.x), centerY(wall.y), `${this.state.scenario.terrainNames?.[ground] ?? TERRAIN[ground].label} in the way`, '#ffffff');
+        }
         const plan = (!other || other === this.selected) && this.marchPlan(t);
         if (plan) {
           this.pendingMarch = t;
@@ -3148,6 +3159,25 @@ export class BattleScene extends Phaser.Scene {
     this.chainLayer = drawChain(this, this.state, u, (u === this.selected && this.dest) || u).setDepth(7);
   }
 
+  private blockedLayer: Phaser.GameObjects.Container | null = null;
+
+  /** The enemies in range of the chosen unit that cover keeps it from hitting, from where it is or where it is about to go. */
+  private blocked() {
+    const u = this.selected;
+    if (!u || this.lesson || this.working || !['selected', 'menu', 'targeting'].includes(this.mode)) return [];
+    const from = this.dest ?? u;
+    const there = { ...u, x: from.x, y: from.y, moved: u.moved || from.x !== u.x || from.y !== u.y };
+    const spots = this.mode === 'selected' ? this.strikeSpots() : null; // it can go where it has a clear shot
+    return blockedShots(this.state, there, from).filter((b) => !spots?.has(b.target.id));
+  }
+
+  private showBlocked() {
+    this.blockedLayer?.destroy();
+    this.blockedLayer = null;
+    const shots = this.blocked();
+    if (shots.length) this.blockedLayer = drawBlocked(this, shots, this.dest ?? this.selected!, this.hover).setDepth(7.5); // over the commanders' stars
+  }
+
   /** Scouts' report: the arrows of what the enemy means to do, while the player thinks. */
   private planArrows!: Phaser.GameObjects.Graphics;
 
@@ -3169,6 +3199,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshBack();
     this.drawGhosts();
     this.showChain();
+    this.showBlocked();
     const g = this.overlay;
     g.clear();
     this.aimLayer.clear();
