@@ -462,7 +462,8 @@ export class CampaignsScene extends Phaser.Scene {
     const plans = listed(this.side);
     const rows = Math.ceil(plans.length / 2);
     const tabs = 80;
-    const rowH = Math.min(96, (h - 28 - tabs) / rows);
+    // a tablet has the room for taller rows: down to the foot of the page
+    const rowH = Math.min(130, (h - 28 - tabs) / rows);
     const cell = (w - 32) / 2;
     // both over the left column: one over each, they would look like the headings of the two
     this.sideTabs(phone, x + 16, PHONE_TOP + 16, cell - 10, 66);
