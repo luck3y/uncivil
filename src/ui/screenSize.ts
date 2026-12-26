@@ -28,3 +28,12 @@ export function sizeFor(width: number, height: number, covered = { left: 0, righ
   const [left, right] = width * k > w + 1 || width * k < GAME_W ? [0, 0] : [covered.left * k, covered.right * k];
   return { w, h, left: Math.round(left), right: Math.round(right) };
 }
+
+/**
+ * How high a campaign's map is on a phone or tablet, in its own pixels, of which `zoom` make one on the screen: 384, and more
+ * where the names of this many battles under it, two to a row, leave some of the `room`. It never gets nearer to a square than this.
+ */
+export function mapHeight(room: number, battles: number, zoom: number): number {
+  const names = Math.ceil(battles / 2) * 78 + 20;
+  return Math.round(Math.max(384, Math.min(560, (room - names) / zoom)));
+}

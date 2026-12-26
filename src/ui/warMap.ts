@@ -132,12 +132,14 @@ const CAPITALS: { name: string; at: LatLon; side: 'union' | 'confederate'; about
 ];
 
 /**
- * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
+ * Draw the map, MAP_W by `high`, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
  * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
  * joined by a line in that order. With `area`, it is that of one campaign: it starts with the `map` of its own country,
- * and goes back to it when `key` changes. Returns everything it made.
+ * and goes back to it when `key` changes. A map higher than MAP_H shows less from side to side. Returns everything it made.
  */
-export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null; map: RegionId }): Phaser.GameObjects.GameObject[] {
+export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null; map: RegionId }, high = MAP_H): Phaser.GameObjects.GameObject[] {
+  /** The zoom at which the picture still fills the window. */
+  const least = Math.max(1, high / MAP_H);
   /** Where a pointer is on the map, which a phone looks at through a camera of its own. */
   const spotted = (p: Phaser.Input.Pointer): { x: number; y: number } => (lens ? lens.getWorldPoint(p.x, p.y) : p);
   const R = lens ? 24 : MARKER; // a phone's screen is small
@@ -155,11 +157,11 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   const made: Phaser.GameObjects.GameObject[] = [];
   for (const id of [...(Object.keys(REGIONS) as RegionId[]).map(mapKey), COUNTRY_KEY]) if (scene.textures.exists(id)) scene.textures.get(id).setFilter(Phaser.Textures.FilterMode.NEAREST);
 
-  made.push(scene.add.rectangle(left, top, MAP_W, MAP_H, SEA).setOrigin(0));
+  made.push(scene.add.rectangle(left, top, MAP_W, high, SEA).setOrigin(0));
   const image = scene.add.image(left, top, mapKey(region)).setOrigin(0);
   made.push(image);
   // the background takes drags
-  const pad = scene.add.zone(left, top, MAP_W, MAP_H).setOrigin(0).setInteractive({ draggable: false, cursor: 'grab' });
+  const pad = scene.add.zone(left, top, MAP_W, high).setOrigin(0).setInteractive({ draggable: false, cursor: 'grab' });
   made.push(pad);
 
   // the whole country in the corner, with a red box around what the map shows
@@ -170,7 +172,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   const corner = { x: left + MAP_W - 6 - small.displayWidth, y: top + 6 + small.displayHeight };
 
   const frame = scene.add.graphics().setDepth(20);
-  frame.lineStyle(2, EDGE, 1).strokeRect(left, top, MAP_W, MAP_H);
+  frame.lineStyle(2, EDGE, 1).strokeRect(left, top, MAP_W, high);
   made.push(frame);
 
   const tip = scene.add.container(0, 0).setDepth(50).setVisible(false);
@@ -204,7 +206,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     const xs = at.map((p) => p.x);
     const ys = at.map((p) => p.y);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    return { zoom: Phaser.Math.Clamp(Math.min(MAP_W / (x1 - x0 + mx), MAP_H / (y1 - y0 + my)), 1, MAX_ZOOM), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+    return { zoom: Phaser.Math.Clamp(Math.min(MAP_W / (x1 - x0 + mx), high / (y1 - y0 + my)), least, MAX_ZOOM), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
   };
   const fitGroup = (which: number[]) => fit(which, 14, 14);
 
@@ -237,9 +239,9 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     }
     layer = [];
     tip.setVisible(false);
-    const z = view.zoom;
+    const z = (view.zoom = Math.max(least, view.zoom));
     const vw = MAP_W / z;
-    const vh = MAP_H / z;
+    const vh = high / z;
     view.cx = Phaser.Math.Clamp(view.cx, vw / 2, MAP_W - vw / 2);
     view.cy = Phaser.Math.Clamp(view.cy, vh / 2, MAP_H - vh / 2);
     const ox = view.cx - vw / 2;
@@ -248,13 +250,15 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     image
       .setTexture(mapKey(region))
       .setScale((z * MAP_W) / texW, (z * MAP_H) / texH)
-      .setCrop((ox * texW) / MAP_W, (oy * texH) / MAP_H, texW / z, texH / z)
+      .setCrop((ox * texW) / MAP_W, (oy * texH) / MAP_H, texW / z, (vh * texH) / MAP_H)
       .setPosition(left - ox * z, top - oy * z);
     const onScreen = (p: Phaser.Math.Vector2) => new Phaser.Math.Vector2(left + (p.x - ox) * z, top + (p.y - oy) * z);
-    const inside = (p: Phaser.Math.Vector2, margin: number) => p.x >= left + margin && p.x <= left + MAP_W - margin && p.y >= top + margin && p.y <= top + MAP_H - margin;
-    small.setVisible(region !== 'war' || z > 1);
+    const inside = (p: Phaser.Math.Vector2, margin: number) => p.x >= left + margin && p.x <= left + MAP_W - margin && p.y >= top + margin && p.y <= top + high - margin;
+    small.setVisible(region !== 'war' || z > least);
     box.clear().setVisible(small.visible);
     if (small.visible) {
+      // over the wooden frame of the picture
+      box.lineStyle(6, EDGE, 1).strokeRect(corner.x + 3, top + 9, small.displayWidth - 6, small.displayHeight - 6);
       const r = here();
       const lon = (v: number) => r.west + (v / MAP_W) * (r.east - r.west);
       const lat = (v: number) => r.north - (v / MAP_H) * (r.north - r.south);
@@ -270,7 +274,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     const kept: { p: Phaser.Math.Vector2; r: number }[] = [];
     const names = capitals.map((c) => {
       const t = scene.add.text(0, c.p.y, c.name, { ...lettering(13, 'bold'), color: c.side === 'union' ? '#1f3f7d' : '#8e2323' }).setStroke('#fffdf0', 4);
-      const right = c.p.x + 11 + t.width < left + MAP_W - 4;
+      const end = c.p.x + 11 + t.width;
+      const right = end < left + MAP_W - 4 && !(small.visible && end > corner.x - 2 && c.p.y < corner.y + 10); // nor under the small map
       t.setOrigin(right ? 0 : 1, 0.5).setX(c.p.x + (right ? 11 : -11)).setDepth(1);
       kept.push({ p: c.p, r: 10 });
       for (let d = 18; d < 11 + t.width; d += 12) kept.push({ p: new Phaser.Math.Vector2(c.p.x + (right ? d : -d), c.p.y), r: 7 });
@@ -308,7 +313,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         }
         spots[i].lerp(anchors[i], 0.02); // stay near home
         spots[i].x = Phaser.Math.Clamp(spots[i].x, left + R + 2, left + MAP_W - R - 2);
-        spots[i].y = Phaser.Math.Clamp(spots[i].y, top + R + 2, top + MAP_H - R - 2);
+        spots[i].y = Phaser.Math.Clamp(spots[i].y, top + R + 2, top + high - R - 2);
         if (covered(spots[i], R + 2)) {
           // out from under the small map, the shorter way
           if (spots[i].x - corner.x < corner.y - spots[i].y) spots[i].x = corner.x - R - 2;
@@ -316,19 +321,21 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         }
       }
     }
-    // the stars go over a battle, or under it at the top of the map and beside the small one
-    const starsAt = (p: Phaser.Math.Vector2) => p.y + (p.y - R - 22 < top || covered(new Phaser.Math.Vector2(p.x + 21, p.y - R - 22), 2) ? 1 : -1) * (R + 14);
+    // the stars go over a battle, or under it at the top of the map, beside the small one and where a capital's name is
+    const written = names.map((n) => n.getBounds());
+    const onName = (p: Phaser.Math.Vector2) => written.some((b) => p.x + 21 > b.left && p.x - 21 < b.right && p.y - R - 6 > b.top && p.y - R - 22 < b.bottom);
+    const starsAt = (p: Phaser.Math.Vector2) => p.y + (p.y - R - 22 < top || onName(p) || covered(new Phaser.Math.Vector2(p.x + 21, p.y - R - 22), 2) ? 1 : -1) * (R + 14);
     // names of states, waters and towns, wherever no battle is in the way
     const taken: { x0: number; y0: number; x1: number; y1: number }[] = [
       ...spots.map((p) => ({ x0: p.x - R, y0: p.y - R, x1: p.x + R, y1: p.y + R })),
       ...spots.filter((_, k) => sets[k].length === 1 && markers[sets[k][0]].stars).map((p) => ({ x0: p.x - 21, y0: starsAt(p) - 8, x1: p.x + 21, y1: starsAt(p) + 8 })),
       ...names.map((n) => n.getBounds()).map((b) => ({ x0: b.left - 12, y0: b.top, x1: b.right + 12, y1: b.bottom })),
       { x0: left, y0: top, x1: left + (area?.ids ? 190 : 224) * (lens ? 1.25 : 1), y1: top + 14 + tall },
-      { x0: left + MAP_W - zoomWide - 12, y0: top + MAP_H - 2 * tall - 20, x1: left + MAP_W, y1: top + MAP_H },
+      { x0: left + MAP_W - zoomWide - 12, y0: top + high - 2 * tall - 20, x1: left + MAP_W, y1: top + high },
     ];
     const write = (t: Phaser.GameObjects.Text): boolean => {
       const b = t.getBounds();
-      const free = b.left > left + 3 && b.right < left + MAP_W - 3 && b.top > top + 3 && b.bottom < top + MAP_H - 3 && !covered(new Phaser.Math.Vector2(b.right, b.top), 4) && !taken.some((k) => b.left < k.x1 && b.right > k.x0 && b.top < k.y1 && b.bottom > k.y0);
+      const free = b.left > left + 3 && b.right < left + MAP_W - 3 && b.top > top + 3 && b.bottom < top + high - 3 && !covered(new Phaser.Math.Vector2(b.right, b.top), 4) && !taken.some((k) => b.left < k.x1 && b.right > k.x0 && b.top < k.y1 && b.bottom > k.y0);
       if (!free) {
         t.destroy();
         return false;
@@ -371,7 +378,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     for (const route of routes) {
       const stops = route.map(spotOf).filter((p): p is Phaser.Math.Vector2 => !!p);
       for (let i = 1; i < stops.length; i++) {
-        const part = stops[i] !== stops[i - 1] && clipLine(stops[i - 1], stops[i], left + 2, top + 2, left + MAP_W - 2, top + MAP_H - 2);
+        const part = stops[i] !== stops[i - 1] && clipLine(stops[i - 1], stops[i], left + 2, top + 2, left + MAP_W - 2, top + high - 2);
         if (!part) continue;
         const [a, b] = part;
         // solid, with a light edge: the picture's borders are dashed
@@ -485,19 +492,19 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   /** Zoom by `by`, keeping the spot under sx, sy on the screen where it is. */
   const zoomAt = (sx: number, sy: number, by: number) => {
     const z = view.zoom;
-    const nz = Phaser.Math.Clamp(z * by, 1, MAX_ZOOM);
+    const nz = Phaser.Math.Clamp(z * by, least, MAX_ZOOM);
     if (nz === z) return;
     const ox = view.cx - MAP_W / z / 2 + (sx - left) / z; // the spot, on the whole map
-    const oy = view.cy - MAP_H / z / 2 + (sy - top) / z;
+    const oy = view.cy - high / z / 2 + (sy - top) / z;
     view.zoom = nz;
     view.cx = ox - (sx - left) / nz + MAP_W / nz / 2;
-    view.cy = oy - (sy - top) / nz + MAP_H / nz / 2;
+    view.cy = oy - (sy - top) / nz + high / nz / 2;
     render();
   };
   /** Turn to another map, or back to all of this one. */
   const turnTo = (id: RegionId) => {
     region = id;
-    Object.assign(view, { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
+    Object.assign(view, { zoom: least, cx: MAP_W / 2, cy: MAP_H / 2 });
     place();
   };
   /** The whole war, or the battles of one theater. */
@@ -505,16 +512,20 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     turnTo('war');
     const which = markers.map((_, i) => i).filter((i) => markers[i].theater === theater);
     if (theater && which.length) Object.assign(view, fit(which, 80, 50, theater === 'East' ? CAPITALS.map((c) => base(c.at)) : []));
-    view.zoom = Math.min(view.zoom, 4); // a single battle needs some country around it
+    view.zoom = Math.max(least, Math.min(view.zoom, 4)); // a single battle needs some country around it
     render();
   };
   /** The map of the campaign's own country. */
   const showArea = () => {
     turnTo(area?.map ?? 'war');
+    // a high map doesn't show all of it: what can be fought next has to be in it
+    const next = homes[markers.findIndex((m) => m.state === 'next')];
+    const half = MAP_W / view.zoom / 2 - R - 8;
+    if (next) view.cx = Phaser.Math.Clamp(view.cx, next.x - half, next.x + half);
     render();
   };
 
-  const over = (p: { x: number; y: number }) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + MAP_H;
+  const over = (p: { x: number; y: number }) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + high;
   const onWheel = (pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
     const p = spotted(pointer);
     if (over(p) && dy) zoomAt(p.x, p.y, dy < 0 ? 1.25 : 0.8);
@@ -571,8 +582,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     made.push(b);
   };
   const right = left + MAP_W - zoomWide - 8;
-  button(right, top + MAP_H - 2 * tall - 14, zoomWide, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
-  button(right, top + MAP_H - tall - 8, zoomWide, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  button(right, top + high - 2 * tall - 14, zoomWide, '+', () => zoomAt(left + MAP_W / 2, top + high / 2, 1.5));
+  button(right, top + high - tall - 8, zoomWide, '−', () => zoomAt(left + MAP_W / 2, top + high / 2, 1 / 1.5));
   const views: [string, number, () => void][] = [['All', 66, () => show()]];
   if (area?.ids) views.push(['Campaign', 104, showArea]);
   else views.push(['West', 66, () => show('West')], ['East', 66, () => show('East')]);

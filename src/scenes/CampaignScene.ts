@@ -17,6 +17,7 @@ import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
+import { mapHeight } from '../ui/screenSize';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, sideBadge, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages } from '../ui/frontPages';
 import { campaignPages, loadPictures, showPapers } from '../ui/newspaper';
@@ -423,19 +424,23 @@ export class CampaignScene extends Phaser.Scene {
     const FAR = 3000;
     const side = phone ? 450 : 0;
     const zoom = phone ? Math.min((phone.w - side - 50) / MAP_W, (PHONE_BOTTOM - PHONE_TOP - 58) / MAP_H) : 1;
+    let high = MAP_H; // of the map, before it is enlarged
     let foot = 0; // where the map's panel ends, key and all
     let roll: { x: number; y: number; w: number; h: number } | null = null;
     if (phone) {
       const x = phone.left + 10;
       const w = phone.w - side - 30;
       const mw = Math.round(MAP_W * zoom);
-      const mh = Math.round(MAP_H * zoom);
+      // a tablet is higher than the map and the names of the battles so far: the map gets what is left over
+      const listed = getAdvanced().includes('allbattles') ? battlesOf(c).length : battlesOf(c).filter((b) => c.results[b.id] || open.includes(b)).length;
+      high = mapHeight(PHONE_BOTTOM - PHONE_TOP - 58, listed, zoom);
+      const mh = Math.round(high * zoom);
       panel(this, x, PHONE_TOP, w, PHONE_BOTTOM - PHONE_TOP);
       foot = PHONE_TOP + 10 + mh + 48;
       // many phones and every tablet have room under it for the battles by name, three of them or more
       if (PHONE_BOTTOM - foot >= 100) roll = { x: x + 16, y: foot + 6, w: w - 32, h: PHONE_BOTTOM - foot - 20 };
       else foot = PHONE_BOTTOM;
-      this.lens = this.cameras.add(x - phone.left + (w - mw) / 2, PHONE_TOP + 10, mw, mh).setZoom(zoom).centerOn(MAP_W / 2, FAR + MAP_H / 2);
+      this.lens = this.cameras.add(x - phone.left + (w - mw) / 2, PHONE_TOP + 10, mw, mh).setZoom(zoom).centerOn(MAP_W / 2, FAR + high / 2);
     } else panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
     const latest = c.order.at(-1);
     const markers: MapMarker[] = battlesOf(c).map((b) => {
@@ -469,7 +474,7 @@ export class CampaignScene extends Phaser.Scene {
       for (const o of onMap) o.destroy();
       const all = getAdvanced().includes('allbattles');
       const some = markers.filter((m) => all || m.state !== 'closed');
-      onMap = this.lens ? drawWarMap(this, 0, FAR, some, routes, this.lens, area) : drawWarMap(this, mapBox.x + 14, mapBox.y + 14, some, routes, undefined, area);
+      onMap = this.lens ? drawWarMap(this, 0, FAR, some, routes, this.lens, area, high) : drawWarMap(this, mapBox.x + 14, mapBox.y + 14, some, routes, undefined, area);
     };
     drawMap();
     if (roll) this.rollOf(markers, roll, shown.id, roll.h < 130 ? { cols: 3, high: 78, size: 19 } : undefined);
