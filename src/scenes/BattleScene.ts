@@ -2611,6 +2611,7 @@ export class BattleScene extends Phaser.Scene {
           .setStroke('#000', 3),
       );
     }
+    this.refreshInfo(); // the panel is about the unit that gets the order
   }
 
   /** Adds a place to the selected unit's route, and has the player choose the next. */
@@ -3581,7 +3582,7 @@ export class BattleScene extends Phaser.Scene {
     this.unitHead = this.add.container(0, 0);
     this.headKey = '';
     this.lossLine = this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 4, '', { ...lettering(12), color: INK });
+    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 3, '', { ...lettering(14), color: INK });
     this.buildLog(x + 16, MAP_Y + INFO_END + 20, w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     this.endMark = this.add.graphics().setVisible(false);
@@ -3857,13 +3858,22 @@ export class BattleScene extends Phaser.Scene {
     this.refreshInfo();
   }
 
+  /** While a unit's orders are being chosen, where it stands, for the panel to be about it: unless the player points at another unit. */
+  private ordered(): Point | null {
+    if (!this.dest || !this.selected || (this.mode !== 'menu' && this.mode !== 'targeting')) return null;
+    const h = this.hover;
+    if (this.mode === 'targeting') return h && isTile(h, this.dest) ? this.dest : null;
+    const hidden = h && this.menu?.getBounds().contains(centerX(h.x), centerY(h.y));
+    return h && !hidden && (unitAt(this.state, h.x, h.y) ?? crabAt(this.state, h.x, h.y)) ? null : this.dest;
+  }
+
   private refreshInfo() {
     const out: string[] = [];
     const links: NameLink[] = [];
     let skulls: { after: string; count: number } | null = null;
     let firing = false; // the forecast needs the room, and the plate above says whose unit it is
     const kept = this.held ? this.steppedUnit() : undefined;
-    const h = kept ? { x: kept.x, y: kept.y } : this.held && this.crabFocus !== null ? null : this.hover;
+    const h = kept ? { x: kept.x, y: kept.y } : this.held && this.crabFocus !== null ? null : this.ordered() ?? this.hover;
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
       const drawn = this.drawnLine();
@@ -3896,7 +3906,7 @@ export class BattleScene extends Phaser.Scene {
     // with the pointer off the map, the unit that was clicked, whoever's it is, so that its commander can be clicked too
     const clicked = this.chainUnit;
     const ghost = this.pinned && h ? this.ghostAt(h) : (this.pinned && this.ghostUnits.find((u) => u === clicked)) || undefined;
-    const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : (this.selected ?? this.steppedUnit() ?? this.state.units.find((u) => u === clicked)));
+    const focus = ghost ?? (h ? (unitAt(this.state, h.x, h.y) ?? (h === this.dest ? this.selected : undefined)) : (this.selected ?? this.steppedUnit() ?? this.state.units.find((u) => u === clicked)));
     // a crab under the pointer, or the one clicked when the pointer is on no unit
     const crab = focus ? undefined : ((h && crabAt(this.state, h.x, h.y)) || (this.crabFocus !== null ? crabById(this.state, this.crabFocus) : undefined));
     // a phone needs the room for the forecast more than for the commander
@@ -4020,7 +4030,9 @@ export class BattleScene extends Phaser.Scene {
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
-    for (const size of [17, 16, 15, 14, 13, 12]) if (this.infoText.setLineSpacing(size > 12 ? 3 : 0).setFontSize(size).height <= room) break;
+    // (the lines closer together before the letters get smaller)
+    const fits = (size: number, apart: number) => this.infoText.setLineSpacing(apart).setFontSize(size).height <= room;
+    for (const size of [17, 16, 15, 14, 13, 12]) if ((size > 12 && fits(size, 3)) || fits(size, 0)) break;
     // a unit with very much to say gets the line of the casualties too
     const clear = this.infoText.y + this.infoText.height <= MAP_Y + INFO_END;
     this.lossLine.setVisible(clear);
@@ -4263,9 +4275,10 @@ export class BattleScene extends Phaser.Scene {
       line(null, y - 2, 22, title, css);
       rows.forEach((e, i) => {
         const cy = y + 24 + i * step;
+        const large = step >= 15; // few corps, and so room for larger lettering
         const flag = makeCorpsFlag(this, cx, cy + 7, e).setScale(Math.min(1, step / 14.5));
-        const t = this.add.text(cx + flag.width + 4, cy, corpsLabel(this.state, e), { ...lettering(12), color: INK });
-        t.setScale(Math.min(1, step / 15, (w - flag.width - 8) / t.width));
+        const t = this.add.text(cx + flag.width + 4, cy + 7, corpsLabel(this.state, e), { ...lettering(large ? 14 : 12), color: INK }).setOrigin(0, 0.5);
+        t.setScale(Math.min(1, large ? 1 : step / 15, (w - flag.width - 8) / t.width));
         into.add([flag, t]);
         line(e, cy + 7 - step / 2, step, t, INK);
       });

@@ -14,6 +14,8 @@ test('a unit moves and attacks, and undo takes it all back', { tag: '@smoke' }, 
 
   await game.clickTile(...KERBER.from);
   await game.clickTile(...KERBER.to);
+  // the panel is about the unit while its order is chosen, and not about the empty tile it goes to
+  expect(await game.battle((b) => (b as unknown as { brief: object | null }).brief)).not.toBeNull();
   await game.press('Attack');
   const enemies = await game.battle((b) => (b as unknown as { targets: { id: string; x: number; y: number; hp: number }[] }).targets.map(({ id, x, y, hp }) => ({ id, x, y, hp })));
   await game.clickTile(enemies[0].x, enemies[0].y);
