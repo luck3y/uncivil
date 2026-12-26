@@ -147,6 +147,7 @@ here changes, change it here in the same commit.
 - **A unit's strength is at the middle of the bottom of its tile,** the one place that no neighbor's ! reaches, with its veteran stars over it. Its digits are drawn as bars (`src/ui/digits.ts`): in the pixel lettering an 8 looks like a 0 there. An objective's badge stands higher than the ! of a unit there.
 - What a unit loses or wins back stands over it for a second on a navy plate. The box that says what an attack would do goes away as soon as it is ordered. The two losses of an attack stand beside each other (`sideBySide` in `src/ui/mapView.ts`).
 - While dialog points out a place, only the name over its ring is shown, not the one on the map as well.
+- The view of a phone's map goes a little past its top and left edges, so that no unit's ! is cut off there.
 - Choosing Attack on a map that is zoomed in brings every target into view.
 - Once a battle is over, the panel and a phone's bar say who won, and no unit has a pin.
 - **Undo** takes back the last order. End Turn warns of units that could still act.

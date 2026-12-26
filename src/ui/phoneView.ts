@@ -43,6 +43,8 @@ const TILE_CSS = 40;
 /** The buttons at the bottom right: their height, and the room between and around them. */
 const KEY = 80;
 const GAP = 12;
+/** How far the ! of a unit in the first column reaches past the left edge of the map. */
+const PIN = 16;
 /** How far the soldiers in the map's top row reach above it, with some room. */
 const HEAD = 16;
 /** How far the player has zoomed in, from the width of the map: kept from one battle to the next. */
@@ -314,7 +316,7 @@ export class PhoneView {
   }
 
   /** The zoom at which the map is as wide as the screen. */
-  private fit = () => this.W / (this.host.size.width * TILE + 16);
+  private fit = () => this.W / (this.host.size.width * TILE + PIN + 8);
   private leastZoom = () => Math.min(this.fit(), (H - this.top) / (this.host.size.height * TILE + 16));
 
   private build() {
@@ -691,7 +693,7 @@ export class PhoneView {
     const was = { x: this.cx, y: this.cy };
     const { size } = this.host;
     const z = (this.zoom = Phaser.Math.Clamp(this.zoom, this.leastZoom(), MAX_ZOOM));
-    const left = MAP_X - 8;
+    const left = MAP_X - PIN;
     const right = MAP_X + size.width * TILE + 8;
     const top = MAP_Y - 8 - HEAD;
     const bottom = MAP_Y + size.height * TILE + 8;
@@ -746,7 +748,8 @@ export class PhoneView {
     const [l, t] = [Math.min(...xs), Math.min(...ys)];
     const rim = 0.25 * TILE;
     const head = t ? rim : HEAD + 8; // from the top row up to the map's very edge, for the stars of its commanders
-    const box = { x: MAP_X + l * TILE - rim, y: MAP_Y + t * TILE - head, w: (Math.max(...xs) - l + 1) * TILE + 2 * rim, h: (Math.max(...ys) - t + 1) * TILE + rim + head };
+    const side = l ? rim : PIN;
+    const box = { x: MAP_X + l * TILE - side, y: MAP_Y + t * TILE - head, w: (Math.max(...xs) - l + 1) * TILE + rim + side, h: (Math.max(...ys) - t + 1) * TILE + rim + head };
     this.goal = this.aimAt(box, true);
     this.seek = { box, frames: 30, lesson: false, whole: true };
   }
@@ -797,7 +800,8 @@ export class PhoneView {
     const { width, height } = this.host.size;
     const clamp = (v: number, max: number) => Phaser.Math.Clamp(v, 0, max);
     const [l, r, t, b] = [clamp(x0, width), clamp(x1, width), clamp(y0, height), clamp(y1, height)];
-    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE - HEAD, w: (r - l) * TILE, h: (b - t) * TILE + HEAD }, lesson);
+    const side = l ? 0 : PIN;
+    this.reveal({ x: MAP_X + l * TILE - side, y: MAP_Y + t * TILE - HEAD, w: (r - l) * TILE + side, h: (b - t) * TILE + HEAD }, lesson);
   }
 
   /** Whether a tile is under a card that is up or on its way, or off the screen: most of it, or with `any` a part. */
