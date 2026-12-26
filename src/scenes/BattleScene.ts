@@ -168,7 +168,7 @@ import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
-import { flagshipGoal, heldBy } from '../ui/goalLine';
+import { atStart, flagshipGoal, heldBy, sideDoes } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
 import { emptierSide, inSight, sideBySide } from '../ui/mapView';
 import { whyNot } from '../ui/whyNot';
@@ -4096,14 +4096,14 @@ export class BattleScene extends Phaser.Scene {
       const left = this.state.units.filter((u) => u.side === side && inCare(u)).length;
       const gone = scattered(this.state, side);
       this.objText.setText(
-        `Objective, ${until}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
+        `Objective, ${until}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${sideDoes(side, 'lose')} if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
       );
     } else if (sc.exit) {
       const { need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
       if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${awayCount(this.state)} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${awayCount(this.state)} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ ${landingLeft(this.state).length ? 'First bridge the way to the ferry' : `Any with a star, by ${sc.raft ? 'the ferry or ' : ''}${sc.exit.by ?? `the ${edge} edge`}`}`);
+      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${awayCount(this.state)} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ ${landingLeft(this.state).length ? (this.playMode === otherSide(sc.exit.side) ? 'They must bridge the way to the ferry' : 'First bridge the way to the ferry') : `Any with a star, by ${sc.raft ? 'the ferry or ' : ''}${sc.exit.by ?? `the ${edge} edge`}`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
@@ -4111,10 +4111,10 @@ export class BattleScene extends Phaser.Scene {
     } else if (sc.barracks) {
       const { side, lose } = sc.barracks;
       const powder = powderLeft(this.state);
-      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ Barracks on fire: ${blazing(this.state).length} (${SIDE_COLORS[side].name} lose at ${lose})${powder === null ? '' : `\n★ Powder in the fort: ${powder} shots`}`);
+      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ Barracks on fire: ${blazing(this.state).length} (${sideDoes(side, 'lose')} at ${lose})${powder === null ? '' : `\n★ Powder in the fort: ${powder} shots`}`);
     } else if (sc.contest) {
       const h = contestHolder(this.state);
-      this.objText.setText(`Objective, ${sc.clock ? `when turn ${sc.turnLimit} is over` : `at night after turn ${sc.turnLimit}`}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it ${sc.clock ? 'then' : 'at night'} wins`);
+      this.objText.setText(`Objective, ${sc.clock ? `when turn ${sc.turnLimit} is over` : `at night after turn ${sc.turnLimit}`}\n★ ${atStart(sc.contest.name)}: ${h ? `${sideDoes(h, 'hold')} it` : 'nobody holds it'}\n★ Whoever holds it ${sc.clock ? 'then' : 'at night'} wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, ${until}\n★ Break the enemy army`);
     else this.objText.setText(inWords(heading));
     const hold = this.state.result ? null : this.holdLine();
@@ -4128,7 +4128,7 @@ export class BattleScene extends Phaser.Scene {
     this.objRows.forEach((row, i) => {
       const o = this.state.objectives[i];
       const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
-      row.setText(`★${FLAG_GAP}${o.name} (${status})`);
+      row.setText(`★${FLAG_GAP}${atStart(o.name)} (${status})`);
       // the flag of whoever holds it now
       if (this.objFlags[i]?.side !== o.owner) {
         this.objFlags[i]?.flag.destroy();

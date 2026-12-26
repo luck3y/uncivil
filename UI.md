@@ -119,6 +119,7 @@ here changes, change it here in the same commit.
   **time to win** if not. Units and places it is about have a gold star or a dotted outline on the map.
 - **What a click will do is shown before it is done:** blue tiles to move to, boxes for a longer march with the turn it arrives, red for
   attacks, and a forecast with the damage both ways and the chance of fire.
+- A phone has all the objectives in one line. When it does not fit it gets fewer words, never letters too small to read: `shortGoal` in `src/ui/goalLine.ts`.
 - Where a ship decides the battle, the objective says what the player has to do about her: "Sink her to win" or "You lose if she sinks", and on a phone "Sink CSS Tennessee (10/10)" (`src/ui/goalLine.ts`).
 - **What happened while the player could only watch is marked on the map** when the turn begins: health lost and units gone, until the first order. The marks step aside while a unit is chosen, and never cover the ! of a unit still to act.
 - Skulls on a tile mean that whoever stands there takes more damage, stars that they take less.
