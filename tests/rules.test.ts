@@ -55,6 +55,14 @@ describe('the rest of that table', () => {
     expect(says(s)).toEqual([['1/4', false], ['1/2', true], ['–', false]]);
   });
 
+  it('says of a unit that never fights that it cannot, and leaves guns without ammunition to the line that says so', () => {
+    const s = field(open(9), [u('a', 'union', 0, 0, 'ambulance'), u('b', 'union', 0, 1, 'artillery'), u('foe', 'confederate', 8, 1)], { advanced: ['ammo'] });
+    the(s, 'b').volleys = 0;
+    expect(unitRow(s, the(s, 'a')).notes).toContain('Cannot fight');
+    expect(unitRow(s, the(s, 'b'))).toMatchObject({ range: '–', supply: '0/3' });
+    expect(unitRow(s, the(s, 'b')).notes).not.toContain('Cannot fight');
+  });
+
   it('has a star for each a brigade has earned, and nothing without', () => {
     const units = [{ ...u('a', 'union', 0, 0), name: 'Iron Brigade' }, u('foe', 'confederate', 8, 1)];
     const row = (s: ReturnType<typeof field>) => unitRow(s, the(s, 'a'));

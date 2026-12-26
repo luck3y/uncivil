@@ -84,7 +84,7 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   if (unit.type === 'ordnance' && hasRule(state, 'ammo')) notes.push('Supplies units beside it');
   const kind = KIND[unit.type];
   if (kind) notes.push(kind);
-  if (!fights) notes.push('Cannot fight');
+  if (!fights && volleysLeft(state, unit) !== 0) notes.push('Cannot fight'); // or the panel says why: it is out of ammunition
   return {
     health: `${displayHp(unit)}/10`,
     move: String(moveOf(state, unit)),

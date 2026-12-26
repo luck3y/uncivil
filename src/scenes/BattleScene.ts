@@ -1133,15 +1133,18 @@ export class BattleScene extends Phaser.Scene {
     const marks = this.mustered ? toll(this.mustered, this.state) : [];
     this.mustered = null;
     if (!marks.length) return;
-    this.tollMarks = this.add.container(0, 0).setDepth(31);
+    // over the units and the scouts' arrows, and under the ! of those still to act
+    this.tollMarks = this.add.container(0, 0).setDepth(6.1);
+    this.markLayer.setDepth(6.2);
     for (const { x, y, lost } of marks) {
-      const [cx, cy] = [centerX(x), tileY(y) - 1];
+      // a number has room between the ! of its unit and that of the next one, and the word before that of the next
+      const [cx, cy] = [centerX(x) - (lost === null ? 6 : 3), tileY(y) - 1];
       const words = this.add.text(cx, cy, lost === null ? 'Lost' : `−${lost}`, { ...lettering(15, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
       const w = words.width + 12;
       const g = this.add.graphics();
       if (lost === null) {
-        const [my, r] = [centerY(y), 13];
-        for (const [t, color] of [[8, 0x101c44], [4, 0xe0432e]]) g.lineStyle(t, color, 1).lineBetween(cx - r, my - r, cx + r, my + r).lineBetween(cx + r, my - r, cx - r, my + r);
+        const [mx, my, r] = [centerX(x), centerY(y), 13];
+        for (const [t, color] of [[8, 0x101c44], [4, 0xe0432e]]) g.lineStyle(t, color, 1).lineBetween(mx - r, my - r, mx + r, my + r).lineBetween(mx + r, my - r, mx - r, my + r);
       }
       g.fillStyle(0x101c44, 1).fillRoundedRect(cx - w / 2 - 2, cy - 11, w + 4, 22, 5);
       g.fillStyle(0xb01c10, 1).fillRoundedRect(cx - w / 2, cy - 9, w, 18, 4);
@@ -1156,6 +1159,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.tollMarks) this.tweens.killTweensOf(this.tollMarks.list);
     this.tollMarks?.destroy();
     this.tollMarks = null;
+    this.markLayer.setDepth(0);
   }
 
   // --- tutorial ---
@@ -4238,10 +4242,11 @@ export class BattleScene extends Phaser.Scene {
         while (isNight(this.state, until + 1) || (dark && until < dark.until)) until++;
         out.push(`Too ${dark?.fog ? 'foggy' : 'dark'} to aim: -${Math.round(darkness(this.state) * 100)}% past 1 tile, to turn ${until}`);
       }
-      if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(wetPowder(this.state) * 100)}% damage beyond the next tile, and when firing back`);
-      else if (hazeNow(this.state)) out.push(`Hard to see: -${Math.round(hazeNow(this.state) * 100)}% damage beyond the next tile`);
-      if (isHarsh(this.state)) out.push('Torrential rain: shoots 1 tile less far, and fields cost 1 more');
       const volleys = volleysLeft(this.state, focus);
+      const silent = volleys === 0 && UNIT_STATS[focus.type].guns; // guns without ammunition: how well they would shoot does not matter
+      if (!silent && isStorm(this.state)) out.push(`Wet powder: -${Math.round(wetPowder(this.state) * 100)}% damage beyond the next tile, and when firing back`);
+      else if (!silent && hazeNow(this.state)) out.push(`Hard to see: -${Math.round(hazeNow(this.state) * 100)}% damage beyond the next tile`);
+      if (isHarsh(this.state)) out.push('Torrential rain: shoots 1 tile less far, and fields cost 1 more');
       const charge = chargeOf(this.state, focus);
       if (charge) out.push(`Bayonet charge to turn ${charge.until}: 1 tile farther, +${Math.round(charge.more * 100)}% damage to the next tile, and no counterattack from there`);
       if (isLeaderless(this.state, focus.side)) out.push(`Nobody is in command, to turn ${this.state.scenario.leaderless!.until}: 1 tile less`);

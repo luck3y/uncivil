@@ -119,7 +119,7 @@ here changes, change it here in the same commit.
   **time to win** if not. Units and places it is about have a gold star or a dotted outline on the map.
 - **What a click will do is shown before it is done:** blue tiles to move to, boxes for a longer march with the turn it arrives, red for
   attacks, and a forecast with the damage both ways and the chance of fire.
-- **What happened while the player could only watch is marked on the map** when the turn begins: health lost and units gone, until the first order. The marks step aside while a unit is chosen.
+- **What happened while the player could only watch is marked on the map** when the turn begins: health lost and units gone, until the first order. The marks step aside while a unit is chosen, and never cover the ! of a unit still to act.
 - Skulls on a tile mean that whoever stands there takes more damage, stars that they take less.
 - A unit that is capturing keeps at it next turn unless it gets new orders. An order for several tiles, such as digging, can be dragged with the mouse.
 - **The mouse wheel zooms the map**, never the panel, the bars or the boxes. At the usual size the whole map is seen and nothing moves. Closer, a click counts when the button is let go, since it may be a drag. What the game shows the player (a move, the next unit, an objective) is brought into view, with as little movement as it takes.
