@@ -4427,7 +4427,7 @@ export class BattleScene extends Phaser.Scene {
     this.unitFlash?.destroy();
     this.unitFlash = null;
     if (!units.length) return;
-    this.unitFlash = drawUnitBoxes(this, units).setDepth(60);
+    this.unitFlash = drawUnitBoxes(this, units).setDepth(6.5); // over the figures, under the names of commanders
     this.flashFrom = { x: centerX(units[0].x), y: centerY(units[0].y) };
     breathe(this, this.unitFlash);
   }

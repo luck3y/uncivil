@@ -121,3 +121,13 @@ export function marksFor(state: GameState, unit: Unit, at: Point): { marks: Mark
   for (const l of links) l.broken = marks.some((m) => m.off && [l.a, l.b].some((p) => p.x === m.x && p.y === m.y));
   return { marks, links };
 }
+
+/** A name on the map: its middle, and how wide it is. */
+export interface NameAt { x: number; y: number; w: number }
+
+/** From one line of names to the next. */
+const LINE = 14;
+
+/** The first of the heights `spots` at which a name of width `w`, with its middle at `x`, is clear of those there already, or the first of all if none is. */
+export const clearLine = (x: number, w: number, spots: number[], taken: NameAt[]): number =>
+  spots.find((y) => !taken.some((n) => Math.abs(n.y - y) < LINE && Math.abs(n.x - x) < (n.w + w) / 2)) ?? spots[0];

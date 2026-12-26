@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import type { GameState, Point, Unit } from '../engine/types';
-import { barWidth, marksFor } from './chainMarks';
+import { barWidth, clearLine, marksFor, type NameAt } from './chainMarks';
 import { tileX, tileY } from './draw';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
@@ -31,7 +31,7 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
 
   const right = MAP_X + state.scenario.width * TILE;
   const bottom = MAP_Y + state.scenario.height * TILE;
-  const taken: Phaser.Geom.Rectangle[] = [];
+  const taken: NameAt[] = [];
   for (const m of [...marks].sort((p, q) => q.stars - p.stars || Number(q.over) - Number(p.over))) {
     const { x, y } = middle(m);
     const c = color(m.over);
@@ -65,10 +65,9 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
       .setStroke('#fff8e0', 4);
     // above the stars, or wherever nearby is clear of the other names
     const tx = Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 2, right - t.width / 2 - 2);
-    const box = (v: number) => new Phaser.Geom.Rectangle(tx - t.width / 2, v - 7, t.width, 14);
-    const spots = [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45].filter((v) => v > MAP_Y + 8 && v < bottom - 6);
-    const ty = spots.find((v) => !taken.some((r) => Phaser.Geom.Intersects.RectangleToRectangle(r, box(v)))) ?? spots[0];
-    taken.push(box(ty));
+    const spots = [sy - 16, m.onUnit ? y + 31 : sy + 16, sy - 30, y + 45, y + 59].filter((v) => v > MAP_Y + 8 && v < bottom - 6);
+    const ty = clearLine(tx, t.width, spots, taken);
+    taken.push({ x: tx, y: ty, w: t.width });
     layer.add(t.setPosition(tx, ty));
   }
   return layer;

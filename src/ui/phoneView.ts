@@ -197,7 +197,7 @@ export class PhoneView {
   private glide: { x: number; y: number } | null = null;
   private mid: { x: number; y: number } | null = null;
   /** Arrows to things that can't be seen. A tap on one goes there. */
-  private arrows: { x: number; y: number; tile: { x: number; y: number } }[] = [];
+  private arrows: { x: number; y: number; reach: number; tile: { x: number; y: number } }[] = [];
   /** The corner that the details are in: the bottom left, the top left or the top right. */
   private corner = 0;
   /** What was kept in sight last, and from which cards. */
@@ -795,18 +795,22 @@ export class PhoneView {
       }
     }
     const g = this.frames;
-    const bob = 5 * Math.sin(this.scene.time.now / 180);
-    for (const t of [...keep.filter((k) => this.hiding(k)), ...point.filter((k) => this.hiding(k) === 'card')]) {
+    const beat = Math.sin(this.scene.time.now / 180);
+    // a large arrow to what has to be seen. To the rest a small one at the edge of what hides it, off the soldiers beside it
+    const hidden = [...keep.filter((k) => this.hiding(k)).map((t) => ({ t, size: 34 })), ...point.filter((k) => this.hiding(k) === 'card').map((t) => ({ t, size: 19 }))];
+    for (const { t, size } of hidden) {
+      const bob = (size / 7) * beat;
+      const off = size === 34 ? 34 : 6;
       const p = this.toScreen(MAP_X + (t.x + 0.5) * TILE, MAP_Y + (t.y + 0.5) * TILE);
       const x = Phaser.Math.Clamp(p.x, 40, this.W - 40);
       let y = Phaser.Math.Clamp(p.y, this.top + 40, H - 40);
-      for (const c of Object.values(this.cards)) if (c.want && !this.isTall(c) && x > c.x - 30 && x < c.x + c.from.w * c.zoom + 30) y = Math.min(y, H - this.cardHeight(c) - 34);
-      if (this.dockBox && x > this.dockBox.x - 30) y = Math.min(y, this.dockBox.y - 34);
+      for (const c of Object.values(this.cards)) if (c.want && !this.isTall(c) && x > c.x - 30 && x < c.x + c.from.w * c.zoom + 30) y = Math.min(y, H - this.cardHeight(c) - off);
+      if (this.dockBox && x > this.dockBox.x - 30) y = Math.min(y, this.dockBox.y - off);
       if (this.arrows.some((a) => Math.hypot(a.x - x, a.y - y) < 50)) continue; // one arrow will do for neighbours
-      this.arrows.push({ x, y, tile: t });
+      this.arrows.push({ x, y, reach: size === 34 ? 40 : 24, tile: t });
       const turn = Math.atan2(p.y - y, p.x - x);
       const at = (r: number, a: number) => ({ x: x + Math.cos(turn) * bob + Math.cos(turn + a) * r, y: CHROME_Y + y + Math.sin(turn) * bob + Math.sin(turn + a) * r });
-      for (const [r, color] of [[34, 0x101c44], [24, 0xffd84a]]) {
+      for (const [r, color] of [[size, 0x101c44], [size * 0.7, 0xffd84a]]) {
         const [a, b, c] = [at(r, 0), at(r, 2.3), at(r, -2.3)];
         g.fillStyle(color, 1).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
       }
@@ -851,7 +855,7 @@ export class PhoneView {
     if (others.length) return; // the start of a pinch
     const d = this.cards.details;
     if (d.want && this.host.brief() && p.x > d.x + d.from.w * d.zoom - 90 && p.x < d.x + d.from.w * d.zoom + 20 && Math.abs(p.y - (d.high ? d.foot + 25 : d.foot - d.from.h * d.zoom - 25)) < 35) return this.unfold();
-    const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < 40);
+    const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < a.reach);
     if (arrow) return this.revealTiles([arrow.tile], 1);
     this.used = true;
     this.held = { id: p.id, x: p.x, y: p.y, cx: this.cx, cy: this.cy, moved: false };
