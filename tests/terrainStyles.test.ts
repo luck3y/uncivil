@@ -58,11 +58,11 @@ describe('the sample map', () => {
 });
 
 describe('the option', () => {
-  it('is remembered, and an unknown one is the original', async () => {
+  it('is remembered, and an unknown one is the usual one', async () => {
     const options = await import('../src/ui/settings');
     localStorage.clear();
     options.reloadOptions();
-    expect(options.getTerrainStyle()).toBe('original');
+    expect(options.getTerrainStyle()).toBe('cartoon');
     let told = 0;
     const stop = options.watchTerrain(() => told++);
     options.setTerrainStyle('candy');
@@ -71,6 +71,6 @@ describe('the option', () => {
     expect([options.getTerrainStyle(), told]).toEqual(['candy', 1]);
     localStorage.setItem('uncivil.options', '{"terrainStyle":"lava"}');
     options.reloadOptions();
-    expect(options.getTerrainStyle()).toBe('original');
+    expect(options.getTerrainStyle()).toBe('cartoon');
   });
 });

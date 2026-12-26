@@ -254,9 +254,10 @@ chosen, and it can be changed in the middle of a battle too:
 
 Under it, **Terrain style** chooses how the ground looks. Its window shows a small map with a little of everything. The rules and the maps stay the same in every style, and dry ground, snow and night are drawn in all of them.
 
-- **Original** (default): the ground the game began with.
+- **Cartoon** (default): bright and round, to go with Big heads.
+- **Original:** the ground the game began with.
 - To go with a set of units: **Realistic**, **Comic book**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, and **Haunted** for the Skeletons, **Living room** for the Cats and **Sea floor** for the Crabs.
-- For any of them: **Cartoon**, **Calm** (pale, so that the units stand out), **Staff map**, **Bricks** and **Candy land**.
+- For any of them: **Calm** (pale, so that the units stand out), **Staff map**, **Bricks** and **Candy land**.
 
 The styles are listed in `src/ui/terrainStyles.ts` and cut by `art/pixellab/build_terrain_styles.py`; `src/ui/mapart.ts` draws the map. Each is loaded when it is first chosen.
 

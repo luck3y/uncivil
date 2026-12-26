@@ -325,9 +325,9 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     text: 'The armies now have big heads, so that every unit is easy to see. The original figures and ten more sets, from realistic to comical, are under Army style in the Options.',
   },
   {
-    id: 'terrain-styles-2026-12-26',
+    id: 'cartoon-ground-2026-12-26',
     name: 'New looks for the ground',
-    text: 'The battlefields can be drawn in fourteen new ways, from realistic to candy, under Terrain style in the Options. The ground you know stays until you choose another.',
+    text: 'The battlefields are now drawn as a bright cartoon, to go with the big heads. The original ground and thirteen more looks, from realistic to candy, are under Terrain style in the Options.',
   },
 ];
 

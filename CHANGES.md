@@ -4,7 +4,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 
 ## 0.15.0
 
-- Terrain style, in the options under Army style, has fourteen new looks for the battlefields: Realistic, Cartoon, Comic book, Calm, Board game, Handheld, Storybook, Newspaper, Haunted, Living room, Sea floor, Staff map, Bricks and Candy land. The original ground is still the default.
+- Terrain style, in the options under Army style, has fourteen new looks for the battlefields: Realistic, Cartoon, Comic book, Calm, Board game, Handheld, Storybook, Newspaper, Haunted, Living room, Sea floor, Staff map, Bricks and Candy land. Cartoon is the default, and the original ground is still there.
 
 ## 0.14.0
 

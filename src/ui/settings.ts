@@ -66,7 +66,8 @@ export function setUnitMotion(on: boolean) {
 /** All that the look of the units on the map depends on. */
 export const unitLook = (): string => `${unitStyle} ${unitMotion}`;
 
-let terrainStyle: TerrainStyle = 'original';
+const USUAL_GROUND: TerrainStyle = 'cartoon';
+let terrainStyle: TerrainStyle = USUAL_GROUND;
 const terrainWatchers = new Set<() => void>();
 
 export const getTerrainStyle = (): TerrainStyle => terrainStyle;
@@ -373,7 +374,7 @@ export function reloadOptions() {
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
   unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? USUAL_STYLE;
   unitMotion = flag('unitMotion', true);
-  terrainStyle = TERRAIN_STYLES.find((s) => s === kept.terrainStyle) ?? 'original';
+  terrainStyle = TERRAIN_STYLES.find((s) => s === kept.terrainStyle) ?? USUAL_GROUND;
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);
   autoDialog = flag('autoDialog', false);
