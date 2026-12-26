@@ -7,7 +7,6 @@ import { makeCorpsFlag } from './corps';
 import { turnGray } from './gray';
 import { addSideTag, counterImage, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
-import { isArmySet } from './armySets';
 import { getUnitStyle } from './settings';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
@@ -111,7 +110,7 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
   return c;
 }
 
-/** The corps a unit belongs to, flagged in its top right corner. */
+/** The corps a unit belongs to, flagged in the upper right corner of its tile while the player has that corps listed. */
 export type CorpsMark = { color: number; mark: string };
 
 /**
@@ -122,9 +121,6 @@ export type CorpsMark = { color: number; mark: string };
  */
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false, volleys: number | null = null): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'traditional' ? makeTraditionalUnit(scene, u, grayIfActed) : makeModernUnit(scene, u, grayIfActed);
-  // the figures of the larger sets have their faces where the flag would be: it goes lower, unless the cartridge is there
-  const low = isArmySet(getUnitStyle()) && (volleys === null || volleys >= 2);
-  if (corps) c.add(makeCorpsFlag(scene, 22, low ? 1 : -14, corps, 'right'));
   if (u.stunned || u.shaken) {
     // dazed: three small stars over its head
     const g = scene.add.graphics();
@@ -132,11 +128,10 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (key) {
-    // the objective is about this one: a gold star over its head, or beside it where the corps flag leaves the corner free
-    const [sx, sy] = low ? [18, -19] : [0, -19];
-    const g = scene.add.graphics();
-    g.fillStyle(0x1a1a1a, 1).fillPoints(starPoints(sx, sy, 10.5), true);
-    g.fillStyle(0xffd23c, 1).fillPoints(starPoints(sx, sy, 7), true);
+    // the objective is about this one: a gold star beside its head, and lower while the flag of its corps is in that corner
+    const g = scene.add.graphics({ x: 18, y: -19 }).setName(STAR);
+    g.fillStyle(0x1a1a1a, 1).fillPoints(starPoints(0, 0, 10.5), true);
+    g.fillStyle(0xffd23c, 1).fillPoints(starPoints(0, 0, 7), true);
     c.add(g);
   }
   if (u.guard) {
@@ -147,8 +142,8 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (ready && !u.acted) {
-    // a gold pin over its head; in the top row it hangs lower, so that the edge of the map doesn't cut it, and a star keeps its place beside it
-    const g = scene.add.graphics({ x: key && !low ? -13 : 0, y: u.y ? 0 : 8 }).setName(PIN);
+    // a gold pin over its head; in the top row it hangs lower, so that the edge of the map doesn't cut it
+    const g = scene.add.graphics({ y: u.y ? 0 : 8 }).setName(PIN);
     g.fillStyle(0x101c44, 1).fillCircle(0, -32, 11.5).fillTriangle(-7, -24, 7, -24, 0, -14);
     g.fillStyle(0xffd21f, 1).fillCircle(0, -32, 9).fillTriangle(-4.5, -25, 4.5, -25, 0, -18.5);
     g.fillStyle(0x101c44, 1).fillRect(-2, -38.5, 4, 8).fillRect(-2, -28.5, 4, 4);
@@ -197,6 +192,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     for (let i = 0; i < stars; i++) g.fillPoints(starPoints((i - (stars - 1) / 2) * 6, 19.2, 3.6), true);
     c.add(g);
   }
+  if (corps) c.add(makeCorpsFlag(scene, 22, -15, corps, 'right').setName(CORPS).setVisible(false));
   return c;
 }
 
@@ -305,6 +301,8 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
 
 const FRONT = 'front';
 const PIN = 'pin';
+const STAR = 'star';
+const CORPS = 'corps';
 const IN_FRONT = 'in front';
 /** Put something in front of the figure of a unit, but behind its letter and its health. */
 export function putInFront(unit: Phaser.GameObjects.Container, thing: Phaser.GameObjects.Sprite) {
@@ -318,15 +316,20 @@ export function clearFront(unit: Phaser.GameObjects.Container) {
 /**
  * Moves all that is drawn over the figure of a unit (its letter, its strength, its flag and the rest) to `layer`, which is
  * above every unit, so that a tall figure on the next tile never hides them. They go where the unit goes: call the
- * function that comes back before each frame. `pinned`: whether its pin shows just now.
+ * function that comes back before each frame. `shows`: whether its pin and the flag of its corps do just now.
  */
-export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.GameObjects.Container, pinned: () => boolean = () => true): () => void {
+export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.GameObjects.Container, shows: () => { pin: boolean; corps: boolean }): () => void {
   const marks = unit.scene.add.container(unit.x, unit.y, unit.list.slice(unit.getData(FRONT) as number));
   layer.add(marks);
   unit.once('destroy', () => marks.destroy());
   const pin = marks.getByName(PIN) as Phaser.GameObjects.Graphics | null;
+  const star = marks.getByName(STAR) as Phaser.GameObjects.Graphics | null;
+  const flag = marks.getByName(CORPS) as Phaser.GameObjects.Container | null;
   return () => {
-    pin?.setVisible(pinned());
+    const now = shows();
+    pin?.setVisible(now.pin);
+    flag?.setVisible(now.corps);
+    star?.setY(now.corps ? 0 : -19);
     marks.setPosition(unit.x, unit.y).setScale(unit.scaleX, unit.scaleY).setAlpha(unit.alpha).setVisible(unit.visible);
   };
 }

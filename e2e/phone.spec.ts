@@ -64,6 +64,27 @@ test('the way of a march is shown before it is ordered', async ({ game }) => {
   await game.press('Cancel');
 });
 
+test('a corps chosen beside the objectives has its flag on its units', async ({ game }) => {
+  await game.start(/Antietam/, 'Command the Union');
+  await game.press('To battle');
+  await game.listen();
+  const flagged = () => game.battle((b) => {
+    const s = b as unknown as { markLayer: { list: { getByName(n: string): { visible: boolean } | null }[] } };
+    return s.markLayer.list.filter((m) => m.getByName('corps')?.visible).length;
+  });
+  const goals = async () => {
+    await game.battle((b) => void ((b as unknown as { phone: { showGoals: boolean } }).phone.showGoals = true));
+    await game.frames(3); // the buttons are made as the game draws
+  };
+  expect(await flagged()).toBe(0);
+  await goals();
+  await game.press('IX (Burnside)');
+  await expect.poll(flagged).toBeGreaterThan(0);
+  await goals();
+  await game.press('IX (Burnside)');
+  await expect.poll(flagged).toBe(0);
+});
+
 test('the battle log has a page of its own in the menu', async ({ game }) => {
   await game.start(/Glorieta/, 'Command the Union');
   await game.press('To battle');

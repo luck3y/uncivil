@@ -2235,6 +2235,14 @@ export class BattleScene extends Phaser.Scene {
       },
       waiting: () => this.state.units.filter((u) => awaitsOrders(this.state, u)).length,
       pace: () => (this.watching && !this.player ? { label: `Moves: ${getTurnSpeed()}`, go: () => setTurnSpeed(getTurnSpeed() === 'normal' ? 'fast' : getTurnSpeed() === 'fast' ? 'instant' : 'normal') } : null),
+      corps: () => (this.lesson ? [] : this.corpsHere().flatMap(({ side, rows }) => rows.map((e) => {
+        const on = this.listed?.corps === e;
+        return { side, name: corpsLabel(this.state, e), mark: e.mark, color: e.color, on, go: () => {
+          this.list(on ? null : { side, corps: e });
+          const units = on ? [] : this.listOf({ side, corps: e });
+          if (units.length) this.phone.revealTiles(this.phone.hasRoomFor(units) ? units : units.slice(0, 1), 1);
+        } };
+      }))),
       likely: () => {
         if (this.mode === 'targeting') return { tiles: this.working?.tiles ?? this.targets, reach: 0.6 };
         if (this.mode === 'selected') return { tiles: [...(this.reach?.values() ?? []), ...this.state.units], reach: 0.2 };
@@ -3102,7 +3110,7 @@ export class BattleScene extends Phaser.Scene {
       const mine = u.side === this.state.active;
       const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), commands && awaitsOrders(this.state, u), veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u), volleysLeft(this.state, u));
       this.unitLayer.add(v);
-      this.followMarks.push(liftMarks(v, this.markLayer, () => u !== this.selected));
+      this.followMarks.push(liftMarks(v, this.markLayer, () => ({ pin: u !== this.selected, corps: !!this.listed?.corps && corpsOf(this.state).byUnit.get(u.id) === this.listed.corps })));
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
@@ -4406,7 +4414,8 @@ export class BattleScene extends Phaser.Scene {
 
   /**
    * Under each side's flag, which color is which of its corps, for the corps on the field now, `step` from one to the next.
-   * Point at one, or at a flag, and all of its units flash on the map; click it, and they are the ones in the list below.
+   * Point at one, or at a flag, and all of its units flash on the map; click it, and they are the ones in the list below,
+   * with the corps' flag on each of them on the map until another click.
    */
   private drawCorpsKey(into: Phaser.GameObjects.Container, y: number, step: number) {
     const x = PANEL_X + 16;
@@ -4424,8 +4433,7 @@ export class BattleScene extends Phaser.Scene {
           ev.stopPropagation();
           sfx.play((so, t) => so.beep(t));
           // a second click goes back to the player's own army
-          this.listed = chosen ? null : { side, corps };
-          this.refreshInfo();
+          this.list(chosen ? null : { side, corps });
         });
         // a frame, and not a color, says which is listed
         if (chosen) into.add(this.add.rectangle(cx - 3, cy, Math.min(w - 4, text.x + text.displayWidth - cx + 7), h).setOrigin(0).setStrokeStyle(1.5, 0x101c44));
@@ -4449,6 +4457,11 @@ export class BattleScene extends Phaser.Scene {
 
   /** Whose units the side panel lists, if the player has clicked on a flag or a corps in the key: a whole army, or a corps. */
   private listed: { side: Side; corps: CorpsEntry | null } | null = null;
+
+  private list(what: typeof this.listed) {
+    this.listed = what;
+    this.refreshInfo();
+  }
 
   private listOf = ({ side, corps }: { side: Side; corps: CorpsEntry | null }): Unit[] => this.state.units.filter((u) => u.side === side && (!corps || corpsOf(this.state).byUnit.get(u.id) === corps));
 

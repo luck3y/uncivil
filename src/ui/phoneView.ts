@@ -6,12 +6,13 @@
 // done just now, and nothing else.
 
 import * as Phaser from 'phaser';
-import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
+import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from './theme';
 import { TimeDial } from './timeDial';
 import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
-import type { GameState } from '../engine/types';
+import type { GameState, Side } from '../engine/types';
+import { makeCorpsFlag } from './corps';
 import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
 import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
@@ -93,6 +94,8 @@ export interface PhoneHost {
   waiting(): number;
   /** While the computer moves its units: how fast, and to change that. */
   pace(): { label: string; go: () => void } | null;
+  /** The corps on the field, whether the units of each are marked on the map, and to change that. */
+  corps(): { side: Side; name: string; mark: string; color: number; on: boolean; go: () => void }[];
   /** The tiles that a tap is most likely meant for, and how far beside one it may fall, in tiles. */
   likely(): { tiles: { x: number; y: number }[]; reach: number };
   /** Whether the arrows can go to the next of the player's units, or the one before. */
@@ -946,7 +949,8 @@ export class PhoneView {
     const press = end && host.pressEnd();
     const left = step || end ? host.waiting() : 0;
     const threats = step || end ? host.threats() : null;
-    const says = hidden ? 'hidden' : [threats?.on,deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
+    const corps = !hidden && this.showGoals ? host.corps() : [];
+    const says = hidden ? 'hidden' : [corps.map((c) => `${c.name}${c.on}`).join(),threats?.on,deeds?.map((d) => d.label), sure?.label, pace?.label, back, undo, step, end, press, left, replay && [replay.button, replay.speed], this.foot].join('|');
     if (says !== this.dockKey) {
       this.dockKey = says;
       this.putTipAway();
@@ -1015,8 +1019,40 @@ export class PhoneView {
         }
         if (x < right) behind(x, y - GAP, false);
       }
+      if (corps.length) this.corpsKeys(corps, right, foot - KEY - 2 * GAP);
     }
     this.glow?.setAlpha(0.7 + 0.3 * Math.sin(scene.time.now / 320));
+  }
+
+  /** Beside the objectives: a button for each corps, the Union's on the left, that marks its units on the map. `right` and `foot` are where they end. */
+  private corpsKeys(corps: ReturnType<PhoneHost['corps']>, right: number, foot: number) {
+    const { scene } = this;
+    const each = KEY + GAP;
+    const head = 40;
+    const most = Math.max(1, Math.floor((foot - this.top - head - 2 * GAP) / each));
+    const sides = (['union', 'confederate'] as Side[]).map((side) => corps.filter((c) => c.side === side)).filter((l) => l.length);
+    const columns = sides.flatMap((l) => Array.from({ length: Math.ceil(l.length / most) }, (_, i) => l.slice(i * most, (i + 1) * most)));
+    const { goals } = this.cards;
+    const w = Math.min(250, (right - (goals.x + goals.from.w * goals.zoom + 3 * GAP)) / columns.length - GAP);
+    const h = Math.max(...columns.map((l) => l.length)) * each - GAP;
+    const x0 = right - columns.length * (w + GAP) + GAP;
+    this.dock.add(scene.add.rectangle(x0 - GAP, foot - h - head - GAP, right - x0 + 2 * GAP, h + head + 2 * GAP, 0x101c44, 0.8).setOrigin(0).setInteractive());
+    columns.forEach((list, i) => {
+      if (list[0].side === columns[i - 1]?.[0].side) return;
+      this.dock.add(scene.add.text(x0 + i * (w + GAP) + 6, foot - h - head, `${SIDE_COLORS[list[0].side].name} corps`, { ...lettering(22, 'bold'), color: '#fffdf0' }));
+    });
+    columns.forEach((list, i) => list.forEach((c, j) => {
+      const b = makeButton(scene, x0 + i * (w + GAP), foot - h + j * each, w, KEY, '', () => {
+        this.showGoals = false; // to see them
+        c.go();
+      }, { look: c.on ? 'gold' : undefined });
+      const flag = makeCorpsFlag(scene, 0, 0, c);
+      flag.setScale(1.9).setPosition(20 + (flag.width * 1.9) / 2, KEY / 2);
+      const from = 30 + flag.width * 1.9;
+      const name = scene.add.text(from, KEY / 2, c.name, { ...lettering(23, 'bold'), color: '#101c44' }).setOrigin(0, 0.5);
+      b.add([flag, name.setScale(Math.min(1, (w - from - 16) / name.width))]);
+      this.dock.add(b);
+    }));
   }
 
   /** The button to the next unit, with how many still wait for orders, or to the one before. */

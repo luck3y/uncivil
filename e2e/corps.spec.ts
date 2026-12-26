@@ -65,8 +65,15 @@ test('pointing at a corps in the key shows its units on the map, on either side'
   await game.press('Longstreet');
   await expect.poll(async () => new Set(await listed())).toEqual(new Set(['confederate']));
   expect((await listed()).length).toBeLessThan((await army('confederate')).length);
+  // only the units of the corps that was clicked have its flag on the map
+  const flagged = () => game.battle((b) => {
+    const s = b as unknown as { markLayer: { list: { getByName(n: string): { visible: boolean } | null }[] } };
+    return s.markLayer.list.filter((m) => m.getByName('corps')?.visible).length;
+  });
+  await expect.poll(flagged).toBe((await listed()).length);
   await game.press('Confederate');
   await expect.poll(listed).toEqual(await army('confederate'));
+  await expect.poll(flagged).toBe(0);
   await game.press('Confederate');
   await expect.poll(listed).toEqual(await army('union'));
   await game.pointAt(640, 20); // and away from it

@@ -44,7 +44,8 @@ export class Game {
   /** The words on the screen, those on top last, with the middle of each on the canvas. */
   private words() {
     return this.page.evaluate(() => {
-      const out: { text: string; x: number; y: number }[] = [];
+      const out: { text: string; x: number; y: number; seen: boolean }[] = [];
+      const { width, height } = window.__game!.scale;
       const walk = (o: Phaser.GameObjects.GameObject, top = o) => {
         const t = o as Phaser.GameObjects.Text & { list?: Phaser.GameObjects.GameObject[] };
         if (!t.visible || t.alpha === 0) return;
@@ -55,7 +56,9 @@ export class Game {
           // a phone's screen is wider than the game's 1280, and has a camera each for the map, the bar, the dialog and the cards
           const { main, cameras } = t.scene.cameras;
           const cam = cameras.filter((c) => c.visible && !(top.cameraFilter & c.id) && c.worldView.contains(b.centerX, b.centerY)).at(-1) ?? main;
-          out.push({ text: said.replace(/\s+/g, ' '), x: cam.x + (b.centerX - cam.worldView.x) * cam.zoom, y: cam.y + (b.centerY - cam.worldView.y) * cam.zoom });
+          const x = cam.x + (b.centerX - cam.worldView.x) * cam.zoom;
+          const y = cam.y + (b.centerY - cam.worldView.y) * cam.zoom;
+          out.push({ text: said.replace(/\s+/g, ' '), x, y, seen: x >= 0 && y >= 0 && x <= width && y <= height });
         }
         t.list?.forEach((c) => walk(c, top));
       };
@@ -65,7 +68,8 @@ export class Game {
   }
 
   private async find(text: string | RegExp) {
-    return (await this.words()).filter((w) => (typeof text === 'string' ? w.text === text : text.test(w.text))).at(-1);
+    const all = (await this.words()).filter((w) => (typeof text === 'string' ? w.text === text : text.test(w.text)));
+    return all.filter((w) => w.seen).at(-1) ?? all.at(-1); // a phone has the side panel too, off the screen
   }
 
   async shows(text: string | RegExp) {
