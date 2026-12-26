@@ -30,8 +30,8 @@ export function drawBar(g: Phaser.GameObjects.Graphics, w: number, h: number) {
 }
 
 /** A plate for something to read. */
-export function drawInfoPlate(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) {
+export function drawInfoPlate(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, fill = PLATE) {
   g.fillStyle(NAVY, 1).fillPoints(leaning(x, y, w, h, 0), true);
   g.fillStyle(RIM, 1).fillPoints(leaning(x, y, w, h, 2), true);
-  g.fillStyle(PLATE, 1).fillPoints(leaning(x, y, w, h, 3.5), true);
+  g.fillStyle(fill, 1).fillPoints(leaning(x, y, w, h, 3.5), true);
 }

@@ -104,6 +104,8 @@ here changes, change it here in the same commit.
   raised. A phone has the same bar, with the turn and the goals on the last plate, and says over its menu which battle it is and when. The arrow points to where the wind comes from, as the
   words under it say when it is pointed at. The hand of the dial goes with the sun.
 - **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
+  Whose turn it is stands on a plate in that side's color, with its square or circle. The headings of the objectives and the casualties are on pale
+  blue bands. Where nothing is pointed at, it says what the space is for.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.
 - While a unit's orders are up, the enemies it can attack from there stay marked, and a click or tap on one takes aim at it, as Attack does.

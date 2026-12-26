@@ -429,6 +429,9 @@ export class BattleScene extends Phaser.Scene {
   private lessonSkipped = new Set<number>();
 
   // panel widgets
+  /** Under whose turn it is, or who won, in their color, and with their shape. */
+  private headPlate!: Phaser.GameObjects.Graphics;
+  private headedBy: Side | null = null;
   private headerText!: Phaser.GameObjects.Text;
   private turnText!: Phaser.GameObjects.Text;
   private barsG!: Phaser.GameObjects.Graphics;
@@ -3858,8 +3861,13 @@ export class BattleScene extends Phaser.Scene {
     const x = PANEL_X;
     const w = PANEL_W;
     panel(this, x, MAP_Y, w, GAME_H - MAP_Y - 8);
-    this.headerText = this.add.text(x + 16, MAP_Y + 14, '', { ...lettering(22, 'bold'), color: INK });
-    this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { ...lettering(14), color: INK });
+    this.headPlate = this.add.graphics();
+    this.headedBy = null;
+    this.headerText = this.add.text(x + 30, MAP_Y + 27, '', { ...lettering(21, 'bold'), color: '#fffdf0' }).setOrigin(0, 0.5);
+    this.turnText = this.add.text(x + 28, MAP_Y + 48, '', { ...lettering(14), color: '#fffdf0' }).setOrigin(0, 0.5);
+    // the headings of what is under them stand on bands
+    const band = (y: number) => this.add.rectangle(x + 10, MAP_Y + y, w - 20, 19, 0xdbe5fb).setOrigin(0);
+    band(this.state.scenario.tutorial ? 68 : 143);
     this.barsG = this.add.graphics();
     this.buildBreakTips();
     this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
@@ -3874,7 +3882,6 @@ export class BattleScene extends Phaser.Scene {
       this.holdText = null;
       this.buildLessonRows(x + 16, MAP_Y + 91, w - 32);
     } else this.buildObjectiveRows(x + 16, MAP_Y + 145 + OBJ_LINE, w - 32);
-    this.add.rectangle(x + 12, MAP_Y + (this.state.scenario.tutorial ? 65 : 142), w - 24, 1, 0x8a97bd).setOrigin(0);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8a97bd).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.unitTable = this.add.container(0, 0).setDepth(1).setName('unit table'); // over the names, for what a heading means
@@ -3884,8 +3891,8 @@ export class BattleScene extends Phaser.Scene {
     this.plateKey = '';
     this.unitHead = this.add.container(0, 0);
     this.headKey = '';
-    this.lossLine = this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8a97bd).setOrigin(0);
-    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 3, '', { ...lettering(14), color: INK });
+    this.lossLine = band(INFO_END);
+    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 1, '', { ...lettering(14), color: INK });
     this.buildLog(x + 16, MAP_Y + INFO_END + 20, w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     this.endMark = this.add.graphics().setVisible(false);
@@ -4034,6 +4041,16 @@ export class BattleScene extends Phaser.Scene {
     else this.tweens.add({ targets: night, alpha, duration: 900 });
   }
 
+  private drawHeadPlate(side: Side) {
+    if (this.headedBy === side) return;
+    this.headedBy = side;
+    const g = this.headPlate.clear();
+    drawInfoPlate(g, PANEL_X + 10, MAP_Y + 11, PANEL_W - 20, 52, SIDE_COLORS[side].main);
+    g.fillStyle(0xfffdf0, 1);
+    if (side === 'union') g.fillRect(PANEL_X + PANEL_W - 44, MAP_Y + 29, 16, 16);
+    else g.fillCircle(PANEL_X + PANEL_W - 36, MAP_Y + 37, 9);
+  }
+
   private refreshPanel() {
     this.drawRaft();
     // the night over the map, under the units, thins out toward dawn, or thickens at dusk
@@ -4055,7 +4072,8 @@ export class BattleScene extends Phaser.Scene {
     const s = this.state.active;
     const col = SIDE_COLORS[s];
     const won = this.state.result && SIDE_COLORS[this.state.result.winner];
-    this.headerText.setText(won ? `${won.name} victory` : `${col.name} to move`).setColor((won || col).css);
+    this.headerText.setText(won ? `${won.name} victory` : `${col.name} to move`);
+    this.drawHeadPlate(this.state.result?.winner ?? s);
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
     const time = getHistorical() && historicalTime(this.state);
     const clock = time ? `  ·  ${time}` : '';
@@ -4071,15 +4089,14 @@ export class BattleScene extends Phaser.Scene {
     (['union', 'confederate'] as Side[]).forEach((side, i) => {
       const y = MAP_Y + 76 + i * 30;
       const frac = shareLeft(this.state, side);
-      g.fillStyle(0x101c44, 0.25).fillRect(bx, y, bw, 14);
-      g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
+      g.fillStyle(0x101c44, 1).fillRect(bx - 2, y - 2, bw + 4, 18).fillStyle(0xc3cbe2, 1).fillRect(bx, y, bw, 14);
+      g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14).fillStyle(0xffffff, 0.28).fillRect(bx, y, bw * frac, 4);
       const rout = this.state.scenario.routThreshold[side];
       const rx = bx + bw * rout;
       if (rout && canRout(this.state, side)) {
         marks = true;
         for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
       }
-      g.lineStyle(1, 0x101c44, 1).strokeRect(bx, y, bw, 14);
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
@@ -4330,8 +4347,11 @@ export class BattleScene extends Phaser.Scene {
         out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
       } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${u.guard ? 'on guard' : this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : keepsTaking(this.state, u) && u.side === this.state.active ? 'capturing' : u.side === this.state.active ? 'can act' : 'waiting'}`);
     }
+    // a place that would be empty says what it is for
+    const idle = !out.length && !focus && !crab && !this.phone?.active && !this.film; // (the panel is first drawn before there is a phone view)
+    if (idle) out.push('Point at a unit or a tile to read about it here.');
     // smaller if need be, to stay clear of the log
-    this.infoText.setText(inWords(out.join('\n'))).setY(top);
+    this.infoText.setColor(idle ? '#55607f' : INK).setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
     // (the lines closer together before the letters get smaller)
     const fits = (size: number, apart: number) => this.infoText.setLineSpacing(apart).setFontSize(size).height <= room;
