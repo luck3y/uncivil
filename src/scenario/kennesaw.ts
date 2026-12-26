@@ -112,7 +112,7 @@ export const KENNESAW: Scenario = {
     { id: 'c_carter', side: 'confederate', type: 'infantry', name: "Wright's Tennesseans (Carter)", leader: 'Col. John Carter', x: 12, y: 12, order: hold(11, 12, 1) },
     { id: 'c_strahl', side: 'confederate', type: 'infantry', name: "Strahl's Tennesseans", leader: 'Brig. Gen. Otho Strahl', x: 12, y: 13, order: { kind: 'defend', x: 12, y: 13, radius: 1, reserveFor: 'cheathamhill' } },
     { id: 'c_stevens', side: 'confederate', type: 'infantry', name: "Stevens's Georgians", leader: 'Brig. Gen. Clement Stevens', x: 13, y: 6, order: { kind: 'defend', x: 13, y: 6, radius: 1, reserveFor: 'pigeon' } },
-    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Kennesaw Mountain', leader: 'Signal officers of the army', x: 12, y: 1, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Corps, Kennesaw Mountain', leader: 'Signal officers of the army', x: 12, y: 1, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'u_66il', side: 'union', type: 'sharpshooter', name: '66th Illinois, Western Sharpshooters', leader: 'Armed with Henry rifles that they bought themselves', x: 9, y: 3, hp: 60 },
   ],
 

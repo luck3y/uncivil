@@ -128,7 +128,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'c_brock', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 8, y: 13, order: { kind: 'defend', x: 8, y: 13, radius: 1 } },
     { id: 'c_thomas', side: 'confederate', type: 'infantry', name: "Thomas's Georgians", leader: 'Brig. Gen. Edward Thomas', x: 7, y: 10, order: { kind: 'defend', x: 7, y: 10, radius: 1 } },
     { id: 'c_atkinson', side: 'confederate', type: 'infantry', name: "Lawton's Georgians (Atkinson)", leader: 'Col. Edmund Atkinson', x: 5, y: 12, order: { kind: 'defend', x: 6, y: 12, radius: 0 } },
-    { id: 'c_signal', side: 'confederate', type: 'signal', name: "Signal Station, Lee's Hill", leader: "Lee's signal officers", x: 5, y: 6, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: "Signal Corps, Lee's Hill", leader: "Lee's signal officers", x: 5, y: 6, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'c_hoke', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Hoke)", leader: 'Col. Robert Hoke', x: 6, y: 13, order: { kind: 'defend', x: 7, y: 13, radius: 1 } },
     { id: 'c_jwalker', side: 'confederate', type: 'infantry', name: "Early's Virginians (J. A. Walker)", leader: 'Col. James A. Walker', x: 5, y: 11, order: { kind: 'defend', x: 7, y: 11, radius: 1 } },
     { id: 'c_paxton', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Paxton)', leader: 'Brig. Gen. Elisha Paxton', x: 5, y: 10, order: { kind: 'defend', x: 6, y: 10, radius: 2 } },

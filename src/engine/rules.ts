@@ -227,7 +227,7 @@ export const ADVANCED_RULES = [
   {
     id: 'scouts',
     name: "Scouts' report",
-    help: "Against the computer, on your turn: arrows show what enemy units will do next, if your scouts can see them. Cavalry sees 5 tiles, a signal station on high ground 4, and any unit 2. Crossed swords mean an attack, a flag an objective, and a plain dashed arrow a march. They keep to those plans unless you make them impossible, but a unit on the march will still fight whoever comes within its reach.",
+    help: "Against the computer, on your turn: arrows show what enemy units will do next, if your scouts can see them. Cavalry sees 5 tiles, a Signal Corps unit on high ground 4, and any unit 2. Crossed swords mean an attack, a flag an objective, and a plain dashed arrow a march. They keep to those plans unless you make them impossible, but a unit on the march will still fight whoever comes within its reach.",
   },
   {
     id: 'ammo',
@@ -412,12 +412,12 @@ export const isHigh = (t: Terrain): boolean => t === 'hill' || t === 'fort';
 /** Guns that reach further from high ground. A mortar throws its shells up steeply anyway, and gains nothing. */
 export const gainsHeight = (type: UnitType): boolean => UNIT_STATS[type].guns && type !== 'mortar';
 
-/** How far a signal station on high ground can see. */
+/** How far a Signal Corps unit on high ground can see. */
 export const SIGNAL_REACH = 4;
-/** How much harder guns hit a target a signal station of their side can see: it watches the fall of their shot. */
+/** How much harder guns hit a target a Signal Corps unit of their side can see: it watches the fall of their shot. */
 export const SPOTTED_BONUS = 1.15;
 
-/** A signal station of `side` on a hill or fort within SIGNAL_REACH of `at`, which can see it. */
+/** A Signal Corps unit of `side` on a hill or fort within SIGNAL_REACH of `at`, which can see it. */
 export function spotter(state: GameState, side: Side, at: Point): Unit | undefined {
   if (isBlinding(state)) return undefined;
   return state.units.find((s) => s.side === side && s.type === 'signal' && isHigh(terrainAt(state, s.x, s.y)) && manhattan(s, at) <= SIGNAL_REACH);

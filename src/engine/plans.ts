@@ -9,7 +9,7 @@ import { attackRange, getUnit, isBoat, manhattan, reachableTiles, spotter, targe
 import type { GameState, Point, Side, Unit, UnitPlan } from './types';
 import { isHarsh } from './weather';
 
-/** How far cavalry and everybody else can make out what an enemy is up to. A signal station has SIGNAL_REACH. */
+/** How far cavalry and everybody else can make out what an enemy is up to. A Signal Corps unit has SIGNAL_REACH. */
 export const RIDERS_SEE = 5;
 export const PICKETS_SEE = 2;
 

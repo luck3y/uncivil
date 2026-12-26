@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { momentOf, backTo, packState, unpackState } from '../src/engine/keep';
 import { attackRange, computeDamage, createGame, endTurn, spotter, stepCost } from '../src/engine/rules';
 import type { GameState, Scenario, Weather } from '../src/engine/types';
-import { chances, drift, firstWeather, hourOf, isDamp, NEXT, temperature, turnWeather, warmth, WEATHER, WEATHERS } from '../src/engine/weather';
+import { chances, drift, effects, firstWeather, hourOf, isDamp, NEXT, temperature, turnWeather, warmth, WEATHER, WEATHERS } from '../src/engine/weather';
 import { canBurn } from '../src/engine/wildfire';
 import { climateOf, STATIONS, withClimate, type StationId } from '../src/scenario/climate';
 import { conditions } from '../src/scenario/conditions';
@@ -173,9 +173,19 @@ describe('what the weather does', () => {
     expect(range('downpour', 'near')).toEqual(range('clear', 'near'));
   });
 
-  it('blinds the signal station in fog and torrential rain', () => {
+  it('blinds the Signal Corps unit in fog and torrential rain', () => {
     const see = (w: Weather) => !!spotter(small(w, ['.....', '=====', 'h....']), 'union', { x: 2, y: 0 });
     expect(WEATHERS.filter((w) => !see(w))).toEqual(['fog', 'downpour']);
+  });
+
+  it('says that a Signal Corps unit is blinded only where there is one, and whose it is', () => {
+    const says = (w: Weather, keep: boolean) => {
+      const s = small(w);
+      return effects(keep ? s : { ...s, units: s.units.filter((u) => u.type !== 'signal') }).filter((e) => e.includes('Signal'));
+    };
+    expect(says('fog', true)).toEqual(['The Union Signal Corps unit sees nothing']);
+    expect(says('fog', false)).toEqual([]);
+    expect(says('clear', true)).toEqual([]);
   });
 
   it('lets nothing catch fire in rain or snow', () => {

@@ -199,7 +199,7 @@ The list also holds **Annihilation** (see Annihilation above).
 - **One reprisal a turn** (on by default): a unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle until the turn ends, and attacks on it cost nothing. So it matters who goes first, and a unit alone is in trouble. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone. So do the units of **Thomas**, **Chamberlain** and **Cleburne** while the general is on the field: they **stand firm**, and a white shield marks them (`firm` in `src/engine/bonus.ts`). Guns and sharpshooters firing from where the target can't answer don't use its reprisal up.
 - **Ammunition** (off by default): a unit carries 4 volleys, or 3 for guns, and each attack uses one; firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside **Ordnance Wagons** brings them all. A unit that is out can only fight what is beside it, for half damage, and guns cannot fight at all. A cartridge on the unit marks its last volley, and one crossed out on yellow marks none; the side panel gives the number. Ships, and troops in a fort, never run out. The wagons come with the rule: `src/engine/ammo.ts` puts one to three behind each army of any size, and gives a large body of reinforcements its own, so no scenario has to list them. They cannot fight, and do not count toward an army's strength or toward getting away.
 - **Dismounted cavalry** (on by default): cavalry can **Dismount** after moving, and **Mount up** again later. Either one uses the unit's action for the turn. On foot it moves 3 tiles and can take objectives like infantry, but does about a quarter less damage than infantry, since one man in four holds the horses. It is drawn as a soldier in front of his horse, with a horseshoe beside him, and the side panel says whether a unit is mounted or on foot. Union and Confederate units, and the computer, do it alike: the computer dismounts at an objective that no infantry is near enough to take, and mounts up when there is nothing left to do there.
-- **Scouts' report** (off by default, and only against the computer): as your turn begins the computer settles its whole next turn, and arrows show the plans of the enemy units that your scouts can see: crossed swords for an attack, a flag for an objective, a dashed arrow for a march. Cavalry sees 5 tiles, a signal station on high ground 4 and any other unit 2, and moving closer during your turn uncovers more. A plan that has been seen is kept: the unit goes for the same target even if you moved it, or for the same place. If you make that impossible, its arrow disappears and it decides afresh on its turn, like the units nobody saw. A unit on the march still turns on an enemy that comes within its reach. Pointing at a unit says its plan in words. The code is in `src/engine/plans.ts`, `settlePlans` in `src/engine/ai.ts` and `src/ui/plans.ts`.
+- **Scouts' report** (off by default, and only against the computer): as your turn begins the computer settles its whole next turn, and arrows show the plans of the enemy units that your scouts can see: crossed swords for an attack, a flag for an objective, a dashed arrow for a march. Cavalry sees 5 tiles, a Signal Corps unit on high ground 4 and any other unit 2, and moving closer during your turn uncovers more. A plan that has been seen is kept: the unit goes for the same target even if you moved it, or for the same place. If you make that impossible, its arrow disappears and it decides afresh on its turn, like the units nobody saw. A unit on the march still turns on an enemy that comes within its reach. Pointing at a unit says its plan in words. The code is in `src/engine/plans.ts`, `settlePlans` in `src/engine/ai.ts` and `src/ui/plans.ts`.
 - **Eval bar** (on by default): a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. To work that out the game plays the battle on from where it stands, up to 32 times, behind the scenes, so the bar settles a few seconds after a move. It takes both sides to play as the computer does. While a giant crab is up it gives way to a much larger one across the top of the screen: the giant enemy crab, in old shell with barnacles and seaweed, against everyone else, both armies together (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
 Under **Campaign only** are rules that carry things from one battle of a campaign to the next. A single battle ignores them.
@@ -506,7 +506,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 20%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
-- Tyler's engineers wait at the Stone Bridge, and can lay a bridge anywhere else on Bull Run. Alexander's signal station helps the Confederate guns, and both armies have ambulances.
+- Tyler's engineers wait at the Stone Bridge, and can lay a bridge anywhere else on Bull Run. Alexander's Signal Corps unit helps the Confederate guns, and both armies have ambulances.
 
 #### Seven Pines
 
@@ -528,7 +528,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by holding the crest (column 12, row 9, where the Quaker Road crosses it) at the end of turn 12, if nobody holds it then, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding the crest at the end of turn 12, or by breaking the Union army (below 20%).
 - The gunboats on the James fire over the hill (`blindFire`), up to 7 tiles. Beyond their usual 3 they do a quarter less damage, and don't fire back.
-- A signal station on the hill helps the Union guns and the gunboats. Both armies have ambulances.
+- A Signal Corps unit on the hill helps the Union guns and the gunboats. Both armies have ambulances.
 
 #### Second Bull Run
 
@@ -536,7 +536,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 4, 5, 8 and 9, Confederate reinforcements on turns 5, 6 and 8. Neither army can be broken before its last men are up.
 - On turns 11 and 12 the four brigades of Jackson's own division, at the Deep Cut, are out of cartridges and throw rocks, at half strength (`rocks` in the scenario). That is the Union's best chance there, until Longstreet attacks.
-- Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a signal station on Stony Ridge.
+- Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a Signal Corps unit on Stony Ridge.
 - Both armies have ambulances.
 
 #### Chantilly
@@ -601,7 +601,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
 - The Cornfield is standing corn, 2 stars of cover on each of its six tiles until somebody is hit there, and none after that.
-- The Union has a signal station on Elk Ridge, the U.S. Engineer Battalion by the Middle Bridge, who can lay another bridge over the creek, and the 2nd U.S. Sharpshooters at the Cornfield.
+- The Union has a Signal Corps unit on Elk Ridge, the U.S. Engineer Battalion by the Middle Bridge, who can lay another bridge over the creek, and the 2nd U.S. Sharpshooters at the Cornfield.
 
 #### Fredericksburg
 
@@ -623,7 +623,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by holding Fleetwood Hill at nightfall after turn 14, or by breaking the Confederate cavalry (below 20%).
 - **Confederates** win by holding the hill at nightfall, or by breaking the Union corps (below 20%).
 - Gregg's wing arrives at Kelly's Ford on turn 3 and Duffié's division on turn 4; Munford's brigade comes for the Confederates on turn 5. The Confederate cavalry cannot be broken before then.
-- Stuart's signal station is on Fleetwood Hill, and helps his guns as long as it stands.
+- Stuart's Signal Corps unit is on Fleetwood Hill, and helps his guns as long as it stands.
 - Both sides have ambulances.
 
 #### Gettysburg
@@ -684,7 +684,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by capturing Dixville Crossroads, or by breaking the Union army (below 20%).
 - **Union** wins by holding Dixville Crossroads through turn 14, by capturing Perryville, or by breaking the Confederate army (below 20%).
 - Union reinforcements arrive on turns 8 and 10. The Union army cannot be broken before then.
-- A Union signal station stands on the hill from which signal officers watched McCook's fight, while General Buell heard nothing.
+- A Union Signal Corps unit stands on the hill from which signal officers watched McCook's fight, while General Buell heard nothing.
 
 #### Stones River
 
@@ -703,7 +703,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by holding both Bragg's headquarters and the Cravens house on Lookout Mountain at once (`needsAll`), or by breaking the Confederate army (below 20%).
 - **Confederates** win by keeping or winning back either of them through turn 14, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 2, 3, 4, 5, 7 and 8; Confederate on turns 2, 3, 6, 7 and 8.
-- The Confederate signal station is on Lookout Mountain, and Hooker brings engineers for the burned bridge over Chattanooga Creek.
+- The Confederate Signal Corps unit is on Lookout Mountain, and Hooker brings engineers for the burned bridge over Chattanooga Creek.
 
 #### Fort Sanders
 
@@ -725,7 +725,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by capturing Pigeon Hill or Cheatham Hill with infantry, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding both hills for 13 turns, or by breaking the Union army (below 20%) after turn 4.
 - Two brigades of Stanley's division come up for the Union on turn 4, and two of Geary's on turn 5.
-- A Confederate signal station on the summit, and the 66th Illinois with their own Henry rifles as sharpshooters at the foot of it.
+- A Confederate Signal Corps unit on the summit, and the 66th Illinois with their own Henry rifles as sharpshooters at the foot of it.
 
 #### Atlanta
 
@@ -833,7 +833,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Confederates** win by capturing Bushong's Hill with infantry by the end of turn 12, or by breaking the Union army (below 20%) after turn 9.
 - **Union** wins by holding the hill until then, or by breaking the Confederates (below 20%).
 - Deep mud (`mud` terrain) takes foot soldiers 2 moves and horses and guns 3, and gives no cover. A storm from turn 5 on cuts fire from beyond the next tile, and fire back at an attacker, by 20%.
-- A Union signal station stands on Bushong's Hill.
+- A Union Signal Corps unit stands on Bushong's Hill.
 
 #### Monocacy
 

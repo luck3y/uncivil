@@ -22,7 +22,7 @@ export interface WeatherInfo {
   damp?: boolean;
   /** Fields cost one more to cross, and everybody sees and shoots one tile less far. */
   harsh?: boolean;
-  /** Signal stations see nothing. */
+  /** Signal Corps units see nothing. */
   blind?: boolean;
 }
 
@@ -214,7 +214,7 @@ export const hazeNow = (state: GameState): number => (state.sky ? (infoNow(state
 export const isDamp = (state: GameState): boolean => !!infoNow(state).damp;
 /** Whether it is coming down so hard that fields turn to mud, and nobody sees or shoots as far. */
 export const isHarsh = (state: GameState): boolean => !!state.sky && !!infoNow(state).harsh;
-/** Whether signal stations can see nothing. */
+/** Whether Signal Corps units can see nothing. */
 export const isBlinding = (state: GameState): boolean => !!state.sky && !!infoNow(state).blind;
 
 const OPEN: Terrain[] = ['plain', 'stubble', 'burnt', 'ruins'];
@@ -233,7 +233,9 @@ export function effects(state: GameState): string[] {
   if (wet) out.push(`Wet powder: -${pct(wet)} damage from more than 1 tile away, and when firing back`);
   if (haze) out.push(`Hard to see: -${pct(haze)} damage from more than 1 tile away`);
   if (isHarsh(state)) out.push(`Everybody sees and shoots 1 tile less far${state.scenario.asItWas ? '' : ', and fields cost 1 more to cross'}`);
-  if (isBlinding(state)) out.push('Signal stations see nothing');
+  // only where there is one, and whose it is: it is easily missed among the soldiers
+  const stations = new Set(state.units.flatMap((u) => (u.type === 'signal' ? [u.side] : [])));
+  if (isBlinding(state) && stations.size) out.push(stations.size > 1 ? 'Signal Corps units see nothing' : `The ${stations.has('union') ? 'Union' : 'Confederate'} Signal Corps unit sees nothing`);
   if (isDamp(state)) out.push(infoNow(state).wet ? 'Nothing catches fire, and fires go out' : 'Nothing catches fire');
   return out;
 }

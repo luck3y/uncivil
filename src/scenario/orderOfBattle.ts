@@ -81,7 +81,7 @@ export function levelOfUnit(u: Pick<UnitSpec, 'type' | 'name'>): Level {
 }
 
 /** "1st Division", "First Corps", "Artillery": a name that many have, and that needs its superior's after it. */
-const COMMON = /^((\d+(st|nd|rd|th)|First|Second|Third|Fourth|Fifth|Sixth|[IVXL]+) (Cavalry )?(Division|Brigade)|Artillery|Cavalry|Cavalry (Corps|Division|Brigade)|(Left|Right) [Ww]ing|Center|Infantry Division|Provisional Division|Reserves?|Reserve Corps|Militia|Unattached|Forts|The garrison|Artillery Reserve|Ambulances|Signal Station)$/;
+const COMMON = /^((\d+(st|nd|rd|th)|First|Second|Third|Fourth|Fifth|Sixth|[IVXL]+) (Cavalry )?(Division|Brigade)|Artillery|Cavalry|Cavalry (Corps|Division|Brigade)|(Left|Right) [Ww]ing|Center|Infantry Division|Provisional Division|Reserves?|Reserve Corps|Militia|Unattached|Forts|The garrison|Artillery Reserve|Ambulances|Signal Corps)$/;
 const bare = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '');
 
 /** One name for a numbered corps, however a battle spells it: numerals for the Union's, words for the Confederates'. Null for any other. */

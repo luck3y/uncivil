@@ -24,6 +24,14 @@ describe('the names of places on the map', () => {
     expect(place([name(200, 200)], block(...all))).toEqual([null]);
   });
 
+  it('move apart when two of them would lie over each other with nobody there', () => {
+    expect(place([name(200, 200), name(244, 200)], [])).toEqual([{ x: 200, y: 182 }, { x: 244, y: 231 }]);
+  });
+
+  it('move in from the left and right edges of the map', () => {
+    expect(place([name(20, 200)], [])).toEqual([{ x: 79, y: 200 }]);
+  });
+
   it('do not go over another name, or off the map', () => {
     expect(place([name(200, 200), name(200, 249)], block([0, 0]))).toEqual([{ x: 259, y: 200 }, { x: 200, y: 231 }]);
     expect(place([name(200, 590)], [figureBox(200, 590)])).toEqual([{ x: 259, y: 590 }]);

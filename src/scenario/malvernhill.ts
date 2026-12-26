@@ -109,7 +109,7 @@ export const MALVERN_HILL: Scenario = {
     { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "D. H. Hill's 4th Brigade (Colquitt)", leader: 'Col. Alfred Colquitt', x: 14, y: 1, order: wait(6) },
     { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 12, y: 3, hp: 80, under: 'badly hurt in the battles of the last week', order: wait(6) },
     { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Guns of the Left (Poague)', leader: 'Capt. William Poague', x: 16, y: 3, order: at(16, 4, 1, 6) },
-    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Malvern Hill', leader: 'Signal officers for the navy', x: 9, y: 9, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Corps, Malvern Hill', leader: 'Signal officers for the navy', x: 9, y: 9, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 9, y: 11, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Richmond Ambulance Committee', leader: 'Volunteers from the city', x: 7, y: 1, order: { kind: 'hold', radius: 2 } },
   ],

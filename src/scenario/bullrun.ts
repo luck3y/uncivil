@@ -185,7 +185,7 @@ export const BULL_RUN: Scenario = {
     },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Tyler\'s Engineers', leader: 'Capt. Barton S. Alexander', x: 14, y: 6, hp: 60 },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. William King', x: 16, y: 1, order: { kind: 'hold', radius: 2 } },
-    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station', leader: 'Capt. E. Porter Alexander', x: 12, y: 10, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Corps', leader: 'Capt. E. Porter Alexander', x: 12, y: 10, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Thomas H. Williams', x: 9, y: 11, order: { kind: 'hold', radius: 2 } },
   ],
 

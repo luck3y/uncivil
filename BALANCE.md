@@ -28,7 +28,7 @@ Balance for the **Normal** difficulty, with the standard rules (`STANDARD_RULES`
 battles, and that is accepted. First Bull Run is the benchmark: get it right first.
 
 Known from before: night, and any change to fire at a distance, tips the ships and forts most. An ambulance for one side only is worth 30 to 40
-points to it, so give both sides one where history allows. Engineers and signal stations often change little, but they can change a lot.
+points to it, so give both sides one where history allows. Engineers and Signal Corps units often change little, but they can change a lot.
 
 ## The tools
 

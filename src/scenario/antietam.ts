@@ -115,7 +115,7 @@ export const ANTIETAM: Scenario = {
     { id: 'c_walton', side: 'confederate', type: 'artillery', name: 'Washington Artillery', leader: 'Col. James Walton', x: 8, y: 11, order: { kind: 'hold', radius: 1 } },
     { id: 'c_toombs', side: 'confederate', type: 'infantry', name: "Toombs's Georgians", leader: 'Brig. Gen. Robert Toombs', x: 13, y: 12, hp: 75, under: 'shrunk to a few hundred men', order: { kind: 'hold', radius: 1 } },
     { id: 'c_ransom', side: 'confederate', type: 'infantry', name: "Ransom's Brigade", leader: 'Brig. Gen. Robert Ransom', x: 12, y: 14, order: { kind: 'hold', radius: 2 } },
-    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Elk Ridge', leader: 'Lt. Joseph Gloskoski', x: 18, y: 8, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Corps, Elk Ridge', leader: 'Lt. Joseph Gloskoski', x: 18, y: 8, hp: 40, order: { kind: 'hold', radius: 0 } },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'U.S. Engineer Battalion', leader: 'Capt. James Duane', x: 17, y: 10, hp: 60 },
     { id: 'u_2uss', side: 'union', type: 'sharpshooter', name: '2nd U.S. Sharpshooters', leader: 'Col. Henry Post', x: 9, y: 1, hp: 50 },
   ],

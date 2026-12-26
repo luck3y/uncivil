@@ -30,8 +30,12 @@ export function placeNames(names: Box[], figures: Box[], map: Box): ({ x: number
   const placed: (Box | null)[] = names.map((n) => boxAt(n, spotsOf(n.w)[0]));
   // those that have to move look for room once the others are known to stay
   const clear = (box: Box | null) => !!box && !figures.some((f) => touch(box, f));
-  const stays = placed.map(clear);
-  placed.forEach((_, i) => stays[i] || (placed[i] = null));
+  const stays: boolean[] = [];
+  placed.forEach((box, i) => {
+    const inside = !!box && box.x >= map.x && box.x + box.w <= map.x + map.w;
+    stays[i] = inside && clear(box) && !placed.slice(0, i).some((p) => p && touch(box, p));
+    if (!stays[i]) placed[i] = null;
+  });
   return names.map((n, i) => {
     if (stays[i]) return { x: n.x, y: n.y + spotsOf(n.w)[0][1] };
     for (const spot of spotsOf(n.w).slice(1)) {

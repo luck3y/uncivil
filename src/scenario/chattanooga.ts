@@ -104,7 +104,7 @@ export const CHATTANOOGA: Scenario = {
     { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, order: { kind: 'defend', x: 16, y: 10, radius: 1 } },
     { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianans", leader: 'Col. Randall Gibson', x: 16, y: 11, order: { kind: 'defend', x: 16, y: 11, radius: 2 } },
     { id: 'c_cobb', side: 'confederate', type: 'artillery', name: "Cobb's Guns", leader: 'Capt. Robert Cobb', x: 17, y: 7, order: { kind: 'defend', x: 17, y: 7, radius: 0 } },
-    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Lookout Mountain', leader: 'Signal officers of the army', x: 3, y: 13, hp: 40, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Corps, Lookout Mountain', leader: 'Signal officers of the army', x: 3, y: 13, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [

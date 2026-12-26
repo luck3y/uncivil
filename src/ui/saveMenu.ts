@@ -145,7 +145,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     ];
     undoes.forEach(([label, go], i) => body.add(makeButton(scene, left + i * 222, y + h - 74, 210, 48, label, go, { look: 'red', fontSize: 17 })));
 
-    body.add(text(y + h - 106, status || 'Options are kept for each player; sound, colors and keys are shared.', 14, status ? INK : FAINT, status ? 'bold' : ''));
+    body.add(text(y + h - 118, status || 'The game saves by itself, in this browser. A file is an extra copy to keep.\nOptions are kept for each player; sound, colors and keys are shared.', 15, status ? INK : FAINT, status ? 'bold' : ''));
     body.add(makeButton(scene, x + w - 32 - 210, y + h - 74, 210, 48, 'Close', close, { fontSize: 18 }));
   };
 

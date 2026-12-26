@@ -169,6 +169,7 @@ import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
+import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
 import { PhoneView, type Deed } from '../ui/phoneView';
@@ -3129,7 +3130,10 @@ export class BattleScene extends Phaser.Scene {
   /** Move the names out of the way of the soldiers. */
   private clearLabels() {
     const { labels, width, height } = this.state.scenario;
-    const names = labels.map((l, i) => ({ x: centerX(l.x), y: centerY(l.y), w: this.placeLabels[i].width, h: 12 }));
+    // larger where the map is drawn small: on a tablet, and more so on a phone
+    const size = !onPhone() ? 11 : window.innerHeight < 500 ? 16 : 13;
+    for (const t of this.placeLabels) if (t.style.fontSize !== lettering(size).fontSize) t.setFontSize(lettering(size).fontSize);
+    const names = labels.map((l, i) => ({ x: centerX(l.x), y: centerY(l.y), w: this.placeLabels[i].width, h: size + 1 }));
     const figures = this.state.units.map((u) => figureBox(centerX(u.x), centerY(u.y)));
     placeNames(names, figures, { x: MAP_X, y: MAP_Y, w: width * TILE, h: height * TILE }).forEach((at, i) => {
       const label = this.placeLabels[i].setVisible(!!at);

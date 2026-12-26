@@ -440,7 +440,7 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
 // --- signal corps --------------------------------------------------------------
 
 /**
- * The hill or fort a signal station should stand on: free, overlooking the enemy where its side's guns can reach,
+ * The hill or fort a Signal Corps unit should stand on: free, overlooking the enemy where its side's guns can reach,
  * near at hand, and out of the enemy's way. Null with no guns to spot for.
  */
 function signalPost(state: GameState, u: Unit): Point | null {

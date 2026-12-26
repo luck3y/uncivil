@@ -118,15 +118,15 @@ The major changes to how the game plays, by version, the latest first. The main 
 
 ## 0.6.1
 
-- More units in 24 battles from Corinth on: engineers in fourteen, such as Vicksburg, Stones River, Atlanta and Franklin, signal stations at Perryville, Chattanooga, Kennesaw Mountain, New Market and Cedar Creek, and ambulances at Stones River, Olustee and Prairie Grove
+- More units in 24 battles from Corinth on: engineers in fourteen, such as Vicksburg, Stones River, Atlanta and Franklin, Signal Corps units at Perryville, Chattanooga, Kennesaw Mountain, New Market and Cedar Creek, and ambulances at Stones River, Olustee and Prairie Grove
 - Mortars at Spotsylvania, Cold Harbor, the Crater and Fort Wagner. They shoot over cover, so trenches protect less there
 - Sharpshooters at Kennesaw Mountain, in the Wilderness and at Second Fort Fisher, and horse artillery at Third Winchester and Bentonville
 
 ## 0.6.0
 
-- More units in the first campaign of both eastern armies, for more ways to fight: engineers at Bull Run, Seven Pines and Gaines's Mill, signal stations at Bull Run, Malvern Hill and Second Bull Run, horse artillery at Gaines's Mill, Berdan's Sharpshooters at Second Bull Run, and ambulances in four of the battles
+- More units in the first campaign of both eastern armies, for more ways to fight: engineers at Bull Run, Seven Pines and Gaines's Mill, Signal Corps units at Bull Run, Malvern Hill and Second Bull Run, horse artillery at Gaines's Mill, Berdan's Sharpshooters at Second Bull Run, and ambulances in four of the battles
 - In the west: engineers at Fort Henry, Fort Donelson and Island No. 10, Birge's Western Sharpshooters at Fort Donelson and Shiloh, and ambulances at Shiloh
-- After Antietam: engineers, a signal station and the 2nd U.S. Sharpshooters there, engineers and horse artillery at Chancellorsville, and Stuart's signal station at Brandy Station
+- After Antietam: engineers, a Signal Corps unit and the 2nd U.S. Sharpshooters there, engineers and horse artillery at Chancellorsville, and Stuart's Signal Corps unit at Brandy Station
 - Every unit now has its commander in the side panel. Some, such as ambulances and sharpshooters, had none
 
 ## 0.5.17
@@ -256,7 +256,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 - Island No. 10, Stones River, Champion Hill, Fort Wagner and Chickamauga: the computer now fights for the objective itself, and drives off whoever stands on it. Armies hold together longer there, and the garrisons at Island No. 10 and Fort Wagner no longer break, so the place has to be taken, with a turn or two more to do it
 - The computer now plays on Easy unless you choose otherwise, as the game is still being balanced. Normal and Hard are in the Options
 - Ammunition, a new advanced rule, off until you turn it on: units carry 4 volleys, or 3 for guns, and get more from ordnance wagons, a new unit that comes with the rule
-- Scouts' report, a new advanced rule, off until you turn it on: arrows show what enemy units will do next, if your cavalry, signal station or pickets can see them, and they keep to it
+- Scouts' report, a new advanced rule, off until you turn it on: arrows show what enemy units will do next, if your cavalry, Signal Corps or pickets can see them, and they keep to it
 - Every campaign opens with a short animated story in three scenes. How it began, on the campaign map, shows it again
 - Ambulances at Spotsylvania and Atlanta, and figures of their own for ambulances everywhere
 - Seven Pines: the computer's Confederates now push for Savage's Station instead of stopping for every fight on the way, so the depot has to be defended

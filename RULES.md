@@ -142,7 +142,7 @@ The weather can change at the start of each round. It counts for both sides alik
 
 1. *Wet powder* takes that much off fire from more than 1 tile away, and off all return fire. *Hard to see* takes it off fire from more than 1 tile away only. In the dark, the worse of the darkness and the weather counts, not both.
 2. In torrential rain a step onto open fields, burnt woods or ruins costs 1 more, and everybody's range is 1 tile shorter, but never below 1. Roads, bridges and ships are not slowed. Scouts see 1 tile less far.
-3. In fog and torrential rain a [Signal Corps](#signal-corps) station sees nothing, and does not help the guns.
+3. In fog and torrential rain a [Signal Corps](#signal-corps) unit sees nothing, and does not help the guns.
 4. In the rain, a thunderstorm or torrential rain, fires can go out ([fire](#fire)).
 5. How likely each kind is depends on the place, the month and the hour: see [the weather of the battles](#weather-of-the-battles). Fog comes mostly around dawn and thunderstorms mostly on summer afternoons, and it never snows where and when it really does not.
 6. Each round there is a 20% chance for each change that the table allows, if the new weather is at least as likely as the old. A rarer one comes less often in proportion: with clouds at 40% and rain at 4%, clouds turn to rain 2% of the time. A round that stands for less than three quarters of an hour changes the weather less, and a longer one more: a night between two rounds counts for several.
