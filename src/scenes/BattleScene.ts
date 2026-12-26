@@ -1561,8 +1561,8 @@ export class BattleScene extends Phaser.Scene {
     if (res) await this.playStory(endingOf(this.state, res.winner));
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
-    const w = 640;
-    const h = this.film ? 170 : 380;
+    const w = this.film ? 640 : 780;
+    const h = this.film ? 170 : 356;
     if (!this.film) layer.setData(ROOM, { w: w + 24, h: h + 60 });
     const middle = this.film?.middle ?? GAME_W / 2;
     const x = middle - w / 2;
@@ -1584,11 +1584,13 @@ export class BattleScene extends Phaser.Scene {
       film.over = true;
       return;
     }
-    this.showCost(layer, x + 90, y + h - 146, w - 180);
-    const half = (w - 60 - 12) / 2;
-    layer.add(makeButton(this, x + 30, y + h - 128, half, 46, 'Watch again', () => this.scene.restart({ replay, from: this.from } satisfies BattleOptions)));
-    layer.add(makeButton(this, x + 42 + half, y + h - 128, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
-    layer.add(makeButton(this, x + 30, y + h - 74, w - 60, 46, this.from.label, () => this.leaveReplay(), { look: 'gold' }));
+    this.showCost(layer, x + 130, y + h - 122, w - 260);
+    // in one row, high enough for a finger, and the last one wider for its longer name
+    const bw = 212;
+    const button = (i: number, text: string, press: () => void, look?: 'gold') => layer.add(makeButton(this, x + 30 + i * (bw + 14), y + h - 98, i < 2 ? bw : w - 60 - 2 * (bw + 14), 68, text, press, { fontSize: 22, look }));
+    button(0, 'Watch again', () => this.scene.restart({ replay, from: this.from } satisfies BattleOptions));
+    button(1, 'Battle summary', () => void showSummary(this, this.state));
+    button(2, this.from.label, () => this.leaveReplay(), 'gold');
   }
 
   private async runAI() {

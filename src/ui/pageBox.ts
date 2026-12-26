@@ -39,6 +39,7 @@ const CSS = `
 /* a phone held sideways: more of the list, and rows for a finger */
 @media (max-height: 480px) { #page-box .box { width: min(820px, 96vw); padding: 6px 16px 8px; } #page-box h2 { font-size: 26px; } #page-box p { font-size: 17px; line-height: 1.05; margin-bottom: 4px; }
   #page-box .color, #page-box label { min-height: 42px; } #page-box select { min-height: 36px; font-size: 21px; } #page-box .color input { width: 72px; height: 36px; } #page-box .color button { min-height: 36px; padding: 1px 12px; }
+  #page-box .keys { min-height: 46px; } #page-box .keys button { min-height: 40px; } #page-box .keys button:last-child { width: 44px; }
   #page-box .buttons { margin-top: 5px; } #page-box .buttons button { min-height: 42px; font-size: 24px; } }
 ${boxLook('#page-box .box', '.yes')}`;
 
