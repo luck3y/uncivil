@@ -123,7 +123,7 @@ here changes, change it here in the same commit.
 - An enemy that can be struck has a red frame over all the figures, and stands in front of its neighbors while it does. The yellow frame of the unit pointed at is over the figures too.
 - In a set of Army style everything has one scale: every man the same height, build and outline, and horses, wagons, guns and boats to fit them. Both sides have the same figures. A set that moves does so gently, and a unit that has acted stands still. The Confederates have the First National flag.
 - In every Terrain style each kind of ground keeps its shape, so that woods, hills, water, roads and works are known at a glance, and the ground stays quieter than the units on it.
-- **Units still to move stand out twice:** a gold pin with a ! over each one that waits for orders, on the player's own turn only, and gray for
+- **Units still to move stand out twice:** a gold ! on the upper left corner of the tile of each one that waits for orders, in the same place for every kind of unit, on the player's own turn only, and gray for
   those that have acted. Letters and strength keep their colors. The chosen unit has no pin.
 - **Undo** takes back the last order. End Turn warns of units that could still act.
 - The battle is saved after every order and every turn. There is no Save button.

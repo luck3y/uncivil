@@ -114,8 +114,8 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
 export type CorpsMark = { color: number; mark: string };
 
 /**
- * A unit on the map in the chosen style. `grayIfActed` takes its colors once it has acted; `ready` puts a pin
- * with a ! over it while it waits for orders. `stars`: its veteran stars, along the bottom.
+ * A unit on the map in the chosen style. `grayIfActed` takes its colors once it has acted; `ready` puts a gold ! on its
+ * upper left corner while it waits for orders. `stars`: its veteran stars, along the bottom.
  * `volleys`: what it has left under the Ammunition rule, marked once it is down to its last.
  * `spent`: it has fired back this turn and cannot again (the One reprisal rule). `firm`: it fires back at everyone all the same.
  */
@@ -142,11 +142,10 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (ready && !u.acted) {
-    // a gold pin over its head; in the top row it hangs lower, so that the edge of the map doesn't cut it
-    const g = scene.add.graphics({ y: u.y ? 0 : 8 }).setName(PIN);
-    g.fillStyle(0x101c44, 1).fillCircle(0, -32, 11.5).fillTriangle(-7, -24, 7, -24, 0, -14);
-    g.fillStyle(0xffd21f, 1).fillCircle(0, -32, 9).fillTriangle(-4.5, -25, 4.5, -25, 0, -18.5);
-    g.fillStyle(0x101c44, 1).fillRect(-2, -38.5, 4, 8).fillRect(-2, -28.5, 4, 4);
+    // a gold ! on the upper left corner of its tile, mostly outside it: the same place for every unit, clear of the faces and of the letter of the unit above
+    const g = scene.add.graphics({ x: -25, y: -24 }).setName(PIN);
+    g.fillStyle(0x101c44, 1).fillCircle(0, 0, 11.5).fillStyle(0xffd21f, 1).fillCircle(0, 0, 9);
+    g.fillStyle(0x101c44, 1).fillRect(-2, -6.5, 4, 8).fillRect(-2, 3.5, 4, 4);
     c.add(g);
   }
   if (spent) {
