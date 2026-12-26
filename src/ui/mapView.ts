@@ -61,6 +61,13 @@ export function emptierSide(xs: number[], width: number): 'left' | 'right' {
   return off > 0 ? 'left' : 'right';
 }
 
+/** The same for two things this wide on neighboring tiles, so that neither covers the other. */
+export function sideBySide(a: number, b: number, width: number, seen: { left: number; right: number }): [number, number] {
+  const between = Math.max(Math.abs(b - a), width + 2);
+  const mid = inSight((a + b) / 2, between + width, seen, 1);
+  return a < b ? [mid - between / 2, mid + between / 2] : [mid + between / 2, mid - between / 2];
+}
+
 /** Where the middle of something this wide goes, as near to x as it can be with both ends in sight. */
 export function inSight(x: number, width: number, seen: { left: number; right: number }, gap = 4): number {
   const half = width / 2 + gap;

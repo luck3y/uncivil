@@ -170,7 +170,7 @@ import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
-import { emptierSide, inSight } from '../ui/mapView';
+import { emptierSide, inSight, sideBySide } from '../ui/mapView';
 import { whyNot } from '../ui/whyNot';
 import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
@@ -296,6 +296,9 @@ const DATE_X = 4 + TimeDial.WIDTH + 6;
 const MOMENT_W = 250;
 /** Where the weather is, right of the middle: clear of nearly every battle's name. */
 const WEATHER_X = 116;
+
+/** The numbers that rise from a unit: what it lost or won back. */
+const NUMBER = { ...lettering(16, 'bold'), backgroundColor: '#101c44', padding: { x: 5, y: 2 } };
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
@@ -3579,7 +3582,11 @@ export class BattleScene extends Phaser.Scene {
       const puff = this.add.circle(centerX(to.x), centerY(to.y), 10, 0xdddddd, 0.85).setDepth(42);
       void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
     }
-    this.popText(centerX(to.x), centerY(to.y) - 12, `-${damage}%`, '#ff6b5a');
+    const [lost, dealt] = [`-${damage}%`, `-${counter}%`];
+    // the two losses beside each other, when both have one
+    const beside = counter > 0 && to.y === from.y && Math.abs(to.x - from.x) === 1;
+    const [tx, fx] = beside ? sideBySide(centerX(to.x), centerX(from.x), Math.max(this.plateWidth(lost), this.plateWidth(dealt)), this.seen()) : [centerX(to.x), centerX(from.x)];
+    this.popText(tx, centerY(to.y) - 12, lost, '#ff6b5a');
     this.shake(120, 0.003);
     await this.wait(300);
     if (counter > 0) {
@@ -3587,16 +3594,31 @@ export class BattleScene extends Phaser.Scene {
       g.clear();
       this.showFire(defender, to, from);
       if (!art) g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
-      this.popText(centerX(from.x), centerY(from.y) - 12, `-${counter}%`, '#ff6b5a');
+      this.popText(fx, centerY(from.y) - 12, dealt, '#ff6b5a');
       await this.wait(300);
     }
     g.destroy();
   }
 
+  /** How wide the plate under a number is. */
+  private plateWidth(text: string): number {
+    const t = this.make.text({ text, style: NUMBER }, false);
+    const { width } = t;
+    t.destroy();
+    return width;
+  }
+
+  /** A word or a number that rises off the map and fades. Numbers have a plate under them, and stay longer, to be read. */
   private popText(x: number, y: number, text: string, color: string) {
     // a message about no place in particular goes where a phone can see it
     if (this.phone?.active && y === MAP_Y + 40) ({ x, y } = this.phone.middle());
     const loose = y === MAP_Y + 40;
+    if (/^[-+]\d/.test(text)) {
+      const n = this.add.text(0, y - 8, text, { ...NUMBER, color }).setOrigin(0.5).setDepth(60);
+      n.x = inSight(x, n.width, this.seen(), 1);
+      this.tweens.add({ targets: n, y: y - 22, alpha: { value: 0, delay: 1100, duration: 400 }, duration: 1500, ease: 'Sine.Out', onComplete: () => n.destroy() });
+      return;
+    }
     const t = this.add
       .text(x, y, text, { ...lettering(18, 'bold'), color })
       .setOrigin(0.5)
@@ -5103,6 +5125,12 @@ export class BattleScene extends Phaser.Scene {
     if (places.length) {
       const rings = drawPlaces(this, places);
       this.dialogLayer.add(rings);
+      // their names stand over the rings: put away the ones on the map until then
+      const twice = this.placeLabels.filter((t) => t.visible && places.some((p) => p.name === t.text));
+      for (const t of twice) t.setVisible(false);
+      rings.once('destroy', () => {
+        for (const t of twice) if (t.active) t.setVisible(true);
+      });
       // twice, then it stays lit
       this.linePulses.push(breathe(this, rings, 2));
     }
