@@ -106,7 +106,7 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
   shape(2, a.turns <= 1 ? 0xffd84a : 0xffffff);
   shape(0, SIDE_COLORS[a.side].main);
   c.add(g);
-  c.add(scene.add.text(bx, by, String(a.turns), { ...lettering(20, 'bold'), color: '#ffffff' }).setOrigin(0.5).setStroke('#1a1a1a', 3));
+  c.add(scene.add.text(bx, by, a.turns ? String(a.turns) : 'now', { ...lettering(a.turns ? 20 : 15, 'bold'), color: '#ffffff' }).setOrigin(0.5).setStroke('#1a1a1a', 3));
   addSideTag(scene, c, a.side);
   return c;
 }
@@ -132,10 +132,11 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
     c.add(g);
   }
   if (key) {
-    // the objective is about this one: a gold star over its head, between the ! and the corps flag
+    // the objective is about this one: a gold star over its head, or beside it where the corps flag leaves the corner free
+    const [sx, sy] = low ? [18, -19] : [0, -19];
     const g = scene.add.graphics();
-    g.fillStyle(0x1a1a1a, 1).fillPoints(starPoints(0, -19, 10.5), true);
-    g.fillStyle(0xffd23c, 1).fillPoints(starPoints(0, -19, 7), true);
+    g.fillStyle(0x1a1a1a, 1).fillPoints(starPoints(sx, sy, 10.5), true);
+    g.fillStyle(0xffd23c, 1).fillPoints(starPoints(sx, sy, 7), true);
     c.add(g);
   }
   if (u.guard) {
@@ -147,7 +148,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, grayIfActed = true
   }
   if (ready && !u.acted) {
     // a gold pin over its head; in the top row it hangs lower, so that the edge of the map doesn't cut it, and a star keeps its place beside it
-    const g = scene.add.graphics({ x: key ? -13 : 0, y: u.y ? 0 : 8 }).setName(PIN);
+    const g = scene.add.graphics({ x: key && !low ? -13 : 0, y: u.y ? 0 : 8 }).setName(PIN);
     g.fillStyle(0x101c44, 1).fillCircle(0, -32, 11.5).fillTriangle(-7, -24, 7, -24, 0, -14);
     g.fillStyle(0xffd21f, 1).fillCircle(0, -32, 9).fillTriangle(-4.5, -25, 4.5, -25, 0, -18.5);
     g.fillStyle(0x101c44, 1).fillRect(-2, -38.5, 4, 8).fillRect(-2, -28.5, 4, 4);
