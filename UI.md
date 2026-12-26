@@ -132,6 +132,7 @@ here changes, change it here in the same commit.
 - Rows of one list have one letter size, never shrunk to fit. What is too long wraps, at its first comma if it has one, and all wrapped lines have one smaller size (`src/ui/wrapName.ts`).
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
 - A place named on a new map goes in Places, with a picture.
+- The name of a place on the map gives way to soldiers: it moves under, beside or over them, and is left out if there is no room.
 - Where a battle is chosen, a small picture of its place stands beside or in the corner of the text (`faceOf`, `placePicture`). A click on it, or on the battle's name, opens the place's page. The text runs around it (`flowAround`).
 - Newspapers has every front page, small, a battle to a row.
 

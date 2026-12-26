@@ -240,3 +240,7 @@ the finished sheet of tiles, laid out in three pieces and drawn again by `edit_i
 pieces and the style, and ends: "Every tile keeps its exact place, size, outline shape and meaning, and strips still join at the
 edges of their tiles. Empty space stays empty." Six more styles were tried and left out. Their trenches are not used: most came out as
 narrow and as ribbed as a railroad, so `src/ui/mapart.ts` draws them, in the colors of the style.
+
+## The main menu mock-ups
+
+[`menu-mockups`](menu-mockups/index.html) has 21 looks for the main menu, drawn to choose from: open `index.html` in a browser. The first, Two generals, was chosen.

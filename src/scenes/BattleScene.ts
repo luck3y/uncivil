@@ -145,6 +145,7 @@ import { placeCard } from '../ui/placeCard';
 import { brevetSong } from '../ui/brevetSong';
 import { withChoices } from '../scenario/formationNames';
 import { isFormation, isPerson, type Page } from '../scenario/placeNames';
+import { figureBox, placeNames } from '../ui/mapNames';
 import { formationCard } from '../ui/formationCard';
 import { linkNames, linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
@@ -2995,8 +2996,11 @@ export class BattleScene extends Phaser.Scene {
     this.drawOverlay();
   }
 
+  /** The names of the places on the map. */
+  private placeLabels: Phaser.GameObjects.Text[] = [];
+
   private drawLabels() {
-    for (const l of this.state.scenario.labels) {
+    this.placeLabels = this.state.scenario.labels.map((l) =>
       this.add
         .text(MAP_X + (l.x + 0.5) * TILE, MAP_Y + (l.y + 0.5) * TILE - 18, l.text, {
           ...lettering(11),
@@ -3005,8 +3009,19 @@ export class BattleScene extends Phaser.Scene {
         .setOrigin(0.5)
         .setStroke('#2b2419', 3)
         .setAlpha(0.9)
-        .setDepth(5);
-    }
+        .setDepth(5),
+    );
+  }
+
+  /** Move the names out of the way of the soldiers. */
+  private clearLabels() {
+    const { labels, width, height } = this.state.scenario;
+    const names = labels.map((l, i) => ({ x: centerX(l.x), y: centerY(l.y), w: this.placeLabels[i].width, h: 12 }));
+    const figures = this.state.units.map((u) => figureBox(centerX(u.x), centerY(u.y)));
+    placeNames(names, figures, { x: MAP_X, y: MAP_Y, w: width * TILE, h: height * TILE }).forEach((at, i) => {
+      const label = this.placeLabels[i].setVisible(!!at);
+      if (at) label.setPosition(at.x, at.y);
+    });
   }
 
   private rebuildUnits() {
@@ -3024,6 +3039,7 @@ export class BattleScene extends Phaser.Scene {
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
     this.unitLayer.sort('y'); // the larger figures reach into the tile above: whoever is nearer stands in front
+    this.clearLabels();
     this.drawArrivals();
     const still = this.testing || this.instant();
     if (this.trains.update(this.state, still) && !this.player) sfx.play((s, t) => s.train(t));
@@ -3150,6 +3166,7 @@ export class BattleScene extends Phaser.Scene {
     g.clear();
     this.aimLayer.clear();
     this.unitLayer.sort('y');
+    this.clearLabels();
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
 
     // danger is striped as well as red, so it can't be mistaken for a move
