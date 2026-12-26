@@ -91,7 +91,7 @@ import { makeEvalBar } from '../ui/evalBar';
 import { drawOn, lineDays, lineLeft, type LineKind, lineOrder, linePlaces, lineStep, waterNear } from '../engine/line';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
-import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
+import { isSaying, onVoicesChanged } from '../audio/speech';
 import { planOf as campaignPlan, WAR } from '../scenario/campaigns';
 import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { putBattleAside } from '../profiles';
@@ -126,7 +126,7 @@ import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { shake } from '../ui/shake';
-import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, unitLook, setDialogVoice } from '../ui/settings';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, nextVoice, voiceChoices, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, unitLook, setDialogVoice } from '../ui/settings';
 import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, chargeOf, isLeaderless } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
@@ -151,6 +151,8 @@ import { isFormation, isPerson, type Page } from '../scenario/placeNames';
 import { figureBox, placeNames } from '../ui/mapNames';
 import { formationCard } from '../ui/formationCard';
 import { linkNames, linkWords } from '../ui/links';
+import { menuOrder } from '../ui/orderMenu';
+import { armyTiles } from '../ui/turnView';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
 import { drawUnits } from '../ui/unitsPage';
@@ -2216,7 +2218,7 @@ export class BattleScene extends Phaser.Scene {
       undo: () => this.askToUndo(),
       pressEnd: waiting,
       myTurn: () => mine() && this.mode !== 'busy' && this.mode !== 'over',
-      army: () => this.state.units.filter((u) => u.side === this.state.active),
+      army: () => armyTiles(this.state),
       endTurn: () => this.tryEndTurn(),
       back: () => this.cancel(),
       threats: () => (this.lesson || this.player ? null : { on: this.threatsOn, go: () => this.toggleThreats() }),
@@ -2464,7 +2466,11 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'menu';
     this.drawOverlay();
     this.openMenu();
-    this.phone.revealChoice([t]); // clear of its orders
+    // clear of its orders, with two tiles on every side: who stands near decides whether it is a good place
+    const { width, height } = this.state.scenario;
+    const near = (v: number, max: number) => [Math.max(0, v - 2), Math.min(max - 1, v + 2)];
+    const [xs, ys] = [near(t.x, width), near(t.y, height)];
+    this.phone.revealChoice([{ x: xs[0], y: ys[0] }, { x: xs[1], y: ys[1] }]);
     if (!strike) return;
     const u = this.selected;
     this.startTargeting(targetsFrom(this.state, { ...u, ...t, moved: u.moved || t.x !== u.x || t.y !== u.y }, t));
@@ -2534,7 +2540,7 @@ export class BattleScene extends Phaser.Scene {
     const moved = d.x !== u.x || d.y !== u.y;
     const probe: Unit = { ...u, x: d.x, y: d.y, moved: u.moved || moved };
     const targets = targetsFrom(this.state, probe, d);
-    const items: Deed[] = [];
+    let items: Deed[] = [];
     const task = this.unitTask; // a lesson offers only what it is teaching
     if (targets.length && (!task || task.target)) {
       items.push({
@@ -2616,6 +2622,7 @@ export class BattleScene extends Phaser.Scene {
     }
     items.push({ label: 'Cancel', fn: () => this.cancel(), help: 'Take the move back. The unit returns to where it started and can move again.' });
 
+    items = menuOrder(items);
     // a phone has them in a place of their own
     this.deeds = items;
     if (this.phone.active) return;
@@ -4961,10 +4968,9 @@ export class BattleScene extends Phaser.Scene {
     return { pitch: 88 * 2 ** (1.2 * a), size: 0.88 + 0.18 * a + 0.12 * b, speed: 0.95 + 0.3 * c, rough: 0.6 * b, seed: i };
   }
 
-  /** Switch between mumbling and speech, repeating the current line in the new voice. */
+  /** Go on to the next choice of voices, or to none, repeating the current line in the new voice. */
   private toggleDialogVoice() {
-    if (!canSpeak()) return; // nothing to switch to: this browser has no voice to speak with
-    setDialogVoice(getDialogVoice() === 'speech' ? 'mumble' : 'speech');
+    setDialogVoice(nextVoice());
     this.voiceLabel?.setText(inWords(this.voiceLabelText()));
     this.repeatLine();
   }
@@ -4979,8 +4985,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private voiceLabelText() {
-    if (!canSpeak()) return '';
-    return `Voices: ${getDialogVoice() === 'speech' ? 'speech' : 'mumbling'} ({voices} to change)`;
+    return `Voices: ${voiceChoices().find(([v]) => v === getDialogVoice())![1].toLowerCase()} ({voices} to change)`;
   }
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */

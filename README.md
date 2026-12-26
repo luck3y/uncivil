@@ -393,10 +393,11 @@ Choose how characters talk with **Dialog voices** in the Options window, or pres
 
 - **Mumbling** (default): a short burst of made-up language, synthesized live. Each character has their own pitch, size, speed and gravel.
 - **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead.
+- **Off:** nobody is heard. The lines are still shown.
 
-Where the browser has no English voice, as in many Linux browsers, characters always mumble: the choice is left out of the Options window, and **V** does nothing. It appears if the browser's voices load later, and a saved choice of speech comes back with them.
+Where the browser has no English voice, as in many Linux browsers, there is no Speech to choose, and those who chose it hear mumbling. It appears if the browser's voices load later, and a saved choice of speech comes back with them.
 
-The **Sounds** button turns both off. The code is in `src/audio/sfx.ts` (`talk`) and `src/audio/speech.ts`.
+The **Sounds** button turns the voices off too, with every other sound. A video has its own setting for the voices. The code is in `src/audio/sfx.ts` (`talk`) and `src/audio/speech.ts`.
 
 ## Who is speaking
 
@@ -1004,7 +1005,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Return fire | The defender's own weapons. Stronger units fire bigger volleys |
 | Unit destroyed | A falling drum ruffle |
 | Capturing | Drum roll, then a bugle call when the objective falls |
-| Dialog | Mumbling or speech (see above) |
+| Dialog | Mumbling, speech or no voices (see above) |
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums. A replay leaves out those for turns and reinforcements |
 

@@ -10,6 +10,7 @@ import {
   getAutoDialog,
   getDialogSeconds,
   getDialogVoice,
+  voiceChoices,
   getDifficulty,
   getHistorical,
   getSkipDialog,
@@ -44,10 +45,8 @@ import {
   setPhoneLayout,
   setVolume,
   type Difficulty,
-  type DialogVoice,
   type VolumeKind,
 } from './settings';
-import { canSpeak } from '../audio/speech';
 import { addColorChoice } from './colorChoice';
 import { openLabelBox, type LabelKinds } from './labelBox';
 import { labelKinds } from './labelKinds';
@@ -180,7 +179,7 @@ const HELP: Record<string, string> = {
   Music: 'Tick to play music (or press {music}), and slide to set how loud it plays.',
   Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press {sounds}), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
-  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press {voices} in a battle to switch.',
+  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Off: the lines are only shown. Press {voices} in a battle to switch.',
   'Army style': 'How the units of both armies look: the original figures, eleven other sets from realistic to comical, or wargame counters with NATO-style symbols. Click to see every unit in each of them.',
   'Terrain style': 'How the ground looks: the original, or one of fourteen others, most of them made to go with an army style. Click to see a small map in each of them.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
@@ -451,7 +450,6 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const x = right - w;
 
   // the rows top to bottom; '-' starts a new group, with a line above it
-  const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
   const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'terrain', 'time', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
@@ -514,7 +512,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
         else sfx.applyVolume();
         write();
       },
-      dimmed: () => !isOn(kind),
+      dimmed: () => !isOn(kind) || (kind === 'speech' && getDialogVoice() === 'off'),
       onRelease: sample,
     });
     layer.add([label(cy, name), percent, slider]);
@@ -575,7 +573,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
         }), { fontSize: 14 }),
     );
 
-  submenu(at.dialog, 'Dialog', voices ? 5 : 4, (rows, row, sub, subX) => {
+  submenu(at.dialog, 'Dialog', 5, (rows, row, sub, subX) => {
     const seconds = rows.valueText(row(1));
     const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
     const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
@@ -595,12 +593,12 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     sub.add([rows.label(row(1), 'Dialog speed'), seconds, speed]);
     rows.pickRow(row(2), 'Dialog style', DIALOG_STYLES, getTypeDialog, setTypeDialog);
     rows.addSwitch(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
-    if (voices)
-      rows.pickRow<DialogVoice>(row(4), 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
-        setDialogVoice(v);
-        sampleSpeech();
-        battle?.refresh();
-      });
+    rows.pickRow(row(4), 'Dialog voices', voiceChoices(), getDialogVoice, (v) => {
+      setDialogVoice(v);
+      refresh();
+      sampleSpeech();
+      battle?.refresh();
+    });
   });
   submenu(at.history, 'Historical', 2, (rows, row) => {
     rows.addSwitch(row(0), 'Historical mode', getHistorical, setHistorical);
@@ -789,7 +787,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         else sfx.applyVolume();
         write();
       },
-      dimmed: () => !isOn(kind),
+      dimmed: () => !isOn(kind) || (kind === 'speech' && getDialogVoice() === 'off'),
       onRelease: sample,
       reach: 46,
     });
@@ -811,13 +809,13 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       volume(row(0), 'music', 'Music');
       volume(row(1), 'sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5)));
       volume(row(2), 'speech', 'Speech', sampleSpeech);
-      if (canSpeak())
-        words<DialogVoice>(row(3), 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
-          setDialogVoice(v);
-          sampleSpeech();
-          battle?.refresh();
-        });
-      flip(row(canSpeak() ? 4 : 3), 'Screen shake', getScreenShake, setScreenShake); // here for want of room on the page of the game
+      words(row(3), 'Dialog voices', voiceChoices(), getDialogVoice, (v) => {
+        setDialogVoice(v);
+        refresh();
+        sampleSpeech();
+        battle?.refresh();
+      });
+      flip(row(4), 'Screen shake', getScreenShake, setScreenShake); // here for want of room on the page of the game
     },
     Dialog: () => {
       flip(row(0), 'Auto dialog', getAutoDialog, (on) => {
@@ -922,7 +920,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   };
 
   const rowsOn: Record<PhonePage, () => number> = {
-    Sound: () => (canSpeak() ? 5 : 4),
+    Sound: () => 5,
     Dialog: () => 7,
     Game: () => 7,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),

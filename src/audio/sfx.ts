@@ -738,7 +738,7 @@ class SfxPlayer {
     this.hush();
     // the browser's own reading voices cannot be recorded, so in a video everybody mumbles
     if (this.tape) return this.tape.sound((s, t) => s.talk(t, text, voice), 'speech', true);
-    if (!this.enabled || this.quiet || !loudness('speech')) return;
+    if (!this.enabled || this.quiet || !loudness('speech') || getDialogVoice() === 'off') return;
     if (getDialogVoice() === 'speech' && say(text, voice, loudness('speech'))) return;
     this.play((s, t) => (this.voice = s.talk(t, text, voice)), 'speech');
   }

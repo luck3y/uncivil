@@ -164,9 +164,13 @@ here changes, change it here in the same commit.
 - A finger can't point at a thing before it chooses it. What a mouse would show first, such as the way of a march and the turn it ends on, stays in view until the order is given.
 - Two lists side by side are one at a time on a phone, with a button for each, instead of being drawn smaller.
 - Buttons side by side have one size of lettering: give the longest word the widest button instead of shrinking it.
+- As the turn comes, the view goes to where most of the army is, and units with an enemy beside them count most. A unit sent somewhere is shown
+  with two tiles on every side, before it is told what to do there.
 - Nothing lies over what the player is about to tap. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
   about it goes in the corner where it hides least (`src/ui/cardPlace.ts`). The menu of orders on a computer opens on the
   unit's right, and elsewhere only when it would hide a target or a place to work on.
+- The menu of orders has one order for every kind of unit (`src/ui/orderMenu.ts`): an enemy to attack or a place to capture first, then
+  Wait, Guard, what only some units can do such as Dismount or Dig in, Go via here, and Cancel. A new order gets its place there.
 - The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
 - What a click will do is shown before the click: the way, the tile, the forecast. A mouse and a finger give orders in the same way, and what
   one has the other gets too.

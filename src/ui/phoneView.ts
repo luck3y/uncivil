@@ -17,6 +17,7 @@ import { bestCorner, type Needed } from './cardPlace';
 import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
+import { mostOf } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -469,7 +470,7 @@ export class PhoneView {
     if (this.wasMine && !mine && this.used) this.saved = { x: this.cx, y: this.cy };
     else if (!this.wasMine && mine && !this.seek) {
       if (this.saved) this.goal = this.saved;
-      else this.revealTiles(this.mostOf(host.army()));
+      else this.revealTiles(mostOf(host.army(), W / this.zoom / TILE - 3, (H - this.top - 100) / this.zoom / TILE - 2));
     }
     this.wasMine = mine;
 
@@ -738,18 +739,6 @@ export class PhoneView {
     return { x, y };
   }
 
-  /** Those of the tiles that can be seen at once, as many as possible. */
-  private mostOf(tiles: { x: number; y: number }[]) {
-    const [w, h] = [this.W / this.zoom / TILE - 3, (H - this.top - 100) / this.zoom / TILE - 2];
-    let best: { x: number; y: number }[] = [];
-    for (const { x } of tiles)
-      for (const { y } of tiles) {
-        const seen = tiles.filter((t) => t.x >= x && t.x < x + w && t.y >= y && t.y < y + h);
-        if (seen.length > best.length) best = seen;
-      }
-    return best;
-  }
-
   /** Whether all these tiles can be seen at once, clear of the dialog. */
   hasRoomFor(tiles: { x: number; y: number }[]) {
     const [w, h] = [tiles.map((t) => t.x), tiles.map((t) => t.y)].map((v) => (Math.max(...v) - Math.min(...v) + 1) * TILE * this.zoom);
@@ -769,10 +758,10 @@ export class PhoneView {
     this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE, w: (r - l) * TILE, h: (b - t) * TILE }, lesson);
   }
 
-  /** Whether a tile is under a card that is up or on its way, or off the screen. */
-  private hiding(t: { x: number; y: number }): 'card' | 'edge' | null {
+  /** Whether a tile is under a card that is up or on its way, or off the screen: most of it, or with `any` a part. */
+  private hiding(t: { x: number; y: number }, any = false): 'card' | 'edge' | null {
     const p = this.toScreen(MAP_X + (t.x + 0.5) * TILE, MAP_Y + (t.y + 0.5) * TILE);
-    const m = 0.3 * TILE * this.zoom;
+    const m = (any ? 0.48 : 0.3) * TILE * this.zoom;
     if (p.x < m || p.x > this.W - m || p.y < this.top + m || p.y > H - m) return 'edge';
     const under = Object.values(this.cards).some((c) => c.want && p.x > c.x - 8 - m && p.x < c.x + c.from.w * c.zoom + 8 + m && p.y > H - this.cardHeight(c) - m && p.y < c.foot + 8 + m);
     const d = this.dockBox;
@@ -793,12 +782,12 @@ export class PhoneView {
     if (this.seek || this.goal || this.held?.moved || this.glide) return;
     if (now !== this.kept) {
       this.kept = now;
-      const lost = keep.find((t) => this.hiding(t));
-      if (lost && !(one && keep.some((t) => !this.hiding(t)))) {
-        // all of it if there is room, or the first that is hidden
+      const lost = keep.find((t) => this.hiding(t, one));
+      if (lost) {
+        // all of it if there is room, or the first that is hidden; where one in sight will do, nothing more
         const [w, h] = [keep.map((t) => t.x), keep.map((t) => t.y)].map((v) => Math.max(...v) - Math.min(...v) + 1);
         const fits = w * TILE * this.zoom < 0.55 * this.W && h * TILE * this.zoom < 0.4 * (H - this.top);
-        return this.revealTiles(fits ? keep : [lost], fits ? 0 : 1);
+        if (fits || !one || keep.every((t) => this.hiding(t))) return this.revealTiles(fits ? keep : [lost], fits ? 0 : 1);
       }
     }
     const g = this.frames;

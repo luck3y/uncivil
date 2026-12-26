@@ -350,20 +350,30 @@ export function setVolume(kind: VolumeKind, v: number) {
   }
 }
 
-/** How dialog sounds: made-up mumbling, or the browser's text-to-speech. */
-export type DialogVoice = 'mumble' | 'speech';
+/** How dialog sounds: made-up mumbling, the browser's text-to-speech, or not at all. */
+export type DialogVoice = 'mumble' | 'speech' | 'off';
 
 const VOICE_KEY = 'uncivil.dialogVoice';
 let dialogVoice: DialogVoice = 'mumble';
 
 try {
-  if (localStorage.getItem(VOICE_KEY) === 'speech') dialogVoice = 'speech';
+  const kept = localStorage.getItem(VOICE_KEY);
+  if (kept === 'speech' || kept === 'off') dialogVoice = kept;
 } catch {
   /* storage unavailable: keep default */
 }
 
-/** The voice dialog is heard in: always mumbling where the browser has no voice to speak with, though the choice is kept for when it has. */
-export const getDialogVoice = (): DialogVoice => (canSpeak() ? dialogVoice : 'mumble');
+/** The voice dialog is heard in: mumbling instead of speech where the browser has no voice to speak with, though the choice is kept for when it has. */
+export const getDialogVoice = (): DialogVoice => (dialogVoice === 'speech' && !canSpeak() ? 'mumble' : dialogVoice);
+
+/** What there is to choose from in this browser. */
+export const voiceChoices = (): [DialogVoice, string][] => [['mumble', 'Mumbling'], ...(canSpeak() ? [['speech', 'Speech'] as [DialogVoice, string]] : []), ['off', 'Off']];
+
+/** The choice after the present one, and after the last the first again. */
+export function nextVoice(): DialogVoice {
+  const all = voiceChoices().map(([v]) => v);
+  return all[(all.indexOf(getDialogVoice()) + 1) % all.length];
+}
 
 export function setDialogVoice(v: DialogVoice) {
   dialogVoice = v;
