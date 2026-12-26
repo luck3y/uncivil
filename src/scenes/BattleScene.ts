@@ -2606,10 +2606,14 @@ export class BattleScene extends Phaser.Scene {
 
   private blowTip: Phaser.GameObjects.Container | null = null;
 
-  /** What the attack that the pointer is on would do, beside the enemy, with the way there and the tile it goes to. A phone has a card for it. */
-  private showBlow(g: Phaser.GameObjects.Graphics) {
+  private hideBlow() {
     this.blowTip?.destroy();
     this.blowTip = null;
+  }
+
+  /** What the attack that the pointer is on would do, beside the enemy, with the way there and the tile it goes to. A phone has a card for it. */
+  private showBlow(g: Phaser.GameObjects.Graphics) {
+    this.hideBlow();
     const u = this.selected;
     const h = this.hover;
     if (!u || !h || this.phone.active || this.lesson || this.via.length) return;
@@ -2847,6 +2851,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
+    this.hideBlow();
     this.aimLayer.clear();
     this.planArrows.clear();
     this.refreshBack();
@@ -3159,7 +3164,9 @@ export class BattleScene extends Phaser.Scene {
     const size = !onPhone() ? 11 : window.innerHeight < 500 ? 16 : 13;
     for (const t of this.placeLabels) if (t.style.fontSize !== lettering(size).fontSize) t.setFontSize(lettering(size).fontSize);
     const names = labels.map((l, i) => ({ x: centerX(l.x), y: centerY(l.y), w: this.placeLabels[i].width, h: size + 1 }));
-    const figures = this.state.units.map((u) => figureBox(centerX(u.x), centerY(u.y)));
+    // an arrow for those still to come fills its tile
+    const arrows = this.arrivals.map(({ tile }) => ({ x: centerX(tile.x) - 20, y: centerY(tile.y) - 22, w: 40, h: 44 }));
+    const figures = [...this.state.units.map((u) => figureBox(centerX(u.x), centerY(u.y))), ...arrows];
     placeNames(names, figures, { x: MAP_X, y: MAP_Y, w: width * TILE, h: height * TILE }).forEach((at, i) => {
       const label = this.placeLabels[i].setVisible(!!at);
       if (at) label.setPosition(at.x, at.y);
@@ -3183,8 +3190,8 @@ export class BattleScene extends Phaser.Scene {
     }
     this.unitLayer.sort('y'); // the larger figures reach into the tile above: whoever is nearer stands in front
     this.markLayer.sort('y').reverse(); // but its pin goes behind the strength and the stars of whoever stands there
-    this.clearLabels();
     this.drawArrivals();
+    this.clearLabels();
     const still = this.testing || this.instant();
     if (this.trains.update(this.state, still) && !this.player) sfx.play((s, t) => s.train(t));
     this.drawCrabs();
@@ -4741,7 +4748,7 @@ export class BattleScene extends Phaser.Scene {
     this.logRoom = Math.floor((GAME_H - (stepper ? 72 + STEPPER : 74) - y) / line);
     const h = this.logRoom * line;
     text.setText('').setWordWrapWidth(w - 20);
-    this.logBar = makeScrollbar(this, x + w - 14, y, h, {
+    this.logBar = makeScrollbar(this, x + w - 14, y + 5, h - 12, {
       total: 0,
       visible: this.logRoom,
       bare: true,
