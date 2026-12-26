@@ -207,9 +207,10 @@ export class CampaignScene extends Phaser.Scene {
 
   /** That list as large as a phone has room for under its bar. A tablet has room for more rows, and higher ones. */
   private phoneReport(phone: PhoneScreen, c: Campaign, soFar = false) {
-    const k = Math.min(phone.w / 1110, (PHONE_BOTTOM - PHONE_TOP) / 566);
+    // on a low screen the rows are a little lower and the words under them fewer, which makes everything larger
+    const k = Math.min(phone.w / 1110, (PHONE_BOTTOM - PHONE_TOP) / 492);
     let more = 0;
-    const box = together(this, () => (more = this.showReport(c, soFar, Math.max(0, (PHONE_BOTTOM - PHONE_TOP) / k - 566)))).setScale(k);
+    const box = together(this, () => (more = this.showReport(c, soFar, (PHONE_BOTTOM - PHONE_TOP) / k - 566))).setScale(k);
     box.setPosition((phone.left + phone.right) / 2 - (GAME_W / 2) * k, (PHONE_TOP + PHONE_BOTTOM) / 2 - (360 + more / 2) * k);
   }
 
@@ -699,10 +700,12 @@ export class CampaignScene extends Phaser.Scene {
     const x = 90;
     const w = GAME_W - 2 * x;
     // a row for each battle of the campaign, as far as there is room; fewer, and higher, for a finger
-    const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 + Math.floor(room / 58) : 12);
-    const rowH = Math.min((12 * 29 + room) / shown, 76);
+    const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 + Math.max(0, Math.floor(room / 58)) : 12);
+    const low = room < 0;
+    const line = low ? 24 : 0; // there is one line of words under the table, not two
+    const rowH = Math.min((12 * 29 + room + line) / shown, 76);
     const more = rowH * shown - 12 * 29;
-    panel(this, x, 80, w, 560 + more);
+    panel(this, x, 80, w, 560 + more - line);
     const score = winner === 'confederate' ? `${points.confederate} to ${points.union}` : `${points.union} to ${points.confederate}`;
     const ahead = points.union === points.confederate ? null : winner;
     const title = soFar
@@ -746,7 +749,7 @@ export class CampaignScene extends Phaser.Scene {
       if (stars !== null) list!.add(makeStars(this, stars, starX, y, 1.5));
       if (note && roomy) {
         cells[1].setY(y - 11);
-        list!.add(this.text(cols[1], y + 13, note, this.phone ? 16 : 13, GREY).setOrigin(0, 0.5));
+        list!.add(this.text(cols[1], y + 13, note, this.phone ? 18 : 13, GREY).setOrigin(0, 0.5));
       } else if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
       list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
     };
@@ -783,8 +786,9 @@ export class CampaignScene extends Phaser.Scene {
     if (c.side && soFar && battles.length) notes.push(`You lead the ${SIDE_COLORS[c.side].name} side, and have won ${victories(c, c.side)} of ${battles.length} so far, with ${to} still to come.`);
     else if (c.side && !soFar) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${mine.length} battles.`);
     if (!soFar && planOf(c.plan).surrender) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
+    if (low) notes.splice(0, notes.length, ...(!soFar && planOf(c.plan).surrender ? notes.slice(-1) : tieBroken && !soFar ? [notes[2]] : notes.slice(0, 2)));
     this.text(GAME_W / 2, y + 18, this.phone ? notes.join(' ') : [notes.slice(0, 2).join(' '), notes.slice(2).join(' ')].join('\n'), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
-    if (this.phone || soFar) return more; // they are in its top bar
+    if (this.phone || soFar) return more - line; // they are in its top bar
     const after = goesOnWith(c);
     if (inMarch(c.plan) || nextOpen(c)) makeButton(this, 562, GAME_H - 64, 294, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the real one ended', () => this.showEnding(), { fontSize: 17 });

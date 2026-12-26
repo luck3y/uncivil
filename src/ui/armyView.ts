@@ -311,6 +311,8 @@ function drawLine(pen: Pen, { x, y, w, h }: Box, { army, days, at }: Chart, go: 
   });
   const ly = y + bandH + (big ? 24 : 16);
   if (days.length > 1) c.add(scene.add.rectangle(mid(0), ly - 1, mid(days.length - 1) - mid(0), 3, LINE).setOrigin(0));
+  // where the months would run into each other every second one is left out, or more, but never that of the day itself
+  const every = [1, 2, 3, 4].find((n) => pen.fits(less, n * step - 10, 'bold')('May 63')) ?? 5;
   days.forEach(({ battle }, i) => {
     const on = i === at;
     const r = on ? 9 : 6;
@@ -319,7 +321,7 @@ function drawLine(pen: Pen, { x, y, w, h }: Box, { army, days, at }: Chart, go: 
     area.on('pointerover', () => on || dot.setScale(1.3)).on('pointerout', () => dot.setScale(1));
     onTap(area, () => go(i));
     c.add([area, dot]);
-    if (pen.fits(less, step - 4)(monthOf(battle))) c.add(scene.add.text(mid(i), ly + (big ? 24 : 17), monthOf(battle), { ...lettering(less, on ? 'bold' : ''), color: on ? INK : FAINT }).setOrigin(0.5));
+    if ((i - at) % every === 0) c.add(scene.add.text(mid(i), ly + (big ? 24 : 17), monthOf(battle), { ...lettering(less, on ? 'bold' : ''), color: on ? INK : FAINT }).setOrigin(0.5));
   });
   const name = scene.add.text(mid(at), ly + (big ? 46 : 33), days[at].battle.title, { ...lettering(less + 1, 'bold'), color: HEAD }).setOrigin(0.5);
   name.x = Phaser.Math.Clamp(name.x, x + name.width / 2, x + w - name.width / 2);
