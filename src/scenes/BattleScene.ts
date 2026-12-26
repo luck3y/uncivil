@@ -4697,6 +4697,10 @@ export class BattleScene extends Phaser.Scene {
     zone.on('pointerover', (p: Phaser.Input.Pointer) => {
       if (!p.wasTouch && !p.isDown && !this.phone.active) this.openLog(x, y + h, w, line);
     });
+    // on a phone a tap opens all of it, and a drag scrolls these few lines
+    zone.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (this.phone.active && p.getDistance() < 18) this.phone.openLog();
+    });
   }
 
   /** The log with many more lines, from `foot` upward, until the mouse leaves it. A stripe behind every other message tells them apart. */

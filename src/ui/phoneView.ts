@@ -346,8 +346,9 @@ export class PhoneView {
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
       this.pad.on('pointerdown', (p: Phaser.Input.Pointer) => {
-        const c = this.cards.details.camera;
-        if (this.on && c.visible && Phaser.Geom.Rectangle.Contains(new Phaser.Geom.Rectangle(c.x, c.y, c.width, c.height), p.x, p.y)) this.unfold();
+        const on = ({ camera: c }: Card) => this.on && c.visible && Phaser.Geom.Rectangle.Contains(new Phaser.Geom.Rectangle(c.x, c.y, c.width, c.height), p.x, p.y);
+        if (on(this.cards.details)) this.unfold();
+        else if (on(this.cards.log)) this.openLog();
       });
     }
   }
@@ -399,7 +400,7 @@ export class PhoneView {
   }
 
   /** The whole battle log, large enough to read, open at its end. A stripe behind every other message tells them apart. */
-  private openLog() {
+  openLog() {
     const { scene, host } = this;
     const [w, h] = [1000, 560];
     const [x, y] = [(GAME_W - w) / 2, (GAME_H - h) / 2];
@@ -600,6 +601,12 @@ export class PhoneView {
       this.frames.fillStyle(0x000000, 0.35).fillRect(x - 4, top - 4, w + 14, h + 14);
       this.frames.fillStyle(0x101c44, 1).fillRect(x - 8, top - 8, w + 16, h + 16);
       this.frames.fillStyle(0x2f4f9e, 1).fillRect(x - 5, top - 5, w + 10, h + 10);
+      if (c === log) {
+        // a tab beside it, to open the whole log
+        this.frames.fillStyle(0x101c44, 1).fillRect(x + w + 8, top - 8, 40, h + 16).fillStyle(0xffd21f, 1);
+        const [mx, my] = [x + w + 26, top + h / 2];
+        this.frames.fillTriangle(mx, my - 9, mx - 14, my + 9, mx + 14, my + 9);
+      }
       if (c !== details || !host.brief()) continue;
       // a tab on it, to unfold the rest or fold it up again
       const [tx, tw, th] = [x + w - 70, 78, 34];
@@ -854,6 +861,9 @@ export class PhoneView {
     if (others.length) return; // the start of a pinch
     const d = this.cards.details;
     if (d.want && this.host.brief() && p.x > d.x + d.from.w * d.zoom - 90 && p.x < d.x + d.from.w * d.zoom + 20 && Math.abs(p.y - (d.high ? d.foot + 25 : d.foot - d.from.h * d.zoom - 25)) < 35) return this.unfold();
+    const g = this.cards.log;
+    const beside = p.x - g.x - g.from.w * g.zoom;
+    if (g.want && beside > 0 && beside < 60 && p.y > g.foot - g.from.h * g.zoom - 12) return this.openLog();
     const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < a.reach);
     if (arrow) return this.revealTiles([arrow.tile], 1);
     this.used = true;

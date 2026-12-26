@@ -183,6 +183,7 @@ here changes, change it here in the same commit.
 - Nothing lies over what the player is about to tap. Whatever the game itself brings into view on a phone stops clear of the buttons at the bottom right. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
   about it goes in the corner where it hides least (`src/ui/cardPlace.ts`). The menu of orders on a computer opens on the
   unit's right, and elsewhere only when it would hide a target or a place to work on.
+- The few lines of the battle log on a phone's card open the whole log at a tap, on them or on the tab beside them.
 - The menu of orders has one order for every kind of unit (`src/ui/orderMenu.ts`): an enemy to attack or a place to capture first, then
   Wait, Guard, what only some units can do such as Dismount or Dig in, Go via here, and Cancel. A new order gets its place there. On a phone
   Wait and Guard, with Cancel and Go via here under them, are always the two rows at the bottom, and the rest is above.

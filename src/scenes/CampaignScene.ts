@@ -315,12 +315,12 @@ export class CampaignScene extends Phaser.Scene {
   /** The medal of a campaign that has been fought to its end. */
   private showCampaignMedal(plan: string, side: Side, then: () => void) {
     const { stars, average } = campaignMedal(plan, side);
-    this.showMedal(side, planOf(plan).name, (x, y) => makeCampaignMedal(this, plan, side, stars, x, y, 4, true), stars, `Its battle medals average ${averageStars(average)} stars.`, 'The average is always rounded down. Win its battles again with more stars and it gets better. It is kept in Achievements.', then);
+    this.showMedal(side, planOf(plan).name, (x, y) => makeCampaignMedal(this, plan, side, stars, x, y, 4, true), stars, `Average ${averageStars(average)} stars`, `The average is always rounded down. To earn a better medal, win battles of this ${plan === WAR ? 'war' : 'campaign'} again with more stars. All your medals are in Achievements.`, then);
   }
 
   /** The war medal, the first time the player wins it as `side`. */
   private showWarMedal(side: Side) {
-    this.showMedal(side, 'War medal', (x, y) => makeWarMedal(this, side, true, x, y, 3), 0, `You led the ${SIDE_COLORS[side].name} side to victory in every campaign of its armies.`, 'It is kept in the medal box in Achievements.', () => (this.reading = false));
+    this.showMedal(side, 'War medal', (x, y) => makeWarMedal(this, side, true, x, y, 3), 0, `You led the ${SIDE_COLORS[side].name} side to victory in every campaign of its armies.`, 'All your medals are in the medal box in Achievements.', () => (this.reading = false));
   }
 
   private showMedal(side: Side, title: string, make: (x: number, y: number) => Phaser.GameObjects.Container, stars: number, says: string, note: string, then: () => void) {
@@ -343,7 +343,7 @@ export class CampaignScene extends Phaser.Scene {
       medal,
       ...(stars ? makeStars(this, stars, GAME_W / 2, y + 326, 3) : []),
       this.text(GAME_W / 2, y + (stars ? 354 : 340), says, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
-      this.text(GAME_W / 2, y + 408, note, 16, '#55607f').setOrigin(0.5, 0).setAlign('center').setLineSpacing(0).setWordWrapWidth(w - 60),
+      this.text(GAME_W / 2, y + (stars ? 392 : 408), note, 16, '#55607f').setOrigin(0.5, 0).setAlign('center').setLineSpacing(0).setWordWrapWidth(w - 60),
       makeButton(this, GAME_W / 2 - 113, y + h - 74, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
     if (this.phone) enlarge(layer, 1.3);
