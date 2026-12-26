@@ -21,3 +21,23 @@ export function mostOf(tiles: Point[], w: number, h: number): Point[] {
     }
   return best;
 }
+
+export interface Pane { left: number; right: number; top: number; foot: number }
+interface Box { x: number; y: number; w: number; h: number }
+
+/**
+ * Where to look, so that a part of the map is inside one of these panes of the screen, which nothing covers: the one that takes the least moving among
+ * those it fits in, or the first if it fits in none. All of `pane` is on the screen, whose middle looks at `from`; `zoom` is from the map to the screen.
+ */
+export function leastMove(box: Box, panes: Pane[], from: Point, middle: Point, zoom: number): Point {
+  const along = (lo: number, size: number, at: number, room: number) => (size >= room ? lo + size / 2 : Math.min(Math.max(at, lo + size - room / 2), lo + room / 2));
+  const aims = panes.map((p) => {
+    // how far the middle of the pane is from the middle of the screen, on the map
+    const [dx, dy] = [((p.left + p.right) / 2 - middle.x) / zoom, ((p.top + p.foot) / 2 - middle.y) / zoom];
+    const [w, h] = [(p.right - p.left) / zoom, (p.foot - p.top) / zoom];
+    const at = { x: along(box.x, box.w, from.x + dx, w) - dx, y: along(box.y, box.h, from.y + dy, h) - dy };
+    return { at, fits: box.w <= w && box.h <= h, far: Math.hypot(at.x - from.x, at.y - from.y) };
+  });
+  const good = aims.filter((a) => a.fits);
+  return (good.length ? good.reduce((a, b) => (b.far < a.far ? b : a)) : aims[0]).at;
+}

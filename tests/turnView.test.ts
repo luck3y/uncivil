@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { CHANTILLY } from '../src/scenario/chantilly';
-import { armyTiles, mostOf } from '../src/ui/turnView';
+import { armyTiles, leastMove, mostOf } from '../src/ui/turnView';
 
 test('a unit with an enemy beside it draws the view more than two that stand idle', () => {
   const s = createGame(CHANTILLY, 1);
@@ -19,4 +19,24 @@ test('all are in view where they fit, and none is no trouble', () => {
   expect(mostOf(tiles, 5, 5)).toEqual(tiles);
   expect(mostOf(tiles, 4, 4)).toHaveLength(1);
   expect(mostOf([], 5, 5)).toEqual([]);
+});
+
+// a screen of 1000 by 600, with the orders in its bottom right corner
+const beside = { left: 0, right: 600, top: 0, foot: 600 };
+const over = { left: 0, right: 1000, top: 0, foot: 400 };
+const look = (box: { x: number; y: number; w: number; h: number }) => leastMove(box, [beside, over], { x: 500, y: 300 }, { x: 500, y: 300 }, 1);
+
+test('the map stays where it is for what is in view already, beside the orders or above them', () => {
+  expect(look({ x: 100, y: 450, w: 100, h: 100 })).toEqual({ x: 500, y: 300 });
+  expect(look({ x: 800, y: 100, w: 100, h: 100 })).toEqual({ x: 500, y: 300 });
+});
+
+test('it moves the shorter way out from under the orders', () => {
+  expect(look({ x: 850, y: 350, w: 100, h: 100 })).toEqual({ x: 500, y: 350 }); // up
+  expect(look({ x: 550, y: 480, w: 100, h: 100 })).toEqual({ x: 550, y: 300 }); // to the left
+});
+
+test('what does not fit above the orders goes beside them, and what fits nowhere is shown from its middle', () => {
+  expect(look({ x: 850, y: 50, w: 100, h: 500 })).toEqual({ x: 850, y: 300 });
+  expect(look({ x: 0, y: 0, w: 2000, h: 900 })).toEqual({ x: 1200, y: 450 });
 });

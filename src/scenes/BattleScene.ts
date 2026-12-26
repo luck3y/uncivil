@@ -1894,6 +1894,7 @@ export class BattleScene extends Phaser.Scene {
     const rx = x + 28 + SCENE_W * 2 + 24;
     const rw = x + w - 28 - rx;
     if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
+    if (res.reason !== 'lesson' && !crabbed) this.showCost(layer, rx, y + 36 + SCENE_H * 2, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${inTime(res.detail)}`;
     if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: ${lost ? 'no harm done.' : human.length === 1 ? 'you won, but there is no medal for it.' : 'nothing is won or lost by it.'}${this.campaign ? ' The campaign goes on as if it had not been fought, so you can fight it again.' : ''}`;
@@ -1998,6 +1999,24 @@ export class BattleScene extends Phaser.Scene {
       hideTip();
     });
     text.once('destroy', hideTip);
+  }
+
+  /** What the battle cost each side, in a small table that ends at `foot`. The battle summary has the rest. */
+  private showCost(layer: Phaser.GameObjects.Container, x: number, foot: number, w: number) {
+    const { losses } = this.state;
+    const rows: [string, (s: Side) => number][] = [
+      ['Units lost', (s) => losses[s].units],
+      ['Men lost, about', (s) => menLost(this.state, s)],
+    ];
+    const [size, line] = this.phone.active ? [21, 31] : [18, 27];
+    const top = foot - line - rows.length * line;
+    layer.add(this.add.rectangle(x, top - 10, w, 2, 0x8a97bd).setOrigin(0));
+    (['union', 'confederate'] as const).forEach((s, i) => {
+      const right = x + w - (1 - i) * 125;
+      layer.add(this.add.text(right, top, SIDE_COLORS[s].name, { ...lettering(size - 1, 'bold'), color: s === 'union' ? '#1d4aa8' : '#a32a1c' }).setOrigin(1, 0));
+      rows.forEach(([, of], r) => layer.add(this.add.text(right, top + line * (r + 1), of(s).toLocaleString('en-US'), { ...lettering(size), color: INK }).setOrigin(1, 0)));
+    });
+    rows.forEach(([label], r) => layer.add(this.add.text(x, top + line * (r + 1), label, { ...lettering(size), color: INK })));
   }
 
   /** The medal for a win, its stars one after another, and what the next star takes. */

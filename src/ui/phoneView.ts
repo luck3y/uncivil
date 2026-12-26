@@ -18,7 +18,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
-import { mostOf } from './turnView';
+import { leastMove, mostOf } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -728,21 +728,12 @@ export class PhoneView {
       if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
       else right = Math.min(right, c.x - 10);
     }
-    if (!talk && this.dockBox?.deeds) right = Math.min(right, this.dockBox.x - 10);
-    const z = this.zoom;
+    // clear of the orders: beside them or above them
+    const orders = !talk && this.dockBox?.deeds ? this.dockBox : null;
+    const pane = { left, right, top: this.top, foot };
+    const panes = orders ? [{ ...pane, right: Math.min(right, orders.x - 10) }, { ...pane, foot: Math.min(foot, orders.y) }] : [pane];
     // from where it is going already
-    const from = this.goal ?? { x: this.cx, y: this.cy };
-    const shift = (lo: number, hi: number, at: number, room: number) => {
-      const half = room / 2 / z;
-      if (hi - lo >= 2 * half) return (lo + hi) / 2;
-      return Phaser.Math.Clamp(at, hi - half, lo + half);
-    };
-    const over = (this.W - left - right) / 2 / z;
-    const x = shift(b.x, b.x + b.w, from.x - over, right - left) + over;
-    // the middle of what is not covered lies above the middle of the camera
-    const up = (H - foot) / 2 / z;
-    const y = shift(b.y, b.y + b.h, from.y - up, foot - this.top) + up;
-    return { x, y };
+    return leastMove(b, panes, this.goal ?? { x: this.cx, y: this.cy }, { x: this.W / 2, y: (this.top + H) / 2 }, this.zoom);
   }
 
   /** Whether all these tiles can be seen at once, clear of the dialog. */
