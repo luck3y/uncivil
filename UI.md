@@ -147,6 +147,8 @@ here changes, change it here in the same commit.
   whole rows as fit. A box over the screen says how large it is (`ROOM`) and is drawn as large as fits (`fitPhone`).
 - What is tapped often is at least 70 high there, which is a fingertip (44 points) on a small phone, with 12 between two of them. The least
   lettering is 17.
+- Nothing lies over what the player is about to tap. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
+  about it goes in the corner where it hides least (`src/ui/cardPlace.ts`).
 - The buttons of a battle are at the bottom right, under the thumb. What a button does can be read by holding it.
 - What a click will do is shown before the click: the way, the tile, the forecast. A mouse and a finger give orders in the same way, and what
   one has the other gets too.

@@ -13,6 +13,7 @@ import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
 import type { GameState } from '../engine/types';
 import { cssScale, deskScale, phoneSize, wanted } from './phoneSize';
+import { bestCorner, type Needed } from './cardPlace';
 import { ROOM } from './phoneMenu';
 import { onPhoneLayout } from './settings';
 import { inWords } from './touch';
@@ -68,6 +69,8 @@ export interface PhoneHost {
    * orders to get (with `one`, any one of them will do); and what should at least be pointed to when a card hides it, such as units still waiting for orders.
    */
   watch(): { keep: { x: number; y: number }[]; point: { x: number; y: number }[]; one?: boolean };
+  /** The tiles that the card about a unit should not lie on, and how much each matters: the unit, where it can go, whom it can strike. */
+  needed(): Needed[];
   /** The part of the panel to keep in view: a lesson's instructions, a historical note, or a warning, which has buttons and takes the place of the others. */
   note(): (Box & { asks?: boolean }) | null;
   /** The words in the bar. */
@@ -133,6 +136,8 @@ interface Card {
   x: number;
   /** Its foot, from the top of the screen. */
   foot: number;
+  /** Whether it hangs from the top, and slides in from the side. */
+  high?: boolean;
 }
 
 export class PhoneView {
@@ -148,7 +153,7 @@ export class PhoneView {
   private top = BAR;
   private goal: { x: number; y: number } | null = null;
   /** What the map is moving to show, and for how many more frames that may still change where it goes. What a lesson points at comes before the player's own view. */
-  private seek: { box: Box; frames: number; lesson: boolean } | null = null;
+  private seek: { box: Box; frames: number; lesson: boolean; whole?: boolean } | null = null;
   private saved: { x: number; y: number } | null = null;
   private wasMine = false;
   /** Whether the player has touched the map yet: until then the view is not theirs to keep. */
@@ -187,6 +192,8 @@ export class PhoneView {
   private mid: { x: number; y: number } | null = null;
   /** Arrows to things that can't be seen. A tap on one goes there. */
   private arrows: { x: number; y: number; tile: { x: number; y: number } }[] = [];
+  /** The corner that the details are in: the bottom left, the top left or the top right. */
+  private corner = 0;
   /** What was kept in sight last, and from which cards. */
   private kept = '';
   /** Darkens the screen on both sides of the orders and other things made for the desktop's shape. */
@@ -416,7 +423,8 @@ export class PhoneView {
 
     // the player's own view comes back after the enemy's turn
     const mine = host.myTurn();
-    if (this.wasMine !== mine && !this.seek?.lesson) this.seek = null;
+    // what was asked for as the player's turn came back, such as a unit that has just arrived with its orders, stays
+    if (this.wasMine !== mine && !this.seek?.lesson && !(mine && this.seek?.whole)) this.seek = null;
     if (this.wasMine && !mine && this.used) this.saved = { x: this.cx, y: this.cy };
     else if (!this.wasMine && mine && !this.seek) {
       if (this.saved) this.goal = this.saved;
@@ -437,7 +445,7 @@ export class PhoneView {
 
     // the map
     if (this.seek) {
-      this.goal = this.aimAt(this.seek.box); // again each time, as the cards come and go
+      this.goal = this.aimAt(this.seek.box, this.seek.whole); // again each time, as the cards come and go
       if (--this.seek.frames <= 0) this.seek = null;
     }
     if (this.goal) {
@@ -520,8 +528,7 @@ export class PhoneView {
       const brief = this.wide ? null : host.brief();
       details.from = { x: PANEL_X + 8, y: MAP_Y + 215, w: PANEL_W - 16, h: Math.min(tall, most), ...brief };
       details.zoom = brief ? 1.4 : Z;
-      details.x = left;
-      details.foot = H - 14 - this.foot;
+      this.placeDetails(details, left, !!n);
     }
 
     this.frames.clear();
@@ -532,20 +539,55 @@ export class PhoneView {
       if (!c.up) continue;
       const w = c.from.w * c.zoom;
       const h = c.from.h * c.zoom;
-      const y = c.foot - h + (1 - c.up) * (H - c.foot + h + 10);
-      c.camera.setViewport(c.x, y, w, h).setZoom(c.zoom);
+      const y = c.foot - h + (c.high ? 0 : (1 - c.up) * (H - c.foot + h + 10));
+      const x = c.x + (c.high ? (1 - c.up) * (c.x < W / 2 ? -(c.x + w + 20) : W - c.x + 20) : 0);
+      c.camera.setViewport(x, y, w, h).setZoom(c.zoom);
       c.camera.centerOn(c.from.x + c.from.w / 2, c.from.y + c.from.h / 2);
       const top = CHROME_Y + y;
-      this.frames.fillStyle(0x000000, 0.35).fillRect(c.x - 4, top - 4, w + 14, h + 14);
-      this.frames.fillStyle(0x2b2419, 1).fillRect(c.x - 8, top - 8, w + 16, h + 16);
-      this.frames.fillStyle(0x6b4a2b, 1).fillRect(c.x - 5, top - 5, w + 10, h + 10);
+      this.frames.fillStyle(0x000000, 0.35).fillRect(x - 4, top - 4, w + 14, h + 14);
+      this.frames.fillStyle(0x2b2419, 1).fillRect(x - 8, top - 8, w + 16, h + 16);
+      this.frames.fillStyle(0x6b4a2b, 1).fillRect(x - 5, top - 5, w + 10, h + 10);
       if (c !== details || !host.brief()) continue;
       // a tab on it, to unfold the rest or fold it up again
-      const [tx, tw, th] = [c.x + w - 70, 78, 34];
-      this.frames.fillStyle(0x2b2419, 1).fillRect(tx, top - 8 - th, tw, th).fillStyle(0xe8d7a8, 1);
-      const [mx, my, d] = [tx + tw / 2, top - 6 - th / 2, this.wide ? -9 : 9];
+      const [tx, tw, th] = [x + w - 70, 78, 34];
+      const ty = c.high ? top + h + 8 : top - 8 - th;
+      this.frames.fillStyle(0x2b2419, 1).fillRect(tx, ty, tw, th).fillStyle(0xe8d7a8, 1);
+      const [mx, my, d] = [tx + tw / 2, ty + th / 2 + (c.high ? -2 : 2), this.wide || c.high ? -9 : 9];
       this.frames.fillTriangle(mx, my - d, mx - 14, my + d, mx + 14, my + d);
     }
+  }
+
+  /** The short card goes in the corner where it hides least; one that is unfolded, and takes most of the height, stays at the left. */
+  private placeDetails(c: Card, left: number, noted: boolean) {
+    const w = c.from.w * c.zoom;
+    const h = c.from.h * c.zoom;
+    const low = H - 14 - this.foot;
+    const top = this.top + 14;
+    const corners = [
+      { x: left, y: low - h - 42, w, h: h + 50 },
+      { x: left, y: top - 8, w, h: h + 50 },
+      ...(noted ? [] : [{ x: this.W - this.right - 14 - w, y: top - 8, w, h: h + 50 }]),
+    ];
+    const was = this.corner;
+    if ((this.wide && this.host.brief()) || h > 0.6 * (low - this.top)) this.corner = 0;
+    else if (!this.held?.moved && !this.glide) {
+      // as they will be once the map stands still
+      const at = this.goal ?? { x: this.cx, y: this.cy };
+      const [dx, dy] = [(this.cx - at.x) * this.zoom, (this.cy - at.y) * this.zoom];
+      const on = (x: number, y: number) => {
+        const p = this.toScreen(x, y);
+        return { x: p.x + dx, y: p.y + dy };
+      };
+      const needed = this.host.needed().map((t) => ({ ...on(MAP_X + (t.x + 0.5) * TILE, MAP_Y + (t.y + 0.5) * TILE), worth: t.worth }));
+      // what is off the screen is hidden by no card
+      const seen = needed.filter((p) => p.x > 0 && p.x < this.W && p.y > this.top && p.y < H);
+      this.corner = bestCorner(corners, seen, 0.4 * TILE * this.zoom, c.up ? this.corner : 0);
+    }
+    if (this.corner >= corners.length) this.corner = 0;
+    c.high = this.corner > 0;
+    if (was !== this.corner) c.up = 0; // it slides in anew
+    c.x = corners[this.corner].x;
+    c.foot = c.high ? top + h : low;
   }
 
   // ---------------------------------------------------------------------------
@@ -605,18 +647,32 @@ export class PhoneView {
     this.seek = { box: b, frames: 30, lesson };
   }
 
+  /** All that a unit just chosen can do: bring it into view, clear of the buttons. The card about the unit then finds a corner of its own. */
+  revealChoice(tiles: { x: number; y: number }[]) {
+    if (!this.on || !tiles.length || this.held?.moved) return;
+    const [xs, ys] = [tiles.map((t) => t.x), tiles.map((t) => t.y)];
+    const [l, t] = [Math.min(...xs), Math.min(...ys)];
+    const rim = 0.25 * TILE;
+    const box = { x: MAP_X + l * TILE - rim, y: MAP_Y + t * TILE - rim, w: (Math.max(...xs) - l + 1) * TILE + 2 * rim, h: (Math.max(...ys) - t + 1) * TILE + 2 * rim };
+    this.goal = this.aimAt(box, true);
+    this.seek = { box, frames: 30, lesson: false, whole: true };
+  }
+
   /** How much of the foot of the screen a card takes when it is up. */
   private cardHeight = (c: { from: Box; zoom: number; foot: number }) => H - c.foot + c.from.h * c.zoom + 10;
 
   /** Whether a card is so tall that there is no room above it, only beside it. */
   private isTall = (c: Card) => H - this.cardHeight(c) < this.top + 0.3 * (H - this.top);
 
-  private aimAt(b: Box) {
+  /** `whole`: it matters more than the card about the unit, which can go elsewhere, but no button may lie on it. */
+  private aimAt(b: Box, whole = false) {
     const talk = this.host.dialog();
-    const cards = talk ? [] : Object.values(this.cards).filter((c) => c.want);
-    const foot = H - (talk ? this.talkHeight(talk.box) : Math.max(0, ...cards.filter((c) => !this.isTall(c)).map((c) => this.cardHeight(c))));
+    const cards = talk ? [] : Object.values(this.cards).filter((c) => c.want && !(whole && c === this.cards.details));
+    // the details at the top cover only their own corner, and were put where they hide least
+    const beside = cards.filter((c) => this.isTall(c) && !(c.high && this.corner));
+    const foot = H - (talk ? this.talkHeight(talk.box) : Math.max(whole && this.dockBox && !this.dockBox.deeds ? H - this.dockBox.y : 0, ...cards.filter((c) => !this.isTall(c)).map((c) => this.cardHeight(c))));
     let [left, right] = [0, this.W];
-    for (const c of cards.filter(this.isTall)) {
+    for (const c of beside) {
       const w = c.from.w * c.zoom;
       if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
       else right = Math.min(right, c.x - 10);
@@ -680,7 +736,7 @@ export class PhoneView {
     this.arrows = [];
     if (!watching) return;
     const { keep, point, one } = this.host.watch();
-    const cards = Object.entries(this.cards).filter(([, c]) => c.want).map(([k, c]) => `${k}${Math.round(this.cardHeight(c))}${c.x + (c.from.w * c.zoom) / 2 < this.W / 2 ? 'l' : 'r'}`);
+    const cards = Object.entries(this.cards).filter(([, c]) => c.want).map(([k, c]) => `${k}${c.high ? 'high' : ''}${Math.round(this.cardHeight(c))}${c.x + (c.from.w * c.zoom) / 2 < this.W / 2 ? 'l' : 'r'}`);
     if (this.dockBox?.deeds) cards.push(`dock${this.dockBox.x},${this.dockBox.y}`);
     const now = [...keep.map((t) => `${t.x},${t.y}`), ...cards].join(' ');
     if (this.seek || this.goal || this.held?.moved || this.glide) return;
@@ -750,7 +806,7 @@ export class PhoneView {
     if (this.host.dialog()) return this.host.hurry();
     if (others.length) return; // the start of a pinch
     const d = this.cards.details;
-    if (d.want && this.host.brief() && p.x > d.x + d.from.w * d.zoom - 90 && p.x < d.x + d.from.w * d.zoom + 20 && Math.abs(p.y - (d.foot - d.from.h * d.zoom - 25)) < 35) return this.unfold();
+    if (d.want && this.host.brief() && p.x > d.x + d.from.w * d.zoom - 90 && p.x < d.x + d.from.w * d.zoom + 20 && Math.abs(p.y - (d.high ? d.foot + 25 : d.foot - d.from.h * d.zoom - 25)) < 35) return this.unfold();
     const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < 40);
     if (arrow) return this.revealTiles([arrow.tile], 1);
     this.used = true;

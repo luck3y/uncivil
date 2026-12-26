@@ -2123,6 +2123,13 @@ export class BattleScene extends Phaser.Scene {
         return this.infoText.y + this.infoText.height + 8 - (MAP_Y + 215);
       },
       brief: () => (this.lesson ? null : this.brief),
+      needed: () => {
+        const at = (list: Iterable<Point>, worth: number) => [...list].map(({ x, y }) => ({ x, y, worth }));
+        const about = [this.aim, this.dest, this.selected, this.steppedUnit(), this.hover].filter((p) => !!p);
+        const enemies = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : this.mode === 'selected' ? [...this.strikeSpots().keys()].map((id) => getUnit(this.state, id)!) : [];
+        const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((u) => awaitsOrders(this.state, u)) : [];
+        return [...at(about, 100), ...at(enemies, 25), ...at(waiting, 8), ...at(this.mode === 'selected' ? this.reach?.values() ?? [] : [], 4), ...at(this.enemyPreview?.values() ?? [], 1)];
+      },
       focus: () => this.dest ?? this.selected ?? this.steppedUnit() ?? this.hover,
       watch: () => {
         if (this.mode === 'endWarning') return { keep: this.warned, point: [], one: true };
@@ -2131,7 +2138,7 @@ export class BattleScene extends Phaser.Scene {
         const about = [this.aim ?? this.dest, u ?? this.steppedUnit()].filter((p) => !!p);
         const targets = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : [];
         const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((v) => awaitsOrders(this.state, v)) : [];
-        return { keep: this.mode === 'menu' ? [] : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
+        return { keep: this.mode === 'menu' ? [this.dest ?? u].filter((p) => !!p) : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
       },
       note: () => {
         if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224, asks: true };
@@ -2379,6 +2386,7 @@ export class BattleScene extends Phaser.Scene {
     this.showHistory(u);
     this.drawOverlay();
     this.refreshInfo();
+    if (!this.lesson) this.phone.revealChoice([u, ...this.reach.values(), ...[...this.strikeSpots().keys()].map((id) => getUnit(this.state, id)!)]);
   }
 
   /** Which enemies the selected unit can strike this turn, and from where. */
@@ -2402,6 +2410,7 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'menu';
     this.drawOverlay();
     this.openMenu();
+    if (!this.lesson) this.phone.revealChoice([t]); // clear of its orders
     if (!strike) return;
     const u = this.selected;
     this.startTargeting(targetsFrom(this.state, { ...u, ...t, moved: u.moved || t.x !== u.x || t.y !== u.y }, t));
