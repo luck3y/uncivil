@@ -4,6 +4,7 @@
 
 import * as Phaser from 'phaser';
 import { withKeys } from './controls';
+import { tapWords } from './tapWords';
 
 /** How far, in the game's pixels, a finger may wander and still be a tap. */
 export const TAP_SLOP = 18;
@@ -27,17 +28,8 @@ export const hasTouch = navigator.maxTouchPoints > 0;
 /** Whether the player is using a touch screen just now. A laptop with both can change from one to the other. */
 export const touching = (): boolean => finger;
 
-const WORDS: [RegExp, string][] = [
-  [/\bScroll or use\b/g, 'Pinch or use'],
-  [/\b(?:Hover over|Point at|Click)\b/g, 'Tap'],
-  [/\b(?:hover over|point at|click)\b/g, 'tap'],
-  [/ or \{next\}/g, ''],
-  [/\(\{voices\} to change\)/g, '(tap to change)'],
-  [/ \(\{(?:back|endTurn)\}\)/g, ''],
-];
-
 /** Instructions written for a mouse and keyboard, with the keys that the player has set, and put in terms of tapping while a touch screen is in use. */
-export const inWords = (text: string): string => withKeys(finger ? WORDS.reduce((t, [from, to]) => t.replace(from, to), text) : text);
+export const inWords = (text: string): string => withKeys(finger ? tapWords(text) : text);
 
 /** Whether a finger that has just lifted made a tap, and not a slide. */
 export const isTap = (p: Phaser.Input.Pointer): boolean => !p.wasCanceled && Phaser.Math.Distance.Between(p.downX, p.downY, p.upX, p.upY) <= TAP_SLOP;

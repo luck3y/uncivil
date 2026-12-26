@@ -30,6 +30,7 @@ import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { backdropPlace, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { PHONE_H, phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
+import { shareRow } from '../ui/shareRow';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
@@ -255,16 +256,19 @@ export class TitleScene extends Phaser.Scene {
     const rest = items.slice(wide);
     const gap = 12;
     const room = phone.w - 40 - gap * (rest.length - 1);
-    // a long name on the Profile button gets more of the row, or it could not be read
-    const wider = (item: Item) => (item.label.length > 14 ? 300 : 0);
-    const long = rest.reduce((n, item) => n + wider(item), 0);
-    const w = Math.min(180, (room - long) / rest.filter((item) => !wider(item)).length);
-    let at = (GAME_W - rest.reduce((n, item) => n + (wider(item) || w) + gap, -gap)) / 2;
-    for (const item of rest) {
-      const wide = wider(item) || w;
-      layer.add(makeButton(this, at, foot, wide, 122, item.label, item.go, { fontSize: 23, picture: item.picture, icon: this.crabIcon(item, 64), under: true }));
-      at += wide + gap;
-    }
+    // as wide as the words of each need, a long name on the Profile button too
+    const words = rest.map((item) => {
+      const t = this.add.text(0, 0, item.label, lettering(23, 'bold'));
+      const wide = Math.min(280, t.width);
+      t.destroy();
+      return wide;
+    });
+    const { widths: each, k } = shareRow(words, room);
+    let at = (GAME_W - each.reduce((n, wide) => n + wide + gap, -gap)) / 2;
+    rest.forEach((item, i) => {
+      layer.add(makeButton(this, at, foot, each[i], 122, item.label, item.go, { fontSize: Math.floor(23 * k), picture: item.picture, icon: this.crabIcon(item, 64), under: true }));
+      at += each[i] + gap;
+    });
   }
 
   /** The main menu, the ways to play, or what there is to read: a small column of buttons under the left post of the sign. Pointing at one says what it does. */

@@ -250,9 +250,11 @@ export class AchievementsScene extends Phaser.Scene {
     const earned = whole ? campaignMedal(c.plan.id, c.side).stars : starsFor(c.id, only(this.side));
     // which sides it has been won with, one under the other on the left, so that they can't be taken for the next medal's
     const won = whole ? [c.side] : SIDES.filter((s) => (this.side === 'all' || this.side === s) && starsFor(c.id, s));
-    const flags = won.map((s, k) => makeSideMark(this, s, x - 90, y + 8 + k * 56));
+    // a tablet has the room for a larger one
+    const scale = cellH > 330 && cellW > 270 ? 4 : 3;
+    const flags = won.map((s, k) => makeSideMark(this, s, x - 30 * scale, y + 8 + k * 56));
     const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - cellW / 2 + 3, y, cellW - 6, cellH - 4).setVisible(false);
-    const medal = whole ? makeCampaignMedal(this, c.plan.id, c.side, earned, x, y + 102, 3) : makeMedal(this, c.id, earned, x, y + 102, 3);
+    const medal = whole ? makeCampaignMedal(this, c.plan.id, c.side, earned, x, y + 34 * scale, scale) : makeMedal(this, c.id, earned, x, y + 34 * scale, scale);
     const name = this.add.text(x, y + cellH - 46, whole ? 'Campaign medal' : c.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
     name.setScale(Math.min(1, (cellW - 10) / name.width));
     const stars = makeStars(this, earned, x, y + cellH - 21, 2);

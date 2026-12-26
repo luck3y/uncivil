@@ -162,6 +162,7 @@ import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { heldBy } from '../ui/goalLine';
+import { phoneWords } from '../ui/tapWords';
 import { PhoneView, type Deed } from '../ui/phoneView';
 import { strikeTip } from '../ui/strikeTip';
 import { actionsOf, onAction, type Place as PadPlace } from '../ui/controls';
@@ -1282,7 +1283,8 @@ export class BattleScene extends Phaser.Scene {
     const confirmed = this.mode === 'endWarning';
     this.closeEndWarning();
     this.clearSelection();
-    const ready = confirmed ? [] : this.unitsAbleToAct();
+    // a lesson that asks for it has explained the warning on the first turn
+    const ready = confirmed || (this.lesson && this.state.turn > 1) ? [] : this.unitsAbleToAct();
     if (ready.length) return this.openEndWarning(ready);
     void this.advanceTurn();
   }
@@ -2416,7 +2418,7 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'menu';
     this.drawOverlay();
     this.openMenu();
-    if (!this.lesson) this.phone.revealChoice([t]); // clear of its orders
+    this.phone.revealChoice([t]); // clear of its orders
     if (!strike) return;
     const u = this.selected;
     this.startTargeting(targetsFrom(this.state, { ...u, ...t, moved: u.moved || t.x !== u.x || t.y !== u.y }, t));
@@ -4635,10 +4637,9 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
-  /** A phone has cards that slide up where the desktop has a side panel. */
+  /** A phone has cards where the desktop has a side panel. */
   private forPhone(text: string): string {
-    if (!this.phone.active) return text;
-    return text.replace(/\b(in|on) the side panel\b/g, 'on the card that slides up').replace('The list above it shows', 'Tap the words at the top to see');
+    return this.phone.active ? phoneWords(text) : text;
   }
 
   private showNextLine() {

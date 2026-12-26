@@ -16,7 +16,6 @@ import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets'
 import { BATTLES } from '../scenario/index';
 
 const FAINT = '#6b5d42';
-const VISIBLE = 2;
 /** The size of a front page as it is printed (ui/newspaper.ts). */
 const PAPER = { w: 860, h: 614 };
 
@@ -91,11 +90,11 @@ export class NewspapersScene extends Phaser.Scene {
   private fill(top: number) {
     this.bar?.destroy();
     const { x, y, w, h } = this.box;
-    this.top = Phaser.Math.Clamp(top, 0, Math.max(0, this.rows.length - VISIBLE));
+    this.top = Phaser.Math.Clamp(top, 0, Math.max(0, this.rows.length - this.visible));
     const width = this.phone ? 50 : 42;
     this.bar = makeScrollbar(this, x + w - width, y + 14, h - 28, {
       total: this.rows.length,
-      visible: VISIBLE,
+      visible: this.visible,
       drag: w,
       paused: () => this.reading || popupOpen(),
       onScroll: (row) => {
@@ -105,6 +104,11 @@ export class NewspapersScene extends Phaser.Scene {
     });
     this.bar.scrollTo(this.top);
     this.draw();
+  }
+
+  /** Rows of papers at a time: a tablet has the room for three. */
+  private get visible() {
+    return this.box.h > 660 ? 3 : 2;
   }
 
   private draw() {
@@ -118,10 +122,10 @@ export class NewspapersScene extends Phaser.Scene {
     }
     const big = !!this.phone;
     const names = big ? 230 : 180;
-    const rowH = (h - 28) / VISIBLE;
+    const rowH = (h - 28) / this.visible;
     const cell = (w - names - (big ? 80 : 58)) / 3;
     const k = Math.min((cell - 14) / PAPER.w, (rowH - 40) / PAPER.h);
-    this.rows.slice(this.top, this.top + VISIBLE).forEach((row, r) => {
+    this.rows.slice(this.top, this.top + this.visible).forEach((row, r) => {
       const at = y + 14 + r * rowH;
       if (r) c.add(this.add.rectangle(x + 16, at - 3, w - (big ? 80 : 58), 1, 0x8b7d5a).setOrigin(0));
       const title = this.add.text(x + 20, at + 26, row.title, { ...lettering(big ? 24 : 20, 'bold'), color: INK, wordWrap: { width: names - 14 } });
