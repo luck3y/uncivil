@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { CHANTILLY } from '../src/scenario/chantilly';
-import { acrossMap, armyTiles, leastMove, mostOf, uncovering } from '../src/ui/turnView';
+import { acrossMap, armyTiles, leastMove, mostOf, uncovering, wholeMap } from '../src/ui/turnView';
 
 test('a unit with an enemy beside it draws the view more than two that stand idle', () => {
   const s = createGame(CHANTILLY, 1);
@@ -74,4 +74,16 @@ test('a map wider than the screen goes from edge to edge, and further left when 
   expect(acrossMap(0, 1000, 2, 1000, 400, 0)).toEqual({ from: 250, to: 750 });
   expect(acrossMap(0, 1000, 2, 1000, 400, 100)).toEqual({ from: 250, to: 850 });
   expect(acrossMap(0, 1000, 0.8, 1000, 400, 500).to).toBeCloseTo(875); // its right edge up to what covers it
+});
+
+test('the whole map is above or beside the buttons, unless it would be too small there', () => {
+  const buttons = { w: 500, h: 100 };
+  // a tablet: above them
+  expect(wholeMap({ w: 1000, h: 700 }, { w: 1200, h: 800 }, buttons, 0.8)).toEqual({ zoom: 1, clear: true, above: true });
+  // a long phone: beside them
+  expect(wholeMap({ w: 1000, h: 700 }, { w: 1300, h: 550 }, buttons, 0.7)).toEqual({ zoom: 550 / 700, clear: true, above: false });
+  // a short one: under them, but as large as the screen allows
+  expect(wholeMap({ w: 1000, h: 700 }, { w: 1000, h: 560 }, buttons, 0.7)).toEqual({ zoom: 0.8, clear: false, above: false });
+  // room to spare for a small map
+  expect(wholeMap({ w: 400, h: 300 }, { w: 800, h: 1000 }, buttons, 0.8)).toEqual({ zoom: 2, clear: true, above: true });
 });

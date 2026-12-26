@@ -45,6 +45,18 @@ export function acrossMap(left: number, right: number, zoom: number, wide: numbe
   return { from, to: Math.max(from, right - half + over) };
 }
 
+/**
+ * The zoom at which a map of `map` can be seen whole on a screen of `screen`: beside or above the `buttons` in its corner if it stays at least at `least` for
+ * that (`clear`), or else with them on it. `above`: it is larger above them than beside them.
+ */
+export function wholeMap(map: { w: number; h: number }, screen: { w: number; h: number }, buttons: { w: number; h: number }, least: number): { zoom: number; clear: boolean; above: boolean } {
+  const all = Math.min(screen.w / map.w, screen.h / map.h);
+  const [beside, over] = [(screen.w - buttons.w) / map.w, (screen.h - buttons.h) / map.h];
+  const off = Math.min(all, Math.max(beside, over));
+  const above = over > beside && off >= least;
+  return off >= least ? { zoom: off, clear: true, above } : { zoom: all, clear: false, above };
+}
+
 export interface Pane { left: number; right: number; top: number; foot: number }
 interface Box { x: number; y: number; w: number; h: number }
 

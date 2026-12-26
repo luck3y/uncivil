@@ -6,7 +6,7 @@
 // done just now, and nothing else.
 
 import * as Phaser from 'phaser';
-import { GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from './theme';
+import { BG, GAME_H, GAME_W, INK, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from './theme';
 import { TimeDial } from './timeDial';
 import { unbroken } from './logLines';
 import { PlayBar, TALL_FULL, type Played } from './playBar';
@@ -22,7 +22,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { getSideLetters, inTime, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
-import { acrossMap, leastMove, mostOf, uncovering, type Pane } from './turnView';
+import { acrossMap, leastMove, mostOf, uncovering, wholeMap, type Pane } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -40,6 +40,8 @@ const isTopBar = (depth: number) => depth === 95 || (depth >= 110 && depth <= 11
 const MAX_ZOOM = 3.4;
 /** How large a tile is at first, at least, in the browser's pixels: a fingertip covers about 44, and taps that just miss are helped (`snap`). */
 const TILE_CSS = 40;
+/** The same for a tablet, where the whole map can be seen like that, clear of the buttons. */
+const WHOLE_CSS = 36;
 /** The buttons at the bottom right: their height, and the room between and around them. */
 const KEY = 80;
 const GAP = 12;
@@ -50,7 +52,7 @@ const PIN = 16;
 /** How far the soldiers in the map's top row reach above it, with some room. */
 const HEAD = 16;
 /** How far the player has zoomed in, from the width of the map: kept from one battle to the next. */
-let lastZoom = 0;
+let lastZoom: number | 'whole' = 0;
 /** Small boxes over the whole screen that have room to be larger, by their depth: this view's menu, somebody's page from the People screen and the song over it, the question before leaving. */
 const ENLARGED: Record<number, number> = { 240: 1.25, 245: 1.25, 246: 1.19, 250: 1.8 };
 const NONE = 0;
@@ -270,7 +272,7 @@ export class PhoneView {
     const size = phoneSize();
     if (this.on && size.w === this.W && size.h === H && size.left === this.left) return;
     const first = !this.on;
-    if (this.on) lastZoom = this.zoom / this.fit();
+    if (this.on) this.keepZoom();
     this.clear();
     this.W = size.w;
     H = size.h;
@@ -279,8 +281,11 @@ export class PhoneView {
     this.scale = cssScale(size);
     this.on = true;
     this.scene.scale.setGameSize(size.w, H);
+    this.scene.cameras.main.setBackgroundColor(0x0b1433); // as beside it, or its end would show
     this.build();
-    this.zoom = lastZoom ? this.fit() * lastZoom : Math.max(this.fit(), TILE_CSS / (TILE * this.scale));
+    const whole = this.whole();
+    if (lastZoom === 'whole' || (!lastZoom && whole.clear)) this.zoom = whole.zoom;
+    else this.zoom = lastZoom ? this.fit() * lastZoom : Math.max(this.fit(), TILE_CSS / (TILE * this.scale));
     if (first) {
       this.cx = MAP_X + (this.host.size.width * TILE) / 2;
       this.cy = MAP_Y + (this.host.size.height * TILE) / 2;
@@ -291,14 +296,14 @@ export class PhoneView {
   /** Back to the way the desktop has it. */
   private stop() {
     if (!this.on) return;
-    lastZoom = this.zoom / this.fit();
+    this.keepZoom();
     this.clear();
     this.on = false;
     const { scene } = this;
     scene.scale.setGameSize(GAME_W, GAME_H);
     const main = scene.cameras?.main;
     if (main) main.inputEnabled = true;
-    main?.setViewport(0, 0, GAME_W, GAME_H).setZoom(1).setScroll(0, 0);
+    main?.setViewport(0, 0, GAME_W, GAME_H).setZoom(1).setScroll(0, 0).setBackgroundColor(BG);
     for (const o of scene.children?.list ?? []) (o as Phaser.GameObjects.Graphics).cameraFilter = NONE;
     for (const o of this.host.dialogLayer.list ?? []) (o as Phaser.GameObjects.Graphics).cameraFilter = NONE;
   }
@@ -323,7 +328,17 @@ export class PhoneView {
 
   /** The zoom at which the map is as wide as the screen. */
   private fit = () => this.W / (this.host.size.width * TILE + PIN + 8);
-  private leastZoom = () => Math.min(this.fit(), (H - this.top) / (this.host.size.height * TILE + 16 + HEAD));
+  private whole() {
+    const { width, height } = this.host.size;
+    const map = { w: width * TILE + PIN + 8, h: height * TILE + 16 + HEAD };
+    return wholeMap(map, { w: this.W, h: H - BAR }, { w: BUTTONS + this.right, h: KEY + GAP + 14 }, WHOLE_CSS / (TILE * this.scale));
+  }
+  private leastZoom = () => this.whole().zoom;
+
+  /** What to begin the next battle with: the whole map again, or as close as the player went. */
+  private keepZoom() {
+    lastZoom = this.zoom <= this.leastZoom() * 1.001 ? 'whole' : this.zoom / this.fit();
+  }
 
   private build() {
     const { scene, host, W } = this;
@@ -712,9 +727,10 @@ export class PhoneView {
     const hh = h / 2 / z;
     // and far enough to the left to bring its right edge out from under the note or the orders
     const over = Math.max(this.cards.note.want && !this.isAsking ? this.W - this.cards.note.x : 0, this.dockBox?.deeds ? this.W - this.dockBox.x : 0) / z;
-    const across = acrossMap(left, right, z, this.W, BUTTONS + this.right, over);
+    const across = acrossMap(left, right, z, this.W, this.whole().above ? 0 : BUTTONS + this.right, over);
     this.cx = Phaser.Math.Clamp(this.cx, across.from, across.to);
-    this.cy = bottom - top + covered / z <= 2 * hh ? (top + bottom) / 2 : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
+    // whole if it fits: in the middle, or as much higher as it takes to clear what covers the foot
+    this.cy = bottom - top + covered / z <= 2 * hh + 1 ? Math.max((top + bottom) / 2, bottom - hh + covered / z) : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
     // at the map's edge there is no going further
     if (this.goal && !this.seek && Math.abs(was.x - this.cx) + Math.abs(was.y - this.cy) > 0.5) this.goal = null;
     // it ends at the map's edges: the side panel is beside it, and would show there and take the taps
