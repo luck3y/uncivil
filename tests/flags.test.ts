@@ -14,7 +14,7 @@ describe('flags', () => {
     const names = [.../names = \[([^\]]+)\]/.exec(script)![1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
     expect(names).toEqual([...FRAMES]);
     const png = readFileSync('src/assets/flags/standards.png');
-    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1280, 96 * Math.ceil(FRAMES.length / 10)]);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1320, 100 * Math.ceil(FRAMES.length / 10)]); // 128x96 each, with a clear edge of 2 round it
   });
 
   it('are known for every formation, and say what they are unless they are the national one', () => {

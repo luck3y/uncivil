@@ -71,12 +71,28 @@ describe('the small things of the chart', () => {
     expect(shortName('Philadelphia Brigade (Webb)', corps, (s) => s.length < 18)).toBe('Philadelphia Brig.');
   });
 
+  it('puts what tells a unit from its neighbors first where the end of the name is cut', () => {
+    const cut = (name: string) => shortName(name, null, (s) => s.length < 14);
+    expect(cut("Longstreet's 3rd Brigade (Pickett)")).toBe('3rd Brig., Longstreet');
+    expect(cut('Light Division, 2nd Brigade (Gregg)')).toBe('2nd Brig., Light Div.');
+    const under = (name: string, leader: string) => ({ formation: { name }, leader }) as Post;
+    expect(shortName("Longstreet's 3rd Brigade", under('Right Wing', 'Longstreet'), (s) => s.length < 14)).toBe('3rd Brigade');
+    expect(shortName('Light Division, 3rd Brigade', under('Light Division', 'A. P. Hill'), (s) => s.length < 14)).toBe('3rd Brigade');
+    expect(shortName("D. H. Hill's 3rd Brigade", under('Third Corps', 'A. P. Hill'), (s) => s.length < 14)).toBe('3rd Brig., D. H. Hill');
+    expect(cut('1st Colorado, Company D')).toBe('Company D, 1st Colorado');
+    expect(cut('Pennsylvania Reserves, 2nd (Magilton)')).toBe('2nd, Pennsylvania Reserves');
+    expect(cut('4th, 27th and 33rd Virginia')).toBe('4th, 27th and 33rd Virginia');
+    expect(cut("Jones's Georgians")).toBe("Jones's Georgians");
+  });
+
   it('leaves out the general whose division stands beside it, and nobody else', () => {
     const under = (name: string, leader: string) => ({ formation: { name }, leader }) as Post;
     const short = (name: string, division: Post | null) => shortName(name, null, () => true, division);
     expect(short("Johnson's 2nd Brigade (Kirk)", under("Johnson's Division", 'R. Johnson'))).toBe('2nd Brigade');
     expect(short("Casey's 2nd Brigade", under('2nd Division', 'Brig. Gen. Casey'))).toBe('2nd Brigade');
     expect(short("Sheridan's Guns", under("Sheridan's Division", 'Sheridan'))).toBe('Guns');
+    expect(short("D. H. Hill's 1st Brigade (Gordon)", under("D. H. Hill's Division", 'D. H. Hill'))).toBe('1st Brigade');
+    expect(short("D. H. Hill's 1st Brigade", under("A. P. Hill's Division", 'A. P. Hill'))).toBe("D. H. Hill's 1st Brigade");
     expect(short("Casey's 2nd Brigade", under('1st Division', 'Couch'))).toBe("Casey's 2nd Brigade");
     expect(short("Smith's Brigade", under("Smith's Division", 'Smith'))).toBe("Smith's Brigade");
     expect(short("Casey's 2nd Brigade", null)).toBe("Casey's 2nd Brigade");
@@ -84,8 +100,9 @@ describe('the small things of the chart', () => {
 
   it('never gives two units of one division one name by it', () => {
     for (const f of wallOf(daysOf)) for (const day of daysOf(f)) for (const { post, groups } of lanesOf(day)) for (const g of groups) {
-      const bare = (division: Post | null) => new Set(g.units.map((p) => shortName(p.units[0].name, post, () => true, division))).size;
+      const bare = (division: Post | null, most = 99) => new Set(g.units.map((p) => shortName(p.units[0].name, post, (s) => s.length <= most, division))).size;
       expect(bare(g.post), `${day.battle.id}, ${g.post?.formation.full}`).toBe(bare(null));
+      expect(bare(g.post, 14), `${day.battle.id}, ${g.post?.formation.full}, cut`).toBe(bare(null));
     }
   });
 

@@ -10,6 +10,7 @@ import type { Formation } from '../scenario/orderOfBattle';
 const KEY = 'standards';
 const URL_ = new URL('../assets/flags/standards.png', import.meta.url).href;
 const ACROSS = 10;
+const GAP = 2; // clear round each picture, or the next one shows at the edge of a flag drawn small
 export const STANDARD = { w: 128, h: 96 };
 
 export function loadStandards(scene: Phaser.Scene) {
@@ -86,7 +87,7 @@ export function makeStandard(scene: Phaser.Scene, f: Formation, x: number, y: nu
   const texture = scene.textures.get(KEY);
   if (!texture.has('blank')) {
     texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
-    FRAMES.forEach((name, i) => texture.add(name, 0, (i % ACROSS) * STANDARD.w, Math.floor(i / ACROSS) * STANDARD.h, STANDARD.w, STANDARD.h));
+    FRAMES.forEach((name, i) => texture.add(name, 0, (i % ACROSS) * (STANDARD.w + 2 * GAP) + GAP, Math.floor(i / ACROSS) * (STANDARD.h + 2 * GAP) + GAP, STANDARD.w, STANDARD.h));
   }
   const { frame, badge, color } = flagOf(f, battle);
   const c = scene.add.container(x, y, [scene.add.image(0, 0, KEY, frame).setOrigin(0)]).setScale(scale);
