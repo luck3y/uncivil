@@ -106,6 +106,7 @@ here changes, change it here in the same commit.
 - **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
   Whose turn it is stands on a plate in that side's color, with its square or circle. The headings of the objectives and the casualties are on pale
   blue bands. Where nothing is pointed at, it says what the space is for.
+  In the list a dark box round the silhouette of a kind heads the units of that kind, so that they read as one group.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - On a phone or tablet a long name in a menu's top bar goes in two lines rather than in small letters.
 - A unit's picture in a list that is less than 24 pixels high has one thin frame, and the figure takes the rest of the room.
