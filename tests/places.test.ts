@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BATTLES, TUTORIAL } from '../src/scenario';
 import { planOf } from '../src/scenario/campaigns';
-import { everyPlace, faceOf } from '../src/scenario/places';
+import { captionOf, everyPlace, faceOf } from '../src/scenario/places';
 
 const places = everyPlace();
 const battles = [TUTORIAL, ...BATTLES];
@@ -49,5 +49,14 @@ describe('Places', () => {
       const head = readFileSync(`src/assets/places/${f}`);
       expect([head.readUInt32BE(16), head.readUInt32BE(20)], f).toEqual([192, 144]);
     }
+  });
+});
+
+describe('the captions of the places', () => {
+  it('are all different, and only the name where one is enough', () => {
+    const said = places.map(captionOf);
+    expect(said.filter((c, i) => said.indexOf(c) !== i)).toEqual([]);
+    expect(captionOf(places.find((p) => p.id === 'alexanders-bridge-virginia')!)).toBe("Alexander's Bridge (Gaines's Mill)");
+    expect(captionOf(places.find((p) => p.id === 'munsons-hill')!)).toBe("Munson's Hill");
   });
 });

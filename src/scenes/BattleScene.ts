@@ -229,6 +229,8 @@ const OBJ_LINE = 16.5;
 const FLAG_GAP = '     ';
 /** The height of the row of arrows over End Turn. */
 const STEPPER = 38;
+/** Lines of the battle log while the mouse is on it. */
+const TALL_LOG = 20;
 /** Lessons listed at a time in a tutorial's side panel, and the height of each. */
 const LESSONS_SHOWN = 6;
 const LESSON_H = 19;
@@ -444,6 +446,8 @@ export class BattleScene extends Phaser.Scene {
   private logTop = 0;
   /** How many lines of the log fit above the buttons. */
   private logRoom = 0;
+  /** The log opened upward, over the panel, while the mouse is on it. */
+  private tallLog: { layer: Phaser.GameObjects.Container; refresh: () => void } | null = null;
   /** The turn and side that the log was last brought to its end for. */
   private logTurn = '';
   private endTurnBtn!: Button;
@@ -4425,6 +4429,7 @@ export class BattleScene extends Phaser.Scene {
     this.logWrapped = [];
     this.logTop = 0;
     this.logTurn = '';
+    this.tallLog = null;
     const text = this.add.text(x, y, 'Ag\nAg', { ...lettering(12), color: '#4a3f2c', lineSpacing: 1 });
     this.logText = text;
     const two = text.height;
@@ -4445,9 +4450,57 @@ export class BattleScene extends Phaser.Scene {
       // the wheel is for the log only with the mouse on it
       paused: () => {
         const at = pointIn(this.logBar, this.input.activePointer);
-        return at.x < x || at.x > x + w + 8 || at.y < y || at.y > y + h;
+        return !!this.tallLog || at.x < x || at.x > x + w + 8 || at.y < y || at.y > y + h;
       },
     });
+    const zone = this.add.zone(x, y, w - 16, h).setOrigin(0).setInteractive();
+    zone.on('pointerover', (p: Phaser.Input.Pointer) => {
+      if (!p.wasTouch && !p.isDown && !this.phone.active) this.openLog(x, y + h, w, line);
+    });
+  }
+
+  /** The log with many more lines, from `foot` upward, until the mouse leaves it. A stripe behind every other message tells them apart. */
+  private openLog(x: number, foot: number, w: number, line: number) {
+    const lines = this.logLines().length;
+    if (this.tallLog || lines <= this.logRoom) return;
+    const room = Math.min(lines, TALL_LOG);
+    const h = room * line;
+    const top = foot - h;
+    const layer = this.add.container(0, 0).setDepth(80).setName('tall log');
+    const back = this.add.rectangle(x - 8, top - 8, w + 16, h + 12, 0xf6ead0).setOrigin(0).setStrokeStyle(2, 0x2b2419).setInteractive();
+    const stripes = this.add.graphics();
+    const text = this.add.text(x, top, '', { ...lettering(12), color: INK, lineSpacing: 1 });
+    layer.add([back, stripes, text]);
+    const show = (from: number) => {
+      const rows = this.logWrapped.flatMap((m, i) => m.lines.map((s) => ({ s, odd: i % 2 === 1 }))).slice(from, from + room);
+      text.setText(rows.map((r) => r.s).join('\n'));
+      stripes.clear().fillStyle(0xe5d3ae, 1);
+      rows.forEach((r, i) => r.odd && stripes.fillRect(x - 6, top + i * line - 1, w - 12, line));
+    };
+    const over = () => {
+      const at = pointIn(layer, this.input.activePointer);
+      return at.x > x - 10 && at.x < x + w + 10 && at.y > top - 10 && at.y < foot + 6;
+    };
+    const bar = makeScrollbar(this, x + w - 14, top, h, { total: lines, visible: room, bare: true, drag: w, onScroll: show, paused: () => !over() });
+    layer.add(bar);
+    const refresh = () => {
+      const n = this.logLines().length;
+      if (n < room) return close(); // an undo took some of it away
+      bar.reset(n, n);
+    };
+    const move = (p: Phaser.Input.Pointer) => {
+      if (!p.isDown && !over()) close();
+    };
+    const close = () => {
+      this.input.off('pointermove', move);
+      this.input.off('gameout', close);
+      this.tallLog = null;
+      layer.destroy();
+    };
+    this.input.on('pointermove', move);
+    this.input.on('gameout', close);
+    this.tallLog = { layer, refresh };
+    refresh();
   }
 
   private logLines = () => this.logWrapped.flatMap((m) => m.lines);
@@ -4469,6 +4522,7 @@ export class BattleScene extends Phaser.Scene {
     this.logTurn = now;
     const total = this.logLines().length;
     this.logBar.reset(total, atEnd ? total : this.logTop);
+    this.tallLog?.refresh();
   }
 
   /** The arrows that step through the player's units, and between them how many still have orders to get. */

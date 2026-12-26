@@ -652,3 +652,6 @@ export function everyPlace(): Place[] {
 
 /** The place that stands for a battle. None yet, if its places are still to be written. */
 export const faceOf = (battle: string): Place | undefined => everyPlace().find((p) => p.id === FACE[battle]);
+
+/** What stands under its picture: where two places have one name, with the battle that tells them apart. */
+export const captionOf = (p: Place): string => (everyPlace().some((q) => q !== p && q.name === p.name) ? `${p.name} (${p.battles[0].title})` : p.name);
