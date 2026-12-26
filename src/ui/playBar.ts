@@ -3,6 +3,7 @@ import { sfx } from '../audio/sfx';
 import { turnAt, turnOver } from '../replay';
 import { lettering } from './theme';
 import { touching } from './touch';
+import { barParts, partAt, type BarParts } from './playBarParts';
 
 const TALL = 40;
 /** Its height where it is always in full, for a finger. */
@@ -11,7 +12,15 @@ const SLIM = 8;
 /** The two buttons, a turn back and a turn on, and the room for the words at the other end. */
 const BUTTON = 40;
 const BUTTON_FULL = 48;
-const WORDS = 150;
+
+/** Play, Pause and the speed in the bar itself, where the buttons for them would be over the map. */
+export interface PlayKeys {
+  paused: () => boolean;
+  toggle: () => void;
+  /** As it is shown, such as 2x. */
+  speed: () => string;
+  faster: () => void;
+}
 
 export interface Played {
   /** The step the replay is at, and how many there are. */
@@ -38,27 +47,30 @@ export class PlayBar extends GameObjects.Container {
   private drawn = '';
   private tall: number;
   private button: number;
-  private from: number;
+  private parts: BarParts;
+  private rate: GameObjects.Text | null = null;
 
   /** `x` and `bottom`: its lower left corner. */
-  constructor(scene: Scene, x: number, bottom: number, private long: number, private played: Played, private full = false) {
+  constructor(scene: Scene, x: number, bottom: number, private long: number, private played: Played, private full = false, private keys: PlayKeys | null = null) {
     super(scene, x, bottom);
     this.tall = full ? TALL_FULL : TALL;
     this.button = full ? BUTTON_FULL : BUTTON;
-    this.from = 2 * this.button + 14;
+    this.parts = barParts(long, this.button, !!keys);
     this.g = scene.add.graphics();
     this.words = scene.add.text(long - 12, -this.tall / 2, '', { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(1, 0.5);
     this.zone = scene.add.zone(0, -this.tall, long, this.tall).setOrigin(0).setInteractive({ useHandCursor: true });
     this.add([this.g, this.words, this.zone]);
+    if (keys) this.add((this.rate = scene.add.text(this.parts.speedAt + this.parts.speedW / 2, -this.tall / 2, '', { ...lettering(15, 'bold'), color: '#fffdf0' }).setOrigin(0.5)));
     this.zone.on('pointerdown', (p: Input.Pointer, _x: number, _y: number, ev: Types.Input.EventData) => {
       if (!this.open && !this.near(p)) return; // on the map above the thin line
       ev.stopPropagation();
-      const at = this.along(p);
-      if (at < 2 * this.button) {
-        sfx.play((s, t) => s.beep(t));
-        return this.turn(at < this.button ? -1 : 1);
-      }
-      this.want = this.stepAt(p);
+      const part = partAt(this.parts, this.button, this.along(p));
+      if (part === 'track') return void (this.want = this.stepAt(p));
+      if (!part) return;
+      sfx.play((s, t) => s.beep(t));
+      if (part === 'play') this.keys?.toggle();
+      else if (part === 'speed') this.keys?.faster();
+      else this.turn(part === 'back' ? -1 : 1);
     });
     const move = (p: Input.Pointer) => {
       if (this.want !== null) this.want = this.stepAt(p);
@@ -80,7 +92,10 @@ export class PlayBar extends GameObjects.Container {
   }
 
   private get track() {
-    return this.long - WORDS - this.from;
+    return this.parts.track;
+  }
+  private get from() {
+    return this.parts.from;
   }
 
   /** How far along the bar the pointer is. The bar never scrolls with the map, so it goes by the screen. */
@@ -111,7 +126,7 @@ export class PlayBar extends GameObjects.Container {
     const { turns, steps, at } = this.played;
     const step = this.want ?? at();
     const aim = this.aimed();
-    const key = `${this.open} ${step} ${aim}`;
+    const key = `${this.open} ${step} ${aim} ${this.keys?.paused()} ${this.keys?.speed()}`;
     if (key === this.drawn) return;
     this.drawn = key;
     const part = (n: number) => n / Math.max(1, steps);
@@ -130,8 +145,19 @@ export class PlayBar extends GameObjects.Container {
     // solid, so that the map doesn't show between its marks
     g.fillStyle(0x101c44, 1).fillRect(0, -tall, this.long, tall).lineStyle(1.5, 0x6fa0ea, 1).lineBetween(0, -tall, this.long, -tall);
     // a turn back, a turn on: an arrow against a line
+    const { lead, speedAt, speedW } = this.parts;
+    if (this.keys) {
+      // Play or Pause, in gold: the one thing here that is pressed all the time
+      g.fillStyle(0xf0a818, 1).fillRoundedRect(5, -tall + 7, lead - 10, tall - 10, 7).fillStyle(0xffd21f, 1).fillRoundedRect(5, -tall + 5, lead - 10, tall - 12, 7);
+      g.fillStyle(0x101c44, 1);
+      const cx = lead / 2;
+      if (this.keys.paused()) g.fillTriangle(cx + 9, mid - 1, cx - 6, mid - 11, cx - 6, mid + 9);
+      else g.fillRect(cx - 8, mid - 10, 6, 18).fillRect(cx + 2, mid - 10, 6, 18);
+      g.lineStyle(1.5, 0x6fa0ea, 1).strokeRoundedRect(speedAt, -tall + 8, speedW, tall - 16, 6);
+      this.rate?.setText(this.keys.speed());
+    }
     for (const by of [-1, 1]) {
-      const x = by < 0 ? button / 2 : button * 1.5;
+      const x = lead + (by < 0 ? button / 2 : button * 1.5);
       g.fillStyle(0xfffdf0, 1).fillTriangle(x + by * 6, mid, x - by * 7, mid - 9, x - by * 7, mid + 9);
       g.fillRect(x + by * 8 - 1.5, mid - 9, 3, 18);
     }

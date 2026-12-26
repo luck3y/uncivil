@@ -378,7 +378,7 @@ export class PhoneView {
     bar.add([ground, back, this.plate, this.dial, this.weather, this.title, this.aim, makeButton(scene, from, 5, 150, h, 'Menu', () => this.openMenu(), { fontSize: 24 })]);
     this.dock = scene.add.container(0, CHROME_Y);
     const played = host.played();
-    this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true).setScale(PLAY_ZOOM);
+    this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true, { paused: () => host.replay()?.button === 'Play', toggle: () => host.endTurn(), speed: () => host.replay()?.speed.replace('Speed: ', '') ?? '', faster: () => host.replay()?.faster() }).setScale(PLAY_ZOOM);
     this.foot = played ? TALL_FULL * PLAY_ZOOM : 0;
     if (this.playBar) bar.add(this.playBar);
     // the panel takes taps too: one on the unit details puts them away
@@ -1127,10 +1127,8 @@ export class PhoneView {
           x -= GAP;
           return b;
         };
-        if (!hidden && replay) {
-          put(170, replay.button, () => host.endTurn(), 'gold');
-          put(210, replay.speed, () => replay.faster());
-        } else {
+        // a replay has Play and its speed in the bar under the map
+        if (!replay) {
           if (sure) put(250, sure.label, sure.go, 'gold');
           if (end) {
             put(214, 'End Turn', () => host.endTurn(), left ? undefined : 'gold');
