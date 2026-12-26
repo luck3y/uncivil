@@ -70,26 +70,26 @@ import { openControlsBox } from './controlsBox';
 
 export const BTN_W = 118;
 const BTN_H = 28;
-const SMALL = { w: BTN_W, h: BTN_H, font: 14 };
-/** The Options button of a menu's screen on a desktop: as large as its Main menu button, over the right end of the page. */
-export const MENU_OPTIONS = { x: GAME_W - 192, y: 18, w: 160, h: 44, font: 17 };
+const SMALL: { w: number; h: number; font: number; depth?: number } = { w: BTN_W, h: BTN_H, font: 14 };
+/** The Options button of a menu's screen on a desktop: as large as its Main menu button, over the right end of the page, and under a page that opens over the screen. */
+export const MENU_OPTIONS = { x: GAME_W - 192, y: 18, w: 160, h: 44, font: 17, depth: 1 };
 /** Above the dialog box (100), so the controls work while someone is talking. */
 const DEPTH = 110;
 
 /** A small button, optionally bound to an action with a key. Returns a redraw function. */
-export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void, { w, h, font } = SMALL): () => void {
-  const g = scene.add.graphics().setDepth(DEPTH);
+export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void, { w, h, font, depth = DEPTH } = SMALL): () => void {
+  const g = scene.add.graphics().setDepth(depth);
   const label = scene.add
     .text(x + w / 2, y + h / 2, '', { ...lettering(font, 'bold'), color: INK })
     .setOrigin(0.5)
-    .setDepth(DEPTH + 1);
+    .setDepth(depth + 1);
   const draw = (hover = false) => {
     const { fill, lip, over } = LOOKS.cream;
     drawPlate(g.clear(), x, y, w, h, { fill: hover ? over : fill, lip });
     label.setText(text());
   };
   draw();
-  const zone = scene.add.zone(x + w / 2, y + h / 2, w, h).setInteractive({ useHandCursor: true }).setDepth(DEPTH + 2);
+  const zone = scene.add.zone(x + w / 2, y + h / 2, w, h).setInteractive({ useHandCursor: true }).setDepth(depth + 2);
   zone.on('pointerover', () => draw(true));
   zone.on('pointerout', () => draw(false));
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {

@@ -39,8 +39,13 @@ export function placeCard(scene: Phaser.Scene, p: Place, on: { close: () => void
   beside(p.name, 30, INK, 'bold');
   beside(p.where, 18, FAINT, 'italic');
   beside(p.battles.length > 1 ? `In ${p.battles.length} battles` : 'In one battle', 17, INK, 'bold');
+  // as large as they can be beside the picture
+  const ruler = scene.add.text(0, 0, '').setVisible(false);
+  const high = (size: number) => p.battles.reduce((n, b) => n + 10 + ruler.setStyle({ ...lettering(size), lineSpacing: 2 }).setWordWrapWidth(tw).setText(`${b.title}, ${b.date}`).height, 0);
+  const size = [20, 19, 18, 17].find((s) => ty + high(s) <= y + 32 + ph) ?? 16;
+  ruler.destroy();
   for (const b of p.battles) {
-    const t = beside(`${b.title}, ${b.date}`, 16, INK);
+    const t = beside(`${b.title}, ${b.date}`, size, INK);
     // the armies as they stood there
     if (canShowUnits(scene)) linkWords(scene, layer, t, 0, b.title.length, `armies at ${b.id}`, () => showUnits(scene, { battle: b.id }));
   }

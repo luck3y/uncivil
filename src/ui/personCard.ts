@@ -123,17 +123,25 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
   const bottom = by - 12;
   // everything below the headings scrolls, if it runs past the buttons
   const speaks = { side: ch.side === 'neutral' ? undefined : ch.side, led: commandsOf(ch.id) };
-  const lay = (narrow: number) => {
+  let listed = top; // where the list ends, over the story
+  const lay = (narrow: number, size = 16) => {
     const items: Phaser.GameObjects.GameObject[] = [];
     const wrap = (t: Phaser.GameObjects.Text) => (items.push(t.setWordWrapWidth(tw - narrow)), t);
     let ty = top;
     const bonus = commander ? bonusOfCharacter(ch) : undefined;
-    if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field${bonus.firm ? '. Stands firm: with the rule One reprisal a turn, they still fire back at every attacker' : ''}`, 16, '#8a5a00', 'bold')).height + 8;
-    for (const s of about) ty += wrap(text(ty, crab ? s : withChoices(s, battleOf(s), speaks), 16, INK)).height + 6;
+    if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field${bonus.firm ? '. Stands firm: with the rule One reprisal a turn, they still fire back at every attacker' : ''}`, size, '#8a5a00', 'bold')).height + 8;
+    for (const s of about) ty += wrap(text(ty, crab ? s : withChoices(s, battleOf(s), speaks), size, INK)).height + 6;
+    listed = ty;
     if (story) items.push(...addStory(scene, story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
     return items;
   };
-  let body = lay(0);
+  // the list of battles as large as it can be beside the picture
+  let body: Phaser.GameObjects.GameObject[] = [];
+  for (const size of [20, 19, 18, 17, 16]) {
+    body.forEach((o) => o.destroy());
+    body = lay(0, size);
+    if (listed <= y + 306 && endOf(body) <= bottom) break;
+  }
   if (endOf(body) > bottom) {
     body.forEach((o) => o.destroy());
     body = lay(44);
