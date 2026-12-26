@@ -168,7 +168,7 @@ import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
 import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
-import { heldBy } from '../ui/goalLine';
+import { flagshipGoal, heldBy } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
 import { emptierSide, inSight, sideBySide } from '../ui/mapView';
 import { whyNot } from '../ui/whyNot';
@@ -4107,7 +4107,7 @@ export class BattleScene extends Phaser.Scene {
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
-      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `health ${displayHp(ship)}/10` : 'lost'}\n★ ${SIDE_COLORS[side].name} side loses if she is lost`);
+      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `health ${displayHp(ship)}/10` : 'lost'}\n★ ${flagshipGoal(side, this.playMode === 'union' || this.playMode === 'confederate' ? this.playMode : null, !ship || isBoat(ship))}`);
     } else if (sc.barracks) {
       const { side, lose } = sc.barracks;
       const powder = powderLeft(this.state);

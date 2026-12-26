@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heldBy, shortGoal } from '../src/ui/goalLine';
+import { flagshipGoal, heldBy, shortGoal } from '../src/ui/goalLine';
 
 describe('the objectives on a phone', () => {
   it('say who holds a place, and leave the others as they are', () => {
@@ -13,6 +13,22 @@ describe('the objectives on a phone', () => {
     expect(heldBy('★ Cemetery Hill (held)', 'union', false)).toBe('★ Cemetery Hill (Union)');
     expect(shortGoal('★ Prospect Hill (Conf.)   ★ Confederates win in 18/18 turns', false)).toBe('★ Prospect Hill (Conf.) ★ Conf. win in 18 turns');
     expect(shortGoal('★ Union wins in 4/9 turns', false)).toBe('★ Union wins in 4 turns');
+  });
+
+  it('tell the player what to do about a ship that must not be lost', () => {
+    expect(flagshipGoal('confederate', 'union', true)).toBe('Sink her to win');
+    expect(flagshipGoal('confederate', 'confederate', true)).toBe('You lose if she sinks');
+    expect(flagshipGoal('confederate', 'union', false)).toBe('Destroy them to win');
+    expect(flagshipGoal('confederate', null, true)).toBe('Confederates lose if she sinks');
+    expect(flagshipGoal('union', null, true)).toBe('Union loses if she sinks');
+  });
+
+  it('name that ship and what to do with her in one', () => {
+    const goal = (what: string) => `★ CSS Tennessee: health 10/10   ★ ${what}   ★ Confederates win in 11/12 turns`;
+    expect(shortGoal(goal('Sink her to win'), false)).toBe('★ Sink CSS Tennessee (10/10) ★ Conf. win in 11 turns');
+    expect(shortGoal(goal('You lose if she sinks'), false)).toBe('★ Save CSS Tennessee (10/10) ★ Conf. win in 11 turns');
+    expect(shortGoal(goal('Confederates lose if she sinks'), false)).toBe('★ CSS Tennessee: health 10/10 ★ Conf. lose if she sinks ★ Conf. win in 11 turns');
+    expect(shortGoal("★ Fort Henry's guns: health 7/10   ★ Destroy them to win", false)).toBe("★ Destroy Fort Henry's guns (7/10)");
   });
 
   it('get shorter without losing who wins or when', () => {
