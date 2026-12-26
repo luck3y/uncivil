@@ -2179,7 +2179,7 @@ export class BattleScene extends Phaser.Scene {
         const about = [this.aim ?? this.dest, u ?? this.steppedUnit()].filter((p) => !!p);
         const targets = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : [];
         const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((v) => awaitsOrders(this.state, v)) : [];
-        return { keep: this.mode === 'menu' ? [this.dest ?? u].filter((p) => !!p) : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
+        return { keep: this.mode === 'menu' ? [this.dest ?? u, this.pendingMarch].filter((p) => !!p) : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
       },
       note: () => {
         if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224, asks: true };
@@ -2620,9 +2620,9 @@ export class BattleScene extends Phaser.Scene {
     const { x: mx, y: my, flipped } = spots[bestCorner(spots, needed, TILE * 0.3)];
     this.menu = this.add.container(0, 0).setDepth(50);
     items.forEach((it, i) => {
-      this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn, { picture: deedPicture(it.label), look: i === 0 && it.label === 'Attack' ? 'gold' : undefined }));
+      this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn, { picture: deedPicture(it.label), look: i === 0 && ['Attack', 'March'].includes(it.label) ? 'gold' : undefined }));
       // the key that gives it
-      if (!touching() && i < 9) this.menu!.add(this.add.text(mx + w - 18, my + i * (h + 4) + h / 2, String(i + 1), { ...lettering(14, 'bold'), color: i === 0 && it.label === 'Attack' ? INK : '#55607f' }).setOrigin(1, 0.5));
+      if (!touching() && i < 9) this.menu!.add(this.add.text(mx + w - 18, my + i * (h + 4) + h / 2, String(i + 1), { ...lettering(14, 'bold'), color: i === 0 && ['Attack', 'March'].includes(it.label) ? INK : '#55607f' }).setOrigin(1, 0.5));
     });
     // an (i) beside each button, on the side away from the unit, explains what it does
     const help = makeHelp(this, this.menu);
@@ -2872,9 +2872,11 @@ export class BattleScene extends Phaser.Scene {
       if (path) days(marchLegs(this.state, u, path, -1), false, this.state.turn + (u.acted ? 1 : 0));
     };
     for (const u of this.state.units) if (u.side === this.state.active && u.march && u !== this.selected) standing(u);
-    if (this.mode !== 'selected' || !this.selected) return;
+    // once March is offered, the way stays in view until the answer: a finger can't point at the place first
+    const asked = this.mode === 'menu' ? this.pendingMarch : null;
+    if ((this.mode !== 'selected' && !asked) || !this.selected) return;
     flags(this.via);
-    const t = this.hover;
+    const t = asked ?? this.hover;
     const on = t && unitAt(this.state, t.x, t.y);
     const plan = t && (!on || on === this.selected) ? this.marchPlan(t) : null;
     if (plan) {

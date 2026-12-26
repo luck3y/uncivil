@@ -3,6 +3,9 @@ import { expect, test } from './game';
 
 test.use({ phone: true, viewport: { width: 844, height: 390 } });
 
+/** Too far for Kerber's infantry to reach in one turn. */
+const FAR = [12, 1] as const;
+
 /** Kerber's infantry can reach the enemy on the first turn. */
 const KERBER = { id: 'u_kerber', from: [12, 6], to: [9, 6] } as const;
 
@@ -28,6 +31,19 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.listen(); // the enemy's turn, and what people say in it
   await game.sees(/^Turn 2 of 13 · Union to move/);
   await game.sees(/you win in 12\/13 turns/);
+});
+
+test('the way of a march is shown before it is ordered', async ({ game }) => {
+  await game.start(/Glorieta/, 'Command the Union');
+  await game.press('To battle');
+  await game.listen();
+  const labels = () => game.battle((b) => (b as unknown as { marchLabels: Phaser.GameObjects.Container }).marchLabels.length);
+  await game.clickTile(...KERBER.from);
+  expect(await labels()).toBe(0);
+  await game.clickTile(...FAR);
+  await game.sees('March');
+  expect(await labels()).toBeGreaterThan(0); // the turn on which it gets there
+  await game.press('Cancel');
 });
 
 test('the battle log has a page of its own in the menu', async ({ game }) => {

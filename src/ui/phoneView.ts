@@ -980,7 +980,7 @@ export class PhoneView {
         const y0 = foot - rows * (KEY + GAP) + GAP;
         rest.forEach((d, i) => {
           const at = i + (odd && i ? 1 : 0);
-          const first = i === 0 && (d.label === 'Attack' || d.label === 'Capture');
+          const first = i === 0 && ['Attack', 'Capture', 'March'].includes(d.label);
           key(x0 + (at % 2) * (w + GAP), y0 + Math.floor(at / 2) * (KEY + GAP), odd && !i ? 2 * w + GAP : w, d.label, d.fn, first ? 'gold' : undefined, d.help, d.picture);
         });
         const hint = scene.add.text(right, y0 - 6, 'Hold one to see what it does', { ...lettering(18), color: '#fffdf0' }).setOrigin(1, 1);
@@ -1033,9 +1033,10 @@ export class PhoneView {
     const b = makeButton(scene, x, y, w, KEY, '', () => this.host.step(by));
     const g = scene.add.graphics();
     const cx = count ? w / 2 + 16 : w / 2;
-    for (const [r, color] of [[19, 0x101c44], [14, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(cx + by * r, KEY / 2, cx - by * r * 0.7, KEY / 2 - r, cx - by * r * 0.7, KEY / 2 + r);
+    const r = 17;
+    g.fillStyle(0x101c44, 1).fillTriangle(cx + by * r, KEY / 2, cx - by * r * 0.7, KEY / 2 - r, cx - by * r * 0.7, KEY / 2 + r);
     b.add(g);
-    if (count) b.add(scene.add.text(cx - 20, KEY / 2, String(count), { ...lettering(23, 'bold'), color: '#fff8e0' }).setOrigin(1, 0.5).setStroke('#101c44', 5));
+    if (count) b.add(scene.add.text(cx - 20, KEY / 2, String(count), { ...lettering(28, 'bold'), color: '#101c44' }).setOrigin(1, 0.5));
     this.dock.add(b);
   }
 

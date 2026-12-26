@@ -156,6 +156,7 @@ here changes, change it here in the same commit.
   whole rows as fit. A box over the screen says how large it is (`ROOM`) and is drawn as large as fits (`fitPhone`).
 - What is tapped often is at least 70 high there, which is a fingertip (44 points) on a small phone, with 12 between two of them. The least
   lettering is 17.
+- A finger can't point at a thing before it chooses it. What a mouse would show first, such as the way of a march and the turn it ends on, stays in view until the order is given.
 - Two lists side by side are one at a time on a phone, with a button for each, instead of being drawn smaller.
 - Buttons side by side have one size of lettering: give the longest word the widest button instead of shrinking it.
 - Nothing lies over what the player is about to tap. Choosing a unit brings all that it can do into view, clear of the buttons, and the card
