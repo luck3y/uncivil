@@ -111,7 +111,7 @@ here changes, change it here in the same commit.
 - A unit's picture in a list that is less than 24 pixels high has one thin frame, and the figure takes the rest of the room.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.
 - While a unit's orders are up, the enemies it can attack from there stay marked, and a click or tap on one takes aim at it, as Attack does.
-- The chosen unit stands on a gold tile in a thick frame. While its orders are up or its target is chosen, gold corners over it
+- The chosen unit stands on a gold tile in a thick frame. While its orders are up or its target is chosen, gold corners over it and over the pins beside it
   mark it, since a large figure hides its tile. Its commanders have thin ones, with their stars on their hats, or at
   their feet where another unit stands behind them or in the map's top row, and not over the faces or the top bar.
 - With a unit chosen that fires at a distance, the enemies in range that cover keeps it from hitting say **blocked**, and the cover has a dashed

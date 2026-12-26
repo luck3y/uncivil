@@ -333,6 +333,8 @@ export class BattleScene extends Phaser.Scene {
   private overlay!: Phaser.GameObjects.Graphics;
   /** The corners around what can be struck and what is pointed at: over all figures, or the tall ones on the next tiles would hide them. */
   private aimLayer!: Phaser.GameObjects.Graphics;
+  /** The corners round the chosen unit, over the pins of those beside it. */
+  private ownLayer!: Phaser.GameObjects.Graphics;
   private showFlags!: (flags: ShownFlag[]) => void;
   private unitLayer!: Phaser.GameObjects.Container;
   /** The letters, strengths and flags of the units, above all of their figures. */
@@ -715,6 +717,7 @@ export class BattleScene extends Phaser.Scene {
     this.unitLayer = this.add.container(0, 0);
     this.aimLayer = this.add.graphics();
     this.markLayer = this.add.container(0, 0);
+    this.ownLayer = this.add.graphics();
     this.followMarks = [];
     const moveMarks = () => this.followMarks.forEach((follow) => follow());
     this.events.on(Phaser.Scenes.Events.PRE_RENDER, moveMarks);
@@ -2231,7 +2234,7 @@ export class BattleScene extends Phaser.Scene {
     return new MapZoom(this, {
       size: this.state.scenario,
       frame: () => this.aroundMap,
-      layers: () => [this.mapLayer, this.unitLayer, this.markLayer, this.aimLayer, this.overlay, this.marchLabels, this.tollMarks, this.fireLayer].flatMap((o) => o ?? []),
+      layers: () => [this.mapLayer, this.unitLayer, this.markLayer, this.aimLayer, this.ownLayer, this.overlay, this.marchLabels, this.tollMarks, this.fireLayer].flatMap((o) => o ?? []),
       whole: () => this.dialogResolve !== null || this.mode === 'over',
       still: () => this.mode === 'menu' || this.mode === 'endWarning' || this.optionsOpen() || (this.children.list as Phaser.GameObjects.Container[]).some((o) => o.depth >= 150 && o.visible && o !== (this.playBar as Phaser.GameObjects.Container | null)),
       off: () => this.phone.active || !!this.film || !!this.state.scenario.tutorial,
@@ -2867,6 +2870,7 @@ export class BattleScene extends Phaser.Scene {
     this.overlay.clear();
     this.hideBlow();
     this.aimLayer.clear();
+    this.ownLayer.clear();
     this.planArrows.clear();
     this.refreshBack();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
@@ -3352,6 +3356,7 @@ export class BattleScene extends Phaser.Scene {
     const g = this.overlay;
     g.clear();
     this.aimLayer.clear();
+    this.ownLayer.clear();
     this.unitLayer.sort('y');
     this.clearLabels();
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
@@ -3419,7 +3424,7 @@ export class BattleScene extends Phaser.Scene {
       const [l, t, r, b] = [tileX(own.x) + 1, tileY(own.y) + 1, tileX(own.x) + TILE - 1, tileY(own.y) + TILE - 1];
       for (const [w, color, long] of [[7, 0x101c44, 13], [3.5, 0xffd21f, 11.5]])
         for (const [x, y, dx, dy] of [[l, t, long, long], [r, t, -long, long], [l, b, long, -long], [r, b, -long, -long]])
-          this.aimLayer.lineStyle(w, color, 1).beginPath().moveTo(x + dx, y).lineTo(x, y).lineTo(x, y + dy).strokePath();
+          this.ownLayer.lineStyle(w, color, 1).beginPath().moveTo(x + dx, y).lineTo(x, y).lineTo(x, y + dy).strokePath();
       const view = this.selected && this.views.get(this.selected.id);
       if (view) this.unitLayer.bringToTop(view);
     }
