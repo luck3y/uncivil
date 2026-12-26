@@ -32,6 +32,19 @@ export function uncovering(covered: Point[], others: Point[], from: Point, moves
   return covered.flatMap((t) => movesFor(t).filter((at) => seen(t, at) && now.every((o) => seen(o, at)))).sort((a, b) => far(a) - far(b))[0] ?? null;
 }
 
+/**
+ * Where the middle of a phone's screen may look, across a map from `left` to `right` that is seen at `zoom` on a screen `wide`. A map that is narrower than the
+ * screen stands to the left of the buttons, which take the last `buttons` of it, as far as it can. `over` is how much further the map may go to the left.
+ */
+export function acrossMap(left: number, right: number, zoom: number, wide: number, buttons: number, over: number): { from: number; to: number } {
+  const half = wide / 2 / zoom;
+  const size = (right - left) * zoom;
+  // on the screen, from its left edge
+  const middle = Math.min(wide / 2, Math.max(size / 2, wide - buttons - size / 2));
+  const from = size >= wide ? left + half : (left + right) / 2 + (wide / 2 - middle) / zoom;
+  return { from, to: Math.max(from, right - half + over) };
+}
+
 export interface Pane { left: number; right: number; top: number; foot: number }
 interface Box { x: number; y: number; w: number; h: number }
 

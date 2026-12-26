@@ -148,6 +148,7 @@ here changes, change it here in the same commit.
 - What a unit loses or wins back stands over it for a second on a navy plate. The box that says what an attack would do goes away as soon as it is ordered. The two losses of an attack stand beside each other (`sideBySide` in `src/ui/mapView.ts`).
 - While dialog points out a place, only the name over its ring is shown, not the one on the map as well.
 - The view of a phone's map goes a little past its top and left edges, so that no unit's ! is cut off there.
+- Zoomed out on a phone until it is narrower than the screen, the map stands to the left of the buttons, not under them (`acrossMap` in `src/ui/turnView.ts`).
 - As the player's turn begins on a phone, an objective under the buttons comes out from under them, unless a unit would go out of view for it.
 - Choosing Attack on a map that is zoomed in brings every target into view.
 - Once a battle is over, the panel and a phone's bar say who won, and no unit has a pin.

@@ -22,7 +22,7 @@ import { shortGoal } from './goalLine';
 import { ROOM } from './phoneMenu';
 import { getSideLetters, inTime, onPhoneLayout } from './settings';
 import { menuCells } from './orderMenu';
-import { leastMove, mostOf, uncovering, type Pane } from './turnView';
+import { acrossMap, leastMove, mostOf, uncovering, type Pane } from './turnView';
 import { inWords } from './touch';
 import { makeButton, makeScrollbar, markButton, panel, picture, type Picture } from './widgets';
 
@@ -43,6 +43,8 @@ const TILE_CSS = 40;
 /** The buttons at the bottom right: their height, and the room between and around them. */
 const KEY = 80;
 const GAP = 12;
+/** How much of the screen's right side those of a turn take: End Turn, the arrows and the field glasses. */
+const BUTTONS = 14 + 214 + 104 + 78 + 88 + 4 * GAP;
 /** How far the ! of a unit in the first column reaches past the left edge of the map. */
 const PIN = 16;
 /** How far the soldiers in the map's top row reach above it, with some room. */
@@ -321,7 +323,7 @@ export class PhoneView {
 
   /** The zoom at which the map is as wide as the screen. */
   private fit = () => this.W / (this.host.size.width * TILE + PIN + 8);
-  private leastZoom = () => Math.min(this.fit(), (H - this.top) / (this.host.size.height * TILE + 16));
+  private leastZoom = () => Math.min(this.fit(), (H - this.top) / (this.host.size.height * TILE + 16 + HEAD));
 
   private build() {
     const { scene, host, W } = this;
@@ -545,7 +547,8 @@ export class PhoneView {
       this.glide = Math.hypot(this.glide.x, this.glide.y) < 30 ? null : { x: this.glide.x * less, y: this.glide.y * less };
     }
     // it can be drawn up from under the cards, or what is in its last rows could not be reached
-    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, this.dockBox ? H - this.dockBox.y : 0, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
+    const beside = this.dockBox && this.mapEnd() <= this.dockBox.x;
+    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, this.dockBox && !beside ? H - this.dockBox.y : 0, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
 
     // the dialog box, along the bottom, over the bar of a replay
     this.talk.setVisible(!!talk);
@@ -600,7 +603,9 @@ export class PhoneView {
       note.from = n;
       const over = n.asks || !this.dockBox ? H - 14 - this.foot : this.dockBox.y - GAP - 8;
       note.zoom = Math.min(Z, (over - this.top - 14) / n.h);
-      note.x = n.left ? left : W - this.right - 14 - n.w * note.zoom;
+      const right = W - this.right - 14 - n.w * note.zoom;
+      // on the left only if the map is under the other place
+      note.x = n.left && this.mapEnd() > right - 8 ? left : right;
       note.foot = n.asks ? over : this.top + 14 + n.h * note.zoom;
     }
 
@@ -703,27 +708,28 @@ export class PhoneView {
     const right = MAP_X + size.width * TILE + 8;
     const top = MAP_Y - 8 - HEAD;
     const bottom = MAP_Y + size.height * TILE + 8;
-    // no wider than the map, or the side panel would show beside it
-    const w = Math.min(this.W, Math.floor((right - left) * z));
     const h = H - this.top;
-    const hw = w / 2 / z;
     const hh = h / 2 / z;
     // and far enough to the left to bring its right edge out from under the note or the orders
     const over = Math.max(this.cards.note.want && !this.isAsking ? this.W - this.cards.note.x : 0, this.dockBox?.deeds ? this.W - this.dockBox.x : 0) / z;
-    this.cx = right - left + over <= 2 * hw + 1 ? (left + right) / 2 : Phaser.Math.Clamp(this.cx, left + hw, right - hw + over);
+    const across = acrossMap(left, right, z, this.W, BUTTONS + this.right, over);
+    this.cx = Phaser.Math.Clamp(this.cx, across.from, across.to);
     this.cy = bottom - top + covered / z <= 2 * hh ? (top + bottom) / 2 : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
     // at the map's edge there is no going further
     if (this.goal && !this.seek && Math.abs(was.x - this.cx) + Math.abs(was.y - this.cy) > 0.5) this.goal = null;
-    // drawn past its right edge, it ends there: the side panel is beside it, and would take the taps
-    const from = (this.W - w) / 2;
-    const shown = Math.min(w, Math.ceil((right - this.cx) * z + this.W / 2 - from));
-    main.setViewport(from, this.top, shown, h).setZoom(z);
-    main.centerOn(this.cx - (w - shown) / 2 / z, this.cy);
+    // it ends at the map's edges: the side panel is beside it, and would show there and take the taps
+    const from = Math.max(0, Math.floor(this.toScreen(left, 0).x));
+    const to = Math.min(this.W, Math.ceil(this.toScreen(right, 0).x));
+    main.setViewport(from, this.top, to - from, h).setZoom(z);
+    main.centerOn(this.cx + ((from + to) / 2 - this.W / 2) / z, this.cy);
   }
 
   private get isAsking() {
     return !!this.host.note()?.asks;
   }
+
+  /** Where the map's right edge is on the screen. */
+  private mapEnd = () => this.toScreen(MAP_X + this.host.size.width * TILE, 0).x;
 
   private toScreen(x: number, y: number) {
     return { x: this.W / 2 + (x - this.cx) * this.zoom, y: this.top + (H - this.top) / 2 + (y - this.cy) * this.zoom };

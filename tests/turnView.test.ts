@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { CHANTILLY } from '../src/scenario/chantilly';
-import { armyTiles, leastMove, mostOf, uncovering } from '../src/ui/turnView';
+import { acrossMap, armyTiles, leastMove, mostOf, uncovering } from '../src/ui/turnView';
 
 test('a unit with an enemy beside it draws the view more than two that stand idle', () => {
   const s = createGame(CHANTILLY, 1);
@@ -54,4 +54,24 @@ test('an objective comes out from under the buttons unless a unit would go out o
   // where the shortest way would lose a unit, the next is taken
   const tall = (t: { x: number; y: number }, at: { x: number; y: number }) => seen(t, at) || at.y > 0;
   expect(uncovering([goal], [{ x: 1, y: 0 }], from, (t) => [{ x: 0, y: 5 }, ...movesFor(t)], tall)).toEqual({ x: 0, y: 5 });
+});
+
+test('a map narrower than the screen stands to the left of the buttons, as far as it can', () => {
+  // on a screen of 1000, with 400 of it for the buttons: where the left edge of a map of 1000 is seen
+  const edge = (zoom: number) => {
+    const { from, to } = acrossMap(0, 1000, zoom, 1000, 400, 0);
+    expect(to).toBeCloseTo(from);
+    return 500 - from * zoom;
+  };
+  expect(edge(0.2)).toBeCloseTo(400); // there is room for it in the middle
+  expect(edge(0.5)).toBeCloseTo(100); // up to the buttons
+  expect(edge(0.6)).toBeCloseTo(0);
+  expect(edge(0.8)).toBeCloseTo(0); // no part of it is off the screen
+  expect(edge(1)).toBeCloseTo(0); // and nothing jumps as it fills the screen
+});
+
+test('a map wider than the screen goes from edge to edge, and further left when its right side is covered', () => {
+  expect(acrossMap(0, 1000, 2, 1000, 400, 0)).toEqual({ from: 250, to: 750 });
+  expect(acrossMap(0, 1000, 2, 1000, 400, 100)).toEqual({ from: 250, to: 850 });
+  expect(acrossMap(0, 1000, 0.8, 1000, 400, 500).to).toBeCloseTo(875); // its right edge up to what covers it
 });
