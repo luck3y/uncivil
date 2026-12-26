@@ -14,7 +14,8 @@ const ORDER: UnitType[] = ['artillery', 'horse', 'mortar', 'ironclad', 'gunboat'
 
 export const inOrder = (units: Unit[]): Unit[] => ORDER.flatMap((t) => units.filter((u) => u.type === t));
 
-const GAP = 3;
+/** Between two units: less where they are small, so that they can be larger. */
+const gapAt = (size: number) => (size < 24 ? 2 : 3);
 /** The height of a kind's silhouette: at its smallest, a unit is no lower than most of them. */
 const SILHOUETTE = 24;
 const LARGEST = 30;
@@ -52,19 +53,20 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
   });
   // kinds follow each other on a line, and a label is never parted from its first unit
   const place = (size: number) => {
+    const gap = gapAt(size);
     const at: { label: { x: number; y: number }; units: { x: number; y: number }[] }[] = [];
     let cx = 0;
     let cy = 0;
-    const line = () => ((cx = 0), (cy += size + GAP));
+    const line = () => ((cx = 0), (cy += size + gap));
     groups.forEach((g, i) => {
       const lw = labels[i].width + 5;
-      if (cx && cx + lw + Math.min(g.length, 3) * (size + GAP) > w) line();
+      if (cx && cx + lw + Math.min(g.length, 3) * (size + gap) - gap > w) line();
       const label = { x: cx, y: cy };
       cx += lw;
       const spots = g.map(() => {
         if (cx + size > w) line();
         const spot = { x: cx, y: cy };
-        cx += size + GAP;
+        cx += size + gap;
         return spot;
       });
       at.push({ label, units: spots });
@@ -75,6 +77,7 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
   let size = LARGEST;
   while (size > SMALLEST && place(size).height > h) size--;
   const { at, height } = place(size);
+  const gap = gapAt(size);
   groups.forEach((g, i) => {
     layer.add(labels[i].parts.map((o) => o.setPosition(x + at[i].label.x, y + at[i].label.y + (size - labels[i].height) / 2)));
     g.forEach((u, k) => {
@@ -89,7 +92,7 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
         for (const [width, color] of [[5, 0xfffdf0], [2.5, 0x101c44]]) tick.lineStyle(width, color, 1).beginPath().moveTo(cx - r * 0.1, cy + r * 0.45).lineTo(cx + r * 0.25, cy + r * 0.8).lineTo(cx + r * 0.95, cy - r * 0.05).strokePath();
         layer.add(tick);
       }
-      const zone = scene.add.zone(cx, cy, size + GAP, size + GAP).setInteractive({ useHandCursor: true });
+      const zone = scene.add.zone(cx, cy, size + gap, size + gap).setInteractive({ useHandCursor: true });
       onPoint(zone, () => (ring.setVisible(true), point([u])), () => (ring.setVisible(false), point([])));
       zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
         ev.stopPropagation();

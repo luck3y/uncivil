@@ -108,6 +108,7 @@ here changes, change it here in the same commit.
   blue bands. Where nothing is pointed at, it says what the space is for.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - On a phone or tablet a long name in a menu's top bar goes in two lines rather than in small letters.
+- A unit's picture in a list that is less than 24 pixels high has one thin frame, and the figure takes the rest of the room.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.
 - While a unit's orders are up, the enemies it can attack from there stay marked, and a click or tap on one takes aim at it, as Attack does.
 - The chosen unit stands on a gold tile in a thick frame. While its orders are up or its target is chosen, gold corners over it

@@ -216,10 +216,16 @@ export function drawUnitBoxes(scene: Phaser.Scene, units: Unit[]): Phaser.GameOb
 /** A small picture of what a unit is, on its side's color, for the side panel: a soldier, a horse, a gun, a ship. */
 export function makeUnitIcon(scene: Phaser.Scene, u: Unit, x: number, y: number, size: number): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
-  g.fillStyle(0x2b2419, 1).fillRoundedRect(-24, -24, 48, 48, 4);
-  g.fillStyle(SIDE_COLORS[u.side].main, 1).fillRoundedRect(-22, -22, 44, 44, 3);
-  g.fillStyle(u.side === 'union' ? 0xdceaff : 0xffe9d6, 1).fillRect(-19, -19, 38, 38);
-  return scene.add.container(x, y, [g, makeUnitFigure(scene, u.type, u.side, u.id, { boxed: true }).setScale(0.9)]).setScale(size / 48);
+  const pale = u.side === 'union' ? 0xdceaff : 0xffe9d6;
+  // a small one has one thin frame, and the room goes to the figure
+  const small = size < 24;
+  if (small) g.fillStyle(SIDE_COLORS[u.side].main, 1).fillRect(-24, -24, 48, 48).fillStyle(pale, 1).fillRect(-21, -21, 42, 42);
+  else {
+    g.fillStyle(0x2b2419, 1).fillRoundedRect(-24, -24, 48, 48, 4);
+    g.fillStyle(SIDE_COLORS[u.side].main, 1).fillRoundedRect(-22, -22, 44, 44, 3);
+    g.fillStyle(pale, 1).fillRect(-19, -19, 38, 38);
+  }
+  return scene.add.container(x, y, [g, makeUnitFigure(scene, u.type, u.side, u.id, { boxed: true }).setScale(small ? 1.05 : 0.9)]).setScale(size / 48);
 }
 
 /** Traditional style drawn by hand: the side's tile with a NATO-style symbol, for when the counter art is missing. */
