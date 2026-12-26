@@ -92,11 +92,17 @@ export function drawWall(pen: Pen, box: Box, armies: Formation[], days: (f: Form
       for (const line of more) write(pen, cards, tx, (ty += big ? 22 : 16), line, less, SIDE_COLORS[f.side].css, most);
       const its = days(f);
       const years = [its[0], its.at(-1)!].map((d) => d.battle.id.slice(-4));
-      write(pen, cards, tx, (ty += big ? 24 : 18), `${kindOf(f) === 'Army' ? '' : `${kindOf(f)}, `}${years[0]}${years[1] !== years[0] ? `-${years[1].slice(2)}` : ''}`, less, FAINT, most);
-      write(pen, cards, tx, (ty += big ? 21 : 15), its.length > 1 ? `${its.length} battles` : its[0].battle.title, less, FAINT, most);
+      const when = `${kindOf(f) === 'Army' ? '' : `${kindOf(f)}, `}${years[0]}${years[1] !== years[0] ? `-${years[1].slice(2)}` : ''}`;
+      const where = its.length > 1 ? `${its.length} battles` : its[0].battle.title;
+      // in one line where it fits, which leaves room for the faces
+      const both = `${when} · ${where}`;
+      const lines = pen.fits(less, most)(both) ? [both] : [when, where];
+      lines.forEach((line, k) => write(pen, cards, tx, (ty += k ? (big ? 21 : 15) : big ? 24 : 18), line, less, FAINT, most));
       // the faces of those who led it
-      const size2 = big ? 46 : 34;
       const led = leadersOf(f).map((l) => faces(f, l.battle, f.side, l.name)).filter((l, k, a) => l.who && a.findIndex((m) => m.who === l.who) === k);
+      // two fit under the flag; more of them go on under the words, and are smaller if those come down that far
+      const whole = big ? 46 : 34;
+      const size2 = led.length > 2 ? Math.min(whole, y + h - 6 - (ty + less / 2 + 4)) : whole;
       led.slice(0, Math.floor((w - 20) / (size2 + 5))).forEach((l, k) => cards.add(makePortrait(scene, l.who!.character, x + 14 + size2 / 2 + k * (size2 + 5), y + h - 6 - size2 / 2, size2)));
       if (!led.length) write(pen, cards, x + 14, y + h - 16, leadersOf(f)[0].name, less, INK, w - 40);
       cards.add(sideBadge(scene, x + w - 16, y + h - 16, f.side, big ? 24 : 18));
