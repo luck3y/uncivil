@@ -100,6 +100,7 @@ here changes, change it here in the same commit.
 - **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
   A small picture says what kind of unit it is. While a unit's order is being chosen the panel stays about that unit.
 - On a phone or tablet the map moves no more than it must when a place is chosen: to beside the orders or above them, whichever is nearer.
+- While a unit's orders are up, the enemies it can attack from there stay marked, and a click or tap on one takes aim at it, as Attack does.
 - The chosen unit stands on a gold tile in a thick frame. Its commanders have thin ones, with their stars on their hats, or at
   their feet where another unit stands behind them, and not over the faces.
 - With a unit chosen that fires at a distance, the enemies in range that cover keeps it from hitting say **blocked**, and the cover has a dashed
@@ -133,7 +134,7 @@ here changes, change it here in the same commit.
 - Lines wait for a click, unless Auto dialog is on. A first click finishes the typing, the second goes on. **Skip dialog** leaves conversations out, but not
   orders, reinforcements or how the battle ended.
 - After a battle the picture and the result stand side by side, with every button in one row under them, and the way on last and in gold.
-- The box at the end of a battle says how it ended, the medal, and in two lines what it cost each side. The rest is in the battle summary.
+- The box at the end of a battle says how it ended, the medal, and in two lines what it cost each side. So does the one at the end of a replay, without the medal. The rest is in the battle summary.
 - The orders before a battle have the goal, then VICTORY and DEFEAT as whole sentences, and scroll if they are long.
 
 ## Units and people

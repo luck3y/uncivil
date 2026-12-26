@@ -1127,7 +1127,7 @@ export class BattleScene extends Phaser.Scene {
       }
       g.fillStyle(0x101c44, 1).fillRoundedRect(cx - w / 2 - 2, cy - 11, w + 4, 22, 5);
       g.fillStyle(0xb01c10, 1).fillRoundedRect(cx - w / 2, cy - 9, w, 18, 4);
-      const mark = this.add.container(0, 0, [g, words]);
+      const mark = this.add.container(0, 0, [g, words]).setName(key(x, y));
       this.tollMarks.add(mark);
       // an enemy may stand where a unit was lost: seen at once, and then slowly gone
       if (lost === null) this.tweens.add({ targets: mark, alpha: 0, delay: 1000, duration: 7000 });
@@ -1554,7 +1554,7 @@ export class BattleScene extends Phaser.Scene {
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
     const w = 640;
-    const h = this.film ? 170 : 290;
+    const h = this.film ? 170 : 380;
     if (!this.film) layer.setData(ROOM, { w: w + 24, h: h + 60 });
     const middle = this.film?.middle ?? GAME_W / 2;
     const x = middle - w / 2;
@@ -1576,6 +1576,7 @@ export class BattleScene extends Phaser.Scene {
       film.over = true;
       return;
     }
+    this.showCost(layer, x + 90, y + h - 146, w - 180);
     const half = (w - 60 - 12) / 2;
     layer.add(makeButton(this, x + 30, y + h - 128, half, 46, 'Watch again', () => this.scene.restart({ replay, from: this.from } satisfies BattleOptions)));
     layer.add(makeButton(this, x + 42 + half, y + h - 128, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
@@ -2395,9 +2396,15 @@ export class BattleScene extends Phaser.Scene {
         this.examineArrival(t);
         return;
       }
-      case 'menu':
-        // clicks outside the menu go back a step
-        return this.cancel();
+      case 'menu': {
+        // a click on an enemy in range takes aim at it, as Attack does; anywhere else goes back a step
+        const inRange = this.menuTargets();
+        const foe = t && inRange.find((u) => u.x === t.x && u.y === t.y);
+        if (!foe) return this.cancel();
+        this.startTargeting(inRange);
+        if (!this.aim) this.takeAim(foe);
+        return;
+      }
       case 'targeting': {
         if (!t) return this.cancel();
         if (this.working && this.selected && this.dest) {
@@ -2463,6 +2470,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = reachableTiles(this.state, u);
     this.enemyPreview = null;
     this.mode = 'selected';
+    this.tollMarks?.getByName(key(u.x, u.y))?.destroy(); // its mark has been seen, and lies over its face
     this.showHistory(u);
     this.drawOverlay();
     this.refreshInfo();
@@ -2548,14 +2556,22 @@ export class BattleScene extends Phaser.Scene {
       from = (enemy && this.strikeSpots().get(enemy.id)) ?? null;
       if (from && (from.x !== u.x || from.y !== u.y)) way(from);
     } else if (this.mode === 'targeting' && !this.working && enemy && this.targets.includes(enemy)) from = this.dest;
+    else if (enemy && this.menuTargets().includes(enemy)) from = this.dest;
     if (!enemy || !from) return;
     const f = forecast(this.state, u, enemy, from);
-    const here = this.mode === 'targeting' || (from.x === u.x && from.y === u.y);
+    const here = this.mode !== 'selected' || (from.x === u.x && from.y === u.y);
     const size = this.state.scenario;
     this.blowTip = strikeTip(this, centerX(h.x), centerY(h.y), TILE, {
       health: enemy.hp, least: Math.min(enemy.hp, f.minDamage), most: Math.min(enemy.hp, f.maxDamage), back: f.canCounter ? f.counterMax : null,
       click: this.mode === 'targeting' ? 'Click to attack' : here ? 'Click to take aim' : 'Click to go there and aim',
     }, { left: MAP_X, top: MAP_Y, right: MAP_X + size.width * TILE, bottom: MAP_Y + size.height * TILE }, { x: centerX(from.x), y: centerY(from.y) }).setDepth(49);
+  }
+
+  /** The enemies that the chosen unit can attack from where it is to go, while its orders are up. */
+  private menuTargets(): Unit[] {
+    const [u, d] = [this.selected, this.dest];
+    if (this.mode !== 'menu' || !u || !d || this.lesson) return [];
+    return targetsFrom(this.state, { ...u, ...d, moved: u.moved || d.x !== u.x || d.y !== u.y }, d);
   }
 
   private openMenu() {
@@ -3297,6 +3313,7 @@ export class BattleScene extends Phaser.Scene {
     // the chosen unit stands on gold
     const own = this.selected && ['selected', 'menu', 'targeting'].includes(this.mode) ? (this.dest ?? this.selected) : null;
     if (own) fillTile(own.x, own.y, 0xffd21f, 0.8);
+    for (const t of this.menuTargets()) this.boxEnemy(t);
     if (this.mode === 'targeting') {
       for (const t of this.targets) {
         danger(t.x, t.y);
