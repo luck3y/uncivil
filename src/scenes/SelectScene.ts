@@ -18,7 +18,7 @@ import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { makePortrait } from '../ui/portraits';
@@ -125,7 +125,7 @@ export class SelectScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     if (!phone) this.heading = drawHeading(this, 'Select battle');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, MENU_OPTIONS.x - 16, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     this.finder = new Finder(this, {
       at: () => this.finderAt,

@@ -17,7 +17,7 @@ import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_H, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { deskScale } from '../ui/phoneSize';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { mapHeight } from '../ui/screenSize';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, sideBadge, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages } from '../ui/frontPages';
@@ -148,7 +148,7 @@ export class CampaignScene extends Phaser.Scene {
     music.play('campaign', null, null, c.plan);
     // a campaign under way keeps the rules it began with
     const fixed = { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps its other rules.\nChanges count from the next battle.', open: { rules: [...OPEN_RULES], set: setCampaignRule } };
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, MENU_OPTIONS.x - 16, 18, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, size: MENU_OPTIONS, button: !phone });
     this.optionsOpen = options;
     this.openOptions = () => options.toggle(0, 0);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());

@@ -9,7 +9,7 @@ import { everyone, type Person, type Tab } from '../scenario/people';
 import { everyPlace, type Place, captionOf } from '../scenario/places';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, PHONE_END, phoneEnds, phoneScreen, PHONE_BOTTOM, PHONE_TOP, phoneBar, type PhoneScreen } from '../ui/phoneMenu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
 import { CARD_MIDDLE, crabPerson, drawnTag, personCard } from '../ui/personCard';
@@ -121,7 +121,7 @@ class ShelfScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     this.heading = phone ? null : drawHeading(this, { people: 'People', places: 'Places', music: 'Music' }[this.kind]);
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     const off = music.onChange(() => {
       if (music.current?.id !== BREVET_TUNE.id) sfx.hush(); // nobody sings on after the band has stopped
       if (this.tab === 'music') this.followTune();
@@ -187,7 +187,7 @@ class ShelfScene extends Phaser.Scene {
   private drawTabs(phone: PhoneScreen | null, options: ReturnType<typeof addAudioControls>) {
     // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
     const glass = phone ? 78 : 52;
-    const bar = phone ? { x: phone.left + PHONE_END, y: 7, w: phone.w - 2 * PHONE_END - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
+    const bar = phone ? { x: phone.left + PHONE_END, y: 7, w: phone.w - 2 * PHONE_END - glass, h: 70 } : { x: 222, y: 18, w: MENU_OPTIONS.x - 4 - 222 - glass, h: 44 };
     let labels = TABS.map(([tab, name]) => `${name} (${tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
     // All in letters of one size, the largest that lets every label fit, and each tab as wide as its words need.
     const ruler = this.add.text(0, 0, '').setVisible(false);

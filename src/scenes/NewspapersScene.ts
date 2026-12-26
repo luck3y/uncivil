@@ -5,12 +5,12 @@ import { findBattles } from '../ui/battleSearch';
 import { doAction, onAction, type Heard } from '../ui/controls';
 import { Finder } from '../ui/finder';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { archive, type ArchiveRow } from '../ui/frontPages';
 import { loadPicture, miniature, showPapers } from '../ui/newspaper';
 import { popupOpen } from '../ui/personPopup';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
-import { GAME_H, GAME_W, INK, lettering } from '../ui/theme';
+import { GAME_H, INK, lettering } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { BATTLES } from '../scenario/index';
@@ -49,7 +49,7 @@ export class NewspapersScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     let heading: Phaser.GameObjects.Text | null = phone ? null : drawHeading(this, 'Newspapers');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Read all about it!', { pitch: 150, size: 0.9, speed: 1.1, rough: 0.2, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, MENU_OPTIONS.x - 16, 18, () => sfx.speak('Read all about it!', { pitch: 150, size: 0.9, speed: 1.1, rough: 0.2, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     this.finder = new Finder(this, {
       at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 78 - 2 * 12, h: 58 } : { x: 32, y: 18, w: 250, h: 44 }),

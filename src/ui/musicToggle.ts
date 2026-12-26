@@ -71,6 +71,8 @@ import { openControlsBox } from './controlsBox';
 export const BTN_W = 118;
 const BTN_H = 28;
 const SMALL = { w: BTN_W, h: BTN_H, font: 14 };
+/** The Options button of a menu's screen on a desktop: as large as its Main menu button, over the right end of the page. */
+export const MENU_OPTIONS = { x: GAME_W - 192, y: 18, w: 160, h: 44, font: 17 };
 /** Above the dialog box (100), so the controls work while someone is talking. */
 const DEPTH = 110;
 

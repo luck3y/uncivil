@@ -10,10 +10,10 @@ import { drawTerrain } from '../ui/draw';
 import { canFilm, Film, shoot } from '../ui/film';
 import { askFilm, filmProgress, megabytes } from '../ui/filmBox';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { inTime } from '../ui/settings';
-import { GAME_H, GAME_W, INK, INK_NUM, lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
+import { GAME_H, INK, INK_NUM, lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel } from '../ui/widgets';
 import { watchReplay } from './resume';
@@ -56,7 +56,7 @@ export class ReplaysScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     let heading: Phaser.GameObjects.Text | null = phone ? null : drawHeading(this, 'Replays');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, MENU_OPTIONS.x - 16, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     this.finder = new Finder(this, {
       at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 230 - 78 - 3 * 12, h: 58 } : { x: 32, y: 18, w: 320, h: 44 }),

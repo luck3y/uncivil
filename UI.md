@@ -39,7 +39,7 @@ here changes, change it here in the same commit.
   what it does. Every item needs such a note.
 - **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units (the order of battle), Unit types, People, Places,
   Music, Newspapers, Replays.
-- On a menu screen, **Main menu** is at the bottom left, **Options** at the top right, and the name of the screen at the top left, with its tabs and
+- On a menu screen, **Main menu** is at the bottom left, **Options** as large at the top right (`MENU_OPTIONS`), and the name of the screen at the top left, with its tabs and
   the magnifying glass after it.
 - Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own, but for the sound, the colors and the keys, which all share. The advanced rules are there too.
 - A box with a list opens with one click and stays open until something is picked, or a click beside it. Nothing needs the mouse button held down.

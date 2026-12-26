@@ -8,7 +8,7 @@ import { TUTORIAL } from '../scenario/index';
 import { averageStars, makeCampaignMedal, makeMedal, makeMedalBox, makeSideMark, makeStars, makeWarMedal } from '../ui/medal';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { sideBadge } from '../ui/warMap';
@@ -83,7 +83,7 @@ export class AchievementsScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     let heading: Phaser.GameObjects.Text | null = phone ? null : drawHeading(this, 'Achievements');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, MENU_OPTIONS.x - 16, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     this.finder = new Finder(this, {
       at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 260 - 78 - 3 * 12, h: 58 } : { x: 32, y: 18, w: 264, h: 44 }),

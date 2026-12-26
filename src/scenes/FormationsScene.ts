@@ -12,7 +12,7 @@ import { makeUnitIcon } from '../ui/draw';
 import { Finder } from '../ui/finder';
 import { fits, formationDetails, oneLine } from '../ui/formationDetails';
 import { drawBackdrop } from '../ui/menu';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, MENU_OPTIONS } from '../ui/musicToggle';
 import { popPage, popupOpen } from '../ui/personPopup';
 import { PHONE_END, phoneEnds, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { loadStandards } from '../ui/standards';
@@ -83,7 +83,7 @@ export class FormationsScene extends Phaser.Scene {
     this.box = phone ? { x: phone.left + 10, y: PHONE_TOP, w: phone.w - 20, h: PHONE_BOTTOM - PHONE_TOP } : { x: 30, y: 76, w: 1220, h: 568 };
     drawBackdrop(this, phone);
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 40, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, MENU_OPTIONS.x, MENU_OPTIONS.y, GAME_W - 40, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { size: MENU_OPTIONS, button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     const home = () => this.scene.start('title');
     if (phone) phoneEnds(this, phone, home, () => options.toggle(0, 0));
@@ -152,7 +152,7 @@ export class FormationsScene extends Phaser.Scene {
   /** Where the tabs for the sides go, after the select box. */
   private topBar() {
     const p = this.phone;
-    return p ? { x: p.left + PHONE_END + 290, y: 7, w: p.w - 2 * PHONE_END - 290 - 80, h: 70 } : { x: 290, y: 18, w: 760, h: 44 };
+    return p ? { x: p.left + PHONE_END + 290, y: 7, w: p.w - 2 * PHONE_END - 290 - 80, h: 70 } : { x: 290, y: 18, w: 738, h: 44 };
   }
 
   private drawTop() {
