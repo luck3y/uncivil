@@ -60,3 +60,10 @@ export function emptierSide(xs: number[], width: number): 'left' | 'right' {
   const off = xs.reduce((sum, x) => sum + Math.sign(x + 0.5 - width / 2), 0);
   return off > 0 ? 'left' : 'right';
 }
+
+/** Where the middle of something this wide goes, as near to x as it can be with both ends in sight. */
+export function inSight(x: number, width: number, seen: { left: number; right: number }, gap = 4): number {
+  const half = width / 2 + gap;
+  if (seen.right - seen.left < 2 * half) return (seen.left + seen.right) / 2;
+  return Math.min(seen.right - half, Math.max(seen.left + half, x));
+}

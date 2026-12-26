@@ -107,7 +107,7 @@ here changes, change it here in the same commit.
 - With a unit chosen that fires at a distance, the enemies in range that cover keeps it from hitting say **blocked**, and the cover has a dashed
   box. Pointing at one, or tapping it, draws the line as far as what is in the way.
 - A click on an enemy that the chosen unit can't attack now says why over it, such as **Too close to fire at** (`src/ui/whyNot.ts`), and the unit
-  stays chosen.
+  stays chosen. It stands on a navy plate clear of the figure. Words over the map never run off its edge (`inSight` in `src/ui/mapView.ts`).
 - The commanders' stars and lines are shown while a unit is being looked at, and go away when its orders open.
 - As the turn comes, each unit that was hit shows what it lost until an order is given. The **Lost** mark of one that is gone fades away in
   8 seconds, since an enemy may stand there now.

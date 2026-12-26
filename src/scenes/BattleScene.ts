@@ -170,7 +170,7 @@ import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
-import { emptierSide } from '../ui/mapView';
+import { emptierSide, inSight } from '../ui/mapView';
 import { whyNot } from '../ui/whyNot';
 import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
@@ -2439,7 +2439,7 @@ export class BattleScene extends Phaser.Scene {
           this.hover = t;
           this.drawOverlay();
           const ground = terrainAt(this.state, wall.x, wall.y);
-          return this.popText(centerX(wall.x), centerY(wall.y), `${this.state.scenario.terrainNames?.[ground] ?? TERRAIN[ground].label} in the way`, '#ffffff', 1100);
+          return this.sayOver(wall, `${this.state.scenario.terrainNames?.[ground] ?? TERRAIN[ground].label} in the way`);
         }
         if (other && other.side !== this.state.active && !this.lesson) return this.sayWhyNot(this.selected, other);
         const plan = (!other || other === this.selected) && this.marchPlan(t);
@@ -2552,7 +2552,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Over an enemy that can't be attacked now: why. The unit stays chosen. */
   private sayWhyNot(u: Unit, foe: Unit, from?: Point) {
-    this.popText(centerX(foe.x), centerY(foe.y), whyNot(this.state, u, foe, from), '#ffffff', 1100);
+    this.sayOver(foe, whyNot(this.state, u, foe, from));
   }
 
   /** `strike`: the enemy it goes there to attack. */
@@ -3593,8 +3593,7 @@ export class BattleScene extends Phaser.Scene {
     g.destroy();
   }
 
-  /** `stay`: how long it stands still before it drifts off, in milliseconds. */
-  private popText(x: number, y: number, text: string, color: string, stay = 250) {
+  private popText(x: number, y: number, text: string, color: string) {
     // a message about no place in particular goes where a phone can see it
     if (this.phone?.active && y === MAP_Y + 40) ({ x, y } = this.phone.middle());
     const loose = y === MAP_Y + 40;
@@ -3604,7 +3603,30 @@ export class BattleScene extends Phaser.Scene {
       .setStroke('#000000', 4)
       .setDepth(60);
     if (loose) this.zoom.over.add(t.once('destroy', () => this.zoom.over.delete(t)));
-    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: stay, onComplete: () => t.destroy() });
+    else t.x = inSight(x, t.width, this.seen());
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: 250, onComplete: () => t.destroy() });
+  }
+
+  /** The part of the map that is on the screen now. */
+  private seen() {
+    const view = this.cameras.main.worldView;
+    return {
+      left: Math.max(MAP_X, view.left),
+      right: Math.min(MAP_X + this.state.scenario.width * TILE, view.right),
+      top: Math.max(MAP_Y, view.top),
+    };
+  }
+
+  private said: Phaser.GameObjects.Text | null = null;
+
+  /** Say why something can't be done, on a plate over that tile, or under it at the top of the map. */
+  private sayOver(tile: Point, text: string) {
+    const seen = this.seen();
+    this.said?.destroy(); // one at a time
+    const t = (this.said = this.add.text(0, 0, text, { ...lettering(16, 'bold'), color: '#ffffff', backgroundColor: '#101c44', padding: { x: 9, y: 5 } }).setOrigin(0.5).setDepth(60));
+    const over = centerY(tile.y) - 30 - t.height / 2;
+    t.setPosition(inSight(centerX(tile.x), t.width, seen), over - t.height / 2 < seen.top ? centerY(tile.y) + 26 + t.height / 2 : over);
+    this.tweens.add({ targets: t, alpha: 0, duration: 500, delay: 1500, onComplete: () => t.destroy() });
   }
 
   private turnLabel(): string {

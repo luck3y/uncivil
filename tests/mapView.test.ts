@@ -1,6 +1,6 @@
 // The map of a battle brought closer with the mouse wheel.
 import { describe, expect, it } from 'vitest';
-import { CLOSEST, emptierSide, keepIn, middleOf, showing, turned, underneath, zoomedAt } from '../src/ui/mapView';
+import { CLOSEST, emptierSide, inSight, keepIn, middleOf, showing, turned, underneath, zoomedAt } from '../src/ui/mapView';
 import { MAP_X, MAP_Y, TILE } from '../src/ui/theme';
 
 const size = { width: 22, height: 15 };
@@ -56,5 +56,19 @@ describe('the side of the map for a box', () => {
 
   it('takes no account of the middle column', () => {
     expect(emptierSide([10, 10, 20], 21)).toBe('left');
+  });
+});
+
+describe('words over the map', () => {
+  const seen = { left: 100, right: 500 };
+
+  it('stand over their place where there is room, and move in from an edge', () => {
+    expect(inSight(300, 80, seen)).toBe(300);
+    expect(inSight(490, 80, seen)).toBe(456);
+    expect(inSight(105, 80, seen)).toBe(144);
+  });
+
+  it('stand in the middle when they are wider than what is seen', () => {
+    expect(inSight(490, 600, seen)).toBe(300);
   });
 });
