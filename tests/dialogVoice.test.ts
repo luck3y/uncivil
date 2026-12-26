@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-const speech = vi.hoisted(() => ({ can: true, say: vi.fn(() => true) }));
+const speech = vi.hoisted(() => ({ can: true, say: vi.fn((_text: string, _voice: unknown, _volume: number, _silent?: () => void) => true) }));
 vi.mock('../src/audio/speech', () => ({ canSpeak: () => speech.can, say: speech.say, stopSaying: () => {}, isSaying: () => false, onVoicesChanged: () => () => {} }));
 
 import { sfx } from '../src/audio/sfx';
@@ -25,6 +25,14 @@ test('mumbling and speech are heard, and with the voices off nothing is', () => 
   sfx.speak('Forward!', voice);
   expect(play).toHaveBeenCalledTimes(1);
   expect(speech.say).toHaveBeenCalledTimes(1);
+});
+
+test('a line that the browser never begins to read is mumbled', () => {
+  setDialogVoice('speech');
+  sfx.speak('Forward!', voice);
+  expect(play).not.toHaveBeenCalled();
+  speech.say.mock.calls[0][3]!();
+  expect(play).toHaveBeenCalledTimes(1);
 });
 
 test('the key goes round all the choices there are', () => {

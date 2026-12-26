@@ -131,6 +131,11 @@ class MusicPlayer {
     if (this.playlist && this.timer === null) this.startClock();
   }
 
+  /** From any tap: go on after a phone call or a locked screen, or if the browser did not take the press that made the sound as one. */
+  wake() {
+    if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
+  }
+
   setEnabled(on: boolean) {
     this.enabled = on;
     try {

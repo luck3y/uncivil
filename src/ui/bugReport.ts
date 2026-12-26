@@ -10,7 +10,10 @@ import { planOf } from '../scenario/campaigns';
 import type { Replay } from '../replay';
 import { replayCode } from '../replays';
 import { otherTabs } from '../tabs';
+import { music } from '../audio/music';
+import { speechState } from '../audio/speech';
 import { getDifficulty } from '../engine/difficulty';
+import { getDialogVoice } from './settings';
 
 /** The commit the live site was built from, set by vite.config.ts; 'dev' when run locally. */
 declare const __BUILD__: string;
@@ -92,7 +95,7 @@ function details() {
   const about = s
     ? [`Left: Union ${left('union')}%, Confederate ${left('confederate')}%`, `Crab: ${s.crabbed ? 'yes' : 'no'}`, ...records(s.scenario.id), `Also happened: ${facts.join('; ') || 'nothing'}`, `Battles before it: ${earlier.join('; ') || 'none'}`]
     : [];
-  const head = [`Difficulty: ${getDifficulty()}`, `Other tabs with the game: ${otherTabs()}`, ...about, ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.'])].join('\n').slice(0, 1400);
+  const head = [`Difficulty: ${getDifficulty()}`, `Sound: ${music.context?.state ?? 'not started'}, dialog voice ${getDialogVoice()}, ${speechState()}`, `Other tabs with the game: ${otherTabs()}`, ...about, ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.'])].join('\n').slice(0, 1400);
   const moves = s ? s.log.slice(-25).join('\n') : '';
   return {
     version: BUILD,

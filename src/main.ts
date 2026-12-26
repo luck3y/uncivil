@@ -11,6 +11,8 @@ import { MusicScene, PeopleScene, PlacesScene } from './scenes/ShelfScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import './ui/actions'; // first: the screens' texts name the keys
+import { music } from './audio/music';
+import { unlockSpeech } from './audio/speech';
 import { startFarGuns } from './audio/farGuns';
 import { watchColors } from './ui/colorFilter';
 import { loadFonts } from './ui/fonts';
@@ -20,10 +22,18 @@ import { fillScreenWhenInstalled } from './ui/fullscreen';
 import { startOffline } from './ui/offline';
 import { updateAtStart } from './ui/update';
 import { watchTabs } from './tabs';
+import { getDialogVoice } from './ui/settings';
 import { GAME_H, GAME_W } from './ui/theme';
 
 watchErrors();
 watchTabs();
+// before Phaser hears it, and in the tap itself, or an iPhone stays silent
+for (const type of ['touchend', 'click', 'keydown']) {
+  window.addEventListener(type, () => {
+    music.wake();
+    if (getDialogVoice() === 'speech') unlockSpeech();
+  }, { capture: true, passive: true });
+}
 
 declare global {
   interface Window {
