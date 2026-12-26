@@ -106,7 +106,6 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     const left = x + 32;
     const colW = 336;
     const top = y + 72;
-    const row = 47;
     if (!list.length) {
       body.add(
         scene.add
@@ -116,10 +115,11 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     }
     const who: [string | null, string][] = list.map((p) => [p.id, p.name]);
     if (list.length && (!me || !nobodyHasPlayed())) who.push([null, 'none']);
+    const fits = Math.min(57, 278 / who.length);
     who.forEach(([id, name], i) => {
       const on = id === (me?.id ?? null);
       body.add(
-        makeButton(scene, left, top + i * row, colW, 40, on ? `${name} (playing)` : name, () => {
+        makeButton(scene, left, top + i * fits, colW, Math.min(48, fits - 7), on ? `${name} (playing)` : name, () => {
           if (on) return;
           playAs(scene, id);
           again();
@@ -128,20 +128,25 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     });
 
     // what can be done, on the right
-    const does: [string, () => void, ('gold' | 'red')?][] = [
+    const does: [string, () => void, 'gold'?][] = [
       ...(list.length < MAX_PROFILES ? [['New profile', () => void create(), list.length ? undefined : 'gold'] as [string, () => void, 'gold'?]] : []),
       ['Save to a file', () => main(`Saved as ${downloadSave(scene)}`)],
       ['Load from a file', () => void load()],
       ...(me ? [['Rename', () => void rename()] as [string, () => void]] : []),
-      [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); }), 'red'],
+    ];
+    does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * 57, 320, 48, label, go, { look, fontSize: 18 })));
+
+    // what can't be undone, away from the rest
+    const undoes: [string, () => void][] = [
+      [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); })],
       ...(me
-        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); }), 'red'] as [string, () => void, 'red']]
+        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); })] as [string, () => void]]
         : []),
     ];
-    does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * row, 320, 40, label, go, { look, fontSize: 18 })));
+    undoes.forEach(([label, go], i) => body.add(makeButton(scene, left + i * 222, y + h - 74, 210, 48, label, go, { look: 'red', fontSize: 17 })));
 
-    body.add(text(y + h - 102, status || 'Options are kept for each player; sound, colors and keys are shared.', 14, status ? INK : FAINT, status ? 'bold' : ''));
-    body.add(makeButton(scene, GAME_W / 2 - 70, y + h - 78, 140, 42, 'Close', close));
+    body.add(text(y + h - 106, status || 'Options are kept for each player; sound, colors and keys are shared.', 14, status ? INK : FAINT, status ? 'bold' : ''));
+    body.add(makeButton(scene, x + w - 32 - 210, y + h - 74, 210, 48, 'Close', close, { fontSize: 18 }));
   };
 
   const load = async () => {

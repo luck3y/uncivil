@@ -48,4 +48,16 @@ test.describe('on a phone', () => {
     await game.press('Feedback');
     await expect(game.page.getByRole('button', { name: 'Send feedback' })).toBeInViewport({ ratio: 1 });
   });
+  test('a tap beside the box closes it only while nothing is written', async ({ game }) => {
+    const { page } = game;
+    const what = page.getByLabel('What happened?');
+    await game.press('Report a bug');
+    await expect(page.getByRole('button', { name: 'Send report' })).toBeInViewport({ ratio: 1 });
+    await what.fill('A mule is stuck');
+    await page.mouse.click(4, 200);
+    await expect(what).toHaveValue('A mule is stuck');
+    await what.fill('');
+    await page.mouse.click(4, 200);
+    await expect(what).toHaveCount(0);
+  });
 });

@@ -114,7 +114,8 @@ function details() {
 const CSS = `
 #bug-report { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #101c44; }
-#bug-report form { width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 18px 22px; box-sizing: border-box; }
+#bug-report form { width: min(640px, 94vw); max-height: 94vh; display: flex; flex-direction: column; padding: 18px 22px; box-sizing: border-box; }
+#bug-report .fields { flex: 0 1 auto; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 4px 3px; scrollbar-color: #2f4f9e #c9d7f5; }
 #bug-report h2 { margin: 0 0 4px; font-size: 34px; color: #1d4aa8; font-weight: normal; }
 #bug-report p { margin: 0 0 10px; font-size: 19px; line-height: 1.15; }
 #bug-report label { display: block; font-size: 21px; margin: 10px 0 3px; }
@@ -122,15 +123,17 @@ const CSS = `
   background: #fffdf0; color: #101c44; border: 2px solid #8a97bd; padding: 6px 8px; }
 #bug-report textarea { height: 86px; resize: vertical; }
 #bug-report textarea.tall { height: 170px; }
-@media (max-height: 500px) { #bug-report textarea.tall { height: 64px; } }
 #bug-report details { margin: 10px 0 0; font-size: 17px; }
 #bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #dbe5fa;
   padding: 6px 8px; margin: 4px 0 0; font: 15px/1.15 VT323, monospace; }
 #bug-report .buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; }
+#bug-report button { font: 24px VT323, Georgia, serif; min-height: 44px; padding: 4px 22px; cursor: pointer; }
 #bug-report button:disabled { opacity: .5; cursor: default; }
 #bug-report a { color: #2f4f9e; font-size: 18px; align-self: center; }
 #bug-report .note { min-height: 22px; margin-top: 8px; font-size: 19px; color: #8f2a1c; }
+@media (max-height: 500px) { #bug-report form { width: min(760px, 95vw); padding: 8px 16px 10px; } #bug-report textarea { height: 62px; } #bug-report textarea.tall { height: 84px; }
+  #bug-report h2 { font-size: 26px; margin: 0; } #bug-report p { font-size: 18px; line-height: 1.05; margin-bottom: 4px; } #bug-report label { margin-top: 5px; }
+  #bug-report .note:empty { display: none; } #bug-report .note { margin-top: 4px; } #bug-report .buttons { margin-top: 8px; } }
 ${boxLook('#bug-report form', '.send')}`;
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -191,10 +194,10 @@ export function openFeedback(onClose: () => void): void {
     html: `
       <h2>Feedback</h2>
       <p>What do you like, what is missing, what would you change? The game adds its version, and nothing else.</p>
-      <label for="feedback-email">Your email, if you'd like a reply (optional)</label>
-      <input id="feedback-email" type="email" maxlength="200" autocomplete="email">
       <label for="feedback-text">Your feedback</label>
-      <textarea id="feedback-text" class="tall" required maxlength="4000"></textarea>`,
+      <textarea id="feedback-text" class="tall" required maxlength="4000"></textarea>
+      <label for="feedback-email">Your email, if you'd like a reply (optional)</label>
+      <input id="feedback-email" type="email" maxlength="200" autocomplete="email">`,
     send: 'Send feedback',
     must: 'feedback-text',
     empty: 'Please write something first.',
@@ -215,7 +218,7 @@ function openBox(onClose: () => void, box: Box): HTMLElement | null {
   const root = document.createElement('div');
   root.id = 'bug-report';
   root.innerHTML = `
-    <form>${box.html}
+    <form><div class="fields">${box.html}</div>
       <div class="note" aria-live="polite"></div>
       <div class="buttons">
         <button type="submit" class="send">${box.send}</button>
@@ -256,7 +259,9 @@ function openBox(onClose: () => void, box: Box): HTMLElement | null {
   root.addEventListener('keyup', (e) => e.stopPropagation());
   root.querySelector('.close')!.addEventListener('click', close);
   root.addEventListener('pointerdown', (e) => {
-    if (e.target === root) close();
+    // a tap beside it, to put away a phone's keyboard, must not lose what was written
+    const written = [...root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].some((f) => f.value.trim());
+    if (e.target === root && !written) close();
   });
 
   const submit = async () => {
