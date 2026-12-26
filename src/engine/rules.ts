@@ -320,9 +320,9 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     text: 'It chooses its targets better at every level. On Normal and Hard its units also attack together, and it is not so easily baited.',
   },
   {
-    id: 'army-styles-2026-12-26',
+    id: 'big-heads-2026-12-26',
     name: 'New looks for the armies',
-    text: 'There are eleven new sets of units, from realistic to comical, and some of them move. Choose one under Army style in the Options.',
+    text: 'The armies now have big heads, so that every unit is easy to see. The original figures and ten more sets, from realistic to comical, are under Army style in the Options.',
   },
 ];
 

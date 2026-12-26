@@ -42,7 +42,8 @@ export function setDifficulty(d: Difficulty) {
 
 export type { UnitStyle } from './armySets';
 
-let unitStyle: UnitStyle = 'modern';
+const USUAL_STYLE: UnitStyle = 'giants';
+let unitStyle: UnitStyle = USUAL_STYLE;
 
 export const getUnitStyle = (): UnitStyle => unitStyle;
 
@@ -352,7 +353,7 @@ export function reloadOptions() {
   const kept = readKept();
   const flag = (name: string, usual: boolean) => (typeof kept[name] === 'boolean' ? kept[name] : usual);
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
-  unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? 'modern';
+  unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? USUAL_STYLE;
   unitMotion = flag('unitMotion', true);
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);

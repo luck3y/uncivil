@@ -245,8 +245,9 @@ press **Space** to skip one. Who wins each exchange of fire is still up to the g
 In the options, **Army style** chooses how the units look. Its window shows every kind of unit of both sides in the style
 chosen, and it can be changed in the middle of a battle too:
 
-- **Original** (default): the figures the game began with, each unit in a pose of its own.
-- Eleven more sets: **Realistic**, **Big heads**, **Comic book**, **High contrast**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, **Skeletons**, **Cats** and **Crabs**. Within a set everything is drawn to one scale, and both armies have the same figures in their own uniforms. Seven of the sets move while they wait for orders, and stand still once they have acted; **Units that move** turns that off.
+- **Big heads** (default): one large cartoon soldier, rider or gunner for each unit. They move while they wait for orders.
+- **Original:** the figures the game began with, each unit in a pose of its own.
+- Ten more sets: **Realistic**, **Comic book**, **High contrast**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, **Skeletons**, **Cats** and **Crabs**. Within a set everything is drawn to one scale, and both armies have the same figures in their own uniforms. Seven of the sets, Big heads among them, move while they wait for orders, and stand still once they have acted; **Units that move** turns that off.
 - **NATO counters:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot), blue for the Union and red for the Confederates.
 
 You never need to tell colours apart to know whose unit is whose, in any style:

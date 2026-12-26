@@ -4,7 +4,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 
 ## 0.14.0
 
-- Army style, in the options, has eleven new sets of units to choose from, from realistic to comical, and seven of them move. The original figures and the wargame counters are still there.
+- Army style, in the options, has eleven new sets of units to choose from, from realistic to comical, and seven of them move. Big heads is the default. The original figures and the wargame counters are still there.
 
 ## 0.13.0
 

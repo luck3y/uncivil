@@ -47,7 +47,7 @@ describe('the choice of an army style', () => {
   });
 
   it('is kept, with whether its units move', () => {
-    expect([options.getUnitStyle(), options.getUnitMotion()]).toEqual(['modern', true]);
+    expect([options.getUnitStyle(), options.getUnitMotion()]).toEqual(['giants', true]);
     const before = options.unitLook();
     options.setUnitStyle('skeletons');
     options.setUnitMotion(false);
@@ -59,6 +59,6 @@ describe('the choice of an army style', () => {
   it('is the original one if a set is no longer there', () => {
     localStorage.setItem('uncivil.options', '{"unitStyle":"marble"}');
     options.reloadOptions();
-    expect(options.getUnitStyle()).toBe('modern');
+    expect(options.getUnitStyle()).toBe('giants');
   });
 });
