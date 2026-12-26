@@ -333,6 +333,19 @@ export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.Game
   };
 }
 
+/** A unit's strength on a dark plate at the middle of the bottom of its tile, the same in every style. */
+function addStrength(scene: Phaser.Scene, c: Phaser.GameObjects.Container, hp: number) {
+  const b = scene.add.graphics();
+  b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(-6.5, 7, 13, 15, 3);
+  b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(-6.5, 7, 13, 15, 3);
+  c.add(b);
+  c.add(
+    scene.add
+      .text(0, 14.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
+      .setOrigin(0.5),
+  );
+}
+
 function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   // the PixelLab counter; the drawn one below stands in if it did not load
@@ -347,11 +360,7 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean)
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {
-    const t = scene.add
-      .text(0, 22, String(hp), { ...lettering(14, 'bold'), color: '#ffffff' })
-      .setOrigin(0.5, 1)
-      .setStroke('#000000', 3);
-    c.add(t);
+    addStrength(scene, c, hp);
   }
   if (gray && !art) g.setAlpha(0.65);
   return c;
@@ -366,15 +375,7 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, grayIfActed: boolean): Pha
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {
-    const b = scene.add.graphics();
-    b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(-6.5, 7, 13, 15, 3);
-    b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(-6.5, 7, 13, 15, 3);
-    c.add(b);
-    c.add(
-      scene.add
-        .text(0, 14.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
-        .setOrigin(0.5),
-    );
+    addStrength(scene, c, hp);
   }
   return c;
 }

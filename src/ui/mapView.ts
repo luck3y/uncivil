@@ -54,3 +54,9 @@ export function showing(tiles: Spot[], at: Spot, z: number, size: Size, margin =
   const y = Math.max(b.b - h, Math.min(b.t + h, at.y));
   return keepIn({ x, y }, z, size);
 }
+
+/** The half of a map `width` tiles wide with the fewer of these columns in it, for a box that would cover them: the right one if they are even. */
+export function emptierSide(xs: number[], width: number): 'left' | 'right' {
+  const off = xs.reduce((sum, x) => sum + Math.sign(x + 0.5 - width / 2), 0);
+  return off > 0 ? 'left' : 'right';
+}

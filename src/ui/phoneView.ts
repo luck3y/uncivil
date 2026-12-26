@@ -78,7 +78,7 @@ export interface PhoneHost {
   /** The tiles that the card about a unit should not lie on, and how much each matters: the unit, where it can go, whom it can strike. */
   needed(): Needed[];
   /** The part of the panel to keep in view: a lesson's instructions, a historical note, or a warning, which has buttons and takes the place of the others. */
-  note(): (Box & { asks?: boolean }) | null;
+  note(): (Box & { asks?: boolean; left?: boolean }) | null;
   /** The words in the bar. */
   headline(): { title: string; color: string; goal: string; time: Moment | null; state: GameState };
   canEndTurn(): boolean;
@@ -560,7 +560,7 @@ export class PhoneView {
       note.from = n;
       const over = n.asks || !this.dockBox ? H - 14 - this.foot : this.dockBox.y - GAP - 8;
       note.zoom = Math.min(Z, (over - this.top - 14) / n.h);
-      note.x = W - this.right - 14 - n.w * note.zoom;
+      note.x = n.left ? left : W - this.right - 14 - n.w * note.zoom;
       note.foot = n.asks ? over : this.top + 14 + n.h * note.zoom;
     }
 

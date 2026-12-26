@@ -1,6 +1,6 @@
 // The map of a battle brought closer with the mouse wheel.
 import { describe, expect, it } from 'vitest';
-import { CLOSEST, keepIn, middleOf, showing, turned, underneath, zoomedAt } from '../src/ui/mapView';
+import { CLOSEST, emptierSide, keepIn, middleOf, showing, turned, underneath, zoomedAt } from '../src/ui/mapView';
 import { MAP_X, MAP_Y, TILE } from '../src/ui/theme';
 
 const size = { width: 22, height: 15 };
@@ -43,5 +43,18 @@ describe('zooming with the wheel', () => {
     expect(seen({ x: 18, y: 12 }, to, 2) && seen({ x: 16, y: 11 }, to, 2)).toBe(true);
     // no room for both: the first
     expect(seen({ x: 21, y: 14 }, showing([{ x: 21, y: 14 }, { x: 0, y: 0 }], at, 2, size), 2)).toBe(true);
+  });
+});
+
+describe('the side of the map for a box', () => {
+  it('is the one with fewer units in it, and the right one if they are even', () => {
+    expect(emptierSide([18, 19, 20, 3], 22)).toBe('left');
+    expect(emptierSide([2, 3, 20], 22)).toBe('right');
+    expect(emptierSide([2, 20], 22)).toBe('right');
+    expect(emptierSide([], 22)).toBe('right');
+  });
+
+  it('takes no account of the middle column', () => {
+    expect(emptierSide([10, 10, 20], 21)).toBe('left');
   });
 });

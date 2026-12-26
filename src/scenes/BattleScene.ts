@@ -170,6 +170,7 @@ import { besideTile, bestCorner } from '../ui/cardPlace';
 import { MapZoom } from '../ui/mapZoom';
 import { heldBy } from '../ui/goalLine';
 import { makeFog, type Fog } from '../ui/fog';
+import { emptierSide } from '../ui/mapView';
 import { wanted as onPhone } from '../ui/phoneSize';
 import { shownLines } from '../ui/logLines';
 import { phoneWords } from '../ui/tapWords';
@@ -2257,7 +2258,7 @@ export class BattleScene extends Phaser.Scene {
         return { keep: this.mode === 'menu' ? [this.dest ?? u, this.pendingMarch].filter((p) => !!p) : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
       },
       note: () => {
-        if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224, asks: true };
+        if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224, asks: true, left: emptierSide(this.warned.map((u) => u.x), this.state.scenario.width) === 'left' };
         if (this.historyNote?.visible) return this.historyBox;
         return this.hintText?.text ? { x: PANEL_X + 6, y: MAP_Y + 436, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 436) } : null;
       },
