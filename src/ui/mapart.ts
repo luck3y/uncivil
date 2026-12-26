@@ -210,6 +210,34 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const each = (draw: (t: Terrain, x: number, y: number) => void) => {
     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) draw(at(x, y)!, x, y);
   };
+  /**
+   * A trench, joined to those beside it: a dark cut with heaps of earth along every side that is not joined. The drawn
+   * styles have this and not the trench of their sheet, which in most of them is as narrow and as ribbed as a railroad.
+   */
+  const trench = (x: number, y: number, same: (dx: number, dy: number) => boolean) => {
+    const joined = SIDES.map(([dx, dy]) => same(dx, dy));
+    const [up, right, down, left] = joined.map((j) => (j ? 0 : 3));
+    px(x, y, left, up, T - left - right, T - up - down, '#2a1d14');
+    px(x, y, left, up, T - left - right, T - up - down - (down ? 2 : 0), '#4a3220');
+    for (let i = 0; i < 4; i++) px(x, y, 5 + Math.floor(hash(x, y, i + 120) * 5), 5 + Math.floor(hash(x, y, i + 130) * 5), 1.5, 0.5, '#7a5534');
+    const heap = (a: number, b: number) => {
+      px(x, y, a + 0.5, b, 3, 4, '#2a1d14');
+      px(x, y, a, b + 0.5, 4, 3, '#2a1d14');
+      px(x, y, a + 0.5, b + 0.5, 3, 3, '#9b6d42');
+      px(x, y, a + 1, b + 0.5, 2, 1, snow ? '#e8f0f4' : '#c39a66');
+      px(x, y, a + 0.5, b + 1, 1, 1, snow ? '#e8f0f4' : '#c39a66');
+    };
+    for (let i = 0; i < 4; i++) {
+      if (up) heap(i * 4, 0.5);
+      if (left) heap(0.5, i * 4);
+      if (right) heap(11.5, i * 4);
+      if (down) heap(i * 4, 11.5);
+    }
+    // where a trench turns, the corner between its two arms
+    DIAGONALS.forEach(([dx, dy]) => {
+      if (same(dx, 0) && same(0, dy) && !same(dx, dy)) heap(dx > 0 ? 12 : 0, dy > 0 ? 12 : 0);
+    });
+  };
   /** Which sides a road, creek or railroad goes on to. A lone end at the edge of the map runs off it. */
   const openSides = (x: number, y: number, joins: (nx: number, ny: number, dx: number, dy: number) => boolean) => {
     const open = SIDES.map(([dx, dy]) => joins(x + dx, y + dy, dx, dy));
@@ -514,6 +542,8 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
               if (!same(dx, dy)) px(x, y, dx > 0 ? T - w : 0, dy > 0 ? T - w : 0, dx ? w : T, dy ? w : T, color);
             }
           }
+        } else if (style !== 'original') {
+          trench(x, y, same);
         } else {
           if (above) tile(set.trench, x, y, 1);
           if (beside) tile(set.trench, x, y);
@@ -526,6 +556,10 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'works' || (!brick && !coast && at(x + dx, y + dy) === 'fort');
         const beside = same(-1, 0) || same(1, 0);
         const above = same(0, -1) || same(0, 1);
+        if (style !== 'original') {
+          trench(x, y, same);
+          break;
+        }
         if (above) tile(set.trench, x, y, 1);
         if (beside) tile(set.trench, x, y);
         if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);

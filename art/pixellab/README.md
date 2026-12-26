@@ -238,4 +238,5 @@ cuts them. How each was made, so that another one comes out to one scale:
 [`terrain-styles`](terrain-styles/terrain-styles.txt) has the sources of the looks of the ground; `build_terrain_styles.py` cuts them. Each is
 the finished sheet of tiles, laid out in three pieces and drawn again by `edit_image`. The description names the
 pieces and the style, and ends: "Every tile keeps its exact place, size, outline shape and meaning, and strips still join at the
-edges of their tiles. Empty space stays empty." Six more styles were tried and left out.
+edges of their tiles. Empty space stays empty." Six more styles were tried and left out. Their trenches are not used: most came out as
+narrow and as ribbed as a railroad, so `src/ui/mapart.ts` draws them, in the colors of the style.
