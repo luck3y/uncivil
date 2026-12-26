@@ -177,7 +177,7 @@ here changes, change it here in the same commit.
 - A place named on a new map goes in Places, with a picture.
 - The name of a place on the map gives way to soldiers: it moves under, beside or over them, and is left out if there is no room.
 - Where a battle is chosen, a small picture of its place stands beside or in the corner of the text (`faceOf`, `placePicture`). A click on it, or on the battle's name, opens the place's page. The text runs around it (`flowAround`).
-- Newspapers has every front page, small, a battle to a row.
+- Newspapers has every front page, small, a battle to a row. A story is in letters as large as its column has room for, within reason.
 
 ## Replays
 

@@ -276,8 +276,9 @@ function print(scene: Phaser.Scene, page: FrontPage, links = true, at = MIDDLE):
   }
   g.fillStyle(0x8b7d5a, 1);
   for (let d = y + 14; d < bottom; d += 8) g.fillRect(L + colW + gap / 2 - 1, d, 2, 4);
-  const story = text(L + colW + gap, y + 12, links ? withChoices(page.text, page.battle ?? null) : page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
-  for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
+  const story = text(L + colW + gap, y + 12, links ? withChoices(page.text, page.battle ?? null) : page.text, 24).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
+  // a short story in larger letters, so that it fills its column
+  for (let size = 23; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
   if (links) for (const t of [deck, story, box, ...captions]) linkNames(scene, c, t, page.battle ?? null, (who) => popPage(scene, who));
   return c;
 }
