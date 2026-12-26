@@ -540,12 +540,12 @@ export class PhoneView {
     // it can be drawn up from under the cards, or what is in its last rows could not be reached
     this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, this.dockBox ? H - this.dockBox.y : 0, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
 
-    // the dialog box, along the bottom
+    // the dialog box, along the bottom, over the bar of a replay
     this.talk.setVisible(!!talk);
     if (talk) {
       const b = this.around(talk.box);
       const z = this.talkZoom(b);
-      this.talk.setViewport((W - b.w * z) / 2, H - b.h * z - 4, b.w * z, b.h * z).setZoom(z);
+      this.talk.setViewport((W - b.w * z) / 2, H - this.foot - b.h * z - 4, b.w * z, b.h * z).setZoom(z);
       this.talk.centerOn(b.x + b.w / 2, b.y + b.h / 2);
     }
 
@@ -875,7 +875,7 @@ export class PhoneView {
   private talkZoom = (b: Box) => Math.min((this.W - 16) / b.w, (0.44 * H) / b.h);
   private talkHeight(box: Box) {
     const b = this.around(box);
-    return b.h * this.talkZoom(b) + 8;
+    return b.h * this.talkZoom(b) + 8 + this.foot;
   }
 
   // ---------------------------------------------------------------------------
