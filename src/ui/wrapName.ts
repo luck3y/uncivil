@@ -40,3 +40,18 @@ export function wrapName(name: string, fits: (s: string) => boolean, fitsSmall: 
   const more = lines.length > most ? [...lines.slice(0, most - 1), lines.slice(most - 1).join(' ')] : lines;
   return { first: cut(first, fits), more: more.map((l) => cut(l, fitsSmall)) };
 }
+
+/** The word that tells it from others of its kind, and what many have in common: "Mississippi" and "Army of the", "II Corps" and "1st Division". Nothing in common for a name that begins with the telling word already. */
+export function tell(name: string): { main: string; common: string } {
+  const of = /^((?:Army|Garrison|District|Department|Defenses) (?:of|before)(?: the)?|Provisional Forces at) (.+)$/.exec(name);
+  if (of) return { main: of[2], common: of[1] };
+  const numbered = /^((?:\d+(?:st|nd|rd|th)|First|Second|Third|Fourth|Fifth|Sixth) (?:Cavalry )?Division), (.+)$/.exec(name);
+  return numbered ? { main: numbered[2], common: numbered[1] } : { main: name, common: '' };
+}
+
+/** The telling word large, and the rest of the name under it in the small size. */
+export function tellName(name: string, fits: (s: string) => boolean, fitsSmall: (s: string) => boolean): { first: string; more: string[] } {
+  const { main, common } = tell(name);
+  const { first, more } = wrapName(main, fits, fitsSmall);
+  return { first, more: common ? [...more, common] : more };
+}

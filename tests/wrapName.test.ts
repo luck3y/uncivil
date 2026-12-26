@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cut, plainName, wrapName } from '../src/ui/wrapName';
+import { cut, plainName, tell, tellName, wrapName } from '../src/ui/wrapName';
 
 const upTo = (n: number) => (s: string) => s.length <= n;
 
@@ -20,5 +20,19 @@ describe('names in lists of one size', () => {
   it('leaves the rank out, and cuts what is too long', () => {
     expect(['Brig. Gen. Thomas Meagher', 'Lt. Col. Benjamin Compton', 'Flag Officer Andrew Foote', 'Sumner'].map(plainName)).toEqual(['Thomas Meagher', 'Benjamin Compton', 'Andrew Foote', 'Sumner']);
     expect(cut('Thomas Meagher', upTo(9))).toBe('Thomas M…');
+  });
+});
+
+describe('the telling word of a name', () => {
+  it('goes large, with what others have too under it', () => {
+    expect(tell('Army of the Mississippi')).toEqual({ main: 'Mississippi', common: 'Army of the' });
+    expect(tell('Army of Tennessee')).toEqual({ main: 'Tennessee', common: 'Army of' });
+    expect(tell('Garrison of Fort Henry')).toEqual({ main: 'Fort Henry', common: 'Garrison of' });
+    expect(tell('1st Division, II Corps')).toEqual({ main: 'II Corps', common: '1st Division' });
+    expect(tellName('District of Cairo', () => true, () => true)).toEqual({ first: 'Cairo', more: ['District of'] });
+  });
+
+  it('stays where it is when it comes first', () => {
+    for (const name of ['River Defense Fleet', "Hood's Division", 'II Corps', 'Western Army']) expect(tell(name)).toEqual({ main: name, common: '' });
   });
 });

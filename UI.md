@@ -116,7 +116,8 @@ here changes, change it here in the same commit.
 ## Units and people
 
 - A new kind of unit goes on the Unit types screen and in the tutorial, and a new person on the People screen, in the same commit.
-- A list whose rows have something under them opens it in another list to its right, with a "›" on such rows, and the details of the last one chosen are at the far right. **Esc** closes the last list. The largest thing is on the left: armies, then corps, and so on down.
+- A list whose rows have something under them opens it in another list to its right, with a "›" on such rows, and the details of the last one chosen are at the far right. It opens on a wall of armies, a card each; an army fills the screen as it stood at one battle, from the battle's own order of battle, never from all battles thrown together. **←** and **→** go along its battles, and **Esc** goes back a step at a time. In the lists, **Esc** closes the last one. The largest thing is on the left: armies, then corps, and so on down.
+- On a card and in a list, the word that tells a name from the others is large, and what many have in common is small under it: "Mississippi" over "Army of the", "II Corps" over "1st Division" (`tellName`). In running text and in the details the name is whole.
 - Rows of one list have one letter size, never shrunk to fit. What is too long wraps, at its first comma if it has one, and all wrapped lines have one smaller size (`src/ui/wrapName.ts`).
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
 - A place named on a new map goes in Places, with a picture.

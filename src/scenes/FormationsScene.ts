@@ -6,9 +6,11 @@ import { lineageOf } from '../engine/veterans';
 import type { Scenario, Side, Unit } from '../engine/types';
 import { factsOf } from '../scenario/formationFacts';
 import { menOf, menSaid } from '../scenario/men';
-import { below, leadersOf, LEVELS, ofLevel, strengthOf, type Formation, type Level } from '../scenario/orderOfBattle';
+import { wallOf } from '../scenario/armyChart';
+import { below, daysOf, leadersOf, LEVELS, ofLevel, strengthOf, type Day, type Formation, type Level } from '../scenario/orderOfBattle';
 import { personNamed } from '../scenario/people';
 import { onAction, type Heard } from '../ui/controls';
+import { drawChart, drawWall } from '../ui/armyView';
 import { makeUnitIcon } from '../ui/draw';
 import { Finder } from '../ui/finder';
 import { linkNames, linkWords } from '../ui/links';
@@ -22,7 +24,7 @@ import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { sideBadge } from '../ui/warMap';
 import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui/widgets';
-import { cut, plainName, wrapName } from '../ui/wrapName';
+import { cut, plainName, tellName, wrapName } from '../ui/wrapName';
 
 const FAINT = '#6b5d42';
 const HEAD = '#8f2a1c';
@@ -38,12 +40,23 @@ interface Line {
   leader?: string;
 }
 
-/** Every army, corps, division, brigade and unit in the game. A choice opens what it was made up of in a list beside it, down to the single unit, with details about the last one chosen on the right. */
+/** The days of each army, found once. */
+const found = new Map<Formation, Day[]>();
+const days = (f: Formation): Day[] => {
+  const its = found.get(f) ?? daysOf(f);
+  found.set(f, its);
+  return its;
+};
+
+/** Every army, corps, division, brigade and unit in the game. It opens on a wall of armies, and each army is shown as it stood at each of its battles. The other levels are lists: a choice opens what it was made up of in a list beside it, down to the single unit, with details about the last one chosen on the right. */
 export class FormationsScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   /** These are kept while the game is open, so the screen comes back where it was left. */
   private level: Level = 'Armies';
   private side: Side | null = null;
+  /** The army that is open, the battle it is shown at, and what is chosen in it. */
+  private chart: { army: Formation; at: number; chosen: Formation; top: number } | null = null;
+  private wallTop = 0;
   /** What is chosen in each list, from the left. */
   private path: Formation[] = [];
   /** The first row on the screen of each list. */
@@ -92,8 +105,7 @@ export class FormationsScene extends Phaser.Scene {
     onAction(this, 'back', () => {
       if (this.menu) this.closeMenu();
       else if (this.finder.open) this.finder.close();
-      else if (this.path.length) this.goUp();
-      else home();
+      else if (!this.leave()) home();
     });
     const step = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
@@ -101,8 +113,10 @@ export class FormationsScene extends Phaser.Scene {
     };
     onAction(this, 'up', step(-1));
     onAction(this, 'down', step(1));
-    onAction(this, 'left', () => this.path.length > 1 && this.goUp());
+    onAction(this, 'left', () => (this.chart ? this.day(this.chart.at - 1) : this.path.length > 1 && this.goUp()));
     onAction(this, 'right', () => {
+      if (this.chart) return this.day(this.chart.at + 1);
+      if (this.wall()) return;
       const last = this.path.at(-1);
       const list = last ? below(last) : this.first();
       if (list.length) this.choose(this.path.length, list[0]);
@@ -126,7 +140,7 @@ export class FormationsScene extends Phaser.Scene {
     const w = bar.w / SIDES.length;
     SIDES.forEach(([side, name], i) => {
       const on = side === this.side;
-      const n = ofLevel(this.level, side).length;
+      const n = this.level === 'Armies' ? wallOf(days).filter((f) => !side || f.side === side).length : ofLevel(this.level, side).length;
       this.tabs.add(makeButton(this, bar.x + i * w, bar.y, w - 8, bar.h, `${name} (${n})`, () => {
         this.side = side;
         this.fromTheTop();
@@ -175,14 +189,66 @@ export class FormationsScene extends Phaser.Scene {
   /** The first list: all of the level, or those that the search finds. */
   private first(): Formation[] {
     const typed = this.finder.typed.trim().toLowerCase();
-    const list = ofLevel(this.level, this.side);
+    // from the wall of armies the search goes through everything
+    const list = this.level === 'Armies' ? LEVELS.flatMap((level) => ofLevel(level, this.side)) : ofLevel(this.level, this.side);
     return typed ? list.filter((f) => [f.full, f.army, ...f.outings.flatMap((o) => [o.leader, o.battle.title])].some((s) => s.toLowerCase().includes(typed))) : list;
   }
 
   private fromTheTop() {
     this.path = [];
     this.tops = [];
+    this.chart = null;
+    this.wallTop = 0;
     this.draw();
+  }
+
+  /** Whether the wall of armies is what is open. */
+  private wall() {
+    return this.level === 'Armies' && !this.chart && !this.path.length && !this.finder.typed.trim();
+  }
+
+  /** One step back, if there is anywhere to go: from a part of an army to the army, and from there to the wall. */
+  private leave(): boolean {
+    const { chart } = this;
+    if (chart && chart.chosen !== chart.army) this.pick(chart.army);
+    else if (chart) {
+      this.chart = null;
+      this.draw();
+    } else if (this.path.length) this.goUp();
+    else return false;
+    return true;
+  }
+
+  /** An army at one of its battles; the first where nothing else is asked for. */
+  private open(army: Formation, at = 0, chosen = army) {
+    sfx.play((s, t) => s.beep(t));
+    this.chart = { army, at, chosen, top: 0 };
+    this.later(() => this.draw());
+  }
+
+  private pick(f: Formation) {
+    if (!this.chart) return;
+    sfx.play((s, t) => s.beep(t));
+    this.chart.chosen = f;
+    this.later(() => this.draw());
+  }
+
+  private day(at: number) {
+    const { chart } = this;
+    if (!chart || at < 0 || at >= days(chart.army).length || this.menu || popupOpen()) return;
+    // what was chosen stays so while it is still in the army
+    const there = chart.chosen === chart.army || chart.chosen.outings.some((o) => o.battle === days(chart.army)[at].battle);
+    this.open(chart.army, at, there ? chart.chosen : chart.army);
+  }
+
+  /** Where a formation can be seen in its army: the first army and battle that have it. */
+  private placeOf(f: Formation): { army: Formation; at: number } | null {
+    const its = wallOf(days).filter((a) => a.side === f.side).sort((a, b) => Number(b.name === f.army) - Number(a.name === f.army));
+    for (const army of its) {
+      const at = days(army).findIndex((d) => army === f || f.outings.some((o) => o.battle === d.battle && o.units.every((u) => d.units.includes(u))));
+      if (at >= 0) return { army, at };
+    }
+    return null;
   }
 
   private choose(list: number, f: Formation) {
@@ -200,7 +266,7 @@ export class FormationsScene extends Phaser.Scene {
 
   /** The next one in the list where the last choice was made. */
   private step(by: number) {
-    if (this.menu || popupOpen()) return;
+    if (this.menu || popupOpen() || this.chart || this.wall()) return;
     const n = Math.max(0, this.path.length - 1);
     const list = n ? below(this.path[n - 1]) : this.first();
     if (!list.length) return;
@@ -216,6 +282,21 @@ export class FormationsScene extends Phaser.Scene {
     this.shown?.destroy();
     this.bars = [];
     const c = (this.shown = this.add.container(0, 0));
+    const big = !!this.phone;
+    const pen = { scene: this, c, big, fits: this.fits.bind(this), busy: (x: number, w: number) => !!this.menu || popupOpen() || !this.over(c, x, w) };
+    if (this.wall()) {
+      drawWall(pen, this.box, wallOf(days).filter((f) => !this.side || f.side === this.side), days, this.wallTop, (f) => this.open(f), (top) => (this.wallTop = top));
+      return;
+    }
+    if (this.chart) {
+      const { chart } = this;
+      const detailsW = big ? 420 : 372;
+      const { x, y, w, h } = this.box;
+      drawChart(pen, { x, y, w: w - detailsW - 8, h }, { ...chart, days: days(chart.army) }, { choose: (f) => this.pick(f), day: (i) => this.day(i), scrolled: (top) => (chart.top = top) });
+      c.add(panel(this, x + w - detailsW, y, detailsW, h));
+      this.drawDetails(c, x + w - detailsW, detailsW, chart.chosen, () => this.leave());
+      return;
+    }
     // a list for each step, and the one below the last choice if there is anything in it
     const lists = [this.first(), ...this.path.map(below)].filter((l, i) => !i || l.length);
     // there is room for three, and on a phone for two: the first ones make way, and Back brings them again
@@ -228,7 +309,7 @@ export class FormationsScene extends Phaser.Scene {
     for (let i = from; i < lists.length; i++) this.drawList(c, i, lists[i], x + (i - from) * (each + gap), each);
     const left = x + n * (each + gap);
     c.add(panel(this, left, y, x + w - left, h));
-    this.drawDetails(c, left, x + w - left, from > 0);
+    this.drawDetails(c, left, x + w - left, this.path.at(-1), from > 0 ? () => this.goUp() : null);
   }
 
   /** A line that always has the size it is given: too long, it is cut short. */
@@ -267,7 +348,7 @@ export class FormationsScene extends Phaser.Scene {
       const most = w - 24 - bar - pic - 34; // up to the "›"
       const [fits, fitsSmall] = [this.fits(size, most, 'bold'), this.fits(small, most)];
       const names = list.map((f) => {
-        const name = wrapName(n ? f.name : f.full, fits, fitsSmall);
+        const name = n ? wrapName(f.name, fits, fitsSmall) : tellName(f.full, fits, fitsSmall);
         // three armies had a I Corps
         return (twins.get(f.full) ?? 0) > 1 && f.army !== f.name && !name.more.length ? { ...name, more: wrapName(f.army, fitsSmall, fitsSmall, 1) } : name;
       }).map(({ first, more }) => ({ first, more: Array.isArray(more) ? more : [more.first, ...more.more] }));
@@ -364,10 +445,10 @@ export class FormationsScene extends Phaser.Scene {
     return out;
   }
 
-  private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number, hidden: boolean) {
+  private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number, f: Formation | undefined, back: (() => void) | null) {
     const { y, h } = this.box;
     const big = !!this.phone;
-    const f = this.path.at(-1);
+    const hidden = !!back;
     const left = x + 20;
     if (!f) {
       const hint = this.add.text(x + w / 2, y + h / 2, 'Choose one on the left to see what it was made up of, and to read about it here.', { ...lettering(big ? 24 : 18), color: FAINT, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 80);
@@ -375,11 +456,14 @@ export class FormationsScene extends Phaser.Scene {
       return;
     }
     let top = y + 18;
+    const place = !this.chart && !big ? this.placeOf(f) : null;
+    if (place) c.add(makeButton(this, 320, GAME_H - 64, 250, 46, 'See it in its army', () => this.open(place.army, place.at, f), { fontSize: 18 }));
     const backW = 110;
-    if (hidden) {
-      c.add(makeButton(this, big ? x + w - 20 - backW : 200, big ? top : GAME_H - 64, backW, big ? 56 : 46, 'Back', () => this.later(() => this.goUp()), { fontSize: big ? 21 : 18 }));
+    if (back) {
+      c.add(makeButton(this, big ? x + w - 20 - backW : 200, big ? top : GAME_H - 64, backW, big ? 56 : 46, 'Back', () => this.later(() => back()), { fontSize: big ? 21 : 18 }));
     }
-    const flag = makeStandard(this, f, left - 4, top, 1);
+    // on a phone Back needs the room, and the chart beside it has the flag
+    const flag = big && hidden ? null : makeStandard(this, f, left - 4, top, 1);
     if (flag) c.add(flag);
     const tx = left + (flag ? STANDARD.w + 12 : 0);
     const most = x + w - 20 - tx - (hidden && big ? backW + 10 : 0);
@@ -396,14 +480,16 @@ export class FormationsScene extends Phaser.Scene {
       under += big ? 22 : 17;
     }
     // its commander's face, or the first of them
-    const first = leadersOf(f)[0];
+    const now = this.chart && days(this.chart.army)[this.chart.at];
+    const that = now && (f === this.chart?.army ? now : f.outings.find((o) => o.battle === now.battle));
+    const first = that ? { name: that.leader, battle: that.battle } : leadersOf(f)[0];
     const who = personNamed(first.battle, f.side, first.name);
     if (who) {
       const size = 44;
       const py = under + 5 + size / 2;
       const face = makePortrait(this, who.character, tx + size / 2, py, size);
       c.add(face);
-      const name = this.words(c, tx + size + 8, py, who.character.name, big ? 20 : 15, INK, most - size - 8, 'bold');
+      const name = this.words(c, tx + size + 8, py, this.fits(big ? 20 : 15, most - size - 8, 'bold')(who.character.name) ? who.character.name : plainName(first.name), big ? 20 : 15, INK, most - size - 8, 'bold');
       linkWords(this, c, name, 0, name.text.length, `link to ${who.character.id}`, () => popPerson(this, who));
     }
     top += Math.max(STANDARD.h, under - top + (who ? 52 : 0)) + 10;
