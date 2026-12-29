@@ -9,6 +9,7 @@
 //   commanders/              the people of those battles, a page for each side: portrait, years, a story, and where they fight
 //   places/                  the places named on those maps, with their pictures; what happened at each is on the battle's page
 //   units/                   the kinds of unit in those battles: its picture for each side, what it can do, and how to use it
+//   music/                   the tunes of the game, each with a player (scripts/site-music.ts records them); a battle with a tune of its own has it on its page
 //   rules/                   how to play: the first steps, and the rule book (RULES.md) without what is only for whoever changes the game
 //   changes/                 what changed in each version (CHANGES.md)
 //   404.html                 for an address that is not there
@@ -22,6 +23,8 @@ import { fileURLToPath } from 'node:url';
 import { battleLink, slug } from '../src/battleLink';
 import { UNIT_STATS } from '../src/engine/data';
 import type { Scenario, Side, UnitSpec, UnitType } from '../src/engine/types';
+import { PLAYED_TUNES } from '../src/audio/allTunes';
+import type { Style, TuneDef } from '../src/audio/tunes';
 import { battlesIn, PLANS, type Plan } from '../src/scenario/campaigns';
 import { BATTLES } from '../src/scenario/index';
 import { notOffered } from '../src/scenario/openPlans';
@@ -176,6 +179,10 @@ blockquote { margin: 0 0 8px; padding-left: 12px; border-left: 3px solid #ffd84a
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 12px; }
 .facts dt { color: #c9d7f5; }
 .facts dd { margin: 0; }
+.tune { margin: 0 0 24px; }
+.tune h3 { margin: 0 0 2px; }
+.tune p { margin: 0 0 6px; }
+audio { display: block; width: 100%; max-width: 480px; }
 .next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 26px; }
 footer { padding-top: 14px; padding-bottom: 30px; border-top: 1px solid #33406b; font-size: 14px; color: #c9d7f5; }
 `.trim();
@@ -245,7 +252,7 @@ ${head.image ? `<meta property="og:image:width" content="${head.image.width}">\n
 <body>
 <header>
 <a class="brand" href="${top}">${NAME}</a>
-<nav aria-label="Site"><a href="${top}">Play the game</a> <a href="${top}battles/">The battles</a> <a href="${top}commanders/">The commanders</a> <a href="${top}places/">The places</a> <a href="${top}units/">The units</a> <a href="${top}rules/">How to play</a></nav>
+<nav aria-label="Site"><a href="${top}">Play the game</a> <a href="${top}battles/">The battles</a> <a href="${top}commanders/">The commanders</a> <a href="${top}places/">The places</a> <a href="${top}units/">The units</a> <a href="${top}music/">The music</a> <a href="${top}rules/">How to play</a></nav>
 </header>
 <main>
 <ol class="crumbs" aria-label="You are here">${trail.map(([name, file], i) => `<li>${i < trail.length - 1 ? `<a href="${link(file)}">${esc(name)}</a>` : esc(name)}</li>`).join('')}</ol>
@@ -392,6 +399,7 @@ ${p.own ? `<p><a href="${esc(p.wikipedia)}">${esc(p.name)} on Wikipedia</a></p>`
     : ''
 }
 ${others.length ? `${here.length ? '' : '<h2 id="places">Places on the map</h2>\n'}<p>${here.length ? 'Also named on the map' : 'Named on the map'}: ${esc(others.join(', '))}.</p>` : ''}
+${tunesOf(b).length ? `<h2>The music</h2>\n<p>The battle opens with this tune. <a href="${top}music/">All the music of the game</a> can be heard on a page of its own.</p>\n${tunesOf(b).map((t) => tuneEntry(t, top)).join('\n')}` : ''}
 <nav class="next" aria-label="Other battles">
 <span>${before ? `← <a href="${top}${battleFile(before).replace(/index\.html$/, '')}">${esc(before.title)}</a>` : ''}</span>
 <span><a href="${top}battles/">All the battles</a></span>
@@ -646,6 +654,62 @@ ${UNIT_GROUPS.filter((g) => kinds.some((t) => UNIT_NOTES[t].group === g))
   return { page: { file, html, listed: true }, cuts };
 }
 
+/** Where a tune's recording is in the repository, and from the top of the site. */
+/** Who plays the tunes of each style. */
+const PLAYERS: Partial<Record<Style, string>> = { fife: 'Fifes and drums.', parlor: 'Fiddle, flute, cello and guitar.', strings: 'Fiddle, banjo and guitar.', bugle: 'One bugle.' };
+
+export const tuneSource = (t: TuneDef): string => `site/music/${slug(t.title)}.m4a`;
+const tuneLink = (t: TuneDef): string => `music/${slug(t.title)}.m4a`;
+
+/** What a recording was made from. When it differs from what made.json says, the tune has changed since, and has to be recorded again. */
+export const madeFrom = (t: TuneDef): string => createHash('sha256').update(JSON.stringify([t.bpm, t.style, t.fiddle ?? false, t.abc, t.harmony ?? ''])).digest('hex').slice(0, 16);
+
+/** The tunes that a battle opens with. */
+const tunesOf = (b: Scenario): TuneDef[] => PLAYED_TUNES.filter((t) => t.places?.includes(b.id));
+
+
+
+const tuneEntry = (t: TuneDef, top: string): string => `<section class="tune" id="${t.id}">
+<h3>${esc(t.title)}</h3>
+<p>${esc(t.note)}</p>
+<p class="when">${esc(PLAYERS[t.style] ?? '')}</p>
+<audio controls preload="none" src="${top}${tuneLink(t)}" aria-label="${esc(t.title)}"><a href="${top}${tuneLink(t)}">${esc(t.title)}</a></audio>
+</section>`;
+
+/** The music, to be heard without the game. */
+function musicPage(): { page: Page; copies: Copy[] } {
+  const file = 'music/index.html';
+  const top = up(file);
+  const n = PLAYED_TUNES.length;
+  const words = {
+    title: `The music of ${NAME}: ${n} tunes of the Civil War to listen to`,
+    description: `Listen to the ${n} tunes of ${NAME}, a free tactics game of the American Civil War: Dixie, Battle Cry of Freedom, Lorena, Garryowen, Taps and more, on fife and drum, fiddle, banjo and bugle.`,
+    intro: `These are the ${n} tunes that play in ${NAME}, on the menus, on campaign and in battle. Soldiers and their families sang and played nearly all of them during the war. The arrangements were written for the game, and are played on single notes made with <a href="https://elevenlabs.io">ElevenLabs</a>.`,
+  };
+  const groups: [string, (t: TuneDef) => boolean][] = [
+    ['On the menus', (t) => t.where === 'menus' || t.where === 'idle'],
+    ['On a campaign', (t) => t.where === 'campaign'],
+    ['In battle', (t) => !t.where || t.where === 'battle'],
+    ['When it is over', (t) => t.where === 'defeat' || t.where === 'costly'],
+  ];
+  const data = [
+    {
+      '@type': 'ItemList',
+      name: `The music of ${NAME}`,
+      numberOfItems: PLAYED_TUNES.length,
+      itemListElement: PLAYED_TUNES.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'AudioObject', name: t.title, description: t.note, contentUrl: `${SITE}/${tuneLink(t)}`, encodingFormat: 'audio/mp4' } })),
+    },
+  ];
+  const html = page(
+    { file, title: words.title, description: words.description, crumbs: [['The music', file]], data },
+    `<h1>The music</h1>
+<p>${words.intro}</p>
+<p><a class="play" href="${top}">Play the game</a></p>
+${groups.map(([name, here]) => `<h2>${name}</h2>\n${PLAYED_TUNES.filter(here).map((t) => tuneEntry(t, top)).join('\n')}`).join('\n')}`,
+  );
+  return { page: { file, html, listed: true }, copies: PLAYED_TUNES.map((t) => ({ from: tuneSource(t), to: tuneLink(t) })) };
+}
+
 /** What a page was when it last changed: kept on the site itself (site-pages.json), so that the next build can tell. */
 export type Dates = Record<string, { hash: string; date: string }>;
 
@@ -733,6 +797,7 @@ export function sitePages(sizeOf: SizeOf, rules: string, changes: string): { pag
   const people = peoplePages();
   const places = placesPage();
   const units = unitsPage();
+  const tunes = musicPage();
   const battles = openBattles();
   const made = battles.map((b) => battlePage(b, battles, sizeOf));
   const first = battles[0];
@@ -754,13 +819,13 @@ ${battleList('../', 'h2')}`,
     `<h1>Nothing at this address</h1>
 <p>There is no page here. The game is on the first page of the site, and the battles have pages of their own.</p>
 <p><a class="play" href="/">Play the game</a></p>
-<p><a href="/battles/">The battles</a> · <a href="/commanders/">The commanders</a> · <a href="/places/">The places</a> · <a href="/units/">The units</a> · <a href="/rules/">How to play</a> · <a href="/changes/">Changes</a></p>`,
+<p><a href="/battles/">The battles</a> · <a href="/commanders/">The commanders</a> · <a href="/places/">The places</a> · <a href="/units/">The units</a> · <a href="/music/">The music</a> · <a href="/rules/">How to play</a> · <a href="/changes/">Changes</a></p>`,
   )
     // the 404 page is shown at any address, so everything on it is linked from the top of the site
     .replace(/(href|src)="\.\//g, '$1="/');
   return {
-    pages: [{ file: 'battles/index.html', html: index, listed: true }, ...made.map((m) => m.page), ...people.pages, places.page, units.page, rulesPage(rules), changesPage(changes), { file: '404.html', html: lost, listed: false }],
-    copies: [...made.flatMap((m) => m.copies), ...places.copies],
+    pages: [{ file: 'battles/index.html', html: index, listed: true }, ...made.map((m) => m.page), ...people.pages, places.page, units.page, tunes.page, rulesPage(rules), changesPage(changes), { file: '404.html', html: lost, listed: false }],
+    copies: [...made.flatMap((m) => m.copies), ...places.copies, ...tunes.copies],
     cuts: [...people.cuts, ...units.cuts],
   };
 }

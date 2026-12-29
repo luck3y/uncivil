@@ -12,7 +12,8 @@ import { loneBugle, parlor } from './parlor';
 import { Players } from './players';
 import { stringBand } from './stringBand';
 import type { Tape } from './tape';
-import { CAMPAIGN_TUNE, CAMPAIGN_TUNES, COSTLY_TUNE, DEFEAT_TUNE, IDLE_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef, VALLEY_TUNE } from './tunes';
+import { PLAYED_TUNES } from './allTunes';
+import { CAMPAIGN_TUNE, CAMPAIGN_TUNES, COSTLY_TUNE, DEFEAT_TUNE, IDLE_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
 
 /** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked on the Music screen, and the rest after it. */
 type Playlist = GameList | 'chosen';
@@ -21,7 +22,7 @@ export type GameList = 'title' | 'idle' | 'campaign' | 'battle' | 'crab' | 'defe
 export type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
-export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, IDLE_TUNE, CAMPAIGN_TUNE, ...CAMPAIGN_TUNES, VALLEY_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, BREVET_TUNE, CRAB_TUNE];
+export const ALL_TUNES: TuneDef[] = [...PLAYED_TUNES, BREVET_TUNE, CRAB_TUNE];
 
 export const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : def.style === 'strings' ? stringBand(def) : fieldMusic(def));
 

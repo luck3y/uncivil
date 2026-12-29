@@ -1,4 +1,4 @@
-// Writes an MP4 file: one track of H.264 pictures and one of sound, already compressed by the browser. The index goes
+// Writes an MP4 file: one track of H.264 pictures and one of sound, or either alone, already compressed by the browser. The index goes
 // first and the two tracks take turns, a second of each, so that a player can start before it has the whole file.
 
 export interface Sample {
@@ -77,11 +77,11 @@ interface Laid {
 
 const TICKS = 1000; // the film's own units in a second
 
-export function writeMp4(video: VideoTrack, audio: AudioTrack | null): Blob {
+export function writeMp4(video: VideoTrack | null, audio: AudioTrack | null): Blob {
   // a second of each in turn
-  const v: Laid = { scale: video.scale, samples: video.samples, chunks: [] };
+  const v: Laid | null = video && { scale: video.scale, samples: video.samples, chunks: [] };
   const a: Laid | null = audio && { scale: audio.rate, samples: audio.samples, chunks: [] };
-  const tracks = a ? [v, a] : [v];
+  const tracks = [v, a].filter((t) => !!t);
   const data: Bytes[] = [];
   const next = tracks.map(() => ({ i: 0, time: 0 }));
   let size = 0;
@@ -130,7 +130,7 @@ export function writeMp4(video: VideoTrack, audio: AudioTrack | null): Blob {
     );
   };
 
-  const picture = box(
+  const picture = (video: VideoTrack) => box(
     'avc1',
     u16(0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, video.width, video.height),
     u32(0x480000, 0x480000, 0),
@@ -156,11 +156,11 @@ export function writeMp4(video: VideoTrack, audio: AudioTrack | null): Blob {
     box(
       'moov',
       full('mvhd', 0, u32(0, 0, TICKS, Math.max(...tracks.map(inTicks)), 0x10000), u16(0x100, 0), u32(0, 0), MATRIX, u32(0, 0, 0, 0, 0, 0, tracks.length + 1)),
-      track(1, v, offset, picture, full('vmhd', 1, u16(0, 0, 0, 0)), 'vide', 'Picture', video.width, video.height),
+      ...(v && video ? [track(1, v, offset, picture(video), full('vmhd', 1, u16(0, 0, 0, 0)), 'vide', 'Picture', video.width, video.height)] : []),
       ...(a ? [track(2, a, offset, sound(), full('smhd', 0, u16(0, 0)), 'soun', 'Sound', 0, 0)] : []),
     );
-  const type = box('ftyp', text('isom'), u32(0x200), text('isomiso2avc1mp41'));
+  const type = box('ftyp', text(video ? 'isom' : 'M4A '), u32(0x200), text(video ? 'isomiso2avc1mp41' : 'M4A isommp42'));
   // the index is as long whatever the offsets in it
   const offset = type.length + index(0).length + 8;
-  return new Blob([type, index(offset), u32(size + 8), text('mdat'), ...data], { type: 'video/mp4' });
+  return new Blob([type, index(offset), u32(size + 8), text('mdat'), ...data], { type: video ? 'video/mp4' : 'audio/mp4' });
 }

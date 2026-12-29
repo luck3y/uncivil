@@ -96,12 +96,14 @@ test.describe('the first time', () => {
     // there is no way around it
     await game.page.keyboard.press('Escape');
     await expect(box).toBeVisible();
-    await expect(box.getByRole('button')).toHaveText(['Play']);
+    await expect(box.getByRole('button')).toHaveText(['Use random name', 'Play']);
+    await box.getByRole('button', { name: 'Use random name' }).click();
+    await expect(box.getByRole('textbox')).not.toHaveValue('Player 1');
     await box.getByRole('textbox').fill('');
-    await box.getByRole('button').click();
+    await box.getByRole('button', { name: 'Play' }).click();
     await expect(box).toContainText('A profile needs a name.');
     await box.getByRole('textbox').fill('Ann');
-    await box.getByRole('button').click();
+    await box.getByRole('button', { name: 'Play' }).click();
     await expect(box).toHaveCount(0);
     await game.sees('Profile: Ann');
     await game.open();

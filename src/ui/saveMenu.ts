@@ -4,6 +4,7 @@ import * as Phaser from 'phaser';
 import { getTimeFormat } from './settings';
 import { badName, currentProfile, MAX_PROFILES, NAME_MAX, nobodyHasPlayed, profiles, renameProfile } from '../profiles';
 import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile, playAs, readSave, resetGame } from '../saves';
+import { randomName } from '../randomName';
 import { askName } from './nameBox';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { enlarge } from './phoneMenu';
@@ -32,7 +33,7 @@ export async function askWho(scene: Phaser.Scene, onOpen: () => void, onClose: (
   if (list.length && fresh) return playAs(scene, list[0].id);
   if (list.length >= MAX_PROFILES) return; // no room for one more
   onOpen();
-  const name = await askName('Who is playing?', 'Play', NAME_MAX, badName, 'Player 1', `Your battles, campaigns and medals are saved under this name, in this browser.${fresh ? '' : ' What you have done so far goes with it.'} You can change it later, under Profile.`);
+  const name = await askName('Who is playing?', 'Play', NAME_MAX, badName, 'Player 1', `Your battles, campaigns and medals are saved under this name, in this browser.${fresh ? '' : ' What you have done so far goes with it.'} You can change it later, under Profile.`, randomName);
   onClose();
   if (!name) return;
   newProfile(scene, name);
@@ -79,7 +80,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   /** Ask for a name with the game's own keys and clicks turned off. */
   const ask = async (title: string, ok: string, id?: string, before = '') => {
     scene.input.enabled = false;
-    const name = await askName(title, ok, NAME_MAX, (n) => badName(n, id), before);
+    const name = await askName(title, ok, NAME_MAX, (n) => badName(n, id), before, '', (now) => randomName(now, id));
     // a moment later, or the click on the box's button would count here too
     setTimeout(() => (scene.input.enabled = true), 60);
     return layer.active ? name : null;
@@ -140,7 +141,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     const undoes: [string, () => void][] = [
       [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); })],
       ...(me
-        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); })] as [string, () => void]]
+        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it its campaigns, medals, campaign medals, replays, options and any battle in progress. Sound, colors and keys stay as they are. It cannot be undone, except for what is in a save file.', 'Delete it', () => { deleteProfile(scene); again(); })] as [string, () => void]]
         : []),
     ];
     undoes.forEach(([label, go], i) => body.add(makeButton(scene, left + i * 222, y + h - 74, 210, 48, label, go, { look: 'red', fontSize: 17 })));

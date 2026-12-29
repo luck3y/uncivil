@@ -10,7 +10,7 @@ Contents: [1. The problem](#1-the-problem) · [2. The rules](#2-the-rules) · [3
 
 The game is drawn on a canvas. A search engine reads HTML, and most crawlers other than Google's do not run JavaScript at all, so nothing in the game itself can be found: not a battle's name, not a commander, not a rule.
 
-The answer is plain pages beside the game, written by the build from the game's own data (`scripts/site.ts`, the last step of `npm run build`). They are static files in `dist/`, with no script in them. Only the generator is in the repository.
+The answer is plain pages beside the game, written by the build from the game's own data (`scripts/site.ts`, the last step of `npm run build`). They are static files in `dist/`, with no script in them: the music plays in the browser's own `<audio>`. Only the generator is in the repository.
 
 Two things follow from making them from the game's data:
 
@@ -50,6 +50,7 @@ Most changes need nothing: the pages are built from the data. `tests/site.test.t
 | A campaign comes back, or a battle is added to those on offer | Take the maps of its battles the same way. The test fails until each has one in `site/shots/`. |
 | A new person in a battle on offer | They need a portrait in a sheet (`src/ui/portraitSheets.ts`) and an entry with a Wikipedia article in `src/scenario/people.ts`. Made-up people are left off the site. |
 | A new place on a map | It needs its picture in `src/assets/places/`, as the Places screen does. |
+| A tune is added or changed | Record it: `npx tsx scripts/site-music.ts`. The test fails until the recording is of the tune as it is. |
 | A new kind of unit | Its notes in `src/ui/unitNotes.ts`, as the Unit types screen needs. It is on `/units/` once a battle on offer has one. |
 | The usual Army style | `UNIT_SHEET` and `UNIT_FRAMES` in `scripts/site.ts` name the set that `/units/` is cut from. |
 | `index.html` | Keep the marks that the build fills: `<!-- site:picture -->`, `<!-- site:battles -->`, `"softwareVersion": ""`, `"dateModified": ""`. Keep the `google-site-verification` tag. Say nothing in the description or the text under the game that is not on offer. |

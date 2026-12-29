@@ -4,7 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { anchorOf, markdown } from '../scripts/markdown';
-import { addressOf, datesOf, finishHome, jpegSize, openBattles, shotOf, SITE, siteMap, sitePages, slug } from '../scripts/site';
+import { addressOf, datesOf, finishHome, jpegSize, madeFrom, openBattles, shotOf, SITE, siteMap, sitePages, slug, tuneSource } from '../scripts/site';
+import { PLAYED_TUNES } from '../src/audio/allTunes';
 import { askedBattle, battleLink } from '../src/battleLink';
 import { UNIT_STATS } from '../src/engine/data';
 import { cut, pngSize, readPng, writePng } from '../scripts/png';
@@ -254,13 +255,28 @@ describe('the page of the units', () => {
   });
 });
 
+describe('the page of the music', () => {
+  const html = pageOf('music/index.html').html;
+  const made = JSON.parse(readFileSync('site/music/made.json', 'utf8')) as Record<string, string>;
+
+  it('has every tune with a player, and its recording is of the tune as it is now', () => {
+    expect(one(html, /<section class="tune" id="([^"]*)"/g).sort()).toEqual(PLAYED_TUNES.map((t) => t.id).sort());
+    expect(Object.keys(made)).toEqual(PLAYED_TUNES.map((t) => t.id));
+    for (const t of PLAYED_TUNES) {
+      expect(made[t.id], `${t.id}: record it with scripts/site-music.ts`).toBe(madeFrom(t));
+      expect(html, t.id).toContain(`<audio controls preload="none" src="../music/${slug(t.title)}.m4a"`);
+      expect(readFileSync(tuneSource(t)).subarray(4, 11).toString('latin1'), t.id).toBe('ftypM4A');
+    }
+  });
+});
+
 describe('every picture', () => {
   it('has a file of its own on the site, named for what it shows', () => {
     const made = [...copies.map((c) => c.to), ...cuts.map((c) => c.to)];
     const once = new Set(made);
     // a place is on the list of places and on the pages of its battles, with the one picture
     expect(made.filter((to, i) => made.indexOf(to) !== i && !to.startsWith('places/'))).toEqual([]);
-    for (const to of once) expect(to, to).toMatch(/^[a-z0-9/-]+\.(png|jpg)$/);
+    for (const to of once) expect(to, to).toMatch(/^[a-z0-9/-]+\.(png|jpg|m4a)$/);
     for (const b of battles) expect(once.has(`battles/${slug(b.title)}/${slug(b.title)}-map.jpg`), b.title).toBe(true);
     expect(once.has('commanders/robert-e-lee.png')).toBe(true);
   });
@@ -343,7 +359,7 @@ describe('the sitemap', () => {
 
   it('lists the game and every page that is to be found, once, by its full address', () => {
     const urls = one(map, /<loc>([^<]*)<\/loc>/g);
-    expect(urls).toEqual([`${SITE}/`, `${SITE}/battles/`, ...battles.map((b) => `${SITE}/battles/${slug(b.title)}/`), `${SITE}/commanders/`, `${SITE}/commanders/union/`, `${SITE}/commanders/confederate/`, `${SITE}/places/`, `${SITE}/units/`, `${SITE}/rules/`, `${SITE}/changes/`]);
+    expect(urls).toEqual([`${SITE}/`, `${SITE}/battles/`, ...battles.map((b) => `${SITE}/battles/${slug(b.title)}/`), `${SITE}/commanders/`, `${SITE}/commanders/union/`, `${SITE}/commanders/confederate/`, `${SITE}/places/`, `${SITE}/units/`, `${SITE}/music/`, `${SITE}/rules/`, `${SITE}/changes/`]);
     expect(one(map, /<lastmod>([^<]*)<\/lastmod>/g).every((d) => d === '2026-12-27')).toBe(true);
     expect(map).not.toContain('404');
   });
